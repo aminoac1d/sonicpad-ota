@@ -1,0 +1,61 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006-2011 OpenWrt.org
+
+START=55
+STOP=1
+DEPEND=fstab
+USE_PROCD=1
+PROG=/usr/share/klippy-env/bin/python
+USERDATA=/mnt/UDISK/
+PRINTER_CONFIG_DIR=$USERDATA/printer_config
+PRINTER_LOGS_DIR=$USERDATA/printer_logs
+PRINTER_CUSTOM_CFG=$PRINTER_CONFIG_DIR/printer.cfg
+PRINTER_DEFAULT_CFG=/usr/share/klipper-brain/printer_config/printer.cfg
+VIRTUAL_SD=/root/gcode_files
+REAL_SD=$USERDATA/.crealityprint/upload
+OOM_ADJ=-17
+
+start_service() {
+
+    [ -d $PRINTER_CONFIG_DIR ] || mkdir -p $PRINTER_CONFIG_DIR
+    [ -d $PRINTER_CONFIG_DIR ] && chmod o=rwx $PRINTER_CONFIG_DIR
+
+    [ -s $PRINTER_CUSTOM_CFG ] || return
+
+    [ -s $PRINTER_CUSTOM_CFG ] && {
+        grep -q "^serial:.*/dev/serial/by-id/usb-.*" $PRINTER_CUSTOM_CFG &>/dev/null && {
+            [ -s $USERDATA/QtStorage.json ] && sed -i '/"isFirstBoot": false/d' $USERDATA/QtStorage.json
+            cp $PRINTER_CUSTOM_CFG $PRINTER_CONFIG_DIR/Printer_bak_single.cfg && sync
+        }
+    }
+
+    [ -s $PRINTER_CUSTOM_CFG ] && chmod o=rwx $PRINTER_CUSTOM_CFG
+
+    [ -d $PRINTER_LOGS_DIR ] || mkdir -p $PRINTER_LOGS_DIR
+    [ -d $PRINTER_LOGS_DIR ] && chmod o=rwx $PRINTER_LOGS_DIR
+
+    [ -L $VIRTUAL_SD ] || ln -s $REAL_SD $VIRTUAL_SD
+    [ -d $REAL_SD ] && chmod o=rwx $REAL_SD
+
+    # SonicPad: ensure timelapse.cfg exists
+    touch /mnt/UDISK/printer_config/timelapse.cfg 2>/dev/null
+    # Touch c_helper.so to trigger overlayfs copy-up of SquashFS version (correct mtime)
+    touch /usr/share/klipper/klippy/chelper/c_helper.so 2>/dev/null
+
+    # Re-patch __init__.py to skip c_helper build (survives OTA git pull that overwrites it)
+    echo 'aW1wb3J0IHJlCmYgPSAnL3Vzci9zaGFyZS9rbGlwcGVyL2tsaXBweS9jaGVscGVyL19faW5pdF9fLnB5Jwp3aXRoIG9wZW4oZikgYXMgZmg6CiAgICBjID0gZmgucmVhZCgpCmlmIHJlLnNlYXJjaChyJ2RlZiBjaGVja19idWlsZF9jX2xpYnJhcnlcKFwpLio/cmV0dXJuIGRlc3RsaWInLCBjLCByZS5ET1RBTEwpIGFuZCAnICAgIHNyY2ZpbGVzID0gZ2V0X2Fic19maWxlcycgaW4gYzoKICAgIGMgPSByZS5zdWIocidkZWYgY2hlY2tfYnVpbGRfY19saWJyYXJ5XChcKS4qP3JldHVybiBkZXN0bGliJywKICAgICAgICAnZGVmIGNoZWNrX2J1aWxkX2NfbGlicmFyeSgpOlxuICAgIHNyY2RpciA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLnJlYWxwYXRoKF9fZmlsZV9fKSlcbiAgICBkZXN0bGliID0gZ2V0X2Fic19maWxlcyhzcmNkaXIsIFtERVNUX0xJQl0pWzBdXG4gICAgcmV0dXJuIGRlc3RsaWInLAogICAgICAgIGMsIGZsYWdzPXJlLkRPVEFMTCkKICAgIHdpdGggb3BlbihmLCAndycpIGFzIGZoOgogICAgICAgIGZoLndyaXRlKGMpCnByaW50KCdQQVRDSEVEJyBpZiAnc3JjZmlsZXMgPSBnZXRfYWJzX2ZpbGVzJyBub3QgaW4gb3BlbihmKS5yZWFkKCkgZWxzZSAnRkFJTEVEJykK' | python3 -c "import sys,base64; exec(base64.b64decode(sys.stdin.read()))" 2>/dev/null || true
+
+    # Fix git to ignore filemode changes, excluded lib/, and patched __init__.py
+    cd /usr/share/klipper 2>/dev/null && {
+        git config core.filemode false 2>/dev/null
+        git ls-files lib/ 2>/dev/null | xargs git update-index --skip-worktree 2>/dev/null
+        git update-index --skip-worktree klippy/chelper/__init__.py 2>/dev/null
+    }
+
+procd_open_instance
+    procd_set_param env HOME=/root
+    procd_set_param oom_adj $OOM_ADJ
+    procd_set_param nice -10
+    procd_set_param command taskset 7 $PROG /usr/share/klipper/klippy/klippy.py $PRINTER_CUSTOM_CFG -l $PRINTER_LOGS_DIR/klippy.log -a /tmp/klippy_uds
+    procd_close_instance
+}

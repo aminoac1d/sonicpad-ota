@@ -1,0 +1,6 @@
+*.img
+*.squashfs
+*.dump/
+new_image.img
+stock.img
+imagewty-tool/
