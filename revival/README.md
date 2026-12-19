@@ -25,6 +25,7 @@ firmware release and no physical device deployment was performed.
 - [Runtime lifecycle design](docs/RUNTIME_LIFECYCLE_DESIGN.md)
 - [Factory reset recovery](docs/FACTORY_RESET_RECOVERY.md)
 - [Physical test plan](docs/PHYSICAL_TEST_PLAN.md)
+- [Phase 0C-4 runner corrections and rehearsal](docs/PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md)
 - [Project state](docs/PROJECT_STATE.md)
 - Phase 0C-2 context: [runtime report](docs/PHASE0C2_RUNTIME_REPORT.md),
   [compatibility matrix](docs/RUNTIME_COMPATIBILITY_MATRIX.md),
@@ -66,8 +67,11 @@ intentionally not resolvable from this sanitized branch.
   frozen.
 - Offline modern runtime, original frontend/backend integration and two-hour
   stability evidence: recorded in the reports.
-- Physical runtime test: prepared, awaiting an explicitly approved test window;
-  **not executed**.
+- The corrected physical runner was rehearsed offline in disposable arm64
+  containers with the actual C3 bundle and the device BusyBox shell; see
+  `artifacts/phase0c4/` and the Phase 0C-4 report.
+- Physical runtime test: corrected and offline-rehearsed, awaiting independent
+  review and an explicitly approved test window; **not executed** on hardware.
 - Firmware deployment/factory-reset activation: future phase; factory-reset
   recovery strategy is documented.
 - Phase 0C-1 physical USB gate remains open until separate physical validation.

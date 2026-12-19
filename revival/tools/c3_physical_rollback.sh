@@ -1,42 +1,58 @@
 #!/bin/sh
-# Phase 0C-3 physical-test rollback. Prepared only; do NOT execute now.
-# Stops only processes whose command line still references the test root,
-# then removes that root. Never stops or changes stock SonicPad services.
-set -eu
+# Phase 0C-4 manual rollback for an interrupted physical test.
+# Only removes the fixed, owned test root after confirming the ownership
+# marker, stopping identity-verified test processes, and confirming no process
+# still references the test root. Never touches stock services.
+set -u
+
 [ "${C3_CONFIRM_ROLLBACK:-}" = "YES" ] || {
-    echo "REFUSING: set C3_CONFIRM_ROLLBACK=YES to run the physical-test rollback" >&2
+    echo "REFUSING: set C3_CONFIRM_ROLLBACK=YES only after reviewing the interrupted test" >&2
     exit 2
 }
-TEST_ROOT=${C3_TEST_ROOT:-/mnt/UDISK/.c3-physical-test}
-KEEP=${C3_KEEP_TEST_DIR:-0}
-[ "$(id -u)" = "0" ] || { echo "must be root" >&2; exit 1; }
-if [ ! -d "$TEST_ROOT" ]; then
-    echo "ROLLBACK: no test directory at $TEST_ROOT"
-    exit 0
-fi
-for name in moonraker klipper; do
-    f="$TEST_ROOT/$name.pid"
-    [ -f "$f" ] || continue
-    p=$(cat "$f" 2>/dev/null || true)
-    case "$p" in ''|*[!0-9]*) echo "ROLLBACK: invalid pid file $f"; continue ;; esac
-    if [ -r "/proc/$p/cmdline" ] && grep -q "$TEST_ROOT" "/proc/$p/cmdline" 2>/dev/null; then
-        kill "$p" 2>/dev/null || true
-        echo "ROLLBACK: stopped test process $name pid=$p"
-    else
-        echo "ROLLBACK: pid $p ($name) no longer references test root; not touched"
-    fi
-done
-# Refuse to remove the directory while a process still references it.
-if ps 2>/dev/null | grep -v grep | grep -q "$TEST_ROOT"; then
-    echo "ROLLBACK: processes still reference $TEST_ROOT; inspect manually" >&2
-    ps 2>/dev/null | grep "$TEST_ROOT" >&2
+LIB=/mnt/UDISK/c3-physical/c3_physical_lib.sh
+if [ ! -f "$LIB" ] || [ -L "$LIB" ]; then
+    echo "ROLLBACK: helper library missing or symlink: $LIB" >&2
     exit 1
 fi
-rm -f "$TEST_ROOT/ACTIVE" "$TEST_ROOT/klipper.pid" "$TEST_ROOT/moonraker.pid"
-if [ "$KEEP" = "1" ]; then
-    echo "ROLLBACK: test processes stopped; kept $TEST_ROOT for log collection"
-else
-    rm -rf "$TEST_ROOT"
-    echo "ROLLBACK: test processes stopped and $TEST_ROOT removed"
+. "$LIB"
+if ! c3_require_no_overrides; then exit 1; fi
+
+if [ ! -e "$C3_TEST_ROOT" ] && [ ! -L "$C3_TEST_ROOT" ]; then
+    echo "ROLLBACK: no test directory at $C3_TEST_ROOT"
+    exit 0
 fi
-echo "ROLLBACK: stock /etc/init.d, /usr, /overlay and /mnt/UDISK/printer_config* were never touched"
+if [ -L "$C3_TEST_ROOT" ] || [ ! -d "$C3_TEST_ROOT" ]; then
+    echo "ROLLBACK: refusing non-directory or symlink test root $C3_TEST_ROOT" >&2
+    exit 1
+fi
+if ! c3_owner_marker_valid "$C3_TEST_ROOT"; then
+    echo "ROLLBACK: refusing unowned directory (missing/invalid owner marker): $C3_TEST_ROOT" >&2
+    exit 1
+fi
+if c3_owner_runner_active "$C3_TEST_ROOT"; then
+    echo "ROLLBACK: test runner recorded in owner marker is still active; stop it first" >&2
+    exit 1
+fi
+
+rc=0
+c3_stop_recorded_process monitor || rc=1
+c3_stop_recorded_process moonraker || rc=1
+c3_stop_recorded_process klipper || rc=1
+if ! c3_root_processes_clear; then
+    rc=1
+fi
+if [ "$rc" != 0 ]; then
+    echo "ROLLBACK: process termination not confirmed; keeping owned root $C3_TEST_ROOT" >&2
+    exit 1
+fi
+if [ "${C3_KEEP_TEST_DIR:-0}" = "1" ]; then
+    echo "ROLLBACK: test processes stopped; owned directory kept at $C3_TEST_ROOT for logs"
+    exit 0
+fi
+rm -rf "$C3_TEST_ROOT" || {
+    echo "ROLLBACK: failed to remove owned test root $C3_TEST_ROOT" >&2
+    exit 1
+}
+echo "ROLLBACK: stopped test processes and removed owned test root $C3_TEST_ROOT"
+echo "ROLLBACK: stock services and fixed deployment files were not touched"
+exit 0

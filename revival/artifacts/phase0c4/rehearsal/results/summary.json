@@ -1,0 +1,551 @@
+{
+  "bundle_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+  "image": "sp-c4-rehearsal:latest",
+  "scenarios": {
+    "normal": {
+      "rc": 0,
+      "result": {
+        "scenario": "normal",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "runner_completed",
+            "ok": true,
+            "detail": "rc=0 tail=     \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=20s\nhealth ok\nC3_PHYSICAL_TEST_COMPLETED duration=20s; no G-code commands were sent\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+          },
+          {
+            "name": "owned_root_removed",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\normal.log"
+    },
+    "existing-dir": {
+      "rc": 0,
+      "result": {
+        "scenario": "existing-dir",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "refused_existing_root",
+            "ok": true,
+            "detail": "rc=1 tail=C3-PHYSICAL: refusing: test root already exists or is a symlink: /mnt/UDISK/.c3-physical-test\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
+          },
+          {
+            "name": "existing_root_preserved",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_root_sentinel_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\existing-dir.log"
+    },
+    "wrong-hash": {
+      "rc": 0,
+      "result": {
+        "scenario": "wrong-hash",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "wrong_hash_refused",
+            "ok": true,
+            "detail": "rc=1 tail=r=1 klipper_mcu=1 klippy_uds=1\nPREFLIGHT: MemAvailable=4553352kB; UDISK free=2097088kB\nPREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz\nPREFLIGHT: test port=17125; fixed bundle SHA-256 validated\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
+          },
+          {
+            "name": "owned_root_not_created",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\wrong-hash.log"
+    },
+    "archive-layout": {
+      "rc": 0,
+      "result": {
+        "scenario": "archive-layout",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "bad_symlink_archive_rejected",
+            "ok": true,
+            "detail": "rc=1 out=C3-PHYSICAL: bundle archive contains unsafe symlinks or unsupported member types\n"
+          },
+          {
+            "name": "actual_archive_layout_accepted",
+            "ok": true,
+            "detail": "rc=0 out="
+          },
+          {
+            "name": "no_test_root_created",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\archive-layout.log"
+    },
+    "port-collision": {
+      "rc": 0,
+      "result": {
+        "scenario": "port-collision",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "port_collision_refused",
+            "ok": true,
+            "detail": "rc=1 tail=r=1 klipper_mcu=1 klippy_uds=1\nPREFLIGHT: MemAvailable=4447704kB; UDISK free=2021808kB\nPREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz\nPREFLIGHT: test port=17125; fixed bundle SHA-256 validated\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
+          },
+          {
+            "name": "owned_root_not_created",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\port-collision.log"
+    },
+    "failed-startup": {
+      "rc": 0,
+      "result": {
+        "scenario": "failed-startup",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "startup_failure_detected",
+            "ok": true,
+            "detail": "rc=1 tail=connected\"\n    },\n    \"7127\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7128\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_FAILED test listener or process ownership conflict\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+          },
+          {
+            "name": "owned_root_removed_after_startup_failure",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\failed-startup.log"
+    },
+    "memory-pressure": {
+      "rc": 0,
+      "result": {
+        "scenario": "memory-pressure",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "fake_meminfo_updated",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "memory_pressure_aborted",
+            "ok": true,
+            "detail": "rc=1 tail=klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7128\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=60s\nC3_PHYSICAL_TEST_ABORT MemAvailable 100000 kB below 524288 kB\nC3-PHYSICAL: monitor pid 542 no longer matches recorded test process; not killed\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+          },
+          {
+            "name": "owned_root_removed_after_memory_abort",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\memory-pressure.log"
+    },
+    "interruption": {
+      "rc": 0,
+      "result": {
+        "scenario": "interruption",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "interruption_handled",
+            "ok": true,
+            "detail": "rc=1 tail=ippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7127\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7128\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=60s\nC3-PHYSICAL: interrupted by signal\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+          },
+          {
+            "name": "owned_root_removed_after_interrupt",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\interruption.log"
+    },
+    "rollback-sigkill": {
+      "rc": 0,
+      "result": {
+        "scenario": "rollback-sigkill",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "hard_kill_leaves_owned_root",
+            "ok": true,
+            "detail": "rc=-9"
+          },
+          {
+            "name": "hard_kill_leaves_test_processes",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "rollback_helper_removed_root",
+            "ok": true,
+            "detail": "rc=0 out=ROLLBACK: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\nROLLBACK: stock services and fixed deployment files were not touched\n"
+          },
+          {
+            "name": "owned_root_removed_after_rollback",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\rollback-sigkill.log"
+    },
+    "duplicate": {
+      "rc": 0,
+      "result": {
+        "scenario": "duplicate",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "duplicate_refused",
+            "ok": true,
+            "detail": "rc=1 tail=C3-PHYSICAL: refusing: test root already exists or is a symlink: /mnt/UDISK/.c3-physical-test\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
+          },
+          {
+            "name": "first_runner_still_active",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "first_runner_cleaned_after_duplicate_test",
+            "ok": true,
+            "detail": "rc=1 tail=ttp\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=60s\nC3-PHYSICAL: interrupted by signal\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\duplicate.log"
+    },
+    "keep-rollback": {
+      "rc": 0,
+      "result": {
+        "scenario": "keep-rollback",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "keep_run_completed",
+            "ok": true,
+            "detail": "rc=0 tail=klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=20s\nhealth ok\nC3_PHYSICAL_TEST_COMPLETED duration=20s; no G-code commands were sent\nCLEANUP: test processes stopped; owned directory kept at /mnt/UDISK/.c3-physical-test for logs\n"
+          },
+          {
+            "name": "owned_root_kept",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "monitor_checked_repeatedly",
+            "ok": true,
+            "detail": "lines=6"
+          },
+          {
+            "name": "monitor_reported_no_failure",
+            "ok": true,
+            "detail": "44810605}, \"epoch\": 1797719789.989, \"failures\": [], \"mem\": {\"mem_available_kb\": 4137152, \"psi\": {\"full\": {\"avg10\": 0.0, \"avg300\": 0.0, \"avg60\": 0.03, \"total\": 106023602.0}, \"some\": {\"avg10\": 0.0, \"avg300\": 0.0, \"avg60\": 0.03, \"total\": 108559183.0}}}, \"test_pids\": {\"klipper\": 245, \"moonraker\": 336}}\n"
+          },
+          {
+            "name": "no_test_processes_after_keep",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "rollback_removed_kept_root",
+            "ok": true,
+            "detail": "rc=0 out=pid 336 no longer matches recorded test process; not killed\nC3-PHYSICAL: klipper pid 245 no longer matches recorded test process; not killed\nROLLBACK: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\nROLLBACK: stock services and fixed deployment files were not touched\n"
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\keep-rollback.log"
+    }
+  }
+}

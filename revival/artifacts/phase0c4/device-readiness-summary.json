@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-19",
+  "read_only": true,
+  "device": "SonicPad t800-sonic_lcd, Linux 4.9.191",
+  "memory_kb": {
+    "MemTotal": 2030720,
+    "MemFree": 728144,
+    "MemAvailable": 1433368,
+    "SwapTotal": 0,
+    "SwapFree": 0
+  },
+  "disk_kb": {
+    "UDISK_filesystem_blocks": 5993772,
+    "UDISK_used": 36832,
+    "UDISK_available": 5940556,
+    "overlay_filesystem_blocks": 289293,
+    "overlay_available": 267554,
+    "rom_filesystem_blocks": 425472,
+    "rom_available": 0
+  },
+  "psi_memory": "absent",
+  "uuid_available": true,
+  "stock_services": {
+    "moonraker_processes": 4,
+    "klippy_processes": 1,
+    "klipper_mcu_processes": 1,
+    "klippy_uds_paths": ["/tmp/klippy_uds"],
+    "listening_ports": [7125, 7126, 7127, 7128],
+    "http_health": {
+      "7125": {"http": 200, "klippy_connected": true, "klippy_state": "error"},
+      "7126": {"http": 200, "klippy_connected": false, "klippy_state": "disconnected"},
+      "7127": {"http": 200, "klippy_connected": false, "klippy_state": "disconnected"},
+      "7128": {"http": 200, "klippy_connected": false, "klippy_state": "disconnected"}
+    },
+    "note": "All four Moonraker listeners and HTTP health endpoints respond, but Klipper was already degraded/not ready before any Phase 0C-4 work; the physical runner records this baseline and does not require stock klippy readiness."
+  },
+  "planned_thresholds": {
+    "preflight_min_available_memory_kb": 786432,
+    "preflight_min_udisk_free_kb": 1048576,
+    "monitor_abort_memory_kb": 524288,
+    "monitor_abort_udisk_free_kb": 524288,
+    "monitor_max_test_directory_growth_kb": 131072,
+    "memory_available_headroom_over_preflight_kb": 646936,
+    "udisk_available_headroom_over_preflight_kb": 4891980
+  },
+  "staged_paths": {
+    "/mnt/UDISK/c3-physical": false,
+    "/mnt/UDISK/.c3-physical-test": false,
+    "/mnt/UDISK/c3-physical/runtime.tar.gz": false
+  },
+  "physical_execution": "not executed; no device writes, flashing, restarts, package installations or printer commands"
+}

@@ -1,158 +1,128 @@
-# SonicPad Revival — Phase 0C-3 Physical Test Plan
+# SonicPad Revival — Phase 0C-4 Physical Test Plan
 
-**Status: PREPARED ONLY — NOT EXECUTED.**  
+**Status: corrected runner prepared and rehearsed offline — NOT EXECUTED on the physical SonicPad.**  
 **Date:** 2026-12-19  
-**Constraints:** no device writes, flashing, restarts, package installation, printer commands or hardware experiments were performed in this phase. This plan is for a later, explicitly approved physical-test window. It does not authorize firmware deployment.
+**Supersedes:** the Phase 0C-3 physical-test plan for execution purposes.  
+**Constraints:** no device writes, flashing, restarts, package installation, printer commands or hardware experiments were performed. No physical time is authorized by this document.
 
 ## 1. Objective
 
-Validate the Candidate A modern runtime on the actual SonicPad (allwinner R818, Linux 4.9.191, glibc 2.23) as a **reversible, isolated, localhost-only** test while preserving every stock service and configuration. The test uses only the Klipper host-simulator dictionary and a simulated printer configuration; it must not access the physical printer MCU, heaters, sensors, motors, serial ports, CAN bus, GPIO or display hardware.
+Validate Candidate A on the real SonicPad (Allwinner R818, Linux 4.9.191, glibc 2.23) with a reversible, isolated, localhost-only simulation while preserving every stock service and configuration. The test uses only the Klipper host-simulator dictionary and read-only API/status queries. It sends **no G-code** (no heating, movement, extrusion, homing, fan or other hardware-related commands) and reads/writes no physical printer endpoint.
 
-## 2. Prepared materials
+## 2. Fixed, validated layout
 
-| Item | Location | Status |
-|---|---|---|
-| Read-only preflight check | [tools/c3_physical_preflight.sh](../tools/c3_physical_preflight.sh) | prepared, not run |
-| Reversible test runner | [tools/c3_physical_run.sh](../tools/c3_physical_run.sh) | prepared, not run |
-| Manual rollback helper | [tools/c3_physical_rollback.sh](../tools/c3_physical_rollback.sh) | prepared, not run |
-| Runtime bundle | to be copied by operator as `/mnt/UDISK/c3-physical/runtime.tar.gz` | offline artifact |
-| Runtime config/scripts | generated inside the test directory by the runner | never placed in stock config paths |
-| Test ports | `127.0.0.1:17125` (optionally 17125–17128) | isolated from stock 7125–7128 |
+Phase 0C-4 removes path/port/hash overrides. The following are fixed and checked before any write:
 
-The physical test plan and scripts are **not** present on the device in Phase 0C-3. The operator must explicitly transfer and run them only after approval.
+| Item | Fixed value |
+|---|---|
+| Test root | `/mnt/UDISK/.c3-physical-test` (must be absent; atomic `mkdir`; unique owner marker) |
+| Test port | `127.0.0.1:17125` |
+| Runtime bundle | `/mnt/UDISK/c3-physical/runtime.tar.gz` |
+| Bundle SHA-256 | `b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11` (mandatory) |
+| Deployment directory | `/mnt/UDISK/c3-physical/` (real directory, not a symlink) |
+| Scripts | `c3_physical_lib.sh`, `c3_physical_preflight.sh`, `c3_physical_run.sh`, `c3_physical_rollback.sh`, `c3_physical_monitor.py` |
+| Preflight memory/disk minima | 786,432 KiB (768 MiB) available memory; 1,048,576 KiB (1 GiB) UDISK free |
+| Monitor abort minima | 524,288 KiB (512 MiB) memory; 524,288 KiB UDISK free; 131,072 KiB (128 MiB) test-directory growth |
+| Allowed run settings | `C3_PHYSICAL_TEST_CONFIRM=YES`, `C3_DURATION` (1–3600, default 300), `C3_KEEP_TEST_DIR` (0/1, default 0); rollback: `C3_CONFIRM_ROLLBACK=YES` |
 
-## 3. Safety design
+Path/port/hash/threshold environment overrides (`C3_TEST_ROOT`, `C3_BUNDLE`, `C3_BUNDLE_SHA256`, `C3_PORT`, `C3_MIN_MEM_KB`, `C3_MIN_DISK_KB`, and related preflight names) are rejected. The test root and test port are not operator-selectable.
 
-1. **No stock writes:** the runner writes only under `/mnt/UDISK/.c3-physical-test` and never writes `/etc`, `/usr`, `/overlay`, `/rom`, `/mnt/UDISK/printer_config*`, `/mnt/UDISK/printer_logs*`, or `/mnt/UDISK/.crealityprint`.
-2. **No stock service changes:** stock Klipper/Moonraker services are neither stopped nor restarted. Stock init scripts are not modified. Stock ports 7125–7128 remain available to stock services.
-3. **Isolated localhost:** Moonraker binds `127.0.0.1:17125` only. Klipper API uses a Unix socket inside the test directory. No LAN exposure is requested; access is through an operator SSH forward if needed.
-4. **No physical printer endpoint:** generated config names no `/dev/tty*`, `/dev/serial*`, `/dev/mmcblk*`, `/dev/gpio*`, `/dev/can*` or `by-id` path. Klipper is started with `-d` host-simulator dictionary debug mode and a deliberately absent simulated MCU path; no serial/CAN driver is opened. The runner refuses if the generated config matches a physical-device pattern.
-5. **No root-home side effects:** `HOME`, `TMPDIR` and `XDG_CACHE_HOME` are redirected under the test directory; bytecode generation is disabled.
-6. **Explicit confirmation gates:** the runner refuses without `C3_PHYSICAL_TEST_CONFIRM=YES`; rollback refuses without `C3_CONFIRM_ROLLBACK=YES`.
-7. **Preflight fail-closed thresholds:** root, UDISK mounted, MemAvailable ≥ 512 MiB (524,288 KiB), UDISK free ≥ 1 GiB (1,048,576 KiB), bundle present and optionally SHA-256 matched, isolated ports 17125–17128 free, no active previous test marker, no `swupdate` process.
-8. **Process isolation:** PID files plus command-line verification against the test root are used for cleanup. The runner never uses stock service names or a broad `pkill` against production processes. The manual rollback likewise checks `/proc/<pid>/cmdline` before killing.
-9. **Automatic cleanup:** an EXIT/INT/TERM trap stops the test processes and removes the test root by default. `C3_KEEP_TEST_DIR=1` preserves logs for operator collection; the manual rollback can then remove them.
-10. **No hardware experiment:** no serial console commands, GPIO toggling, motor homing, temperature changes, fan commands to physical hardware, or network/Wi-Fi changes.
+The archive is validated before extraction: the SHA-256 is mandatory and exact; every member must be under `sonicpad-runtime/`; paths containing `..` or absolute paths are rejected; only regular-file, directory and safe relative symlink members are accepted; symlink targets must stay within `sonicpad-runtime/`; and all required C3 executable/config/library paths must be present.
 
-## 4. Expected operator procedure (future, after approval)
+## 3. Corrections from the Phase 0C-3 review
 
-### 4.1 Transfer (only in the approved window)
+1. **Destructive cleanup:** the EXIT trap is installed only after read-only validation, atomic `mkdir` of the fixed root, and creation of a unique owner marker. The old broad cleanup cannot run on a preflight failure. Cleanup verifies the marker token before stopping processes or removing files; pre-existing directories and symlinks are refused and left untouched.
+2. **Klipper path:** actual bundle layout verified: cwd is `$R/klipper`, executable is `$R/klipper/klippy/klippy.py`, Moonraker is `$R/moonraker/moonraker/moonraker.py`, dictionary is `$R/dict/klipper.dict`, Python is `$R/python/bin/python3.12`, private library is `$R/lib/libsodium.so.18`. These paths are checked after extraction.
+3. **No G-code:** all heating, movement, extrusion, homing and auxiliary G-code commands were removed. The runner uses only read-only HTTP status queries (`/server/info`, `/printer/info`) and process/listener/filesystem checks. No `/printer/gcode/script` call exists in the runner or monitor.
+4. **Continuous monitoring:** a five-second Python monitor under the private runtime checks memory/PSI, stock service PIDs/commands/listeners/HTTP/UDS, test process identity and health, test listener ownership and loopback-only binding, unexpected physical-device file descriptors/config references, UDISK free space and test-directory growth. Any failure writes `MONITOR_FAILURE`; the parent aborts and cleans up.
+5. **Mandatory SHA-256:** the exact C3 bundle hash above is hardcoded; missing, mismatched or non-regular/symlink bundle paths are rejected before extraction. Archive layout is also checked before extraction.
+6. **Cleanup/rollback hardening:** PID files are paired with `/proc/<pid>/stat` start times and command-line ownership; PID reuse causes no kill. Shutdown is bounded TERM then KILL with termination confirmation before removal. `HUP/INT/TERM` traps handle interruption; an active runner blocks manual rollback; a separate rollback helper recovers an interrupted/hard-killed run.
+7. **Offline rehearsal:** see [PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md](PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md) for the exact corrected runner exercised in a disposable arm64 Docker environment with the actual C3 bundle and the device BusyBox shell. The scenarios include normal execution, existing-directory refusal, incorrect hash, malformed archive, port collision, failed startup, memory pressure, interruption, rollback after SIGKILL, duplicate execution and keep/rollback monitoring evidence.
+8. **Read-only device readiness:** see the readiness section below; no runtime bundle or scripts were copied to the device and no physical runtime was executed.
 
-The phase 0C-3 work did **not** perform these steps. An operator would:
-
-- verify the runtime bundle SHA-256 against the published artifact;
-- copy the sanitized runtime bundle, selftest reports, and these scripts to an isolated directory such as `/mnt/UDISK/c3-physical/`;
-- keep the bundle outside stock data paths and never overwrite stock paths.
-
-### 4.2 Preflight (read-only)
+## 4. Preflight (read-only)
 
 ```sh
-C3_BUNDLE=/mnt/UDISK/c3-physical/runtime.tar.gz \
-C3_BUNDLE_SHA256=<published sha256> \
-C3_TEST_ROOT=/mnt/UDISK/.c3-physical-test \
-C3_PORT=17125 \
 sh /mnt/UDISK/c3-physical/c3_physical_preflight.sh
 ```
 
-The preflight prints stock service PIDs for the operator record and exits nonzero on any failed condition. It does not write to disk.
+Preflight makes no writes and does not install a trap. It verifies root privileges, `/mnt/UDISK` and `/rom` mounts, available memory and UDISK space, fixed paths, required BusyBox applets, the mandatory bundle SHA-256 and archive layout, free test port 17125, stock Moonraker ports 7125–7128 listening, the stock process/UDS baseline, and absence of a running `swupdate`. It reports `RESULT=PASS` or `RESULT=FAIL` and exits nonzero on failure.
 
-### 4.3 Reversible runtime test
+## 5. Reversible isolated runner
 
-After reviewing the preflight output and confirming the approval scope:
+After explicit approval and staging of the fixed bundle/scripts:
 
 ```sh
-C3_PHYSICAL_TEST_CONFIRM=YES \
-C3_BUNDLE=/mnt/UDISK/c3-physical/runtime.tar.gz \
-C3_BUNDLE_SHA256=<published sha256> \
-C3_TEST_ROOT=/mnt/UDISK/.c3-physical-test \
-C3_PORT=17125 \
-C3_DURATION=600 \
-C3_KEEP_TEST_DIR=0 \
-sh /mnt/UDISK/c3-physical/c3_physical_run.sh
+C3_PHYSICAL_TEST_CONFIRM=YES C3_DURATION=300 C3_KEEP_TEST_DIR=0 \
+  sh /mnt/UDISK/c3-physical/c3_physical_run.sh
 ```
 
 The runner:
 
-- creates the test root; verifies mem/disk/port conditions and bundle hash;
-- extracts the runtime bundle into the test root;
-- writes test-only `printer.cfg` and `moonraker.conf` inside the test root;
-- starts the test Klipper with the host-simulator dictionary and test Moonraker on `127.0.0.1:17125`;
-- waits for `klippy_connected=true`, `klippy_state=ready`, and `printer.state=ready`;
-- sends only simulated dictionary-mode commands (`M114`, `M104`, `M140`, `G4`, etc.) to the test instance;
-- keeps the test alive for `C3_DURATION` seconds;
-- stops only its own test PIDs and removes the test root (unless `C3_KEEP_TEST_DIR=1`).
+1. invokes the same read-only preflight and revalidates the fixed layout, mandatory SHA-256 and archive before writing;
+2. creates the fixed test root atomically, writes a unique UUID-based ownership marker and installs the cleanup traps;
+3. extracts the verified bundle and validates the actual Python, Klipper, Moonraker, dictionary and private library paths;
+4. snapshots stock services/services states before starting test processes;
+5. generates only a minimal `kinematics: none` simulator config and a loopback-only Moonraker config;
+6. starts Klipper with `-d` host-simulator dictionary debug mode and Moonraker on fixed loopback port 17125;
+7. waits for `/server/info` `klippy_connected=true`/`klippy_state=ready` and `/printer/info` `state=ready`; startup listener ownership is checked; a foreign listener or died process aborts immediately;
+8. starts the five-second continuous monitor and requires `MONITOR_READY`;
+9. waits `C3_DURATION` seconds while checking monitor failure and test/monitor process identity; then confirms final health;
+10. on success or failure, stops only identity-verified test processes with bounded TERM/KILL, checks no process still references the test root, verifies the ownership token, and removes only the owned test root (or keeps it for logs with `C3_KEEP_TEST_DIR=1`).
 
-The stock frontend/backend are not involved in this physical runtime test; they remain running unmodified. Frontend/backend compatibility with the modern runtime was established offline in Phase 0C-2/0C-3.
+### Monitor checks (every five seconds)
 
-### 4.4 Optional SSH access
+- `MemAvailable` ≥ 524,288 KiB; if `/proc/pressure/memory` exists, PSI thresholds; the device currently has no PSI file (Linux 4.9), so available-memory fallback is used.
+- Every baseline stock Moonraker/Klipper/klipper_mcu PID still exists with the same start time and command line; stock ports 7125–7128 remain listening and HTTP `/server/info` responds 200; stock `/tmp/klippy_uds*` sockets remain.
+- Test Klipper and Moonraker PIDs match recorded start times/command lines; test health endpoints are ready.
+- Test port listener is loopback `127.0.0.1` only, exactly one IPv4 listener, its socket inode belongs to the test Moonraker process, and no unexpected IPv6 listener exists.
+- Generated configs and test process command lines contain no forbidden physical `/dev`/CAN references; test process file descriptors contain no unexpected `/dev` device nodes.
+- UDISK free space ≥ 524,288 KiB and test-directory growth since monitor start ≤ 131,072 KiB.
 
-If an operator needs to query the isolated port from a workstation, use an SSH local forward rather than exposing the port on the LAN, for example:
+The monitor writes `MONITOR_READY`, status lines with measurements, and on failure `MONITOR_FAILURE` with the reason. The runner aborts on `MONITOR_FAILURE`, a monitor death, a test process death or final health failure.
 
-```sh
-ssh -N -L 17125:127.0.0.1:17125 root@<sonicpad>
-```
+## 6. Stock-service baseline
 
-No firewall, nginx, or stock startup configuration change is required or authorized by this plan.
+The read-only device check observed four stock Moonraker processes, one stock `klippy.py` process, one `klipper_mcu` process, listeners on ports 7125–7128 and one stock `/tmp/klippy_uds` socket. All four stock Moonraker HTTP health endpoints return 200, but the pre-existing Klipper states are **degraded**: port 7125 reports `klippy_connected=true, klippy_state=error`; ports 7126–7128 report disconnected.
 
-## 5. Automatic cleanup and failure handling
+The runner snapshots this baseline and requires process/port/UDS/HTTP continuity; it does **not** require stock Klipper to become ready because that condition was already absent before any Phase 0C-4 work. The physical-test approval should explicitly accept this pre-existing degraded baseline; an independent reviewer may choose to hold execution until stock Klipper health is addressed, but Phase 0C-4 performed no stock service restart or repair.
 
-- Normal exit: trap stops test PIDs, removes `ACTIVE`, PID files, and test root (unless kept). It does not stop or restart stock services.
-- Startup failure (missing socket/health): the same trap removes test processes; log tails are printed to the console; no stock config was touched.
-- Operator interrupt (INT/TERM): trap runs; stock services remain untouched.
-- Hard kill/power loss during the test: the test root may remain with an `ACTIVE` marker and PID files. The next preflight refuses; use the manual rollback:
+## 7. Cleanup, interruption and exact rollback
 
-```sh
-C3_CONFIRM_ROLLBACK=YES \
-C3_TEST_ROOT=/mnt/UDISK/.c3-physical-test \
-C3_KEEP_TEST_DIR=0 \
-sh /mnt/UDISK/c3-physical/c3_physical_rollback.sh
-```
-
-The rollback helper:
-
-1. reads test PID files;
-2. kills a PID only if `/proc/<pid>/cmdline` still contains the test root;
-3. refuses if any process still references the test root;
-4. removes the test root (or keeps it with `C3_KEEP_TEST_DIR=1`);
-5. does not touch stock `/etc/init.d`, `/usr`, `/overlay`, `/rom`, or stock printer configuration/log directories.
-
-## 6. Exact rollback instructions (manual verification)
-
-If the helper itself is unavailable, an operator can verify and perform the equivalent:
+- Normal and failed runs: cleanup stops only PIDs whose recorded start time and command line still identify the test root; it refuses removal if termination is not confirmed or any process still references the test root. Counters are bounded (10 s TERM, 5 s KILL).
+- Signals: `EXIT`, `HUP`, `INT`, `TERM` trigger the same cleanup.
+- Manual rollback after interruption/hard kill:
 
 ```sh
-# Inspect, do not use broad pkill names.
-ps | grep /mnt/UDISK/.c3-physical-test
-
-# For each test PID whose /proc/PID/cmdline references the test root:
-for p in $(cat /mnt/UDISK/.c3-physical-test/klipper.pid \
-              /mnt/UDISK/.c3-physical-test/moonraker.pid 2>/dev/null); do
-  grep -q /mnt/UDISK/.c3-physical-test /proc/$p/cmdline 2>/dev/null && kill $p
-done
-
-rm -rf /mnt/UDISK/.c3-physical-test
+C3_CONFIRM_ROLLBACK=YES C3_KEEP_TEST_DIR=0 \
+  sh /mnt/UDISK/c3-physical/c3_physical_rollback.sh
 ```
 
-After rollback, verify stock services still run and respond on their normal ports; no reboot is required. Never remove or edit stock printer configs as part of this test.
+Rollback requires the fixed root to be a real directory with the ownership marker, refuses while the recorded runner is still active, stops identity-verified test processes, refuses removal while any process references the root, then removes only the owned root. It never stops or modifies stock services or startup scripts.
 
-## 7. Stop conditions
+## 8. Offline rehearsal
 
-Stop and roll back immediately if any of the following occurs:
+The exact corrected scripts were executed under the device BusyBox shell in disposable arm64 containers using the actual C3 bundle, mock stock services matching the observed baseline, and isolated `/mnt/UDISK`/`/rom` tmpfs mounts. All scenarios and results are in [PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md](PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md); logs and machine-readable results are under `artifacts/phase0c4/rehearsal/results/`.
 
-- a generated config or process command line references physical printer hardware;
-- a stock Moonraker/Klipper PID or stock port is lost;
-- MemAvailable drops below the safety threshold or the device reports memory pressure;
-- any stock configuration/startup file changes;
-- the operator cannot confirm the exact command scope;
-- the test touches any physical MCU/CAN/serial/GPIO path.
+## 9. Device readiness (read-only)
 
-## 8. What is intentionally not tested
+Measured on 2026-12-19 without copying or executing the runtime: `MemAvailable=1,433,368 KiB` of 2,030,720 KiB total (swap 0); UDISK free=5,940,556 KiB (5.67 GiB) of 5,993,772 KiB; `/overlay` free=267,554 KiB; `/rom` 100% used; no `/proc/pressure/memory`; `/proc/sys/kernel/random/uuid` available.
 
-- No real MCU, heater, sensor, motor, serial, CAN, GPIO, display, camera or Wi-Fi hardware.
-- No flash, firmware image, recovery execution, partition write or double-boot slot switch.
-- No stock frontend/backend change; their compatibility was tested off-device.
-- No long-duration reliability claim on the target hardware (the two-hour offline stability run is separate and uses emulation/containers).
+The planned thresholds are realistic: preflight 768 MiB leaves ~632 MiB available-memory headroom over the observed baseline, and 1 GiB UDISK preflight leaves ~4.66 GiB headroom; monitor abort thresholds of 512 MiB memory/disk leave further margin. The target has no PSI memory file, so the monitor’s documented MemAvailable fallback is the applicable pressure signal. Stock service health is the pre-existing degraded state described above; the bundle and test paths are **not staged** on the device (`/mnt/UDISK/c3-physical` and `/mnt/UDISK/.c3-physical-test` do not exist).
 
-## 9. Readiness statement
+## 10. Exact physical execution scope requested for independent review
 
-The physical-test **design and scripts are prepared** and syntax-checked offline. They have **not** been copied to or executed on the SonicPad. A physical test window, approval, exact bundle hash, and operator confirmation are required before execution.
+**Not performed in Phase 0C-4.** If approved, the *only* physical scope would be:
+
+- stage `/mnt/UDISK/c3-physical/runtime.tar.gz` with SHA-256 `b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11` and the fixed helper scripts;
+- run the read-only preflight;
+- run the isolated simulator test on `127.0.0.1:17125` for a reviewed duration (default 300 s), with no G-code and no physical printer device;
+- keep stock `/etc/init.d`, `/usr`, `/overlay`, `/rom` and `/mnt/UDISK/printer_config*` untouched;
+- leave only the owned test root until automatic removal, or collect logs and run the rollback helper if interrupted;
+- write no firmware, perform no reboot/restart/package installation, and make no network exposure beyond localhost.
+
+No physical USB installation, firmware flash, stock-service restart or printer command is authorized by this plan.
+
+## 11. Stop conditions
+
+Stop and roll back if any stock service PID/port/UDS/HTTP changes, any test process/listener identity is unexpected, the test port is non-loopback or foreign-owned, any physical `/dev` device access is observed, memory/disk thresholds or growth limits fail, the monitor/parent health check fails, or the operator loses confidence in scope. Never use broad `pkill` names or delete unowned test paths.

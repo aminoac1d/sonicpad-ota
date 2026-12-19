@@ -1,0 +1,2 @@
+#!/bin/bash
+tar -tzf /root/c2/c3-runtime-bundle.tar.gz | grep -E '^sonicpad-runtime/(python/bin/python3\.12|klipper/klippy/klippy\.py|dict/klipper\.dict|moonraker/moonraker/moonraker\.py|site/guard/sitecustomize\.py|site/klipper/?$|site/moonraker/?$|site/python-can/?$|lib/libsodium\.so\.18)$'

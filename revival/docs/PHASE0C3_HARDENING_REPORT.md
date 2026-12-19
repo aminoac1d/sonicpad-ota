@@ -150,7 +150,9 @@ See [FACTORY_RESET_RECOVERY.md](FACTORY_RESET_RECOVERY.md).
 
 ## 11. Physical test preparation
 
-[PHYSICAL_TEST_PLAN.md](PHYSICAL_TEST_PLAN.md) is prepared and **not executed**. The prepared preflight, runner and rollback scripts:
+[PHYSICAL_TEST_PLAN.md](PHYSICAL_TEST_PLAN.md) is prepared and **not executed**. **Phase 0C-4 supersedes the Phase 0C-3 physical runner and plan for execution:** the corrected fixed-root/fixed-hash runner, monitor, rollback and offline rehearsal are documented in [PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md](PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md). The following Phase 0C-3 description is retained as historical preparation context.
+
+The following historical Phase 0C-3 script properties are retained for context; use the corrected Phase 0C-4 runner for execution:
 
 - make no writes during preflight;
 - use isolated loopback port 17125 and a test-local Unix socket;

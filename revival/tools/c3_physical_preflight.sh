@@ -1,55 +1,92 @@
 #!/bin/sh
-# Phase 0C-3 physical-test preflight. READ-ONLY: performs no device writes.
-# This file is prepared only; do NOT run it as part of Phase 0C-3.
+# Phase 0C-4 physical-test preflight. READ-ONLY: performs no device writes.
+# Fixed paths, fixed C3 bundle SHA-256, archive-layout validation, and
+# read-only baseline checks. No physical-test runtime is started here.
 set -u
-TEST_ROOT=${C3_TEST_ROOT:-/mnt/UDISK/.c3-physical-test}
-BUNDLE=${C3_BUNDLE:-/mnt/UDISK/c3-physical/runtime.tar.gz}
-EXPECTED=${C3_BUNDLE_SHA256:-}
-MIN_MEM_KB=${C3_MIN_MEM_KB:-524288}
-MIN_DISK_KB=${C3_MIN_DISK_KB:-1048576}
-PORT=${C3_PORT:-17125}
+
+LIB=/mnt/UDISK/c3-physical/c3_physical_lib.sh
+if [ ! -f "$LIB" ] || [ -L "$LIB" ]; then
+    echo "PREFLIGHT: FAIL: helper library missing or symlink: $LIB" >&2
+    exit 1
+fi
+. "$LIB"
+
+if ! c3_require_no_overrides; then
+    echo "PREFLIGHT: RESULT=FAIL"
+    exit 1
+fi
+if ! c3_validate_fixed_layout; then
+    echo "PREFLIGHT: RESULT=FAIL"
+    exit 1
+fi
+
 FAIL=0
 say() { echo "PREFLIGHT: $*"; }
 fail() { say "FAIL: $*"; FAIL=1; }
 
-[ "$(id -u)" = "0" ] || fail "must run as root on the SonicPad (read-only checks still require stable visibility)"
+[ "$(id -u)" = "0" ] || fail "must run as root for stable service/process visibility"
 grep -q ' /mnt/UDISK ' /proc/mounts || fail "/mnt/UDISK is not mounted"
 grep -q ' /rom ' /proc/mounts || fail "/rom is not mounted"
 
+for t in sha256sum tar awk df dd tr; do
+    command -v "$t" >/dev/null 2>&1 || fail "required applet missing: $t"
+done
+
 mem=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo 2>/dev/null)
 [ -n "$mem" ] || fail "cannot read MemAvailable"
-[ -z "$mem" ] || [ "$mem" -ge "$MIN_MEM_KB" ] || fail "MemAvailable=${mem}kB below required ${MIN_MEM_KB}kB"
+[ -z "$mem" ] || [ "$mem" -ge "$C3_MIN_MEM_PREFLIGHT_KB" ] || \
+    fail "MemAvailable=${mem}kB below preflight minimum ${C3_MIN_MEM_PREFLIGHT_KB}kB"
 
 disk=$(df -Pk /mnt/UDISK 2>/dev/null | awk 'NR==2 {print $4}')
 [ -n "$disk" ] || fail "cannot read /mnt/UDISK free space"
-[ -z "$disk" ] || [ "$disk" -ge "$MIN_DISK_KB" ] || fail "/mnt/UDISK free=${disk}kB below required ${MIN_DISK_KB}kB"
+[ -z "$disk" ] || [ "$disk" -ge "$C3_MIN_DISK_PREFLIGHT_KB" ] || \
+    fail "/mnt/UDISK free=${disk}kB below preflight minimum ${C3_MIN_DISK_PREFLIGHT_KB}kB"
 
-[ -f "$BUNDLE" ] || fail "runtime bundle not found: $BUNDLE"
-if [ -n "$EXPECTED" ]; then
-    command -v sha256sum >/dev/null 2>&1 || fail "sha256sum not available"
-    if command -v sha256sum >/dev/null 2>&1; then
-        actual=$(sha256sum "$BUNDLE" | awk '{print $1}')
-        [ "$actual" = "$EXPECTED" ] || fail "bundle sha256 mismatch: expected=$EXPECTED actual=$actual"
+if [ -e /proc/pressure/memory ]; then
+    say "memory PSI is available"
+else
+    say "memory PSI unavailable (expected on Linux 4.9); using MemAvailable"
+fi
+
+# Mandatory fixed hash and archive-layout validation, both before extraction.
+if c3_validate_bundle_hash; then
+    if ! c3_validate_archive "$C3_BUNDLE"; then
+        fail "bundle archive layout rejected"
     fi
+else
+    fail "bundle SHA-256 not valid"
 fi
 
-# The test uses isolated loopback ports 17125-17128 (0x42E5-0x42E8 in /proc/net/tcp).
-if awk 'BEGIN{bad=0} {split($2,a,":"); if ($4=="0A" && (a[2]=="42E5"||a[2]=="42E6"||a[2]=="42E7"||a[2]=="42E8")) bad=1} END{exit !bad}' /proc/net/tcp; then
-    fail "one or more isolated test ports 17125-17128 are already in use"
+# Test port is fixed and must be free. Stock ports 7125-7128 must be listening.
+if c3_port_listening_hex "$C3_TEST_PORT_HEX"; then
+    fail "isolated test port 17125 is already in use"
 fi
+for h in $C3_STOCK_PORT_HEXES; do
+    c3_port_listening_hex "$h" || fail "stock Moonraker listening port (hex $h) is not listening"
+done
 
-[ -e "$TEST_ROOT/ACTIVE" ] && fail "a previous physical test is marked ACTIVE at $TEST_ROOT"
-[ -e "$TEST_ROOT" ] && say "WARN: previous $TEST_ROOT exists; inspect before running"
+# Require the stock Klipper/Moonraker baseline to exist before testing.
+counts=$(c3_count_stock_services)
+moon=$(printf '%s\n' "$counts" | awk '{print $1}')
+klipper=$(printf '%s\n' "$counts" | awk '{print $2}')
+mcu=$(printf '%s\n' "$counts" | awk '{print $3}')
+[ "$moon" -ge 4 ] || fail "expected >=4 stock moonraker processes, found ${moon:-0}"
+[ "$klipper" -ge 1 ] || fail "expected >=1 stock klippy process, found ${klipper:-0}"
+[ "$mcu" -ge 1 ] || fail "expected >=1 stock klipper_mcu process, found ${mcu:-0}"
+uds=0
+for f in /tmp/klippy_uds*; do
+    [ -S "$f" ] && uds=$((uds+1))
+done
+[ "$uds" -ge 1 ] || fail "no stock /tmp/klippy_uds* socket found"
 
 if ps 2>/dev/null | grep -q '[s]wupdate'; then
     fail "swupdate process is running; refuse to test during an update"
 fi
 
-# Record the stock service state for the operator without changing it.
-say "stock Moonraker/Klipper PIDs: $(ps 2>/dev/null | grep -E '[m]oonraker.py|[k]lippy.py' | awk '{print $1}' | tr '\n' ' ')"
-say "test root: $TEST_ROOT"
-say "bundle: $BUNDLE"
-say "isolated port: $PORT"
+say "stock services: moonraker=$moon klipper=$klipper klipper_mcu=$mcu klippy_uds=$uds"
+say "MemAvailable=${mem}kB; UDISK free=${disk}kB"
+say "test root=$C3_TEST_ROOT; bundle=$C3_BUNDLE"
+say "test port=17125; fixed bundle SHA-256 validated"
 
 if [ "$FAIL" = "1" ]; then
     say "RESULT=FAIL"

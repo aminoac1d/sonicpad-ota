@@ -1,9 +1,9 @@
-# SonicPad Revival — Project State (Phase 0C-3)
+# SonicPad Revival — Project State (Phase 0C-4)
 
 **Date:** 2026-12-19  
 **Architecture:** Candidate A selected — original Creality OS/kernel/UI/hardware services + independent modern CPython runtime.  
 **Alternatives:** Debian, Alpine and Buildroot frozen as fallbacks; not developed further without a confirmed blocker.  
-**Phase verdict:** Offline hardening complete; reversible physical runtime test prepared but **not executed**; firmware deployment not started.
+**Phase verdict:** Phase 0C-4 physical-runner corrections and offline rehearsal complete; physical runtime **not executed**; firmware deployment not started. Independent review of the corrected runner and pre-existing degraded stock Klipper baseline is the next gate.
 
 ## 1. Current technical state
 
@@ -20,7 +20,7 @@
 | procd | Vendor scripts inspected; sample modern units syntax-checked; not installed |
 | Lifecycle | Prototype self-test 16/16; actual bundle extraction/integration test status is recorded in the hardening report |
 | Factory reset | `recovery.sh all` wipes UDISK/overlay; firmware-fit experiment and recovery strategy documented; recovery seed not installed |
-| Physical test | Prepared scripts and plan; syntax-checked only; not copied to or run on device |
+| Physical test | Phase 0C-4 corrected all runner findings; 11 offline scenarios / 87 checks pass under the device BusyBox with the actual C3 bundle; fixed bundle/scripts not staged on device; not run on hardware |
 | Firmware deployment | Not started |
 
 ## 2. Selected runtime architecture
@@ -44,7 +44,8 @@ The vendor `/usr/share/klipper`, vendor Python 3.7 environments, Qt/QML shell, D
 - [RUNTIME_LIFECYCLE_DESIGN.md](RUNTIME_LIFECYCLE_DESIGN.md)
 - [FACTORY_RESET_RECOVERY.md](FACTORY_RESET_RECOVERY.md)
 - [PHYSICAL_TEST_PLAN.md](PHYSICAL_TEST_PLAN.md)
-- This file: `PROJECT_STATE.md`
+- [PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md](PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md)
+- Corrected physical-test tools: `tools/c3_physical_lib.sh`, `c3_physical_preflight.sh`, `c3_physical_run.sh`, `c3_physical_rollback.sh`, `c3_physical_monitor.py`, and `c3_phase0c4_rehearsal.py`
 - Phase 0C-2 reports remain available in `docs/` and on the preservation branch.
 
 ## 4. Preservation
@@ -57,8 +58,7 @@ The vendor `/usr/share/klipper`, vendor Python 3.7 environments, Qt/QML shell, D
 - **Private encrypted archive:** maintained outside the public branch; the
   encrypted archive and its passphrase are kept separately. Verified SHA-256
   values and the passphrase file location are reported in the final delivery.
-- The current branch commit is reported in the final delivery; the default
-  branch was not modified.
+- The Phase 0C-4 corrections, rehearsal evidence and updated physical plan are added to the same preservation branch; the final corrected commit is reported in the Phase 0C-4 delivery.
 
 ## 5. Resource and capability summary
 
@@ -66,6 +66,8 @@ The vendor `/usr/share/klipper`, vendor Python 3.7 environments, Qt/QML shell, D
 - Phase 0C-2 runtime compressed bundle: about 71 MiB; apparent runtime tree about 226 MiB. Phase 0C-3 C3 bundle: **74 MiB compressed, 244,666,690 bytes (233.3 MiB) uncompressed, 9,962 members**, SHA-256 `b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11`.
 - Two-hour Docker/emulation run: `sp-runtime` memory mean 164.13 MiB / max 211.1 MiB; `sp-ui` mean 243.0 / max 306.6 MiB; `sp-backend` mean 320.94 / max 463.8 MiB. Native-target resource use remains a physical-test verification item; these include qemu emulation overhead.
 - Firmware-fit experiment: replacement rootfs squashfs **461,590,528 B (440.21 MiB)** against **512 MiB** partitions, ~71.8 MiB headroom.
+- Read-only readiness (Phase 0C-4): MemAvailable **1,433,368 KiB**, UDISK free **5,940,556 KiB**, no memory PSI file (Linux 4.9), four stock Moonraker listeners HTTP 200; stock Klipper is already degraded (port 7125 state=error; 7126–7128 disconnected). Preflight thresholds 768 MiB RAM / 1 GiB UDISK and monitor abort thresholds 512 MiB are realistic.
+- Physical runner rehearsal: actual bundle + device BusyBox in disposable arm64 containers; normal execution, existing-directory refusal, wrong hash, unsafe archive layout, port collision, failed startup, memory pressure, interruption, rollback after SIGKILL, duplicate execution and keep/rollback all passed.
 - No physical device installation was performed, so target-hardware resource use remains a physical-test verification item.
 
 ## 6. Unresolved blockers / risks
@@ -75,20 +77,23 @@ The vendor `/usr/share/klipper`, vendor Python 3.7 environments, Qt/QML shell, D
 3. **Procd/watchdog integration** and actual-bundle automatic rollback wiring.
 4. **Firmware recovery seed** build/sign/flash/boot validation; only fit analysis and strategy exist.
 5. **Phase 0C-1 physical USB gate** remains open.
-6. **Physical test** is prepared, not executed; approval and bundle hash required.
-7. **Firmware deployment** not authorized in this phase.
+6. **Physical test** is corrected and rehearsed offline, not executed; approval, fixed-script review, staging of the fixed bundle/scripts and a physical window are required.
+7. **Pre-existing stock Klipper degraded state** (one instance error, three disconnected before any Phase 0C-4 work): reviewer must explicitly accept or address this baseline before physical execution; the runner records it and does not alter stock services.
+8. **Firmware deployment** not authorized in this phase.
 
 ## 7. Readiness
 
 - **Offline/container hardening:** GO, with evidence.
-- **Reversible physical runtime test:** CONDITIONAL GO after review/approval; no hardware writes have been executed.
+- **Corrected physical runner:** GO for review; offline rehearsal evidence is complete.
+- **Reversible physical runtime test:** CONDITIONAL GO after independent review/approval and acceptance or resolution of the pre-existing degraded stock Klipper baseline; no hardware writes have been executed.
 - **Firmware deployment / factory-reset seed activation:** NO-GO for now; requires a later firmware phase and physical validation.
 
 ## 8. Next steps
 
-1. Review the deliverables and preservation branch/private archive.
-2. Approve a reversible physical-test window using [PHYSICAL_TEST_PLAN.md](PHYSICAL_TEST_PLAN.md), with exact runtime bundle SHA-256.
-3. Record physical Linux 4.9.191 clock behavior and `loop._clock_resolution`; verify guard triggers/inertness.
-4. Validate procd supervision and a real reload/health watchdog for automatic rollback.
-5. If factory-reset recovery is prioritized, build a recovery-seed helper and test it in a non-flashed sandbox and later firmware phase.
-6. Keep Phase 0C-1 USB/flash gate closed until separate approval.
+1. Independent review of the Phase 0C-4 corrections, rehearsal results and exact physical execution scope.
+2. Review/accept the pre-existing degraded stock Klipper baseline, or address stock service health before a physical test.
+3. Approve a reversible physical-test window using [PHYSICAL_TEST_PLAN.md](PHYSICAL_TEST_PLAN.md), with the fixed bundle SHA-256 and corrected scripts.
+4. Record physical Linux 4.9.191 clock behavior and `loop._clock_resolution`; verify guard triggers/inertness.
+5. Validate procd supervision and a real reload/health watchdog for automatic rollback.
+6. If factory-reset recovery is prioritized, build a recovery-seed helper and test it in a non-flashed sandbox and later firmware phase.
+7. Keep Phase 0C-1 USB/flash gate closed until separate approval.

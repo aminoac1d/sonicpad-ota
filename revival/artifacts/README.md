@@ -24,6 +24,8 @@ Key sanitized evidence included here:
 - `device-partitions.txt` — partition sizes only;
 - `cors-proxy-narrowed-test.log` — allowed/disallowed-origin CORS test;
 - `four-port-instance-probe.log` — four printer-instance mapping test;
+- `../phase0c4/device-readiness-summary.json` — read-only device memory, disk and stock-service observations;
+- `../phase0c4/rehearsal/` — disposable-offline rehearsal driver files and `results/` for the corrected physical runner (11 scenarios, 87 checks);
 - `out/run2h/` — final two-hour integration summary and progress series;
 - `run2h-resource-monitor-clean.csv` — cleaned resource samples.
 
