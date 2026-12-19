@@ -25,6 +25,7 @@ firmware release and no physical device deployment was performed.
 - [Runtime lifecycle design](docs/RUNTIME_LIFECYCLE_DESIGN.md)
 - [Factory reset recovery](docs/FACTORY_RESET_RECOVERY.md)
 - [Physical test plan](docs/PHYSICAL_TEST_PLAN.md)
+- [Phase 0C-5 physical attempt report (preflight blocked)](docs/PHASE0C5_PHYSICAL_RUNTIME_REPORT.md)
 - [Phase 0C-4 runner corrections and rehearsal](docs/PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md)
 - [Project state](docs/PROJECT_STATE.md)
 - Phase 0C-2 context: [runtime report](docs/PHASE0C2_RUNTIME_REPORT.md),

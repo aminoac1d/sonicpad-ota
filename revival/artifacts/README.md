@@ -26,6 +26,7 @@ Key sanitized evidence included here:
 - `four-port-instance-probe.log` — four printer-instance mapping test;
 - `../phase0c4/device-readiness-summary.json` — read-only device memory, disk and stock-service observations;
 - `../phase0c4/rehearsal/` — disposable-offline rehearsal driver files and `results/` for the corrected physical runner (11 scenarios, 87 checks);
+- `../phase0c5/` — single approved physical-attempt evidence: reviewed preflight failure, staged script/bundle hashes, existing Klipper error excerpt, stock state summary and staging-cleanup verification; the physical runtime was not executed;
 - `out/run2h/` — final two-hour integration summary and progress series;
 - `run2h-resource-monitor-clean.csv` — cleaned resource samples.
 

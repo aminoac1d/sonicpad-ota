@@ -1,0 +1,13 @@
+Phase 0C-5 staged-artifact verification
+Reviewed commit: c33bb61c70ca166586b19dd3dd42c939bbcd69f0
+
+Local workspace tools matched the reviewed commit exactly; device hashes after transfer:
+50d1641aea410b803d8d35c6906470794372ee3f104e9316624e3528722aefff  c3_physical_lib.sh
+0eef8e278888a159730acffca9ed80dbb69af4715a1f9c2afb576f887477e367  c3_physical_preflight.sh
+1320db8029c96844c6be58d15ec9a67cd3d2522d936b6a5df01fbf941bc8b87d  c3_physical_run.sh
+27e07659ae9dcba432f56b566d0a421d11cc82bd51e04199806bcc6955d220dc  c3_physical_rollback.sh
+b071e06b0e71f4ef39e53c0ac7dfd1be5823e514de765399602ffb6de3e472dd  c3_physical_monitor.py
+
+Pinned runtime bundle:
+b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11  runtime.tar.gz
+Staged size: 77,090,213 bytes.

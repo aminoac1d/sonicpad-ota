@@ -1,0 +1,26 @@
+Pre-existing stock Klipper failure (read-only evidence)
+Klipper PID: 2314
+Command: /usr/share/klippy-env/bin/python /usr/share/klipper/klippy/klippy.py /mnt/UDISK//printer_config/printer.cfg -l /mnt/UDISK//printer_logs/klippy.log -a /tmp/klippy_uds
+
+Relevant klippy.log excerpt:
+mcu 'mcu': Starting serial connect
+mcu 'mcu': Unable to open serial port: [Errno 2] could not open port /dev/serial/by-id/usb_serial_1: [Errno 2] No such file or directory: '/dev/serial/by-id/usb_serial_1'
+...
+MCU error during connect
+Traceback (most recent call last):
+  File "/usr/share/klipper/klippy/mcu.py", line 866, in _attach
+    self._serial.connect_uart(self._serialport, self._baud, rts)
+  File "/usr/share/klipper/klippy/serialhdl.py", line 191, in connect_uart
+    self._error("Unable to connect")
+serialhdl.error: mcu 'mcu': Unable to connect
+...
+mcu.error: mcu 'mcu': Unable to connect
+Once the underlying issue is corrected, use the
+"FIRMWARE_RESTART" command to reset the firmware, reload the
+config, and restart the host software.
+Error configuring printer
+No build file /usr/share/klipper/klippy/../.config
+No build file /usr/share/klipper/klippy/../out/klipper.dict
+No build file /usr/share/klipper/klippy/../out/klipper.elf
+
+Assessment: consistent with the configured printer MCU serial endpoint being absent/disconnected, not with a runtime, clock, Moonraker or host-simulator fault. No stock service was restarted, repaired or reconfigured.

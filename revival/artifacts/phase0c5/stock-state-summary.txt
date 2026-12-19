@@ -1,0 +1,29 @@
+Phase 0C-5 read-only stock state (sanitized; no credentials or host identifiers)
+
+Before the reviewed preflight:
+- Stock Moonraker processes: 4; stock klippy.py processes: 1; stock klipper_mcu processes: 1.
+- Stock listeners on 7125, 7126, 7127, 7128 present; test port 17125 absent.
+- Stock UDS: /tmp/klippy_uds.
+- Stock HTTP /server/info:
+  7125: klippy_connected=true, klippy_state=error
+  7126/7127/7128: klippy_connected=false, klippy_state=disconnected
+- Stock print state on 7125: state=standby, filename empty, print_duration 0.0.
+- Firmware update process scan: only /sbin/swupdate-progress -w (PPID 1; starttime 1067; persistent boot-time vendor progress watcher). No active swupdate update process.
+- Authorized staging paths absent before staging.
+- Fresh pre-test memory: MemTotal 2,030,720 kB; MemFree 714,676 kB; MemAvailable 1,424,264 kB; swap 0.
+- Fresh pre-test UDISK: 5,993,772 kB filesystem, 36,948 kB used, 5,940,440 kB available.
+- Kernel: 4.9.191 aarch64; hardware/device-tree model sun50iw10.
+
+After preflight failure and staging cleanup:
+- Stock PIDs unchanged and alive: 1968, 2060, 2068, 2089, 2095, 2150, 2314.
+- Stock HTTP states unchanged: 7125 connected=true/state=error; 7126-7128 disconnected.
+- Test root absent; staging directory and all six staged files absent.
+- UDISK available recovered to 5,940,464 kB after removing the staged 77,090,213-byte bundle and scripts.
+- No test processes, no test listener on 17125, no physical test runtime started.
+- Stock configuration was not written by this attempt. Post-attempt hashes (for future comparison; no pre-attempt baseline was captured):
+    /mnt/UDISK/printer_config/printer.cfg 30d5643ba62abb67a7db59b2340fd386b40252347dda494854ffb2b9a930e182
+    /mnt/UDISK/printer_config/moonraker.conf a32b0879963a577c333792c30a58814a50cc03343497f6ea05fa835040c2f6bd
+    /mnt/UDISK/printer_config2/moonraker.conf e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7
+    /mnt/UDISK/printer_config3/moonraker.conf 8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81
+    /mnt/UDISK/printer_config4/moonraker.conf 15b8805522a07c4a0983c6db9958c5e2d6330330936e914f363ed16beb6d0902
+  No printer.cfg files exist under printer_config2/3/4; those instances only have moonraker.conf in the paths checked.

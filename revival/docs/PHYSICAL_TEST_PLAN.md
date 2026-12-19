@@ -1,7 +1,7 @@
 # SonicPad Revival — Phase 0C-4 Physical Test Plan
 
-**Status: corrected runner prepared and rehearsed offline — NOT EXECUTED on the physical SonicPad.**  
-**Date:** 2026-12-19  
+**Status: corrected runner prepared and rehearsed offline — the single Phase 0C-5 physical attempt was blocked at reviewed preflight and did NOT execute; see [PHASE0C5_PHYSICAL_RUNTIME_REPORT.md](PHASE0C5_PHYSICAL_RUNTIME_REPORT.md).**  
+**Date:** 2026-12-20  
 **Supersedes:** the Phase 0C-3 physical-test plan for execution purposes.  
 **Constraints:** no device writes, flashing, restarts, package installation, printer commands or hardware experiments were performed. No physical time is authorized by this document.
 
@@ -39,6 +39,8 @@ The archive is validated before extraction: the SHA-256 is mandatory and exact; 
 6. **Cleanup/rollback hardening:** PID files are paired with `/proc/<pid>/stat` start times and command-line ownership; PID reuse causes no kill. Shutdown is bounded TERM then KILL with termination confirmation before removal. `HUP/INT/TERM` traps handle interruption; an active runner blocks manual rollback; a separate rollback helper recovers an interrupted/hard-killed run.
 7. **Offline rehearsal:** see [PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md](PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md) for the exact corrected runner exercised in a disposable arm64 Docker environment with the actual C3 bundle and the device BusyBox shell. The scenarios include normal execution, existing-directory refusal, incorrect hash, malformed archive, port collision, failed startup, memory pressure, interruption, rollback after SIGKILL, duplicate execution and keep/rollback monitoring evidence.
 8. **Read-only device readiness:** see the readiness section below; no runtime bundle or scripts were copied to the device and no physical runtime was executed.
+
+The current reviewed preflight's broad `ps | grep '[s]wupdate'` check matches the normal vendor `/sbin/swupdate-progress -w` watcher and therefore blocks execution. That false positive must be corrected and re-reviewed before a retry; no bypass is permitted.
 
 ## 4. Preflight (read-only)
 

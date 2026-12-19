@@ -1,0 +1,14 @@
+Phase 0C-5 reviewed preflight output (read-only; no test runner started)
+Approved commit: c33bb61c70ca166586b19dd3dd42c939bbcd69f0
+Bundle staged at /mnt/UDISK/c3-physical/runtime.tar.gz
+Bundle SHA-256 verified: b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11
+
+PREFLIGHT: memory PSI unavailable (expected on Linux 4.9); using MemAvailable
+PREFLIGHT: FAIL: swupdate process is running; refuse to test during an update
+PREFLIGHT: stock services: moonraker=4 klipper=1 klipper_mcu=1 klippy_uds=1
+PREFLIGHT: MemAvailable=1426272kB; UDISK free=5865128kB
+PREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz
+PREFLIGHT: test port=17125; fixed bundle SHA-256 validated
+PREFLIGHT: RESULT=FAIL
+
+Exit status: 1. The runner was not started; no test root was created.
