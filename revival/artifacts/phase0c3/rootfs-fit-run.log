@@ -1,0 +1,28 @@
+== inputs ==
+-rwxrwxrwx 1 root root 392M Dec 28  2023 /mnt/h/Ai projects/SonicPad/artifacts/firmware/extract-1.0.6.54.20/swu/rootfs
+-rw-r--r-- 1 root root  74M Dec 19 19:08 /root/c2/c3-runtime-bundle.tar.gz
+b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11  /root/c2/c3-runtime-bundle.tar.gz
+partition_bytes 536870912
+== baseline hardlink clone + squashfs ==
+-rwxrwxrwx 1 root root 410796032 Dec 19 19:43 /mnt/h/Ai projects/SonicPad/artifacts/phase0c3/rootfs-fit/base.sqsh
+== replacement clone ==
+-rwxrwxrwx 1 root root 461590528 Dec 19  2026 /mnt/h/Ai projects/SonicPad/artifacts/phase0c3/rootfs-fit/replace.sqsh
+{
+  "partition_limit_bytes": 536870912,
+  "partition_limit_mib": 512.0,
+  "baseline_squashfs_bytes": 410796032,
+  "baseline_squashfs_mib": 391.77,
+  "replacement_squashfs_bytes": 461590528,
+  "replacement_squashfs_mib": 440.21,
+  "baseline_headroom_bytes": 126074880,
+  "replacement_headroom_bytes": 75280384,
+  "baseline_fits": true,
+  "replacement_fits": true,
+  "files_removed": [
+    "/usr/share/klipper",
+    "/usr/share/klippy-env",
+    "/usr/share/moonraker",
+    "/usr/share/moonraker-env"
+  ],
+  "runtime_archive": "/mnt/h/Ai projects/SonicPad/artifacts/phase0c3/runtime-bundle-c3.tar.gz"
+}

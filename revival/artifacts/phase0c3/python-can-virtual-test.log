@@ -1,0 +1,6 @@
+python-can 3.3.4
+VALID_INTERFACES frozenset({'kvaser', 'virtual', 'serial', 'socketcan', 'pcan', 'socketcan_native', 'usb2can', 'systec', 'vector', 'canalystii', 'slcan', 'neovi', 'socketcan_ctypes', 'ixxat', 'nican', 'iscan'})
+sent Timestamp:        0.000000        ID: 0123    S                DLC:  4    01 02 03 04
+received Timestamp: 1797692134.889820        ID: 0123    S                DLC:  4    01 02 03 04                 Channel: c3-test
+match True
+rc=0

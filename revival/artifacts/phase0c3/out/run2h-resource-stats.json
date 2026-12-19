@@ -1,0 +1,47 @@
+{
+  "sp-backend": {
+    "samples": 225,
+    "cpu_percent": {
+      "mean": 49.26,
+      "median": 48.21,
+      "p95": 102.69,
+      "max": 136.75
+    },
+    "memory_mib": {
+      "mean": 320.94,
+      "median": 310.8,
+      "max": 463.8,
+      "min": 204.7
+    }
+  },
+  "sp-runtime": {
+    "samples": 225,
+    "cpu_percent": {
+      "mean": 8.75,
+      "median": 7.89,
+      "p95": 17.72,
+      "max": 24.97
+    },
+    "memory_mib": {
+      "mean": 164.13,
+      "median": 151.0,
+      "max": 211.1,
+      "min": 127.5
+    }
+  },
+  "sp-ui": {
+    "samples": 225,
+    "cpu_percent": {
+      "mean": 20.41,
+      "median": 20.48,
+      "p95": 27.41,
+      "max": 32.29
+    },
+    "memory_mib": {
+      "mean": 243.0,
+      "median": 236.2,
+      "max": 306.6,
+      "min": 150.2
+    }
+  }
+}

@@ -1,0 +1,12 @@
+monotonic namespace(adjustable=False, implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, resolution=1e-09)
+CLOCK_MONOTONIC 1
+clock_getres CLOCK_REALTIME 8744863373.696024
+clock_getres CLOCK_MONOTONIC 8744863373.696024
+clock_getres CLOCK_PROCESS_CPUTIME_ID 1e-09
+clock_getres CLOCK_THREAD_CPUTIME_ID 1e-09
+CLOCK_MONOTONIC_RAW value 4 clock_getres 8744863373.696024
+100x sleep(1ms) elapsed ns min/median/max: 1025890 1064891 1129142
+sleep unique counts: [1025890, 1063099, 1063141, 1063182, 1063183, 1063224, 1063225, 1063265, 1063266, 1063307, 1063308, 1063349, 1063433, 1063475, 1063516, 1063558, 1063599, 1063641, 1063724, 1063808]
+spin 100k calls: unique delta count 330 smallest deltas [2083, 2084, 2125, 2166, 2167, 2208, 2209, 2250, 2251, 2291, 2292, 2333, 2334, 2375, 2376, 2416, 2417, 2458, 2459, 2500] largest [58501, 63376, 63459, 64459, 67126, 86335, 98043, 98210, 112460, 469966]
+spin timestamp span ns 233717428 unique timestamps 100000
+sleep 1s: monotonic_ns 1001133166 realtime_ns 1001140583

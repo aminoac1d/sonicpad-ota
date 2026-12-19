@@ -1,0 +1,63 @@
+{
+  "start": 1797706723.5873063,
+  "end": 1797706798.8332312,
+  "wall_seconds": 75.246,
+  "duration_requested": 75.0,
+  "reason": "completed",
+  "counts": {
+    "ws_connect": 4,
+    "ws_forced_reconnect": 3,
+    "ws_errors": 0,
+    "ws_requests": 79,
+    "ws_responses": 75,
+    "ws_notifications": 82,
+    "ws_pings_sent": 11,
+    "ws_pongs": 11,
+    "ws_ping_timeouts": 0,
+    "ws_subscribe_errors": 0,
+    "http_requests": 88,
+    "http_errors": 0,
+    "gcode_commands": 6,
+    "gcode_errors": 0,
+    "timeout_tests": 3,
+    "timeout_errors_expected": 3,
+    "klipper_restarts_sent": 1,
+    "klipper_restarts_recovered": 1
+  },
+  "errors_count": 0,
+  "errors_sample": [],
+  "events_count": 1,
+  "events_sample": [
+    {
+      "t": 35.435444831848145,
+      "kind": "klipper_restart_recovered",
+      "detail": "elapsed=0.0246699159979471"
+    }
+  ],
+  "ws_rtt": {
+    "count": 75,
+    "min_ms": 3.866,
+    "p50_ms": 4.816,
+    "p95_ms": 49.071,
+    "max_ms": 52.568
+  },
+  "http_rtt": {
+    "count": 88,
+    "min_ms": 9.303,
+    "p50_ms": 13.843,
+    "p95_ms": 171.416,
+    "max_ms": 287.981
+  },
+  "notification_methods": {
+    "notify_proc_stat_update": 75,
+    "notify_status_update": 4,
+    "notify_gcode_response": 1,
+    "notify_klippy_disconnected": 1,
+    "notify_klippy_ready": 1
+  },
+  "ws_state": {
+    "connected": true,
+    "last_error": null,
+    "last_pong_ts": 1797706793.8489408
+  }
+}

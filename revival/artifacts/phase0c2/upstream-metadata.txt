@@ -1,0 +1,13 @@
+Phase 0C-2 upstream metadata fetched 2026-12-19T09:45:26
+
+Klipper3d/klipper master commit: 9ef7a5b018ce7e5c35ea1a5f25ffe332d9bf9247 date=12/11/2026 14:28:19 message=probe_accuracy: Move PROBE_ACCURACY to new module
+Moonraker latest release: v0.1.0 name=Initial Beta Release published=09/01/2020 15:49:03 target=master
+Moonraker master commit: 73e8d797660c157ba5740820bef4238c5537e731 date=12/02/2026 10:54:34 message=metadata: fix linting errors
+Fluidd latest release: v1.38.2 name=1.38.2 published=12/10/2026 10:14:20 target=develop
+Mainsail latest release: v2.19.0 name=v2.19.0 published=08/27/2026 19:18:10 target=develop
+python-build-standalone latest release: 20261215 published=12/15/2026 21:46:23
+  asset cpython-3.12.16+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz size=47456695 url=https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz
+  asset cpython-3.13.18+20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz size=52548414 url=https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz
+  asset cpython-3.13.18+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz size=52533144 url=https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz
+  asset cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz size=55496693 url=https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-gnu-freethreaded-install_only.tar.gz
+  asset cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz size=53047687 url=https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz

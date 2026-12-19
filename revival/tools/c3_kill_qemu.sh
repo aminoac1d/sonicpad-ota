@@ -1,0 +1,1 @@
+pkill -f "qemu-system-aarch64 -M virt.*initramfs49-full-c3" 2>/dev/null || true

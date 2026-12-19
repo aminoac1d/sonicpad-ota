@@ -1,0 +1,8 @@
+{
+  "version": "c3-20261219",
+  "archive": "/root/c2/c3-runtime-bundle.tar.gz",
+  "archive_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+  "uncompressed_bytes": 244666690,
+  "member_count": 9962,
+  "installed_at": "2026-12-19T18:45:04Z"
+}

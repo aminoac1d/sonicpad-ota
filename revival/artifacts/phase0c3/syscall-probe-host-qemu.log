@@ -1,0 +1,20 @@
+uname uname_result(system='Linux', node='Revision-PC', release='6.18.40.1-microsoft-standard-WSL2', version='#1 SMP PREEMPT_DYNAMIC Fri Jul 31 22:12:15 UTC 2026', machine='aarch64')
+python 3.12.16
+
+statx            syscall=291 rc=-1 errno=14 ENOSYS=False
+rseq             syscall=293 rc=-1 errno=38 ENOSYS=True
+io_uring_setup   syscall=425 rc=-1 errno=38 ENOSYS=True
+memfd_create     syscall=279 rc=-1 errno=14 ENOSYS=False
+pidfd_open       syscall=434 rc=3 errno=0 ENOSYS=False (closed returned fd)
+clone3           syscall=435 rc=-1 errno=38 ENOSYS=True
+openat2          syscall=437 rc=-1 errno=22 ENOSYS=False
+epoll_pwait2     syscall=441 rc=-1 errno=38 ENOSYS=True
+futex_waitv      syscall=449 rc=-1 errno=38 ENOSYS=True
+
+epoll_create1    syscall=20 rc=3 errno=0
+eventfd2         syscall=19 rc=3 errno=0
+timerfd_create   syscall=85 rc=3 errno=0
+getrandom        syscall=278 rc=16 errno=0
+socket(AF_UNIX)  syscall=198 rc=3 errno=0
+futex            syscall=98 rc=-1 errno=14
+rc=0

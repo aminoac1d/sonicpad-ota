@@ -1,0 +1,6 @@
+FROM sp-runtime:latest
+COPY site/python-can /opt/runtime/site/python-can
+COPY guard /opt/runtime/site/guard
+COPY start-c3.sh /opt/runtime/start-c3.sh
+RUN chmod +x /opt/runtime/start-c3.sh
+ENTRYPOINT ["/opt/runtime/start-c3.sh"]

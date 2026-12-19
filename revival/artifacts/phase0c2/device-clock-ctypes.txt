@@ -1,0 +1,11 @@
+uptime:
+43773.89 156933.78
+python time.clock_getres:
+  CLOCK_REALTIME 637855325.4174477
+  CLOCK_MONOTONIC 637855325.4174477
+libc.clock_getres REALTIME ret 0 errno 0 ts 0 637855325417447660
+libc.clock_getres MONOTONIC ret 0 errno 0 ts 0 637855325417447660
+libc.clock_getres MONOTONIC_RAW ret 0 errno 0 ts 0 637855325417447660
+libc.clock_gettime REALTIME ret 0 errno 0 ts 1797669769 778338287
+libc.clock_gettime MONOTONIC ret 0 errno 0 ts 43774 140998208
+libc.clock_gettime MONOTONIC_RAW ret 0 errno 0 ts 43773 692464164

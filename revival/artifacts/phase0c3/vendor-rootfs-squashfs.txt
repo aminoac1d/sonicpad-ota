@@ -1,0 +1,17 @@
+Found a valid SQUASHFS 4:0 superblock on /mnt/h/Ai projects/SonicPad/artifacts/firmware/extract-1.0.6.54.20/swu/rootfs.
+Creation or last append time Thu Dec 14 08:10:25 2023
+Filesystem size 410789300 bytes (401161.43 Kbytes / 391.76 Mbytes)
+Compression gzip
+Block size 262144
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Tailends are not packed into fragments
+Xattrs are compressed
+Duplicates are removed
+Number of fragments 1272
+Number of inodes 30901
+Number of ids 1
+Number of xattr ids 0

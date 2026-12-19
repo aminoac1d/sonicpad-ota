@@ -1,0 +1,191 @@
+qemu_rc=0
+== key lines ==
+149:C3_FULL49_BOOT_OK
+159:C3_RNG entropy_avail=1405
+160:C3_UPTIME_BOOT=12.53
+163:C3_SYSCALL_PROBE_BEGIN
+167:statx            syscall=291 rc=-1 errno=38 ENOSYS=True
+168:rseq             syscall=293 rc=-1 errno=38 ENOSYS=True
+169:io_uring_setup   syscall=425 rc=-1 errno=38 ENOSYS=True
+170:memfd_create     syscall=279 rc=-1 errno=14 ENOSYS=False
+171:pidfd_open       syscall=434 rc=-1 errno=38 ENOSYS=True
+172:clone3           syscall=435 rc=-1 errno=38 ENOSYS=True
+173:openat2          syscall=437 rc=-1 errno=38 ENOSYS=True
+174:epoll_pwait2     syscall=441 rc=-1 errno=38 ENOSYS=True
+175:futex_waitv      syscall=449 rc=-1 errno=38 ENOSYS=True
+183:C3_SYSCALL_PROBE_END
+184:C3_KLIPPER_START=14.01
+185:C3_KLIPPER_SOCKET=21.27 socket=yes
+186:C3_MOONRAKER_START=21.29
+187:C3_WAIT_BEGIN=21.29
+188:WAITING elapsed=0.0s uptime=22.6s last_error=ConnectionRefusedError(111, 'Connection refused')
+189:WAITING elapsed=16.3s uptime=38.6s last_error=ConnectionRefusedError(111, 'Connection refused')
+190:READY_AT elapsed=26.306s uptime=48.730s response=b'HTTP/1.1 200 OK\r\nServer: TornadoServer/6.5.8\r\nContent-Type: application/json; charset=UTF-8\r\nDate: Sat, 19 Dec 2026 18:40:57 GMT\r\nEtag: "1bbd1db63f6b92f7090ba82f1344f79df4a036d3"\r\nContent-Length: 924\r\n\r\n{"result":{"klippy_connected":false,"klippy_state":"disconnected","components":["secrets","templa'
+191:C3_WAIT_END=48.82 rc=0
+192:C3_HTTP_PROBE_BEGIN
+194:HTTP GET /printer/info elapsed=0.049s status=b'HTTP/1.1 200 OK' body=b'{"result":{"state":"ready","state_message":"Printer is ready","hostname":"(none)","klipper_path":"/opt/sonicpad-runtime/klipper","python_path":"/opt/sonicpad-runtime/python/bin/python3.12","process_id":67,"user_id":0,"group_id":0,"log_file":"/tmp/klipper.log","config_file":"/opt/sonicpad-runtime/config/printer-sim-full.cfg","software_version":"?","cpu_info":"2 core ?"}}'
+200:C3_HTTP_PROBE_END
+201:C3_PYCAN_BEGIN
+207:C3_PYCAN_END
+208:C3_WS_BEGIN
+225:C3_WS_END
+226:C3_SOAK_BEGIN
+227:C3_SOAK_END rc=0
+259:      "error": "{'code': 503, 'message': 'Klippy Host not connected'}"
+264:      "error": "'/printer/objects/query?extruder&heater_bed&toolhead&print_stats&virtual_sdcard status=503 body=b\\'{\"error\":{\"code\":503,\"message\":\"Klippy Host not connected\",\"traceback\":\"Traceback (most recent call last):\\\\\\\\n\\\\\\\\n  File \\\\\\\\\"/opt/sonicpad-runtime/moonraker/moonraker/components/application.py\\\\\\\\\", line 714, \\''"
+302:C3_SOAK_SUMMARY_BEGIN
+334:      "error": "{'code': 503, 'message': 'Klippy Host not connected'}"
+339:      "error": "'/printer/objects/query?extruder&heater_bed&toolhead&print_stats&virtual_sdcard status=503 body=b\\'{\"error\":{\"code\":503,\"message\":\"Klippy Host not connected\",\"traceback\":\"Traceback (most recent call last):\\\\\\\\n\\\\\\\\n  File \\\\\\\\\"/opt/sonicpad-runtime/moonraker/moonraker/components/application.py\\\\\\\\\", line 714, \\''"
+376:}C3_SOAK_SUMMARY_END
+377:C3_DIAGNOSTICS=683.60
+428:C3_MOONRAKER_STDOUT_TAIL
+429:[machine.py:_parse_network_interfaces()] - Error processing network update
+430:Traceback (most recent call last):
+435:    raise ShellCommandError(
+436:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+440:[machine.py:_parse_network_interfaces()] - Error processing network update
+441:Traceback (most recent call last):
+446:    raise ShellCommandError(
+447:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+448:[machine.py:_parse_network_interfaces()] - Error processing network update
+449:Traceback (most recent call last):
+454:    raise ShellCommandError(
+455:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+456:[machine.py:_parse_network_interfaces()] - Error processing network update
+457:Traceback (most recent call last):
+462:    raise ShellCommandError(
+463:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+464:[machine.py:_parse_network_interfaces()] - Error processing network update
+465:Traceback (most recent call last):
+470:    raise ShellCommandError(
+471:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+472:[machine.py:_parse_network_interfaces()] - Error processing network update
+473:Traceback (most recent call last):
+478:    raise ShellCommandError(
+479:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+480:[machine.py:_parse_network_interfaces()] - Error processing network update
+481:Traceback (most recent call last):
+486:    raise ShellCommandError(
+487:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+489:C3_MOONRAKER_LOG_TAIL
+492:    raise ShellCommandError(
+493:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+494:2026-12-19 18:50:10,219 [machine.py:_parse_network_interfaces()] - Error processing network update
+495:Traceback (most recent call last):
+500:    raise ShellCommandError(
+501:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+502:2026-12-19 18:50:20,271 [machine.py:_parse_network_interfaces()] - Error processing network update
+503:Traceback (most recent call last):
+508:    raise ShellCommandError(
+509:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+510:2026-12-19 18:50:30,303 [machine.py:_parse_network_interfaces()] - Error processing network update
+511:Traceback (most recent call last):
+516:    raise ShellCommandError(
+517:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+521:2026-12-19 18:50:40,333 [machine.py:_parse_network_interfaces()] - Error processing network update
+522:Traceback (most recent call last):
+527:    raise ShellCommandError(
+528:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+529:2026-12-19 18:50:50,384 [machine.py:_parse_network_interfaces()] - Error processing network update
+530:Traceback (most recent call last):
+535:    raise ShellCommandError(
+536:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+537:2026-12-19 18:51:00,419 [machine.py:_parse_network_interfaces()] - Error processing network update
+538:Traceback (most recent call last):
+543:    raise ShellCommandError(
+544:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+545:2026-12-19 18:51:10,461 [machine.py:_parse_network_interfaces()] - Error processing network update
+546:Traceback (most recent call last):
+551:    raise ShellCommandError(
+552:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+553:2026-12-19 18:51:20,492 [machine.py:_parse_network_interfaces()] - Error processing network update
+554:Traceback (most recent call last):
+559:    raise ShellCommandError(
+560:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+561:2026-12-19 18:51:30,529 [machine.py:_parse_network_interfaces()] - Error processing network update
+562:Traceback (most recent call last):
+567:    raise ShellCommandError(
+568:moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+570:C3_KLIPPER_LOG_TAIL
+591:C3_FULL49_TEST_DONE
+== tail ==
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:50:32,547 [websockets.py:on_close()] - Websocket Closed: ID: 281473651167488 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.00
+2026-12-19 18:50:32,598 [application.py:log_request()] - 101 GET /websocket?token=NICXVG2GI6NHAOHG5YDTONIDIZH6SW4X (127.0.0.1) [_TRUSTED_USER_] 10.50ms
+2026-12-19 18:50:32,600 [websockets.py:open()] - Websocket Opened: ID: 281473651173392, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-19 18:50:40,333 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:50:50,384 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:51:00,419 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:51:10,461 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:51:20,492 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:51:30,529 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 18:51:32,282 [websockets.py:on_close()] - Websocket Closed: ID: 281473651173392 Close Code: None, Close Reason: None, Pong Time Elapsed: 9.62
+C3_KLIPPER_LOG_TAIL
+
+[display_status]
+
+[pause_resume]
+
+[virtual_sdcard]
+path = /opt/sonicpad-runtime/gcodes
+=======================
+Extruder max_extrude_ratio=0.266081
+Loaded MCU 'mcu' 149 commands (?-20261219_115737-Revision-PC / gcc: (Ubuntu 15.2.0-16ubuntu1) 15.2.0 binutils: (GNU Binutils for Ubuntu) 2.46)
+MCU 'mcu' config: ADC_MAX=4095 CLOCK_FREQ=50000000 MCU=linux PCA9685_MAX=4096 PWM_MAX=32768 STATS_SUMSQ_BASE=256 STEPPER_STEP_BOTH_EDGE=1
+MCU 'mcu' kconfig: 'CONFIG_MACH_LINUX=y\n'
+Sending MCU 'mcu' printer configuration...
+Configured MCU 'mcu' (500 moves)
+webhooks client 281473380748800: New connection
+webhooks client 281473380748800: Client info {'program': 'Moonraker', 'version': '?'}
+webhooks: registering remote method 'shutdown_machine' for connection id: 281473380748800
+webhooks: registering remote method 'reboot_machine' for connection id: 281473380748800
+webhooks: registering remote method 'pause_job_queue' for connection id: 281473380748800
+webhooks: registering remote method 'start_job_queue' for connection id: 281473380748800
+C3_FULL49_TEST_DONE
+[  685.459473] reboot: Power down

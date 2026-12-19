@@ -1,0 +1,11 @@
+grep: /root/c2/src/klipper-0.14.0/klippy/extras/canbus.py: No such file or directory
+/root/c2/src/klipper-0.14.0/klippy/serialhdl.py:121:        import can # XXX
+/root/c2/src/klipper-0.14.0/klippy/serialhdl.py:135:        set_id_msg = can.Message(arbitration_id=CANBUS_ID_ADMIN,
+/root/c2/src/klipper-0.14.0/klippy/serialhdl.py:144:                bus = can.interface.Bus(channel=canbus_iface,
+/root/c2/src/klipper-0.14.0/klippy/serialhdl.py:148:            except (can.CanError, os.error, IOError) as e:
+/root/c2/src/klipper-0.14.0/klippy/extras/probe_eddy_current.py:1084:            return self.eddy_scan.start_probe_session(gcmd)
+/root/c2/src/klipper-0.14.0/klippy/chelper/serialqueue.c:15:#include <linux/can.h> // // struct can_frame
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'extras.canbus'
+rc=0

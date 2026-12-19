@@ -1,0 +1,4 @@
+"{\"text\":\"0/0 ℃\\n0/0 ℃\\n\\n1 | Preheating\\n\\nPick Printer\\n12:54:41\\nBack\\nHome\\nMacro\\nStop\\n0℃\\n0℃\\nSelect preheat temperature\\nPLA\\nNozzle 200℃\\nHot bed 60℃\\nPreheating\\nPETG\\nNozzle 235℃\\nHot bed 80℃\\nPreheating\\nCustomised temperature\\nNozzle\\nHot bed\\nSelect plus or minus size (°C)\\n1\\n5\\n10\\nCooling\"}"
+RECT {'x': 878.609375, 'y': 155.390625}
+CLICKED 878.609375 155.390625
+"{\"text\":\"0/0 ℃\\n0/0 ℃\\n\\n1 | Preheating\\n\\nPick Printer\\n12:54:48\\nBack\\nHome\\nMacro\\nStop\\n0℃\\n0℃\\nSelect preheat temperature\\nPLA\\nNozzle 200℃\\nHot bed 60℃\\nPreheating\\nPETG\\nNozzle 235℃\\nHot bed 80℃\\nPreheating\\nCustomised temperature\\nNozzle\\nHot bed\\nSelect plus or minus size (°C)\\n1\\n5\\n10\\nCooling\"}"

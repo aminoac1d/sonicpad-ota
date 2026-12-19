@@ -1,0 +1,14 @@
+Processing ./work/wheels/python_can-3.3.4-py2.py3-none-any.whl
+Collecting aenum==3.1.18
+  Downloading aenum-3.1.18-py3-none-any.whl.metadata (3.9 kB)
+Collecting wrapt==1.17.3
+  Downloading wrapt-1.17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.4 kB)
+Downloading aenum-3.1.18-py3-none-any.whl (166 kB)
+Downloading wrapt-1.17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (88 kB)
+Installing collected packages: aenum, wrapt, python-can
+
+Successfully installed aenum-3.1.18 python-can-3.3.4 wrapt-1.17.3
+WARNING: Target directory /work/site/python-can/can already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /work/site/python-can/python_can-3.3.4.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /work/site/python-can/bin already exists. Specify --upgrade to force replacement.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.

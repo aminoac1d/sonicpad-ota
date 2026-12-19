@@ -1,0 +1,3 @@
+-rwxrwxrwx 1 root root 69K Dec 19  2026 clockres_bug.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

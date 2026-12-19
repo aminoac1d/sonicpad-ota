@@ -1,0 +1,32 @@
+== clean baseline no preload ==
+loop._clock_resolution 1e-09
+timer 0.20s fired at 0.2114s
+timer 0.50s fired at 0.5077s
+timer 1.00s fired at 1.0075s
+all timers completed in 1.0085s
+rc=0
+== clean shim only, guest preload ==
+namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1.0)
+rc=0
+loop._clock_resolution 1.0
+timer 0.20s fired at 0.2108s
+timer 0.50s fired at 0.2120s
+timer 1.00s fired at 0.2125s
+all timers completed in 0.2137s
+rc=0
+== clean shim + guard ==
+namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)
+rc=0
+loop._clock_resolution 1e-09
+timer 0.20s fired at 0.2103s
+timer 0.50s fired at 0.5075s
+timer 1.00s fired at 1.0074s
+all timers completed in 1.0084s
+rc=0
+== normal guard only ==
+loop._clock_resolution 1e-09
+timer 0.20s fired at 0.2109s
+timer 0.50s fired at 0.5073s
+timer 1.00s fired at 1.0088s
+all timers completed in 1.0108s
+rc=0

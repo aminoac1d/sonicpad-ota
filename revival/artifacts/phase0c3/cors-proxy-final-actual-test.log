@@ -1,0 +1,31 @@
+== allowed ==
+HTTP/1.1 204 No Content
+Server: nginx/1.22.1
+Date: Sat, 19 Dec 2026 18:40:59 GMT
+Connection: keep-alive
+Access-Control-Allow-Origin: http://127.0.0.1:8000
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Origin, Accept, Content-Type, X-Requested-With, X-CRSF-Token, Authorization, X-Access-Token, X-Api-Key, CXSW-OS-LANG
+Access-Control-Allow-Private-Network: true
+Access-Control-Max-Age: 86400
+
+== disallowed ==
+HTTP/1.1 204 No Content
+Server: nginx/1.22.1
+Date: Sat, 19 Dec 2026 18:40:59 GMT
+Connection: keep-alive
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Origin, Accept, Content-Type, X-Requested-With, X-CRSF-Token, Authorization, X-Access-Token, X-Api-Key, CXSW-OS-LANG
+Access-Control-Allow-Private-Network: true
+Access-Control-Max-Age: 86400
+
+== allowed GET ==
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Sat, 19 Dec 2026 18:40:59 GMT
+Content-Type: application/json; charset=UTF-8
+Content-Length: 1704
+Connection: keep-alive
+Access-Control-Allow-Origin: http://127.0.0.1:8000
+Etag: "47c31ad0904b6bc0518588c3583c4597c11a3b73"
+

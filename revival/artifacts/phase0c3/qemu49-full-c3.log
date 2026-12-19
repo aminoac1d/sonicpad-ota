@@ -1,0 +1,441 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 4.9.0-13-arm64 (debian-kernel@lists.debian.org) (gcc version 6.3.0 20170516 (Debian 6.3.0-18+deb9u1) ) #1 SMP Debian 4.9.228-1 (2020-07-05)
+[    0.000000] Boot CPU: AArch64 Processor [410fd034]
+[    0.000000] earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+[    0.000000] bootconsole [pl11] enabled
+[    0.000000] efi: Getting EFI parameters from FDT:
+[    0.000000] efi: UEFI not found.
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 22 pages/cpu s51608 r8192 d30312 u90112
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: enabling workaround for ARM erratum 845719
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 516096
+[    0.000000] Kernel command line: console=ttyAMA0 earlycon=pl011,0x09000000 rdinit=/init
+[    0.000000] PID hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes)
+[    0.000000] Memory: 1959576K/2097152K available (7164K kernel code, 1188K rwdata, 2292K rodata, 3648K init, 546K bss, 137576K reserved, 0K cma-reserved)
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     modules : 0xffff000000000000 - 0xffff000008000000   (   128 MB)
+[    0.000000]     vmalloc : 0xffff000008000000 - 0xffff7dffbfff0000   (129022 GB)
+[    0.000000]       .text : 0xffff024338e80000 - 0xffff024339580000   (  7168 KB)
+[    0.000000]     .rodata : 0xffff024339580000 - 0xffff0243397c0000   (  2304 KB)
+[    0.000000]       .init : 0xffff0243397c0000 - 0xffff024339b50000   (  3648 KB)
+[    0.000000]       .data : 0xffff024339b50000 - 0xffff024339c79200   (  1189 KB)
+[    0.000000]        .bss : 0xffff024339c79200 - 0xffff024339d01dc4   (   547 KB)
+[    0.000000]     fixed   : 0xffff7dfffe7fb000 - 0xffff7dfffec00000   (  4116 KB)
+[    0.000000]     PCI I/O : 0xffff7dfffee00000 - 0xffff7dffffe00000   (    16 MB)
+[    0.000000]     vmemmap : 0xffff7e0000000000 - 0xffff800000000000   (  2048 GB maximum)
+[    0.000000]               0xffff7ff0a8000000 - 0xffff7ff0aa000000   (    32 MB actual)
+[    0.000000]     memory  : 0xfffffc2a00000000 - 0xfffffc2a80000000   (  2048 MB)
+[    0.000000] Hierarchical RCU implementation.
+[    0.000000] 	Build-time adjustment of leaf fanout to 64.
+[    0.000000] 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=2.
+[    0.000000] RCU: Adjusting geometry for rcu_fanout_leaf=64, nr_cpu_ids=2
+[    0.000000] NR_IRQS:64 nr_irqs:64 0
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] arm_arch_timer: Architected cp15 timer(s) running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000322] sched_clock: 56 bits at 62MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.018502] Console: colour dummy device 80x25
+[    0.020518] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.021799] pid_max: default: 32768 minimum: 301
+[    0.024356] Security Framework initialized
+[    0.024647] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.026967] AppArmor: AppArmor disabled by boot time parameter
+[    0.028119] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.028569] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.059788] ftrace: allocating 25586 entries in 100 pages
+[    1.596102] /cpus/cpu-map: empty cluster
+[    1.598625] ASID allocator initialised with 32768 entries
+[    1.625345] EFI services will not be available.
+[    1.637029] Detected VIPT I-cache on CPU1
+[    1.639089] CPU1: Booted secondary processor [410fd034]
+[    1.643665] Brought up 2 CPUs
+[    1.644192] SMP: Total of 2 processors activated.
+[    1.644621] CPU features: detected feature: 32-bit EL0 Support
+[    1.644923] CPU features: detected feature: Kernel page table isolation (KPTI)
+[    1.706156] CPU: All CPU(s) started at EL1
+[    1.706899] alternatives: patching kernel code
+[    1.732134] devtmpfs: initialized
+[    1.749637] DMI not present or invalid.
+[    1.752950] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    1.753603] futex hash table entries: 512 (order: 4, 65536 bytes)
+[    1.757866] pinctrl core: initialized pinctrl subsystem
+[    1.783877] NET: Registered protocol family 16
+[    1.807305] cpuidle: using governor ladder
+[    1.823776] cpuidle: using governor menu
+[    1.824903] vdso: 2 pages (1 code @ ffff024339587000, 1 data @ ffff024339b55000)
+[    1.825567] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    1.829228] DMA: preallocated 256 KiB pool for atomic allocations
+[    1.831336] Serial: AMBA PL011 UART driver
+[    1.868193] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 39, base_baud = 0) is a PL011 rev1
+[    1.870737] console [ttyAMA0] enabled
+[    1.870737] console [ttyAMA0] enabled
+[    1.871446] bootconsole [pl11] disabled
+[    1.871446] bootconsole [pl11] disabled
+[    1.924020] HugeTLB registered 2 MB page size, pre-allocated 0 pages
+[    1.938942] ACPI: Interpreter disabled.
+[    1.943169] vgaarb: loaded
+[    1.945316] dmi: Firmware registration failed.
+[    1.967422] clocksource: Switched to clocksource arch_sys_counter
+[    2.107714] VFS: Disk quotas dquot_6.6.0
+[    2.108710] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    2.117787] pnp: PnP ACPI: disabled
+[    2.226535] NET: Registered protocol family 2
+[    2.242972] TCP established hash table entries: 16384 (order: 5, 131072 bytes)
+[    2.244229] TCP bind hash table entries: 16384 (order: 6, 262144 bytes)
+[    2.245145] TCP: Hash tables configured (established 16384 bind 16384)
+[    2.247296] UDP hash table entries: 1024 (order: 3, 32768 bytes)
+[    2.248039] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes)
+[    2.253579] NET: Registered protocol family 1
+[    2.269100] Unpacking initramfs...
+[   12.361328] Freeing initrd memory: 85520K
+[   12.371717] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[   12.373535] kvm [1]: HYP mode not available
+[   12.402288] audit: initializing netlink subsys (disabled)
+[   12.405698] audit: type=2000 audit(10.900:1): initialized
+[   12.418606] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[   12.422311] zbud: loaded
+[   12.470302] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[   12.473123] io scheduler noop registered
+[   12.473431] io scheduler deadline registered
+[   12.474518] io scheduler cfq registered (default)
+[   12.490576] pl061_gpio 9030000.pl061: PL061 GPIO chip @0x0000000009030000 registered
+[   12.494028] pci_hotplug: PCI Hot Plug PCI Core version: 0.5
+[   12.494418] pciehp: PCI Express Hot Plug Controller Driver version: 0.4
+[   12.495928] OF: PCI: host bridge /pcie@10000000 ranges:
+[   12.497003] OF: PCI:    IO 0x3eff0000..0x3effffff -> 0x00000000
+[   12.497740] OF: PCI:   MEM 0x10000000..0x3efeffff -> 0x10000000
+[   12.498022] OF: PCI:   MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[   12.499872] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[   12.505364] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[   12.506486] pci_bus 0000:00: root bus resource [bus 00-ff]
+[   12.507591] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[   12.507816] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[   12.508059] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[   12.534122] pci 0000:00:01.0: BAR 6: assigned [mem 0x10000000-0x1007ffff pref]
+[   12.535966] pci 0000:00:01.0: BAR 4: assigned [mem 0x8000000000-0x8000003fff 64bit pref]
+[   12.537227] pci 0000:00:02.0: BAR 4: assigned [mem 0x8000004000-0x8000007fff 64bit pref]
+[   12.537833] pci 0000:00:01.0: BAR 1: assigned [mem 0x10080000-0x10080fff]
+[   12.538446] pci 0000:00:02.0: BAR 1: assigned [mem 0x10081000-0x10081fff]
+[   12.539478] pci 0000:00:01.0: BAR 0: assigned [io  0x1000-0x101f]
+[   12.539956] pci 0000:00:02.0: BAR 0: assigned [io  0x1020-0x103f]
+[   12.561314] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[   12.573274] Serial: AMBA driver
+[   12.575637] msm_serial: driver initialized
+[   12.580913] Unable to detect cache hierarchy for CPU 0
+[   12.589226] mousedev: PS/2 mouse device common for all mice
+[   12.600959] rtc-pl031 9010000.pl031: rtc core: registered pl031 as rtc0
+[   12.612494] ledtrig-cpu: registered to indicate activity on CPUs
+[   12.612903] dmi-sysfs: dmi entry is absent.
+[   12.619862] NET: Registered protocol family 10
+[   12.652918] mip6: Mobile IPv6
+[   12.653939] NET: Registered protocol family 17
+[   12.655366] mpls_gso: MPLS GSO support
+[   12.657072] Registered cp15_barrier emulation handler
+[   12.657821] Registered setend emulation handler
+[   12.665269] registered taskstats version 1
+[   12.670216] zswap: loaded using pool lzo/zbud
+[   12.680600] ima: No TPM chip found, activating TPM-bypass!
+[   12.681247] ima: Allocated hash algorithm: sha256
+[   12.691294] rtc-pl031 9010000.pl031: setting system clock to 2026-12-19 15:32:32 UTC (1797694352)
+[   12.704600] uart-pl011 9000000.pl011: no DMA platform data
+[   12.816055] Freeing unused kernel memory: 3648K
+C3_FULL49_BOOT_OK
+LOAD rng-core.ko rc=0 errno=0
+LOAD virtio.ko rc=0 errno=0
+LOAD virtio_ring.ko rc=0 errno=0
+[   14.481157] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[   14.489313] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+LOAD virtio_pci.ko rc=0 errno=0
+[   14.524861] random: fast init done
+LOAD virtio-rng.ko rc=0 errno=0
+[   14.526925] random: crng init done
+C3_RNG entropy_avail=1089
+C3_UPTIME_BOOT=13.16
+Linux (none) 4.9.0-13-arm64 #1 SMP Debian 4.9.228-1 (2020-07-05) aarch64 GNU/Linux
+Python 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]
+C3_SYSCALL_PROBE_BEGIN
+uname uname_result(system='Linux', node='(none)', release='4.9.0-13-arm64', version='#1 SMP Debian 4.9.228-1 (2020-07-05)', machine='aarch64')
+python 3.12.16
+
+statx            syscall=291 rc=-1 errno=38 ENOSYS=True
+rseq             syscall=293 rc=-1 errno=38 ENOSYS=True
+io_uring_setup   syscall=425 rc=-1 errno=38 ENOSYS=True
+memfd_create     syscall=279 rc=-1 errno=14 ENOSYS=False
+pidfd_open       syscall=434 rc=-1 errno=38 ENOSYS=True
+clone3           syscall=435 rc=-1 errno=38 ENOSYS=True
+openat2          syscall=437 rc=-1 errno=38 ENOSYS=True
+epoll_pwait2     syscall=441 rc=-1 errno=38 ENOSYS=True
+futex_waitv      syscall=449 rc=-1 errno=38 ENOSYS=True
+
+epoll_create1    syscall=20 rc=3 errno=0
+eventfd2         syscall=19 rc=3 errno=0
+timerfd_create   syscall=85 rc=3 errno=0
+getrandom        syscall=278 rc=16 errno=0
+socket(AF_UNIX)  syscall=198 rc=3 errno=0
+futex            syscall=98 rc=-1 errno=14
+C3_SYSCALL_PROBE_END
+C3_KLIPPER_START=14.96
+C3_KLIPPER_SOCKET=23.33 socket=yes
+C3_MOONRAKER_START=23.35
+C3_WAIT_BEGIN=23.36
+WAITING elapsed=0.0s uptime=25.0s last_error=ConnectionRefusedError(111, 'Connection refused')
+WAITING elapsed=16.3s uptime=41.1s last_error=ConnectionRefusedError(111, 'Connection refused')
+WAITING elapsed=32.4s uptime=57.1s last_error=ConnectionRefusedError(111, 'Connection refused')
+READY_AT elapsed=34.392s uptime=59.200s response=b'HTTP/1.1 200 OK\r\nServer: TornadoServer/6.5.8\r\nContent-Type: application/json; charset=UTF-8\r\nDate: Sat, 19 Dec 2026 15:33:20 GMT\r\nEtag: "8979c54451ec00f2f448b25a9044f46503fe232b"\r\nContent-Length: 1483\r\n\r\n{"result":{"klippy_connected":true,"klippy_state":"ready","components":["secrets","template","kl'
+C3_WAIT_END=59.29 rc=0
+C3_HTTP_PROBE_BEGIN
+HTTP GET /server/info elapsed=0.171s status=b'HTTP/1.1 200 OK' body=b'{"result":{"klippy_connected":true,"klippy_state":"ready","components":["secrets","template","klippy_connection","jsonrpc","internal_transport","application","websockets","database","dbus_manager","file_manager","authorization","klippy_apis","shell_command","machine","data_store","proc_stats","job_state","job_queue","history","http_client","announcements","webcam","extensions","octoprint_compat"],"failed_components":[],"registered_directories":["config","logs","gcodes"],"warnings":["[file_manager]: Option \'config_path\' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/","[file_manager]: Option \'log_path\' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/","Supplied path (/opt/sonicpad-runtime/klipper/config) for (config_examples) is invalid. Make sure<br/>that the path exists and is not the file system root.","Supplied path (/opt/sonicpad-runtime/klipper/docs) for (docs) is invalid. Make sure<br/>that the path exists and is not the file system root.","file_manager: Klipper configuration file not located in \'config\' folder.<br/><br/>Klipper Config Path: /opt/sonicpad-runtime/config/printer-sim.cfg<br/><br/>Config Folder: /opt/sonicpad-runtime/moonraker-data/config"],"websocket_count":0,"moonraker_version":"?","missing_klippy_requirements":["virtual_sdcard","display_status","pause_resume"],"api_version":[1,5,0],"api_version_string":"1.5.0"}}'
+HTTP GET /printer/info elapsed=0.036s status=b'HTTP/1.1 200 OK' body=b'{"result":{"state":"ready","state_message":"Printer is ready","hostname":"(none)","klipper_path":"/opt/sonicpad-runtime/klipper","python_path":"/opt/sonicpad-runtime/python/bin/python3.12","process_id":67,"user_id":0,"group_id":0,"log_file":"/tmp/klipper.log","config_file":"/opt/sonicpad-runtime/config/printer-sim.cfg","software_version":"?","cpu_info":"2 core ?"}}'
+HTTP GET /printer/objects/list elapsed=0.037s status=b'HTTP/1.1 200 OK' body=b'{"result":{"objects":["gcode","webhooks","configfile","mcu","toolhead","gcode_move","idle_timeout","system_stats","manual_probe"]}}'
+HTTP GET /server/gcode_store?count=5 elapsed=0.024s status=b'HTTP/1.1 200 OK' body=b'{"result":{"gcode_store":[]}}'
+HTTP GET /access/oneshot_token elapsed=0.028s status=b'HTTP/1.1 200 OK' body=b'{"result":"B3I55ULMGHIEQFXNCI55T575O47HZMXL"}'
+HTTP POST /printer/gcode/script?script=G4%20P100 elapsed=0.045s status=b'HTTP/1.1 200 OK' body=b'{"result":"ok"}'
+HTTP GET /printer/objects/query?extruder&heater_bed&toolhead elapsed=0.078s status=b'HTTP/1.1 200 OK' body=b'{"result":{"eventtime":60.409258752,"status":{"extruder":{},"heater_bed":{},"toolhead":{"homed_axes":"","axis_minimum":[0.0,0.0,0.0,0],"axis_maximum":[0.0,0.0,0.0,0],"print_time":0.35,"stalls":0,"estimated_print_time":0.0,"extruder":"","position":[0.0,0.0,0.0,0.0],"max_velocity":300.0,"max_accel":3000.0,"minimum_cruise_ratio":0.5,"square_corner_velocity":5.0,"extra_axes":{}}}}}'
+C3_HTTP_PROBE_END
+C3_PYCAN_BEGIN
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/tools/c3_python_can_test.py", line 2, in <module>
+    import can
+ModuleNotFoundError: No module named 'can'
+C3_PYCAN_END
+C3_WS_BEGIN
+{
+  "handshake": "ok",
+  "duration": 15.0,
+  "wall": 15.206677913665771,
+  "response_count": 63,
+  "rtt_ms": {
+    "min": 10.464287999994326,
+    "p50": 14.27343999999664,
+    "p95": 54.509328000001744,
+    "max": 64.41758399999742
+  },
+  "method_counts": {
+    "notify_proc_stat_update": 15
+  },
+  "errors": []
+}
+C3_WS_END
+C3_DIAGNOSTICS=78.66
+  PID USER       VSZ STAT COMMAND
+    1 root      3164 S    {init} /bin/sh /init
+    2 root         0 SW   [kthreadd]
+    3 root         0 SW   [ksoftirqd/0]
+    4 root         0 SW   [kworker/0:0]
+    5 root         0 SW<  [kworker/0:0H]
+    6 root         0 SW   [kworker/u4:0]
+    7 root         0 SW   [rcu_sched]
+    8 root         0 SW   [rcu_bh]
+    9 root         0 SW   [migration/0]
+   10 root         0 SW<  [lru-add-drain]
+   11 root         0 SW   [watchdog/0]
+   12 root         0 SW   [cpuhp/0]
+   13 root         0 SW   [cpuhp/1]
+   14 root         0 SW   [watchdog/1]
+   15 root         0 SW   [migration/1]
+   16 root         0 SW   [ksoftirqd/1]
+   17 root         0 SW   [kworker/1:0]
+   18 root         0 SW<  [kworker/1:0H]
+   19 root         0 SW   [kdevtmpfs]
+   20 root         0 SW<  [netns]
+   21 root         0 SW   [khungtaskd]
+   22 root         0 SW   [oom_reaper]
+   23 root         0 SW<  [writeback]
+   24 root         0 SW   [kcompactd0]
+   25 root         0 SW   [kworker/1:1]
+   26 root         0 SWN  [ksmd]
+   27 root         0 SWN  [khugepaged]
+   28 root         0 SW<  [crypto]
+   29 root         0 SW<  [kintegrityd]
+   30 root         0 SW<  [bioset]
+   31 root         0 SW<  [kblockd]
+   32 root         0 SW<  [devfreq_wq]
+   33 root         0 SW<  [watchdogd]
+   36 root         0 SW   [kswapd0]
+   37 root         0 SW<  [vmstat]
+   38 root         0 SW   [kworker/0:1]
+   50 root         0 SW<  [kthrotld]
+   52 root         0 SW<  [ipv6_addrconf]
+   61 root         0 SW   [hwrng]
+   67 root      190m S    /opt/sonicpad-runtime/python/bin/python3.12 klippy/k
+   79 root      355m S    /opt/sonicpad-runtime/python/bin/python3.12 /opt/son
+   82 root         0 SW   [kworker/u4:1]
+  106 root      3292 R    ps
+MemTotal:        2048744 kB
+MemFree:         1703236 kB
+MemAvailable:    1674256 kB
+Buffers:               0 kB
+Cached:           262388 kB
+SwapCached:            0 kB
+C3_MOONRAKER_STDOUT_TAIL
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+[server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+[server.py:_initialize_component()] - Performing Component Post Init: [history]
+[server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+[server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+[server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+[extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/opt/sonicpad-runtime/moonraker-data/comms/moonraker.sock'
+[server.py:start_server()] - Starting Moonraker on (127.0.0.1, 7125), Hostname: (none)
+[application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+[klippy_connection.py:_do_connect()] - Klippy Connection Established
+[machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+[server.py:add_log_rollover_item()] - Klipper Version: ?
+[klippy_connection.py:_save_path_info()] - Updated Stored Klipper Source Path: /opt/sonicpad-runtime/klipper
+[klippy_connection.py:_save_path_info()] - Updated Stored Klipper Python Path: /opt/sonicpad-runtime/python/bin/python3.12
+[server.py:add_warning()] - Supplied path (/opt/sonicpad-runtime/klipper/config) for (config_examples) is invalid. Make sure
+that the path exists and is not the file system root.
+[server.py:add_warning()] - Supplied path (/opt/sonicpad-runtime/klipper/docs) for (docs) is invalid. Make sure
+that the path exists and is not the file system root.
+[server.py:add_warning()] - file_manager: Klipper configuration file not located in 'config' folder.
+
+Klipper Config Path: /opt/sonicpad-runtime/config/printer-sim.cfg
+
+Config Folder: /opt/sonicpad-runtime/moonraker-data/config
+[klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+[klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+[klippy_connection.py:_verify_klippy_requirements()] - 
+Warning, unable to detect the following printer objects:
+[virtual_sdcard], [display_status], [pause_resume]
+Please add the the above sections to printer.cfg for full Moonraker functionality.
+[klippy_connection.py:_check_ready()] - Klippy ready
+[data_store.py:_init_sensors()] - No sensors found
+[authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+[announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': [Errno 11] Resource temporarily unavailable
+[announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': [Errno 11] Resource temporarily unavailable
+[application.py:log_request()] - 101 GET /websocket?token=NZA3HIMISOFGFKI2FOIOU3W6BR6ICMKL (127.0.0.1) [_TRUSTED_USER_] 16.03ms
+[websockets.py:open()] - Websocket Opened: ID: 281473470205824, Proxied: False, User Agent: , Host Name: 127.0.0.1
+[machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+[machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+[websockets.py:on_close()] - Websocket Closed: ID: 281473470205824 Close Code: None, Close Reason: None, Pong Time Elapsed: 4.99
+C3_MOONRAKER_LOG_TAIL
+2026-12-19 15:33:17,279 [server.py:load_component()] - Component (http_client) loaded
+2026-12-19 15:33:17,318 [server.py:load_component()] - Component (announcements) loaded
+2026-12-19 15:33:17,339 [server.py:load_component()] - Component (webcam) loaded
+2026-12-19 15:33:17,359 [server.py:load_component()] - Component (extensions) loaded
+2026-12-19 15:33:17,402 [server.py:load_component()] - Component (octoprint_compat) loaded
+2026-12-19 15:33:17,413 [server.py:_initialize_component()] - Performing Component Post Init: [database]
+2026-12-19 15:33:17,470 [server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]
+2026-12-19 15:33:17,495 [dbus_manager.py:component_init()] - Unable to Connect to D-Bus
+2026-12-19 15:33:17,497 [server.py:_initialize_component()] - Performing Component Post Init: [authorization]
+2026-12-19 15:33:17,517 [server.py:_initialize_component()] - Performing Component Post Init: [machine]
+2026-12-19 15:33:17,541 [machine.py:update_usb_ids()] - Fetching latest usb.ids file...
+2026-12-19 15:33:17,571 [machine.py:validation_init()] - Installation version in database up to date
+2026-12-19 15:33:17,623 [machine.py:update_usb_ids()] - Failed to retrieve usb.ids file
+2026-12-19 15:33:18,158 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 15:33:18,160 [server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+2026-12-19 15:33:18,161 [server.py:_initialize_component()] - Performing Component Post Init: [history]
+2026-12-19 15:33:18,400 [server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+2026-12-19 15:33:18,454 [server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+2026-12-19 15:33:18,480 [server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+2026-12-19 15:33:18,495 [extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/opt/sonicpad-runtime/moonraker-data/comms/moonraker.sock'
+2026-12-19 15:33:18,505 [server.py:start_server()] - Starting Moonraker on (127.0.0.1, 7125), Hostname: (none)
+2026-12-19 15:33:18,518 [application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+2026-12-19 15:33:18,789 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-12-19 15:33:18,948 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 15:33:19,081 [server.py:add_log_rollover_item()] - Klipper Version: ?
+2026-12-19 15:33:19,085 [klippy_connection.py:_save_path_info()] - Updated Stored Klipper Source Path: /opt/sonicpad-runtime/klipper
+2026-12-19 15:33:19,087 [klippy_connection.py:_save_path_info()] - Updated Stored Klipper Python Path: /opt/sonicpad-runtime/python/bin/python3.12
+2026-12-19 15:33:19,106 [server.py:add_warning()] - Supplied path (/opt/sonicpad-runtime/klipper/config) for (config_examples) is invalid. Make sure
+that the path exists and is not the file system root.
+2026-12-19 15:33:19,112 [server.py:add_warning()] - Supplied path (/opt/sonicpad-runtime/klipper/docs) for (docs) is invalid. Make sure
+that the path exists and is not the file system root.
+2026-12-19 15:33:19,138 [server.py:add_warning()] - file_manager: Klipper configuration file not located in 'config' folder.
+
+Klipper Config Path: /opt/sonicpad-runtime/config/printer-sim.cfg
+
+Config Folder: /opt/sonicpad-runtime/moonraker-data/config
+2026-12-19 15:33:19,212 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-12-19 15:33:19,230 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-12-19 15:33:19,474 [klippy_connection.py:_verify_klippy_requirements()] - 
+Warning, unable to detect the following printer objects:
+[virtual_sdcard], [display_status], [pause_resume]
+Please add the the above sections to printer.cfg for full Moonraker functionality.
+2026-12-19 15:33:19,524 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-12-19 15:33:19,713 [data_store.py:_init_sensors()] - No sensors found
+2026-12-19 15:33:20,493 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2026-12-19 15:33:20,583 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': [Errno 11] Resource temporarily unavailable
+2026-12-19 15:33:22,711 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': [Errno 11] Resource temporarily unavailable
+2026-12-19 15:33:24,719 [application.py:log_request()] - 101 GET /websocket?token=NZA3HIMISOFGFKI2FOIOU3W6BR6ICMKL (127.0.0.1) [_TRUSTED_USER_] 16.03ms
+2026-12-19 15:33:24,722 [websockets.py:open()] - Websocket Opened: ID: 281473470205824, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-19 15:33:28,855 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 15:33:38,878 [machine.py:_parse_network_interfaces()] - Error processing network update
+Traceback (most recent call last):
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/machine.py", line 674, in _parse_network_interfaces
+    resp = await self.addr_cmd.run_with_response(log_complete=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sonicpad-runtime/moonraker/moonraker/components/shell_command.py", line 278, in run_with_response
+    raise ShellCommandError(
+moonraker.components.shell_command.ShellCommandError: Error running shell command: 'ip -json -det address'
+2026-12-19 15:33:39,741 [websockets.py:on_close()] - Websocket Closed: ID: 281473470205824 Close Code: None, Close Reason: None, Pong Time Elapsed: 4.99
+C3_KLIPPER_LOG_TAIL
+===== Config file =====
+[mcu]
+serial = /tmp/klipper_host_mcu
+
+[printer]
+kinematics = none
+max_velocity = 300
+max_accel = 3000
+=======================
+Loaded MCU 'mcu' 149 commands (?-20261219_115737-Revision-PC / gcc: (Ubuntu 15.2.0-16ubuntu1) 15.2.0 binutils: (GNU Binutils for Ubuntu) 2.46)
+MCU 'mcu' config: ADC_MAX=4095 CLOCK_FREQ=50000000 MCU=linux PCA9685_MAX=4096 PWM_MAX=32768 STATS_SUMSQ_BASE=256 STEPPER_STEP_BOTH_EDGE=1
+MCU 'mcu' kconfig: 'CONFIG_MACH_LINUX=y\n'
+Sending MCU 'mcu' printer configuration...
+Configured MCU 'mcu' (500 moves)
+webhooks client 281473218499392: New connection
+webhooks client 281473218499392: Client info {'program': 'Moonraker', 'version': '?'}
+webhooks: registering remote method 'shutdown_machine' for connection id: 281473218499392
+webhooks: registering remote method 'reboot_machine' for connection id: 281473218499392
+webhooks: registering remote method 'pause_job_queue' for connection id: 281473218499392
+webhooks: registering remote method 'start_job_queue' for connection id: 281473218499392
+C3_FULL49_TEST_DONE
+[   80.505156] reboot: Power down

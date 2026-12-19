@@ -1,0 +1,20 @@
+major minor  #blocks  name
+
+ 179        0    7636800 mmcblk0
+ 179        1       2048 mmcblk0p1
+ 179        2       2048 mmcblk0p2
+ 179        3        512 mmcblk0p3
+ 179        4        512 mmcblk0p4
+ 179        5      15360 mmcblk0p5
+ 179        6      15360 mmcblk0p6
+ 179        7     524288 mmcblk0p7
+ 259        0     524288 mmcblk0p8
+ 259        1     307200 mmcblk0p9
+ 259        2        512 mmcblk0p10
+ 259        3       1024 mmcblk0p11
+ 259        4    6222639 mmcblk0p12
+ 179       24       4096 mmcblk0rpmb
+ 179       16       4096 mmcblk0boot1
+ 179        8       4096 mmcblk0boot0
+---
+mmcblk0p; mmcblk0pcat mmcblk0p/sys/class/block/mmcblk0p/size mmcblk0p; mmcblk0pcat mmcblk0p/sys/class/block/mmcblk0p/size mmcblk0p; mmcblk0pcat mmcblk0p/sys/class/block/mmcblk0p/size mmcblk0p; mmcblk0pcat mmcblk0p/sys/class/block/mmcblk0p/size mmcblk0p; mmcblk0pcat mmcblk0p/sys/class/block/mmcblk0p/size mmcblk0p; mmcblk0pcat mmcblk0p/sys/class/block/mmcblk0p/size 

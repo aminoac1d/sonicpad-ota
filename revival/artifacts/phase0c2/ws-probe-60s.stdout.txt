@@ -1,0 +1,16 @@
+{
+  "handshake": "ok",
+  "duration": 60.0,
+  "wall": 60.14699459075928,
+  "response_count": 243,
+  "rtt_ms": {
+    "min": 4.311890001190477,
+    "p50": 5.023237999921548,
+    "p95": 7.083671998771024,
+    "max": 89.17408799970872
+  },
+  "method_counts": {
+    "notify_proc_stat_update": 60
+  },
+  "errors": []
+}

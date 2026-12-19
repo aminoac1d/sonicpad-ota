@@ -1,0 +1,220 @@
+
+Application Info:
+platform: Linux-6.18.40.1-microsoft-standard-WSL2-aarch64-with-glibc2.23
+data_path: /root/c2/runtime/moonraker-data
+is_default_data_path: False
+config_file: /root/c2/runtime/config/moonraker.cfg
+backup_config: None
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: 7067b5b4d56f4a9896c3034f9a73dda7
+unix_socket_path: /root/c2/runtime/moonraker-data/comms/moonraker.sock
+structured_logging: False
+software_version: ?
+log_file: /root/c2/moonraker-live.log
+python_version: 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]
+launch_args: /root/c2/python/bin/python3.12 /root/c2/src/moonraker-0.11.0/moonraker/moonraker.py -d /root/c2/runtime/moonraker-data -c /root/c2/runtime/config/moonraker.cfg -l /root/c2/moonraker-live.log
+msgspec_enabled: False
+uvloop_enabled: False
+[confighelper.py:read_file()] - Configuration File '/root/c2/runtime/config/moonraker.cfg' parsed, total size: 368 B
+[server.py:add_log_rollover_item()] - 
+#################### Moonraker Configuration ####################
+
+[server]
+host = 127.0.0.1
+port = 7125
+klippy_uds_address = /tmp/klippy_uds
+enable_debug_logging = False
+
+[authorization]
+enabled = True
+trusted_clients = 
+	127.0.0.1
+	::1
+cors_domains = 
+	http://127.0.0.1:8000
+	http://localhost:8000
+	http://127.0.0.1:7125
+
+[file_manager]
+config_path = /root/c2/runtime/config
+log_path = /root/c2/runtime/logs
+
+[history]
+
+[octoprint_compat]
+
+#################################################################
+All Configuration Files:
+/root/c2/runtime/config/moonraker.cfg
+#################################################################
+[server.py:add_warning()] - [server]: Option 'enable_debug_logging' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/
+[server.py:load_component()] - Component (secrets) loaded
+[server.py:load_component()] - Component (template) loaded
+[server.py:load_component()] - Component (klippy_connection) loaded
+[application.py:__init__()] - Detected Tornado Version 6.5.8
+[server.py:load_component()] - Component (application) loaded
+[server.py:load_component()] - Component (websockets) loaded
+[server.py:add_log_rollover_item()] - Loading Sqlite database provider. Sqlite Version: 3.55.0
+[server.py:add_log_rollover_item()] - Created default SQL table namespace_store
+[server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 0
+[server.py:load_component()] - Component (database) loaded
+[server.py:load_component()] - Component (dbus_manager) loaded
+[file_manager.py:__init__()] - Using File System Observer: inotify
+[server.py:add_warning()] - [file_manager]: Option 'config_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/
+[server.py:add_warning()] - [file_manager]: Option 'log_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/
+[server.py:load_component()] - Component (file_manager) loaded
+[database.py:register_table()] - Creating table authorized_users...
+[authorization.py:__init__()] - Authorization Configuration Loaded
+Trusted Clients:
+127.0.0.1
+::1
+CORS Domains:
+http://127\.0\.0\.1:8000
+http://localhost:8000
+http://127\.0\.0\.1:7125
+[server.py:load_component()] - Component (authorization) loaded
+[server.py:load_component()] - Component (klippy_apis) loaded
+[server.py:add_log_rollover_item()] - 
+System Info:
+
+***python***
+  version: (3, 12, 16, 'final', 0)
+  version_string: 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]
+
+***cpu_info***
+  cpu_count: 36
+  bits: 64bit
+  processor: aarch64
+  cpu_desc: ARMv8 Processor rev 0 (v8l)
+  serial_number: 
+  hardware_desc: 
+  model: 
+  total_memory: 8126332
+  memory_units: kB
+
+***sd_info***
+
+***distribution***
+  name: Ubuntu 26.04 LTS
+  id: ubuntu
+  version: 26.04
+  version_parts: {'major': '26', 'minor': '04', 'build_number': ''}
+  like: debian
+  codename: resolute
+  release_info: {'name': 'Embedded Linux', 'version_id': '1.0', 'codename': 'alive', 'id': 'openwrt'}
+  kernel_version: 6.18.40.1-microsoft-standard-WSL2
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+[server.py:load_component()] - Component (shell_command) loaded
+[machine.py:__init__()] - Using System Provider: systemd_dbus
+[server.py:add_log_rollover_item()] - Module libcamera unavailable, import failed
+[server.py:load_component()] - Component (machine) loaded
+[server.py:load_component()] - Component (data_store) loaded
+[proc_stats.py:__init__()] - Unable to find 'vcgencmd', throttle checking disabled
+[proc_stats.py:_get_cpu_thermal_file()] - Monitoring temperature using default thermal zone
+[server.py:load_component()] - Component (proc_stats) loaded
+[server.py:load_component()] - Component (job_state) loaded
+[server.py:load_component()] - Component (job_queue) loaded
+[database.py:register_table()] - Creating table job_history...
+[database.py:register_table()] - Creating table job_totals...
+[history.py:migrate()] - Migrating history totals from moonraker namespace...
+[server.py:load_component()] - Component (history) loaded
+[server.py:load_component()] - Component (http_client) loaded
+[server.py:load_component()] - Component (announcements) loaded
+[server.py:load_component()] - Component (webcam) loaded
+[server.py:load_component()] - Component (extensions) loaded
+[server.py:load_component()] - Component (octoprint_compat) loaded
+[server.py:add_warning()] - Unparsed config option 'enabled: True' detected in section [authorization].  This may be an option no longer available or could be the result of a module that failed to load.  In the future this will result in a startup error.
+[server.py:_initialize_component()] - Performing Component Post Init: [database]
+[server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]
+[server.py:_initialize_component()] - Performing Component Post Init: [authorization]
+[server.py:_initialize_component()] - Performing Component Post Init: [machine]
+[machine.py:update_usb_ids()] - Fetching latest usb.ids file...
+[machine.py:validation_init()] - Installation version in database up to date
+[server.py:add_warning()] - PolKit warnings detected. See https://moonraker.readthedocs.io/en/latest/installation/#policykit-permissions for instructions on how to resolve.
+[server.py:add_warning()] - Error checking authorization for action [org.freedesktop.systemd1.manage-units]: Unix process subject does not have uid set. This suggests that a dependency is not installed or up to date. System Service Management (start, stop, restart) will be disabled.
+[server.py:add_warning()] - Error checking authorization for action [org.freedesktop.login1.power-off]: Unix process subject does not have uid set. This suggests that a dependency is not installed or up to date. The shutdown API will be disabled.
+[server.py:add_warning()] - Error checking authorization for action [org.freedesktop.login1.power-off-multiple-sessions]: Unix process subject does not have uid set. This suggests that a dependency is not installed or up to date. The shutdown API will be disabled if multiple user sessions are open..
+[server.py:add_warning()] - Error checking authorization for action [org.freedesktop.login1.reboot]: Unix process subject does not have uid set. This suggests that a dependency is not installed or up to date. The reboot API will be disabled.
+[server.py:add_warning()] - Error checking authorization for action [org.freedesktop.login1.reboot-multiple-sessions]: Unix process subject does not have uid set. This suggests that a dependency is not installed or up to date. The reboot API will be disabled if multiple user sessions are open..
+[machine.py:check_virt_status()] - Virtualized Environment Detected, Type: container id: wsl
+[machine.py:_find_public_ip()] - Detected Local IP: 172.30.125.17
+[webcam.py:_set_default_host_ip()] - Default public webcam address set: http://172.30.125.17
+[machine.py:extract_service_info()] - Error Extracting Service Info
+Traceback (most recent call last):
+  File "/root/c2/src/moonraker-0.11.0/moonraker/components/machine.py", line 1359, in extract_service_info
+    dbus_path = await mgr.call_get_unit_by_pid(pid)  # type: ignore
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/artifacts/phase0c2/proto/site/moonraker/dbus_fast/aio/proxy_object.py", line 111, in method_fn
+    BaseProxyInterface._check_method_return(msg, intr_method.out_signature)
+  File "/mnt/h/Ai projects/SonicPad/artifacts/phase0c2/proto/site/moonraker/dbus_fast/proxy_object.py", line 88, in _check_method_return
+    raise DBusError._from_message(msg)
+dbus_fast.errors.DBusError: PID 584 does not belong to any loaded unit.
+[server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+[server.py:_initialize_component()] - Performing Component Post Init: [history]
+[server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+[server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+[webcam.py:_set_default_host_ip()] - Default public webcam address set: http://172.30.125.17
+[server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+[extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/root/c2/runtime/moonraker-data/comms/moonraker.sock'
+[server.py:start_server()] - Starting Moonraker on (127.0.0.1, 7125), Hostname: Revision-PC
+[application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+[klippy_connection.py:_do_connect()] - Klippy Connection Established
+[machine.py:extract_service_info()] - Error Extracting Service Info
+Traceback (most recent call last):
+  File "/root/c2/src/moonraker-0.11.0/moonraker/components/machine.py", line 1359, in extract_service_info
+    dbus_path = await mgr.call_get_unit_by_pid(pid)  # type: ignore
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/artifacts/phase0c2/proto/site/moonraker/dbus_fast/aio/proxy_object.py", line 111, in method_fn
+    BaseProxyInterface._check_method_return(msg, intr_method.out_signature)
+  File "/mnt/h/Ai projects/SonicPad/artifacts/phase0c2/proto/site/moonraker/dbus_fast/proxy_object.py", line 88, in _check_method_return
+    raise DBusError._from_message(msg)
+dbus_fast.errors.DBusError: PID 495 does not belong to any loaded unit.
+[server.py:add_log_rollover_item()] - Klipper Version: ?
+[klippy_connection.py:_save_path_info()] - Updated Stored Klipper Source Path: /root/c2/src/klipper-0.14.0
+[klippy_connection.py:_save_path_info()] - Updated Stored Klipper Python Path: /root/c2/python/bin/python3.12
+[server.py:add_warning()] - file_manager: Klipper configuration file not located in 'config' folder.
+
+Klipper Config Path: /root/c2/runtime/config/printer-sim.cfg
+
+Config Folder: /root/c2/runtime/moonraker-data/config
+[klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+[klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+[klippy_connection.py:_verify_klippy_requirements()] - 
+Warning, unable to detect the following printer objects:
+[virtual_sdcard], [display_status], [pause_resume]
+Please add the the above sections to printer.cfg for full Moonraker functionality.
+[klippy_connection.py:_check_ready()] - Klippy ready
+[machine.py:update_usb_ids()] - Writing usb.ids file...
+[data_store.py:_init_sensors()] - No sensors found
+[authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+[application.py:log_request()] - 101 GET /websocket?token=CFGWZBDFY3Q2MRVKJMQREDIRC7FLIRH4 (127.0.0.1) [_TRUSTED_USER_] 10.77ms
+[websockets.py:open()] - Websocket Opened: ID: 130685536679072, Proxied: False, User Agent: , Host Name: 127.0.0.1
+[websockets.py:on_close()] - Websocket Closed: ID: 130685536679072 Close Code: None, Close Reason: None, Pong Time Elapsed: 10.00
+[klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+[server.py:_handle_term_signal()] - Exiting with signal SIGTERM
+[server.py:_handle_term_signal()] - Exiting with signal SIGTERM
+[server.py:main()] - Server Shutdown

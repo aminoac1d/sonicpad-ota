@@ -1,0 +1,11 @@
+  Downloading aenum-3.1.18-py3-none-any.whl.metadata (3.9 kB)
+Collecting wrapt==1.17.3
+  Downloading wrapt-1.17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.4 kB)
+Downloading aenum-3.1.18-py3-none-any.whl (166 kB)
+Downloading wrapt-1.17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (88 kB)
+Saved ./work/wheels/aenum-3.1.18-py3-none-any.whl
+Saved ./work/wheels/wrapt-1.17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+Successfully downloaded aenum wrapt
+e34126e212df1304958fd11a4b0455f671c0882ba983d7291b1f646e65046c64  python_can-3.3.4-py2.py3-none-any.whl
+a109c9d02044187800dedc7a4b4ec18bb2c658c6f076cb75d39d68de06433517  aenum-3.1.18-py3-none-any.whl
+3af60380ba0b7b5aeb329bc4e402acd25bd877e98b3727b0135cb5c2efdaefe9  wrapt-1.17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl

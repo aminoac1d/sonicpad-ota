@@ -1,0 +1,1 @@
+"{\"url\":\"http://127.0.0.1:8000/#/Home\",\"title\":\"fluidd-pad-new\",\"text\":\"0/210 ℃\\n0/65 ℃\\n\\n1 | Home\\n\\nPick Printer\\n18:40:58\\nMacro\\nStop\\nCurrent\\nTarget\\nNozzle\\n0 ℃\\n210 ℃\\nHot bed\\n0 ℃\\n65 ℃\\nMove\\nPreheating\\nControl\\nConfigure\\nPrint\"}"

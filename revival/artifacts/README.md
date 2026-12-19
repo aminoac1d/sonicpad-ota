@@ -1,0 +1,32 @@
+# Sanitized Phase 0C-3 evidence
+
+This directory contains selected small, sanitized evidence referenced by the
+reports. It deliberately omits:
+
+- firmware and runtime binary bundles;
+- extracted vendor rootfs/component trees;
+- raw device baselines/process captures containing device identifiers, MAC
+  addresses or network details;
+- the private encrypted evidence archive and its passphrase/key.
+
+Selected C2 evidence under `../phase0c2/` contains clock probes, kernel config,
+QEMU logs, frontend preheat text, WebSocket probes and dependency lock reports.
+Some report links point to raw evidence kept in the private archive; those links
+are intentionally not resolvable from this public branch.
+
+Key sanitized evidence included here:
+
+- `qemu49-full-c3-rng-pycan.log` — full-system 4.9.228 startup/API/WS results;
+- `qemu49-full-c3-soak.log` — full-system 4.9.228 extended soak (added after the run);
+- `clock/` — shim source, guard source, asyncio and guard-runtime results;
+- `lifecycle-selftest.json` — 16/16 lifecycle self-test;
+- `rootfs-fit/fit-results.json` — squashfs firmware-fit measurement;
+- `device-partitions.txt` — partition sizes only;
+- `cors-proxy-narrowed-test.log` — allowed/disallowed-origin CORS test;
+- `four-port-instance-probe.log` — four printer-instance mapping test;
+- `out/run2h/` — final two-hour integration summary and progress series;
+- `run2h-resource-monitor-clean.csv` — cleaned resource samples.
+
+Run the source/build/test scripts under `tools/` and `tests/` with the pinned
+versions and hashes in `sources/upstream/`; do not deploy anything without a
+separate approved physical/firmware phase.

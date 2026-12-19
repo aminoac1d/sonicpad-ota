@@ -1,0 +1,4197 @@
+{
+  "start": 1797680900.586013,
+  "duration": 60.0,
+  "responses": [
+    {
+      "t": 1797680900.7394123,
+      "id": 1,
+      "rtt": 0.07736279499840748,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680900.7419362,
+      "id": 4,
+      "rtt": 0.07988836500044272,
+      "result_keys": [
+        "config",
+        "orig",
+        "files"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680900.7496629,
+      "id": 2,
+      "rtt": 0.08761618400058069,
+      "result_keys": [
+        "state",
+        "state_message",
+        "hostname",
+        "klipper_path",
+        "python_path",
+        "process_id",
+        "user_id",
+        "group_id"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680900.7512207,
+      "id": 3,
+      "rtt": 0.08917408799970872,
+      "result_keys": [
+        "objects"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680900.9578195,
+      "id": 5,
+      "rtt": 0.005729284999688389,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680901.2644286,
+      "id": 6,
+      "rtt": 0.0053150559997448,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680901.47121,
+      "id": 7,
+      "rtt": 0.006070907998946495,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680901.7477796,
+      "id": 8,
+      "rtt": 0.005271354000797146,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680901.953406,
+      "id": 9,
+      "rtt": 0.004891228998531005,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680902.258961,
+      "id": 10,
+      "rtt": 0.004746718999740551,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680902.4642823,
+      "id": 11,
+      "rtt": 0.0044785999998566695,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680902.7464359,
+      "id": 12,
+      "rtt": 0.004741418000776321,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680902.9529574,
+      "id": 13,
+      "rtt": 0.005833291999806534,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680903.2590299,
+      "id": 14,
+      "rtt": 0.005106343000079505,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680903.4649267,
+      "id": 15,
+      "rtt": 0.005028938001487404,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680903.7481594,
+      "id": 16,
+      "rtt": 0.0046740139987377916,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680903.954315,
+      "id": 17,
+      "rtt": 0.005394261999754235,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680904.2605627,
+      "id": 18,
+      "rtt": 0.00529275500048243,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680904.4657903,
+      "id": 19,
+      "rtt": 0.004517102999670897,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680904.7542617,
+      "id": 20,
+      "rtt": 0.005377560999477282,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680904.96073,
+      "id": 21,
+      "rtt": 0.005479068000568077,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680905.2663374,
+      "id": 22,
+      "rtt": 0.004570106999381096,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680905.4739275,
+      "id": 23,
+      "rtt": 0.006679748999886215,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680905.750757,
+      "id": 24,
+      "rtt": 0.0045600060002470855,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680905.956684,
+      "id": 25,
+      "rtt": 0.0050453390012989985,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680906.2628465,
+      "id": 26,
+      "rtt": 0.005221749999691383,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680906.4684305,
+      "id": 27,
+      "rtt": 0.0048389250005129725,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680906.751721,
+      "id": 28,
+      "rtt": 0.005072140998890973,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680906.9574807,
+      "id": 29,
+      "rtt": 0.004983031998563092,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680907.26522,
+      "id": 30,
+      "rtt": 0.006783852999433293,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680907.4727685,
+      "id": 31,
+      "rtt": 0.008736082998439088,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680907.7575881,
+      "id": 32,
+      "rtt": 0.007083671998771024,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680907.9652083,
+      "id": 33,
+      "rtt": 0.0057934859996748855,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680908.1718276,
+      "id": 34,
+      "rtt": 0.0055972739992284914,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680908.478289,
+      "id": 35,
+      "rtt": 0.0052266490001784405,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680908.6829495,
+      "id": 36,
+      "rtt": 0.005349955999918166,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680908.9899387,
+      "id": 37,
+      "rtt": 0.005716781999581144,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680909.1973412,
+      "id": 38,
+      "rtt": 0.006580338000276242,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680909.504454,
+      "id": 39,
+      "rtt": 0.006221715000719996,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680909.7563555,
+      "id": 40,
+      "rtt": 0.004905828000119072,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680909.9623246,
+      "id": 41,
+      "rtt": 0.0051769450001302175,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680910.1683338,
+      "id": 42,
+      "rtt": 0.005322454999259207,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680910.4738135,
+      "id": 43,
+      "rtt": 0.004415893999976106,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680910.774511,
+      "id": 44,
+      "rtt": 0.04970481599957566,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680910.9798589,
+      "id": 45,
+      "rtt": 0.0046850119997543516,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680911.1851773,
+      "id": 46,
+      "rtt": 0.004648810001526726,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680911.4912093,
+      "id": 47,
+      "rtt": 0.00478821899923787,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680911.7632928,
+      "id": 48,
+      "rtt": 0.006487132999609457,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680911.9692519,
+      "id": 49,
+      "rtt": 0.005172144999960437,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680912.174671,
+      "id": 50,
+      "rtt": 0.004758416998811299,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680912.48003,
+      "id": 51,
+      "rtt": 0.004441996999958064,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680912.7635682,
+      "id": 52,
+      "rtt": 0.007579204999274225,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680912.9692304,
+      "id": 53,
+      "rtt": 0.005004633998396457,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680913.174674,
+      "id": 54,
+      "rtt": 0.0046341090001078555,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680913.4807432,
+      "id": 55,
+      "rtt": 0.005017634999603615,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680913.763778,
+      "id": 56,
+      "rtt": 0.005669477999617811,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680913.9703026,
+      "id": 57,
+      "rtt": 0.005740282000260777,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680914.1763628,
+      "id": 58,
+      "rtt": 0.005297453999446589,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680914.4824903,
+      "id": 59,
+      "rtt": 0.004931929001031676,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680914.7650073,
+      "id": 60,
+      "rtt": 0.004662411000026623,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680914.970658,
+      "id": 61,
+      "rtt": 0.0050095360002160305,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680915.1759784,
+      "id": 62,
+      "rtt": 0.004685115000029327,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680915.4816077,
+      "id": 63,
+      "rtt": 0.0047489199987467146,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680915.7647133,
+      "id": 64,
+      "rtt": 0.004555406998406397,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680915.970309,
+      "id": 65,
+      "rtt": 0.00485472599939385,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680916.1756103,
+      "id": 66,
+      "rtt": 0.004595608999807155,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680916.4811275,
+      "id": 67,
+      "rtt": 0.004551906000415329,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680916.6669824,
+      "id": 68,
+      "rtt": 0.004601409000315471,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680916.9728732,
+      "id": 69,
+      "rtt": 0.0049366319999535335,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680917.178641,
+      "id": 70,
+      "rtt": 0.005063840000730124,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680917.4841092,
+      "id": 71,
+      "rtt": 0.0045192039997346,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680917.666684,
+      "id": 72,
+      "rtt": 0.004426696999871638,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680917.9728763,
+      "id": 73,
+      "rtt": 0.0051850489999196725,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680918.1781216,
+      "id": 74,
+      "rtt": 0.004565707000438124,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680918.4835634,
+      "id": 75,
+      "rtt": 0.0044948020004085265,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680918.6903641,
+      "id": 76,
+      "rtt": 0.005224551001447253,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680918.9962308,
+      "id": 77,
+      "rtt": 0.004943933001413825,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680919.201834,
+      "id": 78,
+      "rtt": 0.004934231001243461,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680919.5073216,
+      "id": 79,
+      "rtt": 0.00442379699961748,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680919.671701,
+      "id": 80,
+      "rtt": 0.005583874999501859,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680919.9773347,
+      "id": 81,
+      "rtt": 0.004738117999295355,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680920.1828468,
+      "id": 82,
+      "rtt": 0.004638911999791162,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680920.4883988,
+      "id": 83,
+      "rtt": 0.004480900999624282,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680920.6731384,
+      "id": 84,
+      "rtt": 0.00589679599943338,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680920.932527,
+      "id": 85,
+      "rtt": 0.004518604000622872,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680921.2404096,
+      "id": 86,
+      "rtt": 0.006654847999016056,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680921.4458666,
+      "id": 87,
+      "rtt": 0.004749719999381341,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680921.683235,
+      "id": 88,
+      "rtt": 0.0077431210011127405,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680921.992338,
+      "id": 89,
+      "rtt": 0.007965635999426013,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680922.2011764,
+      "id": 90,
+      "rtt": 0.008024639999348437,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680922.5091588,
+      "id": 91,
+      "rtt": 0.006956268000067212,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680922.6811023,
+      "id": 92,
+      "rtt": 0.005986201998894103,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680922.9876785,
+      "id": 93,
+      "rtt": 0.005411866999565973,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680923.1933765,
+      "id": 94,
+      "rtt": 0.004921334000755451,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680923.4991086,
+      "id": 95,
+      "rtt": 0.004804225998668699,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680923.6792617,
+      "id": 96,
+      "rtt": 0.005519374000868993,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680923.9880764,
+      "id": 97,
+      "rtt": 0.007779626999763423,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680924.1938853,
+      "id": 98,
+      "rtt": 0.005013838999730069,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680924.5001636,
+      "id": 99,
+      "rtt": 0.005272356998830219,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680924.6826928,
+      "id": 100,
+      "rtt": 0.005180050999115338,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680924.988557,
+      "id": 101,
+      "rtt": 0.004827026999919326,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680925.1941776,
+      "id": 102,
+      "rtt": 0.004885530999672483,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680925.5003378,
+      "id": 103,
+      "rtt": 0.004971836999175139,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680925.684417,
+      "id": 104,
+      "rtt": 0.005030440001064562,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680925.9912503,
+      "id": 105,
+      "rtt": 0.005531774000701262,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680926.1970637,
+      "id": 106,
+      "rtt": 0.004990338000425254,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680926.502787,
+      "id": 107,
+      "rtt": 0.004712919000667171,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680926.6836176,
+      "id": 108,
+      "rtt": 0.00491093199889292,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680926.9891748,
+      "id": 109,
+      "rtt": 0.004577809999318561,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680927.1948736,
+      "id": 110,
+      "rtt": 0.005019840000386466,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680927.500439,
+      "id": 111,
+      "rtt": 0.004656815000998904,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680927.683584,
+      "id": 112,
+      "rtt": 0.0048230259999400005,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680927.9892387,
+      "id": 113,
+      "rtt": 0.0047314200000982964,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680928.1944544,
+      "id": 114,
+      "rtt": 0.004514406000453164,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680928.5000315,
+      "id": 115,
+      "rtt": 0.004557308999210363,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680928.7047174,
+      "id": 116,
+      "rtt": 0.005724988001020392,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680929.0121608,
+      "id": 117,
+      "rtt": 0.006456237000747933,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680929.217697,
+      "id": 118,
+      "rtt": 0.004824626999834436,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680929.4234726,
+      "id": 119,
+      "rtt": 0.0049833370012493106,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680929.6882343,
+      "id": 120,
+      "rtt": 0.005204351999054779,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680929.9952621,
+      "id": 121,
+      "rtt": 0.006093711999710649,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680930.2004788,
+      "id": 122,
+      "rtt": 0.004571809000481153,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680930.5062087,
+      "id": 123,
+      "rtt": 0.004707118001533672,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680930.689525,
+      "id": 124,
+      "rtt": 0.005073943999377661,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680930.935153,
+      "id": 125,
+      "rtt": 0.005294657001286396,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680931.2412446,
+      "id": 126,
+      "rtt": 0.005094243000712595,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680931.4481533,
+      "id": 127,
+      "rtt": 0.006230420000065351,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680931.6953638,
+      "id": 128,
+      "rtt": 0.0057812889990600524,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680932.0017114,
+      "id": 129,
+      "rtt": 0.005379862999689067,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680932.2086098,
+      "id": 130,
+      "rtt": 0.006139113998870016,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680932.5153368,
+      "id": 131,
+      "rtt": 0.005794790000436478,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680932.6942997,
+      "id": 132,
+      "rtt": 0.005995804000122007,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680932.9996154,
+      "id": 133,
+      "rtt": 0.004430798000612413,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680933.2056885,
+      "id": 134,
+      "rtt": 0.005138645999977598,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680933.5116358,
+      "id": 135,
+      "rtt": 0.0050539399999252055,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680933.6963902,
+      "id": 136,
+      "rtt": 0.005962602001091,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680934.0022557,
+      "id": 137,
+      "rtt": 0.004924731998471543,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680934.2098596,
+      "id": 138,
+      "rtt": 0.006780556001103832,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680934.415479,
+      "id": 139,
+      "rtt": 0.004801023000254645,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680934.6995034,
+      "id": 140,
+      "rtt": 0.00482992499928514,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680935.0052104,
+      "id": 141,
+      "rtt": 0.004794623000634601,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680935.211761,
+      "id": 142,
+      "rtt": 0.005902496999624418,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680935.4174995,
+      "id": 143,
+      "rtt": 0.005009436999898753,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680935.69814,
+      "id": 144,
+      "rtt": 0.006552640999871073,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680936.0044389,
+      "id": 145,
+      "rtt": 0.005396964001192828,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680936.2115195,
+      "id": 146,
+      "rtt": 0.006280723000600119,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680936.4179366,
+      "id": 147,
+      "rtt": 0.005795790000775014,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680936.6981864,
+      "id": 148,
+      "rtt": 0.004937231999065261,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680937.0038617,
+      "id": 149,
+      "rtt": 0.0047583209998265374,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680937.2090673,
+      "id": 150,
+      "rtt": 0.004534906000117189,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680937.5133002,
+      "id": 151,
+      "rtt": 0.005572575999394758,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680937.702862,
+      "id": 152,
+      "rtt": 0.005009438000342925,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680938.009637,
+      "id": 153,
+      "rtt": 0.005816892000439111,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680938.2153792,
+      "id": 154,
+      "rtt": 0.004966534001141554,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680938.4214864,
+      "id": 155,
+      "rtt": 0.0053099570013728226,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680938.725598,
+      "id": 156,
+      "rtt": 0.005110544001581729,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680938.932694,
+      "id": 157,
+      "rtt": 0.006206017000295105,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680939.2392,
+      "id": 158,
+      "rtt": 0.005309356998623116,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680939.44556,
+      "id": 159,
+      "rtt": 0.00559377600075095,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680939.7057762,
+      "id": 160,
+      "rtt": 0.005192448999878252,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680940.0148196,
+      "id": 161,
+      "rtt": 0.007714018998740357,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680940.220415,
+      "id": 162,
+      "rtt": 0.00467911400119192,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680940.42634,
+      "id": 163,
+      "rtt": 0.005269053999654716,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680940.703791,
+      "id": 164,
+      "rtt": 0.005066740999609465,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680940.936434,
+      "id": 165,
+      "rtt": 0.005023237999921548,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680941.2421157,
+      "id": 166,
+      "rtt": 0.0046947160008130595,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680941.4493592,
+      "id": 167,
+      "rtt": 0.006555441001182771,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680941.7080162,
+      "id": 168,
+      "rtt": 0.004780921000929084,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680941.9139836,
+      "id": 169,
+      "rtt": 0.005302956999003072,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680942.2216103,
+      "id": 170,
+      "rtt": 0.006683849000182818,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680942.427016,
+      "id": 171,
+      "rtt": 0.004541805999906501,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680942.706058,
+      "id": 172,
+      "rtt": 0.004465201000130037,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680943.011685,
+      "id": 173,
+      "rtt": 0.004791722998561454,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680943.2180855,
+      "id": 174,
+      "rtt": 0.005461167000248679,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680943.4234624,
+      "id": 175,
+      "rtt": 0.004660713999328436,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680943.7083857,
+      "id": 176,
+      "rtt": 0.004680115000155638,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680943.9145193,
+      "id": 177,
+      "rtt": 0.005379862001063884,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680944.220422,
+      "id": 178,
+      "rtt": 0.004885228001512587,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680944.4254022,
+      "id": 179,
+      "rtt": 0.004311890001190477,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680944.7101564,
+      "id": 180,
+      "rtt": 0.004711716999736382,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680944.9154074,
+      "id": 181,
+      "rtt": 0.004601709999406012,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680945.2212453,
+      "id": 182,
+      "rtt": 0.0047037160002219025,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680945.4265084,
+      "id": 183,
+      "rtt": 0.004548906001218711,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680945.7100227,
+      "id": 184,
+      "rtt": 0.004621211000994663,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680945.9158356,
+      "id": 185,
+      "rtt": 0.005114843999763252,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680946.2219555,
+      "id": 186,
+      "rtt": 0.005034138999690185,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680946.427221,
+      "id": 187,
+      "rtt": 0.004591609000272001,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680946.7118351,
+      "id": 188,
+      "rtt": 0.0046720139998797094,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680946.917824,
+      "id": 189,
+      "rtt": 0.0052701549993798835,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680947.2231548,
+      "id": 190,
+      "rtt": 0.004362896999737131,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680947.4281802,
+      "id": 191,
+      "rtt": 0.004356195999207557,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680947.713705,
+      "id": 192,
+      "rtt": 0.004552009000690305,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680947.9195287,
+      "id": 193,
+      "rtt": 0.005125847999806865,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680948.225162,
+      "id": 194,
+      "rtt": 0.004559510000035516,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680948.430281,
+      "id": 195,
+      "rtt": 0.004379696998512372,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680948.7361262,
+      "id": 196,
+      "rtt": 0.005251357000815915,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680948.941277,
+      "id": 197,
+      "rtt": 0.004489705001105904,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680949.2470653,
+      "id": 198,
+      "rtt": 0.004870331000347505,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680949.453001,
+      "id": 199,
+      "rtt": 0.005125847999806865,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680949.7197087,
+      "id": 200,
+      "rtt": 0.00651814299999387,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680949.9249718,
+      "id": 201,
+      "rtt": 0.00449610599935113,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680950.2307837,
+      "id": 202,
+      "rtt": 0.0048763310005597305,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680950.4363112,
+      "id": 203,
+      "rtt": 0.004898432998743374,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680950.7197404,
+      "id": 204,
+      "rtt": 0.005275858000459266,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680950.940032,
+      "id": 205,
+      "rtt": 0.0057049879997066455,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680951.246351,
+      "id": 206,
+      "rtt": 0.005410467998444801,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680951.4538836,
+      "id": 207,
+      "rtt": 0.006652150999798323,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680951.7263052,
+      "id": 208,
+      "rtt": 0.005508373998964089,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680951.9325445,
+      "id": 209,
+      "rtt": 0.00531766099993547,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680952.2394123,
+      "id": 210,
+      "rtt": 0.005674985999576165,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680952.4465835,
+      "id": 211,
+      "rtt": 0.006400135000149021,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680952.7264168,
+      "id": 212,
+      "rtt": 0.006002506999720936,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680952.9324782,
+      "id": 213,
+      "rtt": 0.005269858000247041,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680953.2394884,
+      "id": 214,
+      "rtt": 0.005867898000360583,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680953.4457726,
+      "id": 215,
+      "rtt": 0.005624982000881573,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680953.7258017,
+      "id": 216,
+      "rtt": 0.0044520030005514855,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680953.9309878,
+      "id": 217,
+      "rtt": 0.004456603001017356,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680954.2378612,
+      "id": 218,
+      "rtt": 0.005899001000216231,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680954.443875,
+      "id": 219,
+      "rtt": 0.005343662998711807,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680954.7274766,
+      "id": 220,
+      "rtt": 0.005922602000282495,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680954.932676,
+      "id": 221,
+      "rtt": 0.004477504000533372,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680955.2385838,
+      "id": 222,
+      "rtt": 0.004759826000736211,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680955.445334,
+      "id": 223,
+      "rtt": 0.006027211999025894,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680955.729491,
+      "id": 224,
+      "rtt": 0.004864233000262175,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680955.9362402,
+      "id": 225,
+      "rtt": 0.006076816000131657,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680956.2417045,
+      "id": 226,
+      "rtt": 0.004464806001124089,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680956.4473195,
+      "id": 227,
+      "rtt": 0.004925637000269489,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680956.7309604,
+      "id": 228,
+      "rtt": 0.005008641999665997,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680956.936714,
+      "id": 229,
+      "rtt": 0.004973240000254009,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680957.2424686,
+      "id": 230,
+      "rtt": 0.0047797269999136915,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680957.4479747,
+      "id": 231,
+      "rtt": 0.004767726000864059,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680957.7311904,
+      "id": 232,
+      "rtt": 0.004953439000018989,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680957.938143,
+      "id": 233,
+      "rtt": 0.006262827999307774,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680958.2438817,
+      "id": 234,
+      "rtt": 0.0047659270003350684,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680958.4491825,
+      "id": 235,
+      "rtt": 0.004566113000691985,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680958.760152,
+      "id": 236,
+      "rtt": 0.005745992999436567,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680958.9659255,
+      "id": 237,
+      "rtt": 0.005004443000871106,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680959.1715314,
+      "id": 238,
+      "rtt": 0.004779426999448333,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680959.4772596,
+      "id": 239,
+      "rtt": 0.004716622999694664,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680959.7372453,
+      "id": 240,
+      "rtt": 0.004990241999621503,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680959.9424417,
+      "id": 241,
+      "rtt": 0.004486607000217191,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680960.2504668,
+      "id": 242,
+      "rtt": 0.007035382001049584,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    },
+    {
+      "t": 1797680960.4557996,
+      "id": 243,
+      "rtt": 0.0045750129993393784,
+      "result_keys": [
+        "klippy_connected",
+        "klippy_state",
+        "components",
+        "failed_components",
+        "registered_directories",
+        "warnings",
+        "websocket_count",
+        "moonraker_version"
+      ],
+      "error": null
+    }
+  ],
+  "notifications": [
+    {
+      "t": 1797680901.5417337,
+      "method": "notify_proc_stat_update"
+    },
+    {
+      "t": 1797680902.5409145,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9991803169250488
+    },
+    {
+      "t": 1797680903.5426996,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0017845630645752
+    },
+    {
+      "t": 1797680904.5480769,
+      "method": "notify_proc_stat_update",
+      "delta": 1.005373239517212
+    },
+    {
+      "t": 1797680905.545473,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9973945617675781
+    },
+    {
+      "t": 1797680906.5459778,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0005040168762207
+    },
+    {
+      "t": 1797680907.549352,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0033738613128662
+    },
+    {
+      "t": 1797680908.5770736,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0277199745178223
+    },
+    {
+      "t": 1797680909.5507362,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9736616611480713
+    },
+    {
+      "t": 1797680910.551117,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0003798007965088
+    },
+    {
+      "t": 1797680911.5560188,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0049011707305908
+    },
+    {
+      "t": 1797680912.555176,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9991545677185059
+    },
+    {
+      "t": 1797680913.5568821,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0017058849334717
+    },
+    {
+      "t": 1797680914.5596178,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0027339458465576
+    },
+    {
+      "t": 1797680915.5595036,
+      "method": "notify_proc_stat_update",
+      "delta": 0.999885082244873
+    },
+    {
+      "t": 1797680916.561906,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0024020671844482
+    },
+    {
+      "t": 1797680917.5617218,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9998147487640381
+    },
+    {
+      "t": 1797680918.5846858,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0229625701904297
+    },
+    {
+      "t": 1797680919.565547,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9808609485626221
+    },
+    {
+      "t": 1797680920.5667112,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0011630058288574
+    },
+    {
+      "t": 1797680921.574911,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0082001686096191
+    },
+    {
+      "t": 1797680922.574698,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9997849464416504
+    },
+    {
+      "t": 1797680923.573322,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9986224174499512
+    },
+    {
+      "t": 1797680924.5770519,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0037291049957275
+    },
+    {
+      "t": 1797680925.5786958,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0016424655914307
+    },
+    {
+      "t": 1797680926.5781832,
+      "method": "notify_proc_stat_update",
+      "delta": 0.999485969543457
+    },
+    {
+      "t": 1797680927.5782912,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0001068115234375
+    },
+    {
+      "t": 1797680928.598507,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0202147960662842
+    },
+    {
+      "t": 1797680929.5825872,
+      "method": "notify_proc_stat_update",
+      "delta": 0.984079122543335
+    },
+    {
+      "t": 1797680930.5839243,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0013363361358643
+    },
+    {
+      "t": 1797680931.5891042,
+      "method": "notify_proc_stat_update",
+      "delta": 1.005178689956665
+    },
+    {
+      "t": 1797680932.5877397,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9986345767974854
+    },
+    {
+      "t": 1797680933.5899346,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0021936893463135
+    },
+    {
+      "t": 1797680934.5942101,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0042743682861328
+    },
+    {
+      "t": 1797680935.591153,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9969418048858643
+    },
+    {
+      "t": 1797680936.5928392,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0016851425170898
+    },
+    {
+      "t": 1797680937.597411,
+      "method": "notify_proc_stat_update",
+      "delta": 1.004570722579956
+    },
+    {
+      "t": 1797680938.6200275,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0226166248321533
+    },
+    {
+      "t": 1797680939.6000912,
+      "method": "notify_proc_stat_update",
+      "delta": 0.980060338973999
+    },
+    {
+      "t": 1797680940.5982492,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9981575012207031
+    },
+    {
+      "t": 1797680941.6028426,
+      "method": "notify_proc_stat_update",
+      "delta": 1.004591703414917
+    },
+    {
+      "t": 1797680942.6011455,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9983022212982178
+    },
+    {
+      "t": 1797680943.6032093,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0020625591278076
+    },
+    {
+      "t": 1797680944.605014,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0018041133880615
+    },
+    {
+      "t": 1797680945.6049888,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9999732971191406
+    },
+    {
+      "t": 1797680946.6066992,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0017096996307373
+    },
+    {
+      "t": 1797680947.6086404,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0019397735595703
+    },
+    {
+      "t": 1797680948.6303198,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0216786861419678
+    },
+    {
+      "t": 1797680949.6127393,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9824192523956299
+    },
+    {
+      "t": 1797680950.613924,
+      "method": "notify_proc_stat_update",
+      "delta": 1.001183032989502
+    },
+    {
+      "t": 1797680951.6202009,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0062761306762695
+    },
+    {
+      "t": 1797680952.620006,
+      "method": "notify_proc_stat_update",
+      "delta": 0.999805212020874
+    },
+    {
+      "t": 1797680953.6208768,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0008680820465088
+    },
+    {
+      "t": 1797680954.6210468,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0001695156097412
+    },
+    {
+      "t": 1797680955.624123,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0030791759490967
+    },
+    {
+      "t": 1797680956.625452,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0013236999511719
+    },
+    {
+      "t": 1797680957.6257987,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0003466606140137
+    },
+    {
+      "t": 1797680958.6539536,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0281531810760498
+    },
+    {
+      "t": 1797680959.6317294,
+      "method": "notify_proc_stat_update",
+      "delta": 0.9777748584747314
+    },
+    {
+      "t": 1797680960.632734,
+      "method": "notify_proc_stat_update",
+      "delta": 1.0010039806365967
+    }
+  ],
+  "errors": [],
+  "handshake": "ok",
+  "end": 1797680960.7330077,
+  "wall": 60.14699459075928,
+  "response_count": 243,
+  "rtt_ms": {
+    "min": 4.311890001190477,
+    "p50": 5.023237999921548,
+    "p95": 7.083671998771024,
+    "max": 89.17408799970872
+  },
+  "method_counts": {
+    "notify_proc_stat_update": 60
+  }
+}

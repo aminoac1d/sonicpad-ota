@@ -1,0 +1,79 @@
+{
+  "start": 1797697994.5141978,
+  "end": 1797705195.6813145,
+  "wall_seconds": 7201.167,
+  "duration_requested": 7200.0,
+  "reason": "completed",
+  "counts": {
+    "ws_connect": 24,
+    "ws_forced_reconnect": 23,
+    "ws_errors": 0,
+    "ws_requests": 7224,
+    "ws_responses": 7200,
+    "ws_notifications": 7575,
+    "ws_pings_sent": 456,
+    "ws_pongs": 456,
+    "ws_ping_timeouts": 0,
+    "ws_subscribe_errors": 1,
+    "http_requests": 8359,
+    "http_errors": 2,
+    "gcode_commands": 477,
+    "gcode_errors": 0,
+    "timeout_tests": 2,
+    "timeout_errors_expected": 2,
+    "klipper_restarts_sent": 1,
+    "klipper_restarts_recovered": 1
+  },
+  "errors_count": 3,
+  "errors_sample": [
+    {
+      "t": 1800.5227863788605,
+      "kind": "ws_subscribe",
+      "error": "{'code': 503, 'message': 'Klippy Host not connected'}"
+    },
+    {
+      "t": 1801.2870163917542,
+      "kind": "http_status",
+      "error": "'/printer/info status=503 body=b\\'{\"error\":{\"code\":503,\"message\":\"Klippy Host not connected\",\"traceback\":\"Traceback (most recent call last):\\\\\\\\n\\\\\\\\n  File \\\\\\\\\"/opt/runtime/moonraker-0.11.0/moonraker/components/application.py\\\\\\\\\", line 714, in\\''"
+    },
+    {
+      "t": 1801.7144567966461,
+      "kind": "http_status",
+      "error": "'/printer/objects/query?extruder&heater_bed&toolhead&print_stats&virtual_sdcard status=503 body=b\\'{\"error\":{\"code\":503,\"message\":\"Klippy Host not connected\",\"traceback\":\"Traceback (most recent call last):\\\\\\\\n\\\\\\\\n  File \\\\\\\\\"/opt/runtime/moonraker-0.11.0/moonraker/components/application.py\\\\\\\\\", line 714, in\\''"
+    }
+  ],
+  "events_count": 1,
+  "events_sample": [
+    {
+      "t": 1805.3285083770752,
+      "kind": "klipper_restart_recovered",
+      "detail": "elapsed=0.029647602001205087"
+    }
+  ],
+  "ws_rtt": {
+    "count": 7200,
+    "min_ms": 3.423,
+    "p50_ms": 4.846,
+    "p95_ms": 28.479,
+    "max_ms": 3571.301
+  },
+  "http_rtt": {
+    "count": 8359,
+    "min_ms": 9.086,
+    "p50_ms": 14.319,
+    "p95_ms": 164.03,
+    "max_ms": 4123.873
+  },
+  "notification_methods": {
+    "notify_proc_stat_update": 7183,
+    "notify_status_update": 316,
+    "notify_gcode_response": 74,
+    "notify_klippy_disconnected": 1,
+    "notify_klippy_ready": 1
+  },
+  "ws_state": {
+    "connected": true,
+    "last_error": null,
+    "last_pong_ts": 1797705181.595518
+  }
+}

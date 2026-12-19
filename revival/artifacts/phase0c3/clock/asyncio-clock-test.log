@@ -1,0 +1,27 @@
+== baseline (no shim) ==
+loop._clock_resolution 1e-09
+timer 0.20s fired at 0.2173s
+timer 0.50s fired at 0.5090s
+timer 1.00s fired at 1.0078s
+all timers completed in 1.0090s
+rc=0
+== shim, no guard ==
+ERROR: ld.so: object '/root/c2/clockres_bug.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1.0)
+ERROR: ld.so: object '/root/c2/clockres_bug.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+loop._clock_resolution 1.0
+timer 0.20s fired at 0.2109s
+timer 0.50s fired at 0.2120s
+timer 1.00s fired at 0.2126s
+all timers completed in 0.2136s
+rc=0
+== shim + guard ==
+ERROR: ld.so: object '/root/c2/clockres_bug.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)
+ERROR: ld.so: object '/root/c2/clockres_bug.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+loop._clock_resolution 1e-09
+timer 0.20s fired at 0.2104s
+timer 0.50s fired at 0.5065s
+timer 1.00s fired at 1.0074s
+all timers completed in 1.0085s
+rc=0

@@ -1,0 +1,2 @@
+module QtQuick.VirtualKeyboard.Styles
+KeyboardStyle 2.2 KeyboardStyle.qml

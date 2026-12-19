@@ -1,0 +1,125 @@
+Starting Klippy...
+Error getting git version: b'fatal: not a git repository (or any of the parent directories): .git\n'
+Exception on read /root/c2/src/klipper-0.14.0/klippy/.version: Traceback (most recent call last):
+  File "/root/c2/src/klipper-0.14.0/klippy/util.py", line 56, in _try_read_file
+    with open(filename, 'r') as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/c2/src/klipper-0.14.0/klippy/.version'
+
+Exception on read /proc/device-tree/model: Traceback (most recent call last):
+  File "/root/c2/src/klipper-0.14.0/klippy/util.py", line 56, in _try_read_file
+    with open(filename, 'r') as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/device-tree/model'
+
+Exception on read /sys/class/dmi/id/product_name: Traceback (most recent call last):
+  File "/root/c2/src/klipper-0.14.0/klippy/util.py", line 56, in _try_read_file
+    with open(filename, 'r') as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/class/dmi/id/product_name'
+
+Args: ['klippy/klippy.py', '/root/c2/runtime/config/printer-sim-full.cfg', '-i', '/root/c2/test-sim-full.gcode', '-o', '/root/c2/klipper-simfull.out', '-d', '/root/c2/src/klipper-0.14.0/out/klipper.dict', '-l', '/root/c2/klipper-simfull.log', '-v']
+Git version: '?'
+Branch: ?
+Remote: ?
+Tracked URL: ?
+CPU: 36 core ARMv8 Processor rev 0 (v8l)
+Device: ?
+Linux: Linux version 6.18.40.1-microsoft-standard-WSL2 (root@71c659030f6c) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Fri Jul 31 22:12:15 UTC 2026
+Python: '3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]'
+Start printer at Sat Dec 19 13:00:59 2026 (1797681659.6 14385.5)
+===== Config file =====
+[mcu]
+serial = /tmp/klipper_host_mcu
+
+[printer]
+kinematics = cartesian
+max_velocity = 300
+max_accel = 3000
+max_z_velocity = 5
+max_z_accel = 100
+
+[stepper_x]
+step_pin = gpiochip0/gpio0
+dir_pin = gpiochip0/gpio1
+enable_pin = !gpiochip0/gpio2
+microsteps = 16
+rotation_distance = 40
+endstop_pin = ^gpiochip0/gpio3
+position_endstop = 0
+position_max = 235
+homing_speed = 50
+
+[stepper_y]
+step_pin = gpiochip0/gpio4
+dir_pin = gpiochip0/gpio5
+enable_pin = !gpiochip0/gpio6
+microsteps = 16
+rotation_distance = 40
+endstop_pin = ^gpiochip0/gpio7
+position_endstop = 0
+position_max = 235
+homing_speed = 50
+
+[stepper_z]
+step_pin = gpiochip0/gpio8
+dir_pin = gpiochip0/gpio9
+enable_pin = !gpiochip0/gpio10
+microsteps = 16
+rotation_distance = 8
+endstop_pin = ^gpiochip0/gpio11
+position_endstop = 0
+position_max = 270
+homing_speed = 5
+
+[extruder]
+step_pin = gpiochip0/gpio12
+dir_pin = gpiochip0/gpio13
+enable_pin = !gpiochip0/gpio14
+microsteps = 16
+rotation_distance = 33.500
+nozzle_diameter = 0.400
+filament_diameter = 1.750
+heater_pin = pwmchip0/pwm0
+sensor_type = EPCOS 100K B57560G104F
+sensor_pin = analog0
+control = pid
+pid_kp = 21.527
+pid_ki = 1.63
+pid_kd = 118.4
+min_temp = 0
+max_temp = 300
+
+[heater_bed]
+heater_pin = pwmchip0/pwm1
+sensor_type = EPCOS 100K B57560G104F
+sensor_pin = analog1
+control = watermark
+min_temp = 0
+max_temp = 110
+
+[fan]
+pin = pwmchip0/pwm2
+
+[heater_fan hotend_fan]
+pin = gpiochip0/gpio15
+heater = extruder
+heater_temp = 50.0
+fan_speed = 1.0
+
+[display_status]
+
+[pause_resume]
+
+[virtual_sdcard]
+path = /root/c2/runtime/gcodes
+=======================
+Extruder max_extrude_ratio=0.266081
+Loaded MCU 'mcu' 149 commands (?-20261219_115737-Revision-PC / gcc: (Ubuntu 15.2.0-16ubuntu1) 15.2.0 binutils: (GNU Binutils for Ubuntu) 2.46)
+MCU 'mcu' config: ADC_MAX=4095 CLOCK_FREQ=50000000 MCU=linux PCA9685_MAX=4096 PWM_MAX=32768 STATS_SUMSQ_BASE=256 STEPPER_STEP_BOTH_EDGE=1
+MCU 'mcu' kconfig: 'CONFIG_MACH_LINUX=y\n'
+Sending MCU 'mcu' printer configuration...
+Configured MCU 'mcu' (500 moves)
+Running full garbage collection and freezing
+Exiting (print time 0.350s)
+Unfreezing garbage collection

@@ -1,0 +1,155 @@
+{
+  "tests": [
+    {
+      "name": "install_offline_A",
+      "ok": true,
+      "detail": {
+        "version": "a",
+        "archive": "/tmp/c3-lifecycle-selftest-vczmn7qa/a.tar.gz",
+        "archive_sha256": "cca3f79df74d10be4f7ab42046f4512215eb0114245020b5c7d17a7f751a08ba",
+        "uncompressed_bytes": 64,
+        "member_count": 6,
+        "installed_at": "2026-12-19T16:35:03Z"
+      }
+    },
+    {
+      "name": "activate_A",
+      "ok": true,
+      "detail": {
+        "previous": null,
+        "current": "releases/a"
+      }
+    },
+    {
+      "name": "status_after_A",
+      "ok": true,
+      "detail": {
+        "root": "/tmp/c3-lifecycle-selftest-vczmn7qa/root",
+        "current": "releases/a",
+        "previous": null,
+        "config_dir": "/tmp/c3-lifecycle-selftest-vczmn7qa/root/config",
+        "data_dir": "/tmp/c3-lifecycle-selftest-vczmn7qa/root/data",
+        "releases": {
+          "a": {
+            "manifest": {
+              "version": "a",
+              "archive": "/tmp/c3-lifecycle-selftest-vczmn7qa/a.tar.gz",
+              "archive_sha256": "cca3f79df74d10be4f7ab42046f4512215eb0114245020b5c7d17a7f751a08ba",
+              "uncompressed_bytes": 64,
+              "member_count": 6,
+              "installed_at": "2026-12-19T16:35:03Z"
+            },
+            "size_bytes": 325
+          }
+        }
+      }
+    },
+    {
+      "name": "install_B_and_activate",
+      "ok": true,
+      "detail": [
+        {
+          "version": "b",
+          "archive": "/tmp/c3-lifecycle-selftest-vczmn7qa/b.tar.gz",
+          "archive_sha256": "f38ec69b969cc32738d719ef89b741c470ea5443782788c6c846762a51b4fe9f",
+          "uncompressed_bytes": 64,
+          "member_count": 6,
+          "installed_at": "2026-12-19T16:35:03Z"
+        },
+        {
+          "previous": "releases/a",
+          "current": "releases/b"
+        }
+      ]
+    },
+    {
+      "name": "manual_rollback_A",
+      "ok": true,
+      "detail": {
+        "previous": "releases/b",
+        "current": "releases/a"
+      }
+    },
+    {
+      "name": "update_B_health_failure_rolls_back",
+      "ok": true,
+      "detail": "expected error: RuntimeError(\"health failed after 0.00s: rc=1 out='' err=''; rolled back to releases/a, rollback_health=True rc=0 out='' err=''\")"
+    },
+    {
+      "name": "current_after_failed_update",
+      "ok": true,
+      "detail": "releases/a"
+    },
+    {
+      "name": "update_C_health_success",
+      "ok": true,
+      "detail": {
+        "installed": {
+          "version": "c",
+          "archive": "/tmp/c3-lifecycle-selftest-vczmn7qa/c.tar.gz",
+          "archive_sha256": "2f94ead3b10795a578b943fc90a8cc5811ab087bac827151c9546a19ebf7f6be",
+          "uncompressed_bytes": 64,
+          "member_count": 6,
+          "installed_at": "2026-12-19T16:35:09Z"
+        },
+        "health": "rc=0 out='' err=''",
+        "health_seconds": 0.02607300100135035
+      }
+    },
+    {
+      "name": "config_preserved",
+      "ok": true,
+      "detail": {
+        "same": true,
+        "text": "SENTINEL-CONFIG"
+      }
+    },
+    {
+      "name": "insufficient_space_rejected",
+      "ok": true,
+      "detail": "expected error: RuntimeError('insufficient space: free=4160552960 need=1000000000000000000 (uncompressed=64, reserve=33554432)')"
+    },
+    {
+      "name": "checksum_mismatch_rejected",
+      "ok": true,
+      "detail": "expected error: RuntimeError('checksum mismatch: expected=0000000000000000000000000000000000000000000000000000000000000000 actual=cca3f79df74d10be4f7ab42046f4512215eb0114245020b5c7d17a7f751a08ba')"
+    },
+    {
+      "name": "configured_current_untouched_by_stale_staging",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "cleanup_stale_staging",
+      "ok": true,
+      "detail": [
+        "/tmp/c3-lifecycle-selftest-vczmn7qa/root/releases/.staging-interrupted-999"
+      ]
+    },
+    {
+      "name": "stale_removed",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "interrupted_current_unchanged",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "interrupted_cleanup",
+      "ok": true,
+      "detail": [
+        [],
+        false
+      ]
+    }
+  ],
+  "ok": true,
+  "synthetic_archives": {
+    "a": "/tmp/c3-lifecycle-selftest-vczmn7qa/a.tar.gz",
+    "b": "/tmp/c3-lifecycle-selftest-vczmn7qa/b.tar.gz",
+    "c": "/tmp/c3-lifecycle-selftest-vczmn7qa/c.tar.gz"
+  },
+  "root": "/tmp/c3-lifecycle-selftest-vczmn7qa/root"
+}

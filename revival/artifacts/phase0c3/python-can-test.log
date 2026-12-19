@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/tools/c3_python_can_test.py", line 2, in <module>
+    import can
+  File "/mnt/h/Ai projects/SonicPad/artifacts/phase0c3/proto/site/python-can/can/__init__.py", line 41, in <module>
+    from .bus import BusABC, BusState
+  File "/mnt/h/Ai projects/SonicPad/artifacts/phase0c3/proto/site/python-can/can/bus.py", line 14, in <module>
+    from aenum import Enum, auto
+ModuleNotFoundError: No module named 'aenum'
+rc=1

@@ -1,0 +1,4 @@
+get_clock_info monotonic resolution values: {1e-09: 200}
+time.clock_getres values: {4272388895.7705784: 200}
+monotonic samples: [56604229034906, 56604229037656, 56604229039115, 56604229040615, 56604229042031]
+asyncio probe error AttributeError("'AbstractEventLoop' object has no attribute '_clock_resolution'")

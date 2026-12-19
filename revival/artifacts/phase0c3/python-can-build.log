@@ -1,0 +1,20 @@
+2d3c223b7adc4dd46ce258d4a33b7e0dbb6c339e002faa40ee4a69d5fdce9449  /tmp/python-can-3.3.4.tar.gz
+Processing ./tmp/python-can-3.3.4.tar.gz
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: python-can
+  Building wheel for python-can (pyproject.toml): started
+  Building wheel for python-can (pyproject.toml): finished with status 'done'
+  Created wheel for python-can: filename=python_can-3.3.4-py2.py3-none-any.whl size=154277 sha256=e34126e212df1304958fd11a4b0455f671c0882ba983d7291b1f646e65046c64
+  Stored in directory: /root/.cache/pip/wheels/44/5b/47/67139daeb841496de940200e27ce5cc55dec6a96b40af1daf1
+Successfully built python-can
+total 256K
+-rwxrwxrwx 1 root root 151K Dec 19  2026 python_can-3.3.4-py2.py3-none-any.whl
+Processing ./work/wheels/python_can-3.3.4-py2.py3-none-any.whl
+Installing collected packages: python-can
+Successfully installed python-can-3.3.4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
