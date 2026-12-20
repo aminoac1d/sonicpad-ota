@@ -29,7 +29,8 @@ Key sanitized evidence included here:
 - `../phase0c5/` — Phase 0C-5 evidence: the first preflight false-positive failure and the final successful 600-second isolated physical runtime test (sanitized runner console, monitor summary/analysis, final logs, preflight/hash/config/cleanup verification); see the Phase 0C-5 report;
 - `out/run2h/` — final two-hour integration summary and progress series;
 - `run2h-resource-monitor-clean.csv` — cleaned resource samples;
-- `phase1/` — Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources (no raw device bytes or keys).
+- `phase1/` — Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources (no raw device bytes or keys);
+- `phase2/` — Phase 2 sanitized MCU-family summary, build-result hashes, source-version comparison, UI component hashes and prebuilt firmware filename inventory (no firmware binaries).
 
 Run the source/build/test scripts under `tools/` and `tests/` with the pinned
 versions and hashes in `sources/upstream/`; do not deploy anything without a

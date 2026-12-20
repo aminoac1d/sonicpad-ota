@@ -1,0 +1,39 @@
+{
+  "official_1_0_6_54_20": {
+    "source": "Klipper 0.11.0 vendor fork; exact vendor commit unavailable",
+    "config": "STM32F401, 64 KiB bootloader, USART1 PA10/PA9, 250000 baud, low-level off",
+    "status": "ok",
+    "binary": "klipper.bin",
+    "binary_bytes": 23284,
+    "binary_sha256": "4fb8106a68ca020deb4f10edf057c1744509f0ff5564ad4adea7ed7af9e2bcca",
+    "elf_entry": "0x8010000",
+    "version_string": "?-20261220_081634-<workstation>"
+  },
+  "current_custom_v1_11_04": {
+    "source": "Klipper v0.13.0-656-g4cc47cf5; lib absent, cpp absent",
+    "status": "failed",
+    "error": "lib/kconfiglib/olddefconfig.py and genconfig.py missing; no binary",
+    "visible_ui_identical_to_official": true
+  },
+  "current_custom_after_local_git_lib_restore": {
+    "source": "Klipper v0.13.0-656-g4cc47cf5; 1301 lib files restored from local Git objects; cpp shim added",
+    "status": "ok",
+    "binary": "klipper.bin",
+    "binary_bytes": 34156,
+    "binary_sha256": "2e78d3354cb1448867848045c55e02c76cf99be9b0585ed2734c6c8fa01b4513",
+    "elf_entry": "0x8010000",
+    "version_string": "v0.13.0-656-g4cc47cf5"
+  },
+  "klipper_v0_14_0_prototype": {
+    "source": "pinned v0.14.0 tarball; commit c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "config": "STM32F401, 64 KiB bootloader, USART1 PA10/PA9, 250000 baud, 8 MHz prototype clock, low-level off",
+    "status": "ok",
+    "binary": "klipper.bin",
+    "binary_bytes": 36444,
+    "binary_sha256": "23c75bec917533dd98f755fbb501b7ab2b90e69b476011ea01d3838befeb4e3a",
+    "elf_entry": "0x8010000",
+    "elf_bytes": 474048,
+    "version_string": "v0.14.0+c9559fa-20261220_085341-<workstation>",
+    "requires_cpp_shim": true
+  }
+}

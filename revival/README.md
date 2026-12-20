@@ -1,11 +1,13 @@
-# SonicPad Revival — Phase 1 preservation and recovery engineering
+# SonicPad Revival — preservation, recovery and MCU-builder engineering
 
 This branch (`phase0c3-hardening`) preserves the sanitized reproducible work for
 **Candidate A**: the original Creality SonicPad OS, kernel, vendor UI and
 hardware services, plus an independent modern CPython printing runtime.
-Phase 0C-5 completed one isolated physical runtime validation. Phase 1 adds
+Phase 0C-5 completed one isolated physical runtime validation. Phase 1 added
 complete read-only device preservation, encrypted backup verification, official
-recovery-resource verification and recovery/integration planning.
+recovery-resource verification and recovery/integration planning. Phase 2
+audited the original printer-firmware generation feature and prototyped an
+offline Klipper v0.14.0 MCU builder.
 The work is **not** a firmware release: no firmware deployment, restore,
 flashing, service cutover or persistent installation occurred.
 
@@ -22,6 +24,15 @@ flashing, service cutover or persistent installation occurred.
 | `artifacts/phase0c4/` | Offline runner-rehearsal harness and results |
 | `artifacts/phase0c5/` | Sanitized evidence for the failed first preflight attempt and the successful Phase 0C-5 physical runtime test |
 | `artifacts/phase1/` | Sanitized Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources |
+| `artifacts/phase2/` | Sanitized Phase 2 MCU-family, build-result, source-comparison and prebuilt-firmware summaries |
+
+## Phase 2 reports
+
+- [Original MCU builder audit](docs/ORIGINAL_MCU_BUILDER_AUDIT.md) — frontend/Qt/Django-Cython/native workflow, local/remote/prebuilt/source mechanisms and regression evidence.
+- [Legacy feature regression report](docs/LEGACY_FEATURE_REGRESSION_REPORT.md) — visible controls vs successful compilation vs firmware generation vs flashing.
+- [MCU builder architecture](docs/MCU_BUILDER_ARCHITECTURE.md) — versioned offline build environments, UI-contract preservation, storage and update policy.
+- [Supported motherboard matrix](docs/SUPPORTED_MOTHERBOARD_MATRIX.md) — original family/model inventory, Ender-3 S1 Plus settings and prebuilt assets.
+- [Offline firmware generation test](docs/OFFLINE_FIRMWARE_GENERATION_TEST.md) — official, custom, repaired-custom and v0.14.0 prototype build results.
 
 ## Phase 1 reports
 
@@ -80,6 +91,10 @@ intentionally not resolvable from this sanitized branch.
 - Phase 1 backup tools under `tools/c3_phase1_*.py` use explicit host/key/path
   arguments or environment variables. Raw device content, encryption keys and
   the encrypted vault are not in this branch.
+- The Phase 2 prototype `tools/c4_phase2_build_mcu.py` builds an MCU firmware in
+  a caller-provided disposable arm64 vendor rootfs; it does not contact a device
+  or the network. The v0.14.0 prototype uses the pinned Klipper source and a
+  `cpp` shim; no firmware binaries are committed here.
 
 ## Status
 
@@ -97,6 +112,13 @@ intentionally not resolvable from this sanitized branch.
   verification and printer-integration planning are recorded in the Phase 1
   reports. No restore or flash was attempted; RPMB was unreadable and is an
   explicit gap.
+- **Phase 2 MCU builder audit: complete** — the original feature is a combination
+  of local STM32 cross-compilation, remote non-STM32 compilation, prebuilt
+  assets and one embedded Klipper source tree. The current custom V1.11.04 UI
+  still shows the controls but its STM32 local compile fails because
+  `/usr/share/klipper/lib` and `cpp` are absent. Official 54.20 and the pinned
+  Klipper v0.14.0 prototype build STM32F401 successfully offline. No physical
+  flashing occurred.
 - The device's A/B slots both contain the custom V1.11.04 rootfs; there is no
   stock fallback slot. The V1.11.04 image is not an official supported
   PhoenixSuit image.

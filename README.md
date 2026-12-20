@@ -4,8 +4,10 @@
 > current preservation/recovery work are documented in
 > [`revival/README.md`](revival/README.md). Phase 1 adds the read-only device
 > backup map, encrypted-backup verification, official recovery resources and the
-> legacy/printer integration plans. No firmware release, restore or flash has
-> occurred. The legacy builder notes below are retained for reference.
+> legacy/printer integration plans. Phase 2 audits the original printer
+> firmware-generation workflow and prototypes an offline Klipper v0.14.0 MCU
+> builder. No firmware release, restore or flash has occurred. The legacy
+> builder notes below are retained for reference.
 
 Build a PhoenixSuit-flashable `.img` for the Creality SonicPad with latest Klipper, Moonraker, Fluidd, Mainsail — and Creality OTA blocked.
 

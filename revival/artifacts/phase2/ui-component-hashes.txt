@@ -1,0 +1,7 @@
+UI/backend component SHA-256 (official 54.20 and custom V1.11.04 are identical)
+usr/bin/qt-browser 97503ea5f39306a4f2b81a4a8d7c7b7510648d4bd5f4cf9cc6ca395000f45678
+usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js 81a1a7157becb3ea98f90ca4b2eff82b736a97f0f632010650fd87b0896a7831
+usr/share/klipper-brain/CrealityPrint/settings/models.cpython-37.so 4938d8c1483271709451f0b91e83e679896f120b6030d5fc88adc73f439353cd
+usr/share/klipper-brain/CrealityPrint/CrealityPrint/global_settings.cpython-37.so 321daf75383f5b7784ef66f6ed8212ae1295c8e058daa3e5751848521cfcd356
+usr/share/klipper-brain/printer_config/mcu_params.json 59854f2e1cfb76aef965c4d644fad17630e98b04d85b4153e54e7e0d91aeb50a
+usr/share/klipper-brain/printer_config/firmware/klipper_401_v02.bin ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d

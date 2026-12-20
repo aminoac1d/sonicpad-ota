@@ -1,0 +1,17 @@
+Official 1.0.6.54.20 Klipper source check
+- official files: 1821
+- no .git metadata; docs/Releases.md starts at Klipper 0.11.0; Creality package recipe PKG_VERSION:=0.1.98
+- upstream v0.11.0: 1790 files; common 1790; same 1653; different 137; non-lib different 120; missing 0; extra 31
+- upstream v0.12.0: 2118 files; common 1807; different 206; missing 311; extra 14
+- exact vendor commit: not recoverable from installed tree
+
+Current custom V1.11.04 Klipper source
+- /usr/share/klipper: 1052 files, 37 MiB; lib/ absent
+- .git HEAD 4cc47cf56542944fdaed633acd525f3b7b17c2bc
+- git describe: v0.13.0-656-g4cc47cf5
+- 1301 lib files are tracked as skip-worktree and their objects exist in local .git
+
+Modern prototype Klipper source
+- klipper-v0.14.0.tar.gz SHA256 ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03
+- commit c9559fa04ec6b11fb1a9a1610903546319fcf310
+- source tree 2335 files, 219 MiB; build requires cpp shim

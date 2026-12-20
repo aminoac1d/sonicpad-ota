@@ -1,0 +1,15 @@
+{
+  "frontend_top_level_architecture_keys": ["AVR","ATSAM","ATSAMD","LPC176X","STM32","GD32","RP2040","PRU","LINUX","SIMU"],
+  "initial_architecture_dropdown": ["AVR","LPC176X","STM32","GD32","PRU"],
+  "frontend_model_counts": {"AVR":10,"ATSAM":0,"ATSAMD":7,"LPC176X":2,"STM32":13,"GD32":1,"RP2040":"communication-interface-list-only","PRU":0,"LINUX":0,"SIMU":0},
+  "stm32_models": ["STM32F103","STM32F207","STM32F401","STM32F405","STM32F407","STM32F429","STM32F446","STM32F031","STM32F042","STM32F070","STM32F072","STM32H743","STM32H750"],
+  "mcu_params_top_groups": {"STMicroelectronics STM32":13,"Atmega AVR":10},
+  "prebuilt_firmware_files": 32,
+  "prebuilt_bytes": 983354,
+  "gd32_note": "GD32F303 entry is an empty object",
+  "local_build_verified": ["STM32F401"],
+  "toolchains_present": {"arm-none-eabi-gcc":"6.3.1","avr-gcc":"5.4.0","python":"3.7.8","make":"4.3"},
+  "missing_for_v0_13_v0_14_local_build": ["host cpp (arm-none-eabi-cpp present)"]
+}
+
+

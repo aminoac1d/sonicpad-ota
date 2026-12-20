@@ -1,9 +1,37 @@
-# SonicPad Revival — Project State (Phase 1)
+# SonicPad Revival — Project State (Phase 2)
 
 **Date:** 2026-12-20  
 **Architecture:** Candidate A selected — original Creality OS/kernel/UI/hardware services plus an independent modern CPython runtime.  
 **Alternatives:** Debian, Alpine and Buildroot are frozen as fallbacks; no further development without a confirmed blocker.  
-**Phase verdict:** Phase 1 preservation and recovery planning **complete**. Read-only storage inventory, encrypted backups, structural validation, official-resource verification and printer-integration planning are recorded. **No restore, firmware flash, reboot, service cutover or printer command was performed.** RPMB could not be read and is an explicit gap.
+**Phase 2 verdict:** The original printer-firmware generation feature was audited end-to-end. It is a combination of local STM32 cross-compilation, remote non-STM32 compilation, prebuilt known-board assets and one embedded Klipper source tree. **The current custom V1.11.04 installation still shows the original UI but can no longer compile STM32 firmware locally** because `/usr/share/klipper/lib` and the `cpp` prerequisite are absent. Official 54.20 builds locally; the Klipper v0.14.0 prototype also builds locally. No physical flashing, printer command, device write or service change occurred.  
+**Phase 1 verdict (retained):** Preservation and recovery planning complete: encrypted backups verified; stock/legacy/revival targets defined; no restore performed; RPMB was unreadable.
+
+## 0. Phase 2 — original MCU builder audit
+
+| Area | State |
+|---|---|
+| Mechanism | Local STM32 cross-compilation via Qt `MyClass.compileConfig` + `/settings/printer/bin/`; remote non-STM32 compile via `http://klipper-dev.cxswyjy.com:8070/api/feedback/update_klipper_bin/`; 32 prebuilt known-board firmware assets; one embedded `/usr/share/klipper` tree |
+| UI/backend | `qt-browser`, FirmwareTools chunk, `settings/models.cpython-37.so` and `mcu_params.json` are **byte-identical** in official 54.20 and custom V1.11.04 (see [ORIGINAL_MCU_BUILDER_AUDIT.md](ORIGINAL_MCU_BUILDER_AUDIT.md)) |
+| Current custom V1.11.04 | Klipper `v0.13.0-656-g4cc47cf5`; `/usr/share/klipper/lib` absent; `/usr/bin/cpp` absent; `readelf` absent (non-fatal) |
+| Legacy regression | **Visible UI yes; successful STM32 local compilation no; correct binary no; flash untested.** `rebuild_final.sh` explicitly excluded `lib`; the 1,301 `lib` files remain as `skip-worktree` Git objects but are not in the working tree. See [LEGACY_FEATURE_REGRESSION_REPORT.md](LEGACY_FEATURE_REGRESSION_REPORT.md) |
+| Official 54.20 build | Klipper 0.11.0 vendor fork / package 0.1.98; STM32F401 64 KiB/USART1 build succeeded: `klipper.bin` 23,284 B, SHA-256 `4fb8106a…`, ELF entry `0x8010000` |
+| v0.13 repair proof | On a disposable copy, restoring `lib` from the local Git objects plus a `cpp` shim made the v0.13 build succeed; `klipper.bin` 34,156 B, SHA-256 `2e78d335…`, version `v0.13.0-656-g4cc47cf5` |
+| v0.14.0 prototype | Pinned source `c9559fa0…` tarball SHA-256 `ab4d61a9…`; vendor toolchain + `cpp` shim; STM32F401 build succeeded: `klipper.bin` 36,444 B, SHA-256 `23c75bec…`, ELF entry `0x8010000`; not installed |
+| Printer target | Ender-3 S1 Plus: STM32F401 / `stm32f401xc`, 64 KiB bootloader, USART1 PA10/PA9, 250000 baud, 84 MHz core; 8 MHz crystal is UI default but still needs schematic confirmation |
+| Supported UI families | Embedded JSON has 10 architecture keys; initial dropdown has 5; populated buildable/config choices: AVR (10), ATSAMD (7), LPC176X (2), STM32 (13); ATSAM/PRU/LINUX/SIMU empty; GD32F303 empty; RP2040 interface-only. Only STM32F401 was compiled in Phase 2. See [SUPPORTED_MOTHERBOARD_MATRIX.md](SUPPORTED_MOTHERBOARD_MATRIX.md) |
+| Offline storage | Klipper v0.14 source 219 MiB (zstd 16 MiB); ARM toolchain 365 MiB (75 MiB compressed); AVR 123 MiB (29 MiB compressed); prebuilt assets 983,354 B. UDISK has ~5.94 GiB free |
+| Update policy | Every future Klipper host release must ship matching MCU source + lib + toolchain/cpp + version metadata + offline build matrix, with the original UI/Qt contract preserved; see [MCU_BUILDER_ARCHITECTURE.md](MCU_BUILDER_ARCHITECTURE.md) |
+| Physical flashing | **Not performed / not tested**; owner accepts MCU reflashing when separately approved, but Phase 2 performed only offline builds |
+
+### Phase 2 deliverables
+
+- [ORIGINAL_MCU_BUILDER_AUDIT.md](ORIGINAL_MCU_BUILDER_AUDIT.md)
+- [LEGACY_FEATURE_REGRESSION_REPORT.md](LEGACY_FEATURE_REGRESSION_REPORT.md)
+- [MCU_BUILDER_ARCHITECTURE.md](MCU_BUILDER_ARCHITECTURE.md)
+- [SUPPORTED_MOTHERBOARD_MATRIX.md](SUPPORTED_MOTHERBOARD_MATRIX.md)
+- [OFFLINE_FIRMWARE_GENERATION_TEST.md](OFFLINE_FIRMWARE_GENERATION_TEST.md)
+
+The Phase 1 preservation and recovery record follows and remains in force.
 
 ## 1. Current technical state
 
@@ -76,7 +104,9 @@ Additional open items:
 - **V1.11.04 image status:** the image is a custom rootfs, not an official signed recovery image; raw-only reconstruction status is recorded in [LEGACY_RECOVERY_PLAN.md](LEGACY_RECOVERY_PLAN.md).
 - **Printer/MCU protocol:** current MCU `v0.13.0-628` versus selected host `v0.14.0`; matching MCU firmware and a separately approved flash are required before real motion/heating.
 - **Printer integration:** Ender-3 S1 Plus; current stock Klipper is degraded and the printer serial endpoint is absent; no physical printer access occurred.
-- **Firmware deployment / factory-reset seed:** not authorized in Phase 1.
+- **MCU builder regression (Phase 2):** current custom V1.11.04 lacks `/usr/share/klipper/lib`; it also lacks `cpp` required by Klipper v0.13/v0.14. The original STM32 Generate path is therefore not operational despite visible controls.
+- **MCU builder update policy:** each future Klipper host release must ship its matching MCU source tree, library headers, toolchain/`cpp` environment, version metadata and offline build tests; no remote-service dependency.
+- **Firmware deployment / factory-reset seed:** not authorized; MCU reflashing is accepted as a separately approved maintenance operation but was not performed in Phase 1 or Phase 2.
 
 ## 5. Resource and capability summary
 
@@ -96,8 +126,10 @@ Additional open items:
 | Encrypted backups and decryption/restoration checks | **DONE** |
 | Official recovery resource verification | **DONE** (structure/hash only) |
 | Legacy recoverability analysis | **DONE** (raw-only; no supported custom PhoenixSuit image) |
-| Printer integration plan | **DONE** (not executed) |
+| Printer integration plan | **DONE** (Phase 1; not executed) |
+| Original MCU builder audit | **DONE** (Phase 2; UI/Qt/backend/remote/prebuilt/source) |
+| Legacy feature regression verdict | **BROKEN for current custom STM32 local compile**; official 54.20 and repaired v0.13.0 build offline; v0.14.0 prototype builds for STM32F401 |
 | Physical restore / flash / bootloader operation | **NOT AUTHORIZED; not attempted** |
 | Future Revival deployment | **NOT STARTED** |
 
-**Phase 1 conclusion:** preservation and recovery planning are complete; the next step is a separately approved restore/recovery proof or integration phase. Do not claim any recovery image is proven until it is tested on the physical device.
+**Phase 2 conclusion:** the original MCU generation feature is auditable and repairable, but the currently installed custom V1.11.04 does not successfully generate STM32 firmware as installed. The v0.14.0 offline builder prototype succeeds for the Ender-3 S1 Plus STM32F401 target; physical flashing and device installation remain separate approved work.
