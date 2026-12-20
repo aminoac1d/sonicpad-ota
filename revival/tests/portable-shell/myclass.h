@@ -41,6 +41,7 @@ private:
     QString storagePath() const;
     QString configPath() const;
     QString logPath() const;
+    QString compileKlipperConfig(const QJsonObject &request) const;
     void respond(const QString &method, int code, const QJsonValue &data = QJsonValue(), const QString &msg = QString());
     void saveStorage(const QJsonObject &obj);
 

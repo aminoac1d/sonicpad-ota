@@ -1,0 +1,23 @@
+{
+  "schema": "sonicpad-mcu-builder-source/1",
+  "release": "v0.14.0",
+  "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+  "archive": "sources/klipper-v0.14.0.tar.gz",
+  "archive_bytes": 28161421,
+  "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+  "version_string": "v0.14.0+c9559fa",
+  "build_environment": {
+    "arm_toolchain": "arm-none-eabi-gcc 12.2.1 (Debian bookworm lab image); vendor aarch64 6.3.1 tested for the same source",
+    "avr_toolchain": "avr-gcc 5.4.0 (Debian bookworm lab image); vendor aarch64 5.4.0 available",
+    "host_cpp": "required; vendor rootfs has arm-none-eabi-cpp but no cpp",
+    "host_gpp": "required only for RP2040 elf2uf2 host helper; not present in vendor rootfs",
+    "python": "Python 3.7+ standard library only"
+  },
+  "complete_source": true,
+  "excluded_paths": [],
+  "notes": [
+    "The complete Klipper source including lib/, kconfiglib, scripts and Makefile is included.",
+    "No historical klipper/lib exclusion is allowed.",
+    "Every build extracts a fresh unique workspace and validates its own outputs."
+  ]
+}

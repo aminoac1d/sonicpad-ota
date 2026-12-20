@@ -1,0 +1,48 @@
+test_atsam_builds (__main__.BuilderTests.test_atsam_builds) ... ok
+test_avr_build (__main__.BuilderTests.test_avr_build) ... ok
+test_cancelled_build (__main__.BuilderTests.test_cancelled_build) ... ok
+test_compile_failure (__main__.BuilderTests.test_compile_failure) ... ok
+test_invalid_configs_rejected (__main__.BuilderTests.test_invalid_configs_rejected) ... ok
+test_low_disk (__main__.BuilderTests.test_low_disk) ... ok
+test_lpc1768_and_atsamd21_builds (__main__.BuilderTests.test_lpc1768_and_atsamd21_builds) ... ok
+test_missing_dependency (__main__.BuilderTests.test_missing_dependency) ... ok
+test_pinned_source_manifest (__main__.BuilderTests.test_pinned_source_manifest) ... ok
+test_repeated_and_concurrent (__main__.BuilderTests.test_repeated_and_concurrent) ... ok
+test_rp2040_build (__main__.BuilderTests.test_rp2040_build) ... ok
+test_stm32f103_and_f407_builds (__main__.BuilderTests.test_stm32f103_and_f407_builds) ... ok
+test_stm32f401_success_and_validation (__main__.BuilderTests.test_stm32f401_success_and_validation) ... ok
+test_async_poll_export_and_tamper (__main__.ServiceTests.test_async_poll_export_and_tamper) ... 127.0.0.1 - "POST /settings/printer/bin/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "POST /settings/printer/bin/ HTTP/1.1" 200 -
+127.0.0.1 - "POST /settings/printer/bin/ HTTP/1.1" 400 -
+ok
+test_failed_async_never_returns_stale_url (__main__.ServiceTests.test_failed_async_never_returns_stale_url) ... 127.0.0.1 - "POST /settings/printer/bin/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "POST /settings/printer/bin/ HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+127.0.0.1 - "GET /settings/printer/bin/?method=get_complie_klipper_result HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 151.225s
+
+OK

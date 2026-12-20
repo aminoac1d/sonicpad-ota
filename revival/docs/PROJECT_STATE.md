@@ -1,10 +1,28 @@
-# SonicPad Revival — Project State (Phase 2)
+# SonicPad Revival — Project State (Phase 2B)
 
 **Date:** 2026-12-20  
 **Architecture:** Candidate A selected — original Creality OS/kernel/UI/hardware services plus an independent modern CPython runtime.  
 **Alternatives:** Debian, Alpine and Buildroot are frozen as fallbacks; no further development without a confirmed blocker.  
-**Phase 2 verdict:** The original printer-firmware generation feature was audited end-to-end. It is a combination of local STM32 cross-compilation, remote non-STM32 compilation, prebuilt known-board assets and one embedded Klipper source tree. **The current custom V1.11.04 installation still shows the original UI but can no longer compile STM32 firmware locally** because `/usr/share/klipper/lib` and the `cpp` prerequisite are absent. Official 54.20 builds locally; the Klipper v0.14.0 prototype also builds locally. No physical flashing, printer command, device write or service change occurred.  
+**Phase 2B verdict:** The original MCU builder is implemented as a working versioned offline Klipper v0.14.0 builder and demonstrated end-to-end through the original UI, including simulated USB export. **32 / 38 implemented profiles built successfully**; six small-flash profiles exceed pinned Klipper v0.14 code size. The Ender-3 S1 Plus STM32F401 target builds, exports and verifies with an identical SHA-256; its 8 MHz HSE crystal is now verified. No physical flashing, printer command, live service replacement or persistent device modification occurred.  
+**Phase 2 verdict (retained):** The original feature was broken in the installed custom V1.11.04 by the legacy `lib` exclusion; the audit and regression report remain valid.  
 **Phase 1 verdict (retained):** Preservation and recovery planning complete: encrypted backups verified; stock/legacy/revival targets defined; no restore performed; RPMB was unreadable.
+
+## 0. Phase 2B — Original UI Firmware Builder
+
+| Area | State |
+|---|---|
+| Builder | Implemented under `revival/mcu_builder/`; complete pinned Klipper v0.14.0 source (commit `c9559fa04ec6b11fb1a9a1610903546319fcf310`, archive SHA-256 `ab4d61a9…`), no `lib` exclusion |
+| UI integration | Original vendor frontend and `main.qml`; original `/settings/printer/bin/` and `/api/feedback/update_klipper_bin/` request contracts; original Generate/Export UI unchanged |
+| STM32F401 result | UI Generate/Export build `4e52e211c5f94db59bc3db20a9940137`; `klipper.bin` 43,812 B; SHA-256 `e81b9a4f…`; export matched; ELF entry `0x8010000` |
+| AVR result | Default original UI `Atmega AVR / atmega2560` Generate/Export through the original remote-contract path; `klipper.elf.hex` 125,735 B; SHA-256 `1bccf095…`; export matched |
+| Crystal verification | Ender-3 S1 Plus STM32F401: **8 MHz HSE**, verified from Creality F401 board `HSE_VALUE=8000000U` and official prebuilt firmware `PLLCFGR=0x07412A04`; physical-flash eligibility true for that target, not for 12/16/25 MHz or internal clock |
+| Regression tests | **15 tests pass**; source/version, family builds, invalid config, missing dependency, low disk, compile failure, cancellation, concurrency/repeat, stale-output, export/tamper tests |
+| Full profile coverage | **38 profiles / 32 successful / 6 failed** (STM32F042, ATmega32U4, ATmega328P, ATmega328, ATmega168, SAMD21E15 — pinned v0.14 code size exceeds flash) |
+| Storage | Lab builder measured; target active builder ≈707 MiB extracted + 120 MiB archives; runtime + builder + two workspaces ≈1.48 GiB incremental fits UDISK; runtime + builder-source seed fits 512 MiB rootfs with ~55.8 MiB headroom; private toolchain seeds do not fit |
+| Remaining limits | No physical flash/boot test; vendor `qt-browser` could not run offscreen (lab uses compatible MyClass), so production vendor-qt click test remains; RP2040 target needs host `g++`/`elf2uf2` helper; production `get_server_url` override and device installation remain; six small-flash profiles cannot fit v0.14 |
+| Phase 2B reports | [PHASE2B_ENGINEERING_REPORT.md](PHASE2B_ENGINEERING_REPORT.md), [MCU_BUILDER_TESTED_MATRIX.md](MCU_BUILDER_TESTED_MATRIX.md), [MCU_BUILDER_STORAGE_BUDGET.md](MCU_BUILDER_STORAGE_BUDGET.md) |
+| Evidence | `revival/artifacts/phase2b/` — screenshots, `ui-flow-evidence.json`, `builder-tests.log`, `coverage-all-profiles.json`, `storage-measurements.json` |
+| Physical flashing | **Not performed / not tested**; owner accepts MCU reflashing as a normal approved maintenance step, but Phase 2B remained offline |
 
 ## 0. Phase 2 — original MCU builder audit
 
@@ -17,7 +35,7 @@
 | Official 54.20 build | Klipper 0.11.0 vendor fork / package 0.1.98; STM32F401 64 KiB/USART1 build succeeded: `klipper.bin` 23,284 B, SHA-256 `4fb8106a…`, ELF entry `0x8010000` |
 | v0.13 repair proof | On a disposable copy, restoring `lib` from the local Git objects plus a `cpp` shim made the v0.13 build succeed; `klipper.bin` 34,156 B, SHA-256 `2e78d335…`, version `v0.13.0-656-g4cc47cf5` |
 | v0.14.0 prototype | Pinned source `c9559fa0…` tarball SHA-256 `ab4d61a9…`; vendor toolchain + `cpp` shim; STM32F401 build succeeded: `klipper.bin` 36,444 B, SHA-256 `23c75bec…`, ELF entry `0x8010000`; not installed |
-| Printer target | Ender-3 S1 Plus: STM32F401 / `stm32f401xc`, 64 KiB bootloader, USART1 PA10/PA9, 250000 baud, 84 MHz core; 8 MHz crystal is UI default but still needs schematic confirmation |
+| Printer target | Ender-3 S1 Plus: STM32F401 / `stm32f401xc`, 64 KiB bootloader, USART1 PA10/PA9, 250000 baud, 84 MHz core; **8 MHz HSE crystal verified** in Phase 2B (Creality board config + official prebuilt PLL constant), physical-flash eligibility is true for this target; not physically flashed |
 | Supported UI families | Embedded JSON has 10 architecture keys; initial dropdown has 5; populated buildable/config choices: AVR (10), ATSAMD (7), LPC176X (2), STM32 (13); ATSAM/PRU/LINUX/SIMU empty; GD32F303 empty; RP2040 interface-only. Only STM32F401 was compiled in Phase 2. See [SUPPORTED_MOTHERBOARD_MATRIX.md](SUPPORTED_MOTHERBOARD_MATRIX.md) |
 | Offline storage | Klipper v0.14 source 219 MiB (zstd 16 MiB); ARM toolchain 365 MiB (75 MiB compressed); AVR 123 MiB (29 MiB compressed); prebuilt assets 983,354 B. UDISK has ~5.94 GiB free |
 | Update policy | Every future Klipper host release must ship matching MCU source + lib + toolchain/cpp + version metadata + offline build matrix, with the original UI/Qt contract preserved; see [MCU_BUILDER_ARCHITECTURE.md](MCU_BUILDER_ARCHITECTURE.md) |
@@ -129,7 +147,12 @@ Additional open items:
 | Printer integration plan | **DONE** (Phase 1; not executed) |
 | Original MCU builder audit | **DONE** (Phase 2; UI/Qt/backend/remote/prebuilt/source) |
 | Legacy feature regression verdict | **BROKEN for current custom STM32 local compile**; official 54.20 and repaired v0.13.0 build offline; v0.14.0 prototype builds for STM32F401 |
-| Physical restore / flash / bootloader operation | **NOT AUTHORIZED; not attempted** |
+| Phase 2B builder implementation | **WORKING PROTOTYPE** — 38 profiles, 32/38 full-coverage builds pass; original UI Generate/Export and simulated USB hash verification demonstrated |
+| Phase 2B physical flash eligibility | **STM32F401/8 MHz verified** (8 MHz crystal evidence); no physical flash or boot test performed |
+| Phase 2B target-device installation | **NOT STARTED** — device service wiring, `get_server_url` override, target toolchain/RP2040 host helper and rootfs seed install remain future work |
+| Physical restore / flash / bootloader operation | **NOT AUTHORIZED for Phase 1 recovery; not attempted** |
 | Future Revival deployment | **NOT STARTED** |
 
-**Phase 2 conclusion:** the original MCU generation feature is auditable and repairable, but the currently installed custom V1.11.04 does not successfully generate STM32 firmware as installed. The v0.14.0 offline builder prototype succeeds for the Ender-3 S1 Plus STM32F401 target; physical flashing and device installation remain separate approved work.
+**Phase 2B conclusion:** the original MCU generation feature now has a working offline implementation and an end-to-end original-UI lab demonstration. The Ender-3 S1 Plus STM32F401 target builds, validates, exports and hash-verifies firmware; its 8 MHz crystal is verified. Six small-flash profiles are explicit v0.14 code-size limitations. Physical flashing, device installation and live service cutover remain unperformed.
+
+**Phase 2 conclusion (retained):** the original MCU generation feature was auditable and repairable; the installed custom V1.11.04 did not successfully generate STM32 firmware as installed. The Phase 2B builder is not installed on the device.

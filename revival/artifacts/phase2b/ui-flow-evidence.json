@@ -1,0 +1,178 @@
+{
+  "schema": "sonicpad-phase2b-ui-evidence/1",
+  "date": "2026-12-20",
+  "environment": {
+    "frontend": "original vendor fluidd-pad (chunk-26ea2ad3.1462fec7.js)",
+    "qml": "original /usr/share/web/pad/main.qml",
+    "shell": "x86 lab sp_shell with compatible MyClass compileConfig",
+    "firmware_endpoints": "Phase 2B local service via original /settings/printer/bin/ JSON contract",
+    "remote_contract": "original non-STM32 /api/feedback/update_klipper_bin/ JSON contract routed to local builder",
+    "browser": "QtWebEngine CDP in isolated lab",
+    "usb": "simulated /mnt/exUDISK directory",
+    "physical_flash": false
+  },
+  "stm32f401": {
+    "build_id": "4e52e211c5f94db59bc3db20a9940137",
+    "config": "STM32F401 / 64KiB bootloader / USART1 PA10 PA9 / 250000 baud / 8 MHz HSE",
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "version": "v0.14.0"
+    },
+    "toolchain": {
+      "arm_gcc": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+      "avr_gcc": "avr-gcc (GCC) 5.4.0",
+      "cpp": "cpp (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "make": "GNU Make 4.3"
+    },
+    "effective_config": {
+      "clock_hz": 84000000,
+      "flash_size": 262144,
+      "low_level_options": false,
+      "mcu": "stm32f401xc",
+      "ram_size": 65536,
+      "ram_start": 536870912
+    },
+    "selected": {
+      "bootloader": {
+        "label": "64KiB bootloader",
+        "offset": 65536,
+        "symbol": "CONFIG_STM32_FLASH_START_10000"
+      },
+      "clock": {
+        "label": "8 MHz crystal",
+        "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+      },
+      "interface": {
+        "baud": 250000,
+        "kind": "serial",
+        "label": "Serial (on USART1 PA10/PA9)",
+        "symbol": "CONFIG_STM32_SERIAL_USART1"
+      }
+    },
+    "outputs": {
+      "klipper.bin": {
+        "bytes": 43812,
+        "sha256": "e81b9a4fdc78a637c7f36d8f0c7c839411a52d0f6cd11581dff24d9f11d50aa5"
+      },
+      "klipper.elf": {
+        "bytes": 1036172,
+        "sha256": "6f631770de990888f61afdedb0c8c2e929eb16797716295c926a2879efe97879"
+      }
+    },
+    "validation": {
+      "application_addr": "0x8010000",
+      "bootloader_offset": 65536,
+      "entry": "0x8010000",
+      "flash_base": "0x8000000",
+      "flash_limit": 196608,
+      "format": "arm-elf32",
+      "image_bytes": 43812,
+      "machine": "ARM",
+      "text_addr": "0x8010000",
+      "text_size": 43758,
+      "vector_reset": "0x8016d41",
+      "vector_sp": "0x20010000"
+    },
+    "version_requested": "v0.14.0+c9559fa",
+    "flash_eligibility": {
+      "crystal_verified": true,
+      "offline_build_valid": true,
+      "physical_flash_eligible": true,
+      "reason": "verified target clock/source path"
+    },
+    "ui_generate_dialog": true,
+    "ui_export_success": true,
+    "exported_file": "klipper.bin",
+    "exported_sha256": "e81b9a4fdc78a637c7f36d8f0c7c839411a52d0f6cd11581dff24d9f11d50aa5",
+    "exported_hash_matches_manifest": true,
+    "screenshots": [
+      "02-firmware-tools-default.png",
+      "03-firmware-tools-configured.png",
+      "04-firmware-generated.png",
+      "05-select-export-way.png",
+      "06-firmware-export-location.png",
+      "07-export-success.png"
+    ]
+  },
+  "avr_atmega2560": {
+    "build_id": "4e9b0d7f7fee4f9ba6250adb1830ffc1",
+    "config": "ATmega2560 / UART0 / 16000000 Hz / exact UI-generated config",
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "version": "v0.14.0"
+    },
+    "selected": {
+      "bootloader": {
+        "label": "No bootloader",
+        "offset": 0,
+        "symbol": null
+      },
+      "clock": {
+        "label": "16000000",
+        "symbol": "CONFIG_AVR_FREQ_16000000"
+      },
+      "interface": {
+        "baud": 250000,
+        "kind": "serial",
+        "label": "SERIAL_UART0",
+        "symbol": "CONFIG_AVR_SERIAL_UART0"
+      }
+    },
+    "outputs": {
+      "klipper.elf": {
+        "bytes": 393188,
+        "sha256": "2bdd0ffa6632d9ca92aa634f144db79ba70cee5e3d4bc14f3d6a68cf8e6a6d54"
+      },
+      "klipper.elf.hex": {
+        "bytes": 125735,
+        "sha256": "1bccf0950e2d5c93dec5f49278f12d0612bc0f27a5140be25edf595f339a7963"
+      }
+    },
+    "validation": {
+      "entry": "0x0",
+      "flash_limit": 262144,
+      "format": "avr-elf",
+      "image_bytes": null,
+      "machine": "AVR"
+    },
+    "flash_eligibility": {
+      "crystal_verified": false,
+      "offline_build_valid": true,
+      "physical_flash_eligible": false,
+      "reason": "clock reference not yet verified for physical flashing"
+    },
+    "ui_generate_dialog": true,
+    "ui_export_success": true,
+    "exported_file": "klipper.elf.hex",
+    "exported_sha256": "1bccf0950e2d5c93dec5f49278f12d0612bc0f27a5140be25edf595f339a7963",
+    "exported_hash_matches_manifest": true,
+    "screenshots": [
+      "avr-firmware-tools-final.png",
+      "avr-firmware-generated-final.png",
+      "avr-export-success-final.png"
+    ]
+  },
+  "tests": {
+    "command": "python3 -W ignore /test_builder.py (inside sp-mcu-builder:phase2b)",
+    "tests_run": 15,
+    "result": "OK",
+    "log": "builder-tests.log"
+  },
+  "coverage": {
+    "command": "python3 /coverage.py (inside sp-mcu-builder:phase2b)",
+    "total_profiles": 38,
+    "success": 32,
+    "failed": 6,
+    "failed_profiles": [
+      "STM32F042",
+      "AVR_atmega32u4",
+      "AVR_atmega328p",
+      "AVR_atmega328",
+      "AVR_atmega168",
+      "ATSAMD_SAMD21E15"
+    ],
+    "reason": "pinned v0.14 code size exceeds flash"
+  }
+}

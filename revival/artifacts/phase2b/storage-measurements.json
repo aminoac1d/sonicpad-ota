@@ -1,0 +1,50 @@
+{
+  "schema": "sonicpad-phase2b-storage/1",
+  "lab_image": {
+    "name": "sp-mcu-builder:phase2b",
+    "builder_app_raw_bytes": 28331746,
+    "builder_app_gzip_bytes": 26092265,
+    "debian_arm_toolchain_raw_bytes": 839440917,
+    "debian_arm_toolchain_gzip_bytes": 194948902,
+    "debian_avr_toolchain_raw_bytes": 116893974,
+    "debian_avr_toolchain_gzip_bytes": 33056590,
+    "debian_host_gpp_raw_bytes": 124694755,
+    "debian_host_gpp_gzip_bytes": 45001748,
+    "prebuilt_firmware_bytes": 983354
+  },
+  "target_design": {
+    "klipper_v014_source_raw_mib": 219,
+    "klipper_v014_source_zstd_mib": 16,
+    "vendor_arm_toolchain_raw_mib": 365,
+    "vendor_arm_toolchain_zstd_mib": 75,
+    "vendor_avr_toolchain_raw_mib": 123,
+    "vendor_avr_toolchain_zstd_mib": 29,
+    "prebuilt_firmware_bytes": 983354,
+    "target_device_rp2040_prerequisite": "host g++ or prebuilt elf2uf2 helper; vendor rootfs has no host g++"
+  },
+  "udisk": {
+    "capacity_kib": 5993772,
+    "free_kib_observed": 5940368,
+    "runtime_extracted_mib": 247,
+    "builder_extracted_mib": 707,
+    "builder_archives_mib": 120,
+    "workspace_per_build_mib": 219,
+    "concurrent_builds": 2,
+    "workspace_total_mib": 442,
+    "total_peak_mib": 1517,
+    "total_peak_gib": 1.48,
+    "note": "1.48 GiB incremental; ~1.52 GiB including existing ~35 MiB UDISK usage; fits 5.93 GiB with ~4.1 GiB free"
+  },
+  "rootfs": {
+    "partition_bytes": 536870912,
+    "official_54_20_baseline_bytes": 410789300,
+    "runtime_seed_replacement_bytes": 461590528,
+    "runtime_seed_headroom_bytes": 75280384,
+    "builder_source_seed_bytes": 16777216,
+    "runtime_plus_builder_source_seed_bytes": 478367744,
+    "runtime_plus_builder_source_seed_headroom_bytes": 58503168,
+    "private_arm_avr_toolchain_seeds_bytes": 109051904,
+    "combined_private_toolchain_total_bytes": 587419648,
+    "combined_private_toolchain_over_by_bytes": 50548736
+  }
+}

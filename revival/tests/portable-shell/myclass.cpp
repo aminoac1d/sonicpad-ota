@@ -6,6 +6,7 @@
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QJsonValue>
+#include <QHash>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QDateTime>
@@ -140,6 +141,145 @@ void MyClass::respond(const QString &method, int code, const QJsonValue &data, c
     emit webMsgEvent(o);
 }
 
+QString MyClass::compileKlipperConfig(const QJsonObject &request) const
+{
+    const QString controller = request.value(QStringLiteral("controller")).toString();
+    const QString model = request.value(QStringLiteral("MCU")).toString();
+    const QString boot = request.value(QStringLiteral("Bootloader")).toString();
+    const QString clock = request.value(QStringLiteral("Clock")).toString();
+    const QString iface = request.value(QStringLiteral("Interface")).toString();
+    const bool extra = request.value(QStringLiteral("extraOptions")).toBool();
+    if (controller != QLatin1String("STM32") || model.isEmpty())
+        return QString();
+
+    static const QHash<QString, QString> models = {
+        {QStringLiteral("STM32F103"), QStringLiteral("stm32f103xe")},
+        {QStringLiteral("STM32F207"), QStringLiteral("stm32f207xx")},
+        {QStringLiteral("STM32F401"), QStringLiteral("stm32f401xc")},
+        {QStringLiteral("STM32F405"), QStringLiteral("stm32f405xx")},
+        {QStringLiteral("STM32F407"), QStringLiteral("stm32f407xx")},
+        {QStringLiteral("STM32F429"), QStringLiteral("stm32f429xx")},
+        {QStringLiteral("STM32F446"), QStringLiteral("stm32f446xx")},
+        {QStringLiteral("STM32F031"), QStringLiteral("stm32f031x6")},
+        {QStringLiteral("STM32F042"), QStringLiteral("stm32f042x6")},
+        {QStringLiteral("STM32F070"), QStringLiteral("stm32f070xb")},
+        {QStringLiteral("STM32F072"), QStringLiteral("stm32f072xb")},
+        {QStringLiteral("STM32H743"), QStringLiteral("stm32h743xx")},
+        {QStringLiteral("STM32H750"), QStringLiteral("stm32h750xx")}
+    };
+    if (!models.contains(model))
+        return QString();
+
+    static const QHash<QString, QString> boots = {
+        // The original frontend sends the numeric offset value; accept the
+        // human-readable labels too for bridge-contract diagnostics.
+        {QStringLiteral("4000"), QStringLiteral("4000")},
+        {QStringLiteral("10000"), QStringLiteral("10000")},
+        {QStringLiteral("0000"), QStringLiteral("0000")},
+        {QStringLiteral("8000"), QStringLiteral("8000")},
+        {QStringLiteral("7000"), QStringLiteral("7000")},
+        {QStringLiteral("5000"), QStringLiteral("5000")},
+        {QStringLiteral("8800"), QStringLiteral("8800")},
+        {QStringLiteral("800"), QStringLiteral("800")},
+        {QStringLiteral("1000"), QStringLiteral("1000")},
+        {QStringLiteral("C000"), QStringLiteral("C000")},
+        {QStringLiteral("20200"), QStringLiteral("20200")},
+        {QStringLiteral("20000"), QStringLiteral("20000")},
+        {QStringLiteral("8KiB bootloader (stm32duino)"), QStringLiteral("2000")},
+        {QStringLiteral("8KiB bootloader"), QStringLiteral("2000")},
+        {QStringLiteral("20KiB bootloader"), QStringLiteral("5000")},
+        {QStringLiteral("28KiB bootloader"), QStringLiteral("7000")},
+        {QStringLiteral("32KiB bootloader"), QStringLiteral("8000")},
+        {QStringLiteral("34KiB bootloader (Chitu v6 Bootloader)"), QStringLiteral("8800")},
+        {QStringLiteral("64KiB bootloader"), QStringLiteral("10000")},
+        {QStringLiteral("2KiB bootloader (HID Bootloader)"), QStringLiteral("800")},
+        {QStringLiteral("4KiB bootloader"), QStringLiteral("1000")},
+        {QStringLiteral("16KiB bootloader (HID Bootloader)"), QStringLiteral("4000")},
+        {QStringLiteral("48KiB bootloader (MKS Robin Nano V3)"), QStringLiteral("C000")},
+        {QStringLiteral("128KiB bootloader with 512 byte offset (Prusa Buddy)"), QStringLiteral("20200")},
+        {QStringLiteral("128KiB bootloader (SKR SE BX v2.0)"), QStringLiteral("20000")},
+        {QStringLiteral("No bootloader"), QStringLiteral("0000")}
+    };
+    static const QHash<QString, QString> clocks = {
+        {QStringLiteral("8000000"), QStringLiteral("8M")},
+        {QStringLiteral("12000000"), QStringLiteral("12M")},
+        {QStringLiteral("16000000"), QStringLiteral("16M")},
+        {QStringLiteral("25000000"), QStringLiteral("25M")},
+        {QStringLiteral("1"), QStringLiteral("INTERNAL")},
+        {QStringLiteral("8 MHz crystal"), QStringLiteral("8M")},
+        {QStringLiteral("12 MHz crystal"), QStringLiteral("12M")},
+        {QStringLiteral("16 MHz crystal"), QStringLiteral("16M")},
+        {QStringLiteral("25 MHz crystal"), QStringLiteral("25M")},
+        {QStringLiteral("Internal clock"), QStringLiteral("INTERNAL")}
+    };
+    static const QHash<QString, QString> ifaces = {
+        {QStringLiteral("USB_PA11_PA12"), QStringLiteral("STM32_USB_PA11_PA12")},
+        {QStringLiteral("USB_PA11_PA12_REMAP"), QStringLiteral("STM32_USB_PA11_PA12_REMAP")},
+        {QStringLiteral("SERIAL_USART1"), QStringLiteral("STM32_SERIAL_USART1")},
+        {QStringLiteral("SERIAL_USART1_ALT_PB7_PB6"), QStringLiteral("STM32_SERIAL_USART1_ALT_PB7_PB6")},
+        {QStringLiteral("SERIAL_USART2"), QStringLiteral("STM32_SERIAL_USART2")},
+        {QStringLiteral("SERIAL_USART2_ALT_PA15_PA14"), QStringLiteral("STM32_SERIAL_USART2_ALT_PA15_PA14")},
+        {QStringLiteral("SERIAL_USART2_ALT_PD6_PD5"), QStringLiteral("STM32_SERIAL_USART2_ALT_PD6_PD5")},
+        {QStringLiteral("SERIAL_USART3"), QStringLiteral("STM32_SERIAL_USART3")},
+        {QStringLiteral("SERIAL_USART3_ALT_PD9_PD8"), QStringLiteral("STM32_SERIAL_USART3_ALT_PD9_PD8")},
+        {QStringLiteral("SERIAL_USART4"), QStringLiteral("STM32_SERIAL_UART4")},
+        {QStringLiteral("CANBUS_PA11_PA12"), QStringLiteral("STM32_CANBUS_PA11_PA12")},
+        {QStringLiteral("CANBUS_PB8_PB9"), QStringLiteral("STM32_MMENU_CANBUS_PB8_PB9")},
+        {QStringLiteral("CANBUS_PI9_PH13"), QStringLiteral("STM32_MMENU_CANBUS_PI9_PH13")},
+        {QStringLiteral("CANBUS_PB5_PB6"), QStringLiteral("STM32_MMENU_CANBUS_PB5_PB6")},
+        {QStringLiteral("CANBUS_PB12_PB13"), QStringLiteral("STM32_MMENU_CANBUS_PB12_PB13")},
+        {QStringLiteral("CANBUS_PD0_PD1"), QStringLiteral("STM32_MMENU_CANBUS_PD0_PD1")},
+        {QStringLiteral("USB (on PA11/PA12)"), QStringLiteral("STM32_USB_PA11_PA12")},
+        {QStringLiteral("USB (on PA9/PA10)"), QStringLiteral("STM32_USB_PA11_PA12_REMAP")},
+        {QStringLiteral("Serial (on USART1 PA10/PA9)"), QStringLiteral("STM32_SERIAL_USART1")},
+        {QStringLiteral("Serial (on USART1 PB7/PB6)"), QStringLiteral("STM32_SERIAL_USART1_ALT_PB7_PB6")},
+        {QStringLiteral("Serial (on USART2 PA3/PA2)"), QStringLiteral("STM32_SERIAL_USART2")},
+        {QStringLiteral("Serial (on USART2 PA15/PA14)"), QStringLiteral("STM32_SERIAL_USART2_ALT_PA15_PA14")},
+        {QStringLiteral("Serial (on USART2 PD6/PD5)"), QStringLiteral("STM32_SERIAL_USART2_ALT_PD6_PD5")},
+        {QStringLiteral("Serial (on USART3 PB11/PB10)"), QStringLiteral("STM32_SERIAL_USART3")},
+        {QStringLiteral("Serial (on USART3 PD9/PD8)"), QStringLiteral("STM32_SERIAL_USART3_ALT_PD9_PD8")},
+        {QStringLiteral("Serial (on USART4 PA0/PA1)"), QStringLiteral("STM32_SERIAL_UART4")}
+    };
+    if (!boots.contains(boot) || !ifaces.contains(iface))
+        return QString();
+    QString cfg;
+    cfg += extra ? QStringLiteral("CONFIG_LOW_LEVEL_OPTIONS=y\n")
+                 : QStringLiteral("# CONFIG_LOW_LEVEL_OPTIONS is not set\n");
+    cfg += QStringLiteral("CONFIG_MACH_STM32=y\n");
+    cfg += QStringLiteral("CONFIG_MACH_%1=y\n").arg(model);
+    cfg += QStringLiteral("CONFIG_BOARD_DIRECTORY=\"stm32\"\n");
+    cfg += QStringLiteral("CONFIG_MCU=\"%1\"\n").arg(models.value(model));
+    cfg += QStringLiteral("CONFIG_STM32_FLASH_START_%1=y\n").arg(boots.value(boot));
+    cfg += QStringLiteral("CONFIG_%1=y\n").arg(ifaces.value(iface));
+    if (iface.contains(QStringLiteral("Serial")) || iface.contains(QStringLiteral("SERIAL")) ||
+        iface.contains(QStringLiteral("USART"))) {
+        cfg += QStringLiteral("CONFIG_SERIAL_BAUD=%1\n").arg(request.value(QStringLiteral("Baud_rate")).toString(QStringLiteral("250000")));
+    }
+    if (clocks.contains(clock))
+        cfg += QStringLiteral("CONFIG_STM32_CLOCK_REF_%1=y\n").arg(clocks.value(clock));
+    // The user-facing request does not carry a numeric reference frequency;
+    // the builder resolves and validates the effective Kconfig clock.
+    static const QHash<QString, QString> clockHz = {
+        {QStringLiteral("8000000"), QStringLiteral("8000000")},
+        {QStringLiteral("12000000"), QStringLiteral("12000000")},
+        {QStringLiteral("16000000"), QStringLiteral("16000000")},
+        {QStringLiteral("25000000"), QStringLiteral("25000000")},
+        {QStringLiteral("1"), QStringLiteral("1")},
+        {QStringLiteral("8 MHz crystal"), QStringLiteral("8000000")},
+        {QStringLiteral("12 MHz crystal"), QStringLiteral("12000000")},
+        {QStringLiteral("16 MHz crystal"), QStringLiteral("16000000")},
+        {QStringLiteral("25 MHz crystal"), QStringLiteral("25000000")},
+        {QStringLiteral("Internal clock"), QStringLiteral("1")}
+    };
+    if (clocks.contains(clock))
+        cfg += QStringLiteral("CONFIG_CLOCK_REF_FREQ=%1\n").arg(clockHz.value(clock));
+    if (extra && !request.value(QStringLiteral("GPIO_pins")).toString().isEmpty())
+        cfg += QStringLiteral("CONFIG_INITIAL_PINS=\"%1\"\n").arg(request.value(QStringLiteral("GPIO_pins")).toString());
+    // Derived symbols are supplied by Kconfig; the minimal selection above is
+    // sufficient for the pinned builder to resolve and validate the target.
+    return cfg;
+}
+
 void MyClass::onJsonMsg(const QJsonObject &json)
 {
     const QString method = json.value(QStringLiteral("method")).toString();
@@ -223,7 +363,19 @@ void MyClass::onJsonMsg(const QJsonObject &json)
         QJsonObject o; o.insert("rotate", "0");
         respond(method, 100, o);
     } else if (method == QLatin1String("compileConfig")) {
-        respond(method, 100, QJsonObject());
+        const QString cfg = compileKlipperConfig(params.isObject() ? params.toObject() : QJsonObject());
+        if (cfg.isEmpty()) {
+            respond(method, 101, QJsonValue(), QStringLiteral("simulated: unsupported STM32 compileConfig request"));
+        } else {
+            // Preserve the vendor's QtConfig.config side effect for the bridge
+            // audit while returning the config text to the original frontend.
+            QFile f(configPath());
+            if (f.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {
+                f.write(cfg.toUtf8());
+                f.close();
+            }
+            respond(method, 100, cfg);
+        }
     } else if (method == QLatin1String("saveCanvas")) {
         respond(method, 100, QJsonValue::Null);
     } else if (method == QLatin1String("uploadfile")) {

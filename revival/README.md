@@ -7,7 +7,9 @@ Phase 0C-5 completed one isolated physical runtime validation. Phase 1 added
 complete read-only device preservation, encrypted backup verification, official
 recovery-resource verification and recovery/integration planning. Phase 2
 audited the original printer-firmware generation feature and prototyped an
-offline Klipper v0.14.0 MCU builder.
+offline Klipper v0.14.0 MCU builder. Phase 2B implemented that builder, integrated
+it with the original UI in an isolated lab, and validated Generate/Export for
+STM32F401 and AVR.
 The work is **not** a firmware release: no firmware deployment, restore,
 flashing, service cutover or persistent installation occurred.
 
@@ -25,6 +27,14 @@ flashing, service cutover or persistent installation occurred.
 | `artifacts/phase0c5/` | Sanitized evidence for the failed first preflight attempt and the successful Phase 0C-5 physical runtime test |
 | `artifacts/phase1/` | Sanitized Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources |
 | `artifacts/phase2/` | Sanitized Phase 2 MCU-family, build-result, source-comparison and prebuilt-firmware summaries |
+| `artifacts/phase2b/` | Phase 2B UI screenshots, 15-test log, 38-profile coverage result, sanitized flow evidence and storage measurements |
+| `mcu_builder/` | Working versioned offline Klipper v0.14.0 MCU builder (source pin, service, profiles, ELF validation, Dockerfile) |
+
+## Phase 2B reports
+
+- [Phase 2B engineering report](docs/PHASE2B_ENGINEERING_REPORT.md) — builder implementation, original-UI Generate/Export demonstration, crystal evidence, tests, limits.
+- [MCU builder tested support matrix](docs/MCU_BUILDER_TESTED_MATRIX.md) — 32/38 profiles built; six explicit small-flash v0.14 limitations.
+- [MCU builder storage budget](docs/MCU_BUILDER_STORAGE_BUDGET.md) — measured lab builder, target-device packaging, UDISK and 512 MiB rootfs fit.
 
 ## Phase 2 reports
 
@@ -41,7 +51,7 @@ flashing, service cutover or persistent installation occurred.
 - [Stock recovery guide](docs/STOCK_RECOVERY_GUIDE.md) — verified official Creality recovery/update resources and documented procedures; not executed.
 - [Legacy recovery plan](docs/LEGACY_RECOVERY_PLAN.md) — existing V1.11.04 preservation and recovery decision tree.
 - [Printer integration plan](docs/PRINTER_INTEGRATION_PLAN.md) — Ender-3 S1 Plus/MCU compatibility and reversible plan.
-- [Project state](docs/PROJECT_STATE.md) — current Phase 1 state and outstanding engineering corrections.
+- [Project state](docs/PROJECT_STATE.md) — current project state and outstanding engineering corrections.
 
 ## Reports
 
@@ -95,6 +105,10 @@ intentionally not resolvable from this sanitized branch.
   a caller-provided disposable arm64 vendor rootfs; it does not contact a device
   or the network. The v0.14.0 prototype uses the pinned Klipper source and a
   `cpp` shim; no firmware binaries are committed here.
+- Phase 2B's `mcu_builder/` includes the pinned complete Klipper source and a
+  Dockerfile for an isolated lab image. No firmware binaries or private device
+  data are committed. The `tests/phase2b` scripts are lab-only and never contact
+  the real printer, real device or remote compile service.
 
 ## Status
 
@@ -119,6 +133,16 @@ intentionally not resolvable from this sanitized branch.
   `/usr/share/klipper/lib` and `cpp` are absent. Official 54.20 and the pinned
   Klipper v0.14.0 prototype build STM32F401 successfully offline. No physical
   flashing occurred.
+- **Phase 2B original-UI firmware builder: working prototype** — 15 automated
+  tests pass; 32 of 38 MCU profiles build in a full coverage run; six
+  small-flash profiles exceed pinned Klipper v0.14 code size. The original UI
+  Generate/Export flow produced and hash-verified an STM32F401 Ender-3 S1 Plus
+  build (`klipper.bin`, 43,812 B) and an AVR ATmega2560 build (`klipper.elf.hex`,
+  125,735 B) to simulated USB. Ender-3 S1 Plus 8 MHz HSE crystal is verified.
+  The builder is not installed on the device; RP2040 requires a target host
+  `g++`/helper, and six small-flash models remain explicit v0.14 limitations.
+  No physical flashing, live service cutover or persistent device modification
+  occurred.
 - The device's A/B slots both contain the custom V1.11.04 rootfs; there is no
   stock fallback slot. The V1.11.04 image is not an official supported
   PhoenixSuit image.

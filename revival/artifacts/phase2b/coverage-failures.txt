@@ -1,0 +1,30 @@
+FAIL STM32F042 BuildError Klipper MCU compilation failed
+/usr/lib/gcc/arm-none-eabi/12.2.1/../../../arm-none-eabi/bin/ld: out/klipper.elf section `.text' will not fit in region `rom'
+/usr/lib/gcc/arm-none-eabi/12.2.1/../../../arm-none-eabi/bin/ld: region `rom' overflowed by 6244 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1
+FAIL AVR_atmega32u4 BuildError Klipper MCU compilation failed
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: out/klipper.elf section `.text' will not fit in region `text'
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: region `text' overflowed by 17448 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1
+FAIL AVR_atmega328p BuildError Klipper MCU compilation failed
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: out/klipper.elf section `.text' will not fit in region `text'
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: region `text' overflowed by 16058 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1
+FAIL AVR_atmega328 BuildError Klipper MCU compilation failed
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: out/klipper.elf section `.text' will not fit in region `text'
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: region `text' overflowed by 16056 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1
+FAIL AVR_atmega168 BuildError Klipper MCU compilation failed
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: out/klipper.elf section `.text' will not fit in region `text'
+/usr/lib/gcc/avr/5.4.0/../../../avr/bin/ld: region `text' overflowed by 32440 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1
+FAIL ATSAMD_SAMD21E15 BuildError Klipper MCU compilation failed
+/usr/lib/gcc/arm-none-eabi/12.2.1/../../../arm-none-eabi/bin/ld: out/klipper.elf section `.text' will not fit in region `rom'
+/usr/lib/gcc/arm-none-eabi/12.2.1/../../../arm-none-eabi/bin/ld: region `rom' overflowed by 8144 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1
