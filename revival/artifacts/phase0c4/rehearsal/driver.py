@@ -29,8 +29,11 @@ TEST_ROOT = "/mnt/UDISK/.c3-physical-test"
 SCRIPTS = "/mnt/UDISK/c3-physical"
 RUNNER = SCRIPTS + "/c3_physical_run.sh"
 ROLLBACK = SCRIPTS + "/c3_physical_rollback.sh"
+UPDATE_CHECK = SCRIPTS + "/c3_physical_update_check.sh"
 BUNDLE = SCRIPTS + "/runtime.tar.gz"
 ACTUAL_BUNDLE = BASE + "/runtime.tar.gz"
+FW_PRINTENV = "/sbin/fw_printenv"
+FAKE_FW_ENV = "/tmp/c3-fake-fw-env"
 STOCK_PORTS = [7125, 7126, 7127, 7128]
 STOCK_UDS = "/tmp/klippy_uds"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -127,6 +130,25 @@ def install_scripts(wrong_hash=False, preexisting_root=False):
         os.makedirs(TEST_ROOT, exist_ok=True)
         with open(os.path.join(TEST_ROOT, "sentinel-preexisting.txt"), "w") as f:
             f.write("preexisting-test-root-sentinel\n")
+
+
+def install_fake_fw_printenv():
+    os.makedirs("/sbin", exist_ok=True)
+    with open(FW_PRINTENV, "w") as f:
+        f.write("#!/bin/sh\n"
+                "if [ -f %s ]; then cat %s; exit 0; fi\n"
+                "printf 'boot_partition=bootA\\nswu_version=1.0.6.43.51\\n'\n" %
+                (FAKE_FW_ENV, FAKE_FW_ENV))
+    os.chmod(FW_PRINTENV, 0o755)
+    reset_update_state()
+
+
+def reset_update_state():
+    for p in (FAKE_FW_ENV, "/tmp/upgrade.json", "/tmp/swupdate_param_file"):
+        try:
+            os.unlink(p)
+        except FileNotFoundError:
+            pass
 
 
 def make_sentinels():
@@ -386,13 +408,85 @@ def make_tar(path, required_only=False, evil_symlink=False):
             tf.addfile(ti)
 
 
+def make_fake_proc(base, processes):
+    shutil.rmtree(base, ignore_errors=True)
+    os.makedirs(base)
+    for pid, comm, args, exe in processes:
+        d = os.path.join(base, str(pid))
+        os.makedirs(d)
+        with open(os.path.join(d, "comm"), "w") as f:
+            f.write(comm + "\n")
+        if args is not None:
+            with open(os.path.join(d, "cmdline"), "wb") as f:
+                f.write(b"\0".join(a.encode() for a in args) + b"\0")
+        if exe:
+            os.symlink(exe, os.path.join(d, "exe"))
+
+
+def make_fw_script(path, body):
+    with open(path, "w") as f:
+        f.write("#!/bin/sh\n" + body + "\n")
+    os.chmod(path, 0o755)
+
+
+def update_regression(checks):
+    base = "/tmp/c3-update-regression"
+    shutil.rmtree(base, ignore_errors=True)
+    os.makedirs(base)
+    state = os.path.join(base, "state")
+    os.makedirs(state)
+    make_fw_script(os.path.join(base, "fw_safe"),
+                   "printf 'boot_partition=bootA\\nswu_version=1.0.6.43.51\\n'")
+    make_fw_script(os.path.join(base, "fw_pending"),
+                   "printf 'boot_partition=bootA\\nswu_mode=stable,now_A_next_B\\n'")
+    make_fw_script(os.path.join(base, "fw_bad"), "exit 1")
+    init = (1, "init", ["/sbin/init"], "/sbin/init")
+    watcher = (10, "swupdate-progre", ["/sbin/swupdate-progress", "-w"],
+               "/sbin/swupdate-progress")
+    real = (20, "swupdate", ["/sbin/swupdate", "-v", "-i", "/mnt/UDISK/fake.swu"],
+            "/sbin/swupdate")
+    wrapper = (30, "sh", ["/bin/sh", "/sbin/swupdate_cmd.sh", "-i",
+                          "/mnt/UDISK/fake.swu"], "/bin/sh")
+    ambiguous = (40, "swupdate", ["/sbin/swupdate", "-v"], None)
+    cases = [
+        ("no_updater", [init], "fw_safe", 0),
+        ("passive_watcher", [watcher], "fw_safe", 0),
+        ("real_swupdate", [real], "fw_safe", 1),
+        ("watcher_and_active_updater", [watcher, real], "fw_safe", 1),
+        ("active_vendor_wrapper", [wrapper], "fw_safe", 1),
+        ("pending_update_transition", [init], "fw_pending", 1),
+        ("ambiguous_process", [ambiguous], "fw_safe", 2),
+        ("unreadable_firmware_env", [init], "fw_bad", 2),
+    ]
+    for name, procs, fw, expected in cases:
+        proc = os.path.join(base, "proc-" + name)
+        make_fake_proc(proc, procs)
+        rc, out = run_capture(
+            [BUSY, "sh", UPDATE_CHECK, proc, "/sbin/swupdate-progress",
+             os.path.join(base, fw), state],
+            env=busy_env(), timeout=30)
+        checks.add("update_regression_" + name, rc == expected,
+                   "expected=%d rc=%d out=%s" % (expected, rc, out[-300:]))
+
+
+def start_fake_updater():
+    path = "/tmp/fake-swupdate"
+    with open(path, "w") as f:
+        f.write("#!/bin/sh\nsleep 600\n")
+    os.chmod(path, 0o755)
+    return subprocess.Popen([path, "-v", "-i", "/mnt/UDISK/fake.swu"],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def run_scenario(scenario):
     checks = Checks()
     stock = Stock()
     sent_snap = {}
     hold = None
+    updater = None
     try:
         reset_udisk()
+        install_fake_fw_printenv()
         if scenario == "memory-pressure":
             # The host must have mounted a normal fake meminfo and the same
             # file at /opt/fake_meminfo for this scenario.
@@ -412,7 +506,7 @@ def run_scenario(scenario):
         static_bad = []
         for name in ("c3_physical_lib.sh", "c3_physical_preflight.sh",
                      "c3_physical_run.sh", "c3_physical_rollback.sh",
-                     "c3_physical_monitor.py"):
+                     "c3_physical_monitor.py", "c3_physical_update_check.sh"):
             txt = open(os.path.join(SCRIPTS, name), encoding="utf-8").read()
             if re.search(r"/printer/gcode|M104|M140|M114|G28|M106|M107|G4\b|G1\b", txt):
                 static_bad.append(name)
@@ -550,6 +644,26 @@ def run_scenario(scenario):
                            "rc=%s tail=%s" % (rc, out[-300:]))
                 common_checks(checks, stock, sent_snap)
 
+        elif scenario == "update-regression":
+            update_regression(checks)
+            checks.add("no_test_root_created", not test_root_exists())
+            common_checks(checks, stock, sent_snap)
+
+        elif scenario == "update-abort":
+            r = Runner(scenario, 60, 0)
+            if not r.wait_ready(180):
+                rc, out = r.wait(10)
+                checks.add("update_abort_setup_reached_ready", False,
+                           "rc=%s tail=%s" % (rc, out[-300:]))
+            else:
+                updater = start_fake_updater()
+                rc, out = r.wait(120)
+                checks.add("update_activity_aborted",
+                           rc != 0 and ("update" in out.lower()),
+                           "rc=%s tail=%s" % (rc, out[-500:]))
+                checks.add("owned_root_removed_after_update_abort", not test_root_exists())
+                common_checks(checks, stock, sent_snap)
+
         elif scenario == "keep-rollback":
             r = Runner(scenario, 20, 1)
             rc, out = r.wait(400)
@@ -581,6 +695,8 @@ def run_scenario(scenario):
     except Exception as e:
         checks.add("driver_exception", False, repr(e))
     finally:
+        if updater is not None:
+            stop_proc(updater)
         if hold is not None:
             stop_proc(hold)
         stop_proc(None)

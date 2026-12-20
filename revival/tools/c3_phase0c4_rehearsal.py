@@ -21,7 +21,8 @@ FAKE_MEMINFO = REHEARSAL / "meminfo-fake.txt"
 IMAGE = "sp-c4-rehearsal:latest"
 SCENARIOS = ["normal", "existing-dir", "wrong-hash", "archive-layout",
              "port-collision", "failed-startup", "memory-pressure",
-             "interruption", "rollback-sigkill", "duplicate", "keep-rollback"]
+             "interruption", "rollback-sigkill", "duplicate", "keep-rollback",
+             "update-regression", "update-abort"]
 NORMAL_MEMINFO = (
     "MemTotal:        2030720 kB\n"
     "MemFree:          728144 kB\n"
@@ -51,7 +52,7 @@ def main():
     scripts_dir.mkdir()
     for name in ("c3_physical_lib.sh", "c3_physical_preflight.sh",
                  "c3_physical_run.sh", "c3_physical_rollback.sh",
-                 "c3_physical_monitor.py"):
+                 "c3_physical_monitor.py", "c3_physical_update_check.sh"):
         shutil.copyfile(TOOLS / name, scripts_dir / name)
         # Ensure Linux line endings in the container build context.
         data = (scripts_dir / name).read_bytes().replace(b"\r\n", b"\n")

@@ -79,8 +79,12 @@ for f in /tmp/klippy_uds*; do
 done
 [ "$uds" -ge 1 ] || fail "no stock /tmp/klippy_uds* socket found"
 
-if ps 2>/dev/null | grep -q '[s]wupdate'; then
-    fail "swupdate process is running; refuse to test during an update"
+update_report=$(sh "$C3_UPDATE_CHECK" 2>&1)
+update_rc=$?
+if [ "$update_rc" != "0" ]; then
+    fail "update-state safety check ($update_rc): $update_report"
+else
+    say "update-state safety: $update_report"
 fi
 
 say "stock services: moonraker=$moon klipper=$klipper klipper_mcu=$mcu klippy_uds=$uds"

@@ -9,11 +9,13 @@ import json
 import os
 import re
 import stat
+import subprocess
 import sys
 import time
 import urllib.request
 
 TEST_PORT = 17125
+UPDATE_CHECK = "/mnt/UDISK/c3-physical/c3_physical_update_check.sh"
 STOCK_PORTS = [7125, 7126, 7127, 7128]
 STOCK_UDS_GLOB = "/tmp/klippy_uds*"
 MIN_MEM_KB = 524288          # monitor abort 512 MiB
@@ -402,8 +404,22 @@ def write_failure(root, reason):
     print("C3-PHYSICAL MONITOR FAILURE: " + reason, flush=True)
 
 
+def verify_update_state():
+    try:
+        p = subprocess.run(["/bin/sh", UPDATE_CHECK], stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True, timeout=10)
+    except Exception as e:
+        return ["update-state check failed: %r" % (e,)]
+    out = (p.stdout or "").strip()
+    if p.returncode != 0:
+        return ["update-state safety check (%d): %s" %
+                (p.returncode, out or "no output")]
+    return []
+
+
 def check_all(root, stock_services, stock_uds, baseline_bytes):
     failures = []
+    failures += verify_update_state()
     mem_fail, mem = verify_memory()
     failures += mem_fail
     failures += verify_stock(stock_services, stock_uds)

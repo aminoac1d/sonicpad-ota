@@ -111,7 +111,7 @@
           {
             "name": "wrong_hash_refused",
             "ok": true,
-            "detail": "rc=1 tail=r=1 klipper_mcu=1 klippy_uds=1\nPREFLIGHT: MemAvailable=4553352kB; UDISK free=2097088kB\nPREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz\nPREFLIGHT: test port=17125; fixed bundle SHA-256 validated\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
+            "detail": "rc=1 tail=r=1 klipper_mcu=1 klippy_uds=1\nPREFLIGHT: MemAvailable=4698408kB; UDISK free=2097080kB\nPREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz\nPREFLIGHT: test port=17125; fixed bundle SHA-256 validated\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
           },
           {
             "name": "owned_root_not_created",
@@ -206,7 +206,7 @@
           {
             "name": "port_collision_refused",
             "ok": true,
-            "detail": "rc=1 tail=r=1 klipper_mcu=1 klippy_uds=1\nPREFLIGHT: MemAvailable=4447704kB; UDISK free=2021808kB\nPREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz\nPREFLIGHT: test port=17125; fixed bundle SHA-256 validated\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
+            "detail": "rc=1 tail=r=1 klipper_mcu=1 klippy_uds=1\nPREFLIGHT: MemAvailable=4770716kB; UDISK free=2021800kB\nPREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz\nPREFLIGHT: test port=17125; fixed bundle SHA-256 validated\nPREFLIGHT: RESULT=FAIL\nC3_PHYSICAL_TEST_REFUSED preflight\n"
           },
           {
             "name": "owned_root_not_created",
@@ -301,7 +301,7 @@
           {
             "name": "memory_pressure_aborted",
             "ok": true,
-            "detail": "rc=1 tail=klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7128\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=60s\nC3_PHYSICAL_TEST_ABORT MemAvailable 100000 kB below 524288 kB\nC3-PHYSICAL: monitor pid 542 no longer matches recorded test process; not killed\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+            "detail": "rc=1 tail=klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7128\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=60s\nC3_PHYSICAL_TEST_ABORT MemAvailable 100000 kB below 524288 kB\nC3-PHYSICAL: monitor pid 661 no longer matches recorded test process; not killed\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
           },
           {
             "name": "owned_root_removed_after_memory_abort",
@@ -506,12 +506,12 @@
           {
             "name": "monitor_checked_repeatedly",
             "ok": true,
-            "detail": "lines=6"
+            "detail": "lines=5"
           },
           {
             "name": "monitor_reported_no_failure",
             "ok": true,
-            "detail": "44810605}, \"epoch\": 1797719789.989, \"failures\": [], \"mem\": {\"mem_available_kb\": 4137152, \"psi\": {\"full\": {\"avg10\": 0.0, \"avg300\": 0.0, \"avg60\": 0.03, \"total\": 106023602.0}, \"some\": {\"avg10\": 0.0, \"avg300\": 0.0, \"avg60\": 0.03, \"total\": 108559183.0}}}, \"test_pids\": {\"klipper\": 245, \"moonraker\": 336}}\n"
+            "detail": "44815628}, \"epoch\": 1797725715.402, \"failures\": [], \"mem\": {\"mem_available_kb\": 4236364, \"psi\": {\"full\": {\"avg10\": 0.0, \"avg300\": 0.0, \"avg60\": 0.01, \"total\": 121442158.0}, \"some\": {\"avg10\": 0.0, \"avg300\": 0.0, \"avg60\": 0.01, \"total\": 124245258.0}}}, \"test_pids\": {\"klipper\": 364, \"moonraker\": 456}}\n"
           },
           {
             "name": "no_test_processes_after_keep",
@@ -521,7 +521,7 @@
           {
             "name": "rollback_removed_kept_root",
             "ok": true,
-            "detail": "rc=0 out=pid 336 no longer matches recorded test process; not killed\nC3-PHYSICAL: klipper pid 245 no longer matches recorded test process; not killed\nROLLBACK: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\nROLLBACK: stock services and fixed deployment files were not touched\n"
+            "detail": "rc=0 out=pid 456 no longer matches recorded test process; not killed\nC3-PHYSICAL: klipper pid 364 no longer matches recorded test process; not killed\nROLLBACK: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\nROLLBACK: stock services and fixed deployment files were not touched\n"
           },
           {
             "name": "stock_services_unchanged",
@@ -546,6 +546,131 @@
         ]
       },
       "log": "artifacts\\phase0c4\\rehearsal\\results\\keep-rollback.log"
+    },
+    "update-regression": {
+      "rc": 0,
+      "result": {
+        "scenario": "update-regression",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "update_regression_no_updater",
+            "ok": true,
+            "detail": "expected=0 rc=0 out=SAFE: no active update or update-related process\n"
+          },
+          {
+            "name": "update_regression_passive_watcher",
+            "ok": true,
+            "detail": "expected=0 rc=0 out=SAFE: no active update; verified passive vendor /sbin/swupdate-progress -w watcher present\n"
+          },
+          {
+            "name": "update_regression_real_swupdate",
+            "ok": true,
+            "detail": "expected=1 rc=1 out=ACTIVE: active update executable: pid=20 exe=/sbin/swupdate cmd=/sbin/swupdate -v -i /mnt/UDISK/fake.swu\n"
+          },
+          {
+            "name": "update_regression_watcher_and_active_updater",
+            "ok": true,
+            "detail": "expected=1 rc=1 out=ACTIVE: active update executable: pid=20 exe=/sbin/swupdate cmd=/sbin/swupdate -v -i /mnt/UDISK/fake.swu\n"
+          },
+          {
+            "name": "update_regression_active_vendor_wrapper",
+            "ok": true,
+            "detail": "expected=1 rc=1 out=ACTIVE: active update wrapper or updater: pid=30 exe=/bin/sh cmd=/bin/sh /sbin/swupdate_cmd.sh -i /mnt/UDISK/fake.swu\n"
+          },
+          {
+            "name": "update_regression_pending_update_transition",
+            "ok": true,
+            "detail": "expected=1 rc=1 out=ACTIVE: pending or active firmware update state: swu_mode is set\n"
+          },
+          {
+            "name": "update_regression_ambiguous_process",
+            "ok": true,
+            "detail": "expected=2 rc=2 out=AMBIGUOUS: update-related process 40 has unreadable executable identity\n"
+          },
+          {
+            "name": "update_regression_unreadable_firmware_env",
+            "ok": true,
+            "detail": "expected=2 rc=2 out=AMBIGUOUS: cannot read firmware environment\n"
+          },
+          {
+            "name": "no_test_root_created",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\update-regression.log"
+    },
+    "update-abort": {
+      "rc": 0,
+      "result": {
+        "scenario": "update-abort",
+        "ok": true,
+        "checks": [
+          {
+            "name": "no_hardware_gcode_in_runner_and_monitor",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "update_activity_aborted",
+            "ok": true,
+            "detail": "rc=1 tail=\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    },\n    \"7128\": {\n      \"http\": 200,\n      \"klippy_connected\": false,\n      \"klippy_state\": \"disconnected\"\n    }\n  }\n}\nC3_PHYSICAL_TEST_HEALTHY port=17125\nC3_PHYSICAL_TEST_READY port=17125 duration=60s\nC3_PHYSICAL_TEST_ABORT test or monitor process exited\nC3-PHYSICAL: monitor pid 647 no longer matches recorded test process; not killed\nCLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test\n"
+          },
+          {
+            "name": "owned_root_removed_after_update_abort",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "stock_services_unchanged",
+            "ok": true,
+            "detail": "[]"
+          },
+          {
+            "name": "sentinel_outside_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "preexisting_directory_unchanged",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "no_test_processes_remain",
+            "ok": true,
+            "detail": "[]"
+          }
+        ]
+      },
+      "log": "artifacts\\phase0c4\\rehearsal\\results\\update-abort.log"
     }
   }
 }

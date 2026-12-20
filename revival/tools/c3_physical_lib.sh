@@ -17,6 +17,7 @@ C3_PHYSICAL_DIR=/mnt/UDISK/c3-physical
 C3_TEST_ROOT=/mnt/UDISK/.c3-physical-test
 C3_BUNDLE="$C3_PHYSICAL_DIR/runtime.tar.gz"
 C3_MONITOR="$C3_PHYSICAL_DIR/c3_physical_monitor.py"
+C3_UPDATE_CHECK="$C3_PHYSICAL_DIR/c3_physical_update_check.sh"
 C3_LIB="$C3_PHYSICAL_DIR/c3_physical_lib.sh"
 C3_BUNDLE_SHA=b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11
 C3_TEST_PORT=17125
@@ -50,7 +51,7 @@ c3_validate_fixed_layout() {
     [ -d /mnt/UDISK ] && [ ! -L /mnt/UDISK ] || { c3_err "/mnt/UDISK is not a real directory"; return 1; }
     [ -d "$C3_PHYSICAL_DIR" ] && [ ! -L "$C3_PHYSICAL_DIR" ] || {
         c3_err "$C3_PHYSICAL_DIR is missing or a symlink"; return 1; }
-    for f in "$C3_LIB" "$C3_MONITOR" "$C3_BUNDLE"; do
+    for f in "$C3_LIB" "$C3_MONITOR" "$C3_UPDATE_CHECK" "$C3_BUNDLE"; do
         [ -f "$f" ] && [ ! -L "$f" ] || { c3_err "required fixed file missing or symlink: $f"; return 1; }
     done
     [ ! -L "$C3_TEST_ROOT" ] && [ ! -e "$C3_TEST_ROOT" ] || {
