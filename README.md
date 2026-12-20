@@ -1,5 +1,12 @@
 # SonicPad Custom Firmware Builder
 
+> **Preservation branch notice:** The accepted Candidate A architecture and the
+> current preservation/recovery work are documented in
+> [`revival/README.md`](revival/README.md). Phase 1 adds the read-only device
+> backup map, encrypted-backup verification, official recovery resources and the
+> legacy/printer integration plans. No firmware release, restore or flash has
+> occurred. The legacy builder notes below are retained for reference.
+
 Build a PhoenixSuit-flashable `.img` for the Creality SonicPad with latest Klipper, Moonraker, Fluidd, Mainsail — and Creality OTA blocked.
 
 ## Features

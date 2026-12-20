@@ -1,4 +1,4 @@
-# Sanitized Phase 0C-3 evidence
+# Sanitized evidence (Phases 0C-2 to 0C-5 and Phase 1)
 
 This directory contains selected small, sanitized evidence referenced by the
 reports. It deliberately omits:
@@ -28,7 +28,8 @@ Key sanitized evidence included here:
 - `../phase0c4/rehearsal/` — disposable-offline rehearsal driver files and `results/` for the corrected physical runner (11 scenarios, 87 checks);
 - `../phase0c5/` — Phase 0C-5 evidence: the first preflight false-positive failure and the final successful 600-second isolated physical runtime test (sanitized runner console, monitor summary/analysis, final logs, preflight/hash/config/cleanup verification); see the Phase 0C-5 report;
 - `out/run2h/` — final two-hour integration summary and progress series;
-- `run2h-resource-monitor-clean.csv` — cleaned resource samples.
+- `run2h-resource-monitor-clean.csv` — cleaned resource samples;
+- `phase1/` — Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources (no raw device bytes or keys).
 
 Run the source/build/test scripts under `tools/` and `tests/` with the pinned
 versions and hashes in `sources/upstream/`; do not deploy anything without a

@@ -1,11 +1,13 @@
-# SonicPad Revival — Phase 0C-5 preservation branch
+# SonicPad Revival — Phase 1 preservation and recovery engineering
 
 This branch (`phase0c3-hardening`) preserves the sanitized reproducible work for
 **Candidate A**: the original Creality SonicPad OS, kernel, vendor UI and
 hardware services, plus an independent modern CPython printing runtime.
-The work is hardening and isolated physical-runtime validation only; it is
-**not** a firmware release, no firmware deployment was performed, and no stock
-service cutover or persistent installation occurred.
+Phase 0C-5 completed one isolated physical runtime validation. Phase 1 adds
+complete read-only device preservation, encrypted backup verification, official
+recovery-resource verification and recovery/integration planning.
+The work is **not** a firmware release: no firmware deployment, restore,
+flashing, service cutover or persistent installation occurred.
 
 ## What is here
 
@@ -19,6 +21,16 @@ service cutover or persistent installation occurred.
 | `artifacts/phase0c2/` | Selected sanitized baseline evidence referenced by the reports |
 | `artifacts/phase0c4/` | Offline runner-rehearsal harness and results |
 | `artifacts/phase0c5/` | Sanitized evidence for the failed first preflight attempt and the successful Phase 0C-5 physical runtime test |
+| `artifacts/phase1/` | Sanitized Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources |
+
+## Phase 1 reports
+
+- [Device storage map](docs/DEVICE_STORAGE_MAP.md) — eMMC/PARTITION geometry, filesystem roles, A/B slots and persistent data.
+- [Backup verification report](docs/BACKUP_VERIFICATION_REPORT.md) — read-only acquisition, SHA-256 manifests, offline validation, encryption/decryption checks and live-consistency limits.
+- [Stock recovery guide](docs/STOCK_RECOVERY_GUIDE.md) — verified official Creality recovery/update resources and documented procedures; not executed.
+- [Legacy recovery plan](docs/LEGACY_RECOVERY_PLAN.md) — existing V1.11.04 preservation and recovery decision tree.
+- [Printer integration plan](docs/PRINTER_INTEGRATION_PLAN.md) — Ender-3 S1 Plus/MCU compatibility and reversible plan.
+- [Project state](docs/PROJECT_STATE.md) — current Phase 1 state and outstanding engineering corrections.
 
 ## Reports
 
@@ -65,6 +77,9 @@ intentionally not resolvable from this sanitized branch.
   Phase 0C-5. Its scripts refuse to run without explicit confirmation and never
   modify vendor startup scripts or services unless explicitly authorized; the
   completed test left stock services and configuration unchanged.
+- Phase 1 backup tools under `tools/c3_phase1_*.py` use explicit host/key/path
+  arguments or environment variables. Raw device content, encryption keys and
+  the encrypted vault are not in this branch.
 
 ## Status
 
@@ -77,6 +92,14 @@ intentionally not resolvable from this sanitized branch.
 - **Physical runtime test: PASS** — one approved 600-second isolated validation
   completed with stock services/configuration preserved; see the Phase 0C-5
   report. Firmware deployment was not performed and remains a future phase.
+- **Phase 1 preservation: complete** — read-only full-device backup, encrypted
+  vault, decryption/restoration checks, storage map, official recovery-resource
+  verification and printer-integration planning are recorded in the Phase 1
+  reports. No restore or flash was attempted; RPMB was unreadable and is an
+  explicit gap.
+- The device's A/B slots both contain the custom V1.11.04 rootfs; there is no
+  stock fallback slot. The V1.11.04 image is not an official supported
+  PhoenixSuit image.
 - Firmware deployment/factory-reset activation: future phase; factory-reset
   recovery strategy is documented.
 - Phase 0C-1 physical USB gate remains open until separate physical validation.
