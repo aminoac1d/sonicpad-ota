@@ -1,0 +1,7 @@
+PREFLIGHT: memory PSI unavailable (expected on Linux 4.9); using MemAvailable
+PREFLIGHT: update-state safety: SAFE: no active update; verified passive vendor /sbin/swupdate-progress -w watcher present
+PREFLIGHT: stock services: moonraker=4 klipper=1 klipper_mcu=1 klippy_uds=1
+PREFLIGHT: MemAvailable=1422396kB; UDISK free=5865048kB
+PREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz
+PREFLIGHT: test port=17125; fixed bundle SHA-256 validated
+PREFLIGHT: RESULT=PASS

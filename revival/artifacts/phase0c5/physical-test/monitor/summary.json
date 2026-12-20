@@ -1,0 +1,45 @@
+{
+  "started_epoch": 1797726301.5983336,
+  "duration": 720,
+  "interval": 10.0,
+  "sample_count": 72,
+  "probe_error_count": 0,
+  "samples_with_test_ready": 61,
+  "ws_ok": 61,
+  "ws_fail": 2,
+  "listener_isolation_failures": 2,
+  "stock_pid_changes": 2,
+  "stock_http_state_changes": 0,
+  "active_update_events": [],
+  "min_mem_available_kb": 1336360,
+  "min_udisk_free_kb": 5602744,
+  "max_test_rss_kb": {
+    "klipper": 35508,
+    "moonraker": 52128,
+    "monitor": 22664
+  },
+  "clock_samples": [
+    {
+      "time": 1797726409.276715,
+      "clock": {
+        "available": true,
+        "output": "{\"python\": \"3.12.16\", \"executable\": \"/mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/python/bin/python3.12\", \"monotonic_resolution\": 1e-09, \"raw_clock_getres\": -2306299124.2060027, \"asyncio_clock_resolution\": 1e-09, \"implementation\": \"cpython\"}"
+      }
+    },
+    {
+      "time": 1797726419.3560033,
+      "clock": {
+        "available": true,
+        "output": "{\"python\": \"3.12.16\", \"executable\": \"/mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/python/bin/python3.12\", \"monotonic_resolution\": 1e-09, \"raw_clock_getres\": -705841928.2174718, \"asyncio_clock_resolution\": 1e-09, \"implementation\": \"cpython\"}"
+      }
+    },
+    {
+      "time": 1797726429.2039077,
+      "clock": {
+        "available": true,
+        "output": "{\"python\": \"3.12.16\", \"executable\": \"/mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/python/bin/python3.12\", \"monotonic_resolution\": 1e-09, \"raw_clock_getres\": 7834838125.649088, \"asyncio_clock_resolution\": 1e-09, \"implementation\": \"cpython\"}"
+      }
+    }
+  ],
+  "finished_epoch": 1797727021.6219409
+}

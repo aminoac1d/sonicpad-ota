@@ -1,10 +1,11 @@
-# SonicPad Revival — Phase 0C-3 preservation branch
+# SonicPad Revival — Phase 0C-5 preservation branch
 
 This branch (`phase0c3-hardening`) preserves the sanitized reproducible work for
 **Candidate A**: the original Creality SonicPad OS, kernel, vendor UI and
 hardware services, plus an independent modern CPython printing runtime.
-The work is hardening and physical-test preparation only; it is **not** a
-firmware release and no physical device deployment was performed.
+The work is hardening and isolated physical-runtime validation only; it is
+**not** a firmware release, no firmware deployment was performed, and no stock
+service cutover or persistent installation occurred.
 
 ## What is here
 
@@ -16,6 +17,8 @@ firmware release and no physical device deployment was performed.
 | `sources/upstream/` | Pinned upstream metadata, requirements and the small python-can sdist |
 | `artifacts/phase0c3/` | Selected sanitized evidence: clock results, QEMU/full-system logs, lifecycle self-test, port mapping, firmware-fit result and CORS check |
 | `artifacts/phase0c2/` | Selected sanitized baseline evidence referenced by the reports |
+| `artifacts/phase0c4/` | Offline runner-rehearsal harness and results |
+| `artifacts/phase0c5/` | Sanitized evidence for the failed first preflight attempt and the successful Phase 0C-5 physical runtime test |
 
 ## Reports
 
@@ -25,7 +28,7 @@ firmware release and no physical device deployment was performed.
 - [Runtime lifecycle design](docs/RUNTIME_LIFECYCLE_DESIGN.md)
 - [Factory reset recovery](docs/FACTORY_RESET_RECOVERY.md)
 - [Physical test plan](docs/PHYSICAL_TEST_PLAN.md)
-- [Phase 0C-5 physical attempt report (preflight blocked)](docs/PHASE0C5_PHYSICAL_RUNTIME_REPORT.md)
+- [Phase 0C-5 physical runtime report](docs/PHASE0C5_PHYSICAL_RUNTIME_REPORT.md)
 - [Phase 0C-4 runner corrections and rehearsal](docs/PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md)
 - [Project state](docs/PROJECT_STATE.md)
 - Phase 0C-2 context: [runtime report](docs/PHASE0C2_RUNTIME_REPORT.md),
@@ -58,9 +61,10 @@ intentionally not resolvable from this sanitized branch.
 - The clock guard is private to the modern runtime under
   `site/guard/sitecustomize.py`; original system Python and kernel are not
   modified.
-- The physical test is prepared but not executed. Its scripts refuse to run
-  without explicit confirmation and never modify vendor startup scripts or
-  services.
+- One approved 600-second isolated physical runtime validation completed in
+  Phase 0C-5. Its scripts refuse to run without explicit confirmation and never
+  modify vendor startup scripts or services unless explicitly authorized; the
+  completed test left stock services and configuration unchanged.
 
 ## Status
 
@@ -68,11 +72,11 @@ intentionally not resolvable from this sanitized branch.
   frozen.
 - Offline modern runtime, original frontend/backend integration and two-hour
   stability evidence: recorded in the reports.
-- The corrected physical runner was rehearsed offline in disposable arm64
-  containers with the actual C3 bundle and the device BusyBox shell; see
-  `artifacts/phase0c4/` and the Phase 0C-4 report.
-- Physical runtime test: corrected and offline-rehearsed, awaiting independent
-  review and an explicitly approved test window; **not executed** on hardware.
+- The corrected preflight update-detection logic and offline regression/rehearsal
+  results are preserved in `artifacts/phase0c4/` and the Phase 0C-4 report.
+- **Physical runtime test: PASS** — one approved 600-second isolated validation
+  completed with stock services/configuration preserved; see the Phase 0C-5
+  report. Firmware deployment was not performed and remains a future phase.
 - Firmware deployment/factory-reset activation: future phase; factory-reset
   recovery strategy is documented.
 - Phase 0C-1 physical USB gate remains open until separate physical validation.

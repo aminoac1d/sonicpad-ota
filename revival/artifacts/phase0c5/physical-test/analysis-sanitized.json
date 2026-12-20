@@ -1,0 +1,154 @@
+{
+  "ready_samples": 61,
+  "test_ready_span_seconds": 599.97,
+  "first_ready_device_time": "2026-12-20T01:26:59.356003",
+  "last_ready_device_time": "2026-12-20T01:36:59.325909",
+  "ws_failures_during_ready": 0,
+  "listener_failures_during_ready": 0,
+  "actual_stock_pid_changes": 0,
+  "samples_missing_baseline_stock": 0,
+  "min_mem_available_kb": 1336360,
+  "initial_mem_available_kb": 1421088,
+  "max_load_1min": 2.7,
+  "avg_load_1min": 1.04,
+  "min_udisk_free_kb": 5602744,
+  "cpu": {
+    "klipper": {
+      "pid": 15964,
+      "avg_cpu_percent": 0.17,
+      "cpu_seconds": 1.01,
+      "span_seconds": 599.97,
+      "max_rss_kb": 35508
+    },
+    "moonraker": {
+      "pid": 15999,
+      "avg_cpu_percent": 1.24,
+      "cpu_seconds": 7.43,
+      "span_seconds": 599.97,
+      "max_rss_kb": 52128
+    },
+    "monitor": {
+      "pid": 16121,
+      "avg_cpu_percent": 6.15,
+      "cpu_seconds": 36.28,
+      "span_seconds": 590.12,
+      "max_rss_kb": 22664
+    }
+  },
+  "stock_http_baseline": {
+    "7125": {
+      "http": 200,
+      "connected": true,
+      "state": "error"
+    },
+    "7126": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    },
+    "7127": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    },
+    "7128": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    }
+  },
+  "stock_http_final_sample": {
+    "7125": {
+      "http": 200,
+      "connected": true,
+      "state": "error"
+    },
+    "7126": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    },
+    "7127": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    },
+    "7128": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    }
+  },
+  "stock_http_post_cleanup": {
+    "7125": {
+      "http": 200,
+      "connected": true,
+      "state": "error"
+    },
+    "7126": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    },
+    "7127": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    },
+    "7128": {
+      "http": 200,
+      "connected": false,
+      "state": "disconnected"
+    }
+  },
+  "update_active_events": [],
+  "server_info": {
+    "klippy_connected": true,
+    "klippy_state": "ready",
+    "moonraker_version": "?",
+    "api_version_string": "1.5.0",
+    "websocket_count": 0,
+    "missing_klippy_requirements": [
+      "display_status",
+      "virtual_sdcard",
+      "pause_resume"
+    ]
+  },
+  "printer_info": {
+    "state": "ready",
+    "state_message": "Printer is ready",
+    "software_version": "?",
+    "cpu_info": "4 core ARMv8 Processor rev 4 (v8l)"
+  },
+  "clock": {
+    "available": true,
+    "output": "{\"python\": \"3.12.16\", \"executable\": \"/mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/python/bin/python3.12\", \"monotonic_resolution\": 1e-09, \"raw_clock_getres\": -3238950395.836593, \"asyncio_clock_resolution\": 1e-09, \"implementation\": \"cpython\"}"
+  },
+  "monitor_log_lines": 80,
+  "monitor_log_failure_lines": 1,
+  "post_test_root_exists": false,
+  "config_check_final_ready": {
+    "moonraker.conf": {
+      "forbidden_hardware": false,
+      "read": true
+    },
+    "printer.cfg": {
+      "forbidden_hardware": false,
+      "read": true
+    }
+  },
+  "internal_monitor": {
+    "json_status_lines": 79,
+    "span_seconds": 596.8,
+    "avg_check_interval_seconds": 7.65,
+    "min_interval_seconds": 7.5,
+    "max_interval_seconds": 8.06,
+    "all_failure_arrays_empty": true
+  },
+  "independent_monitor_raw_flags": {
+    "stock_pid_change_samples": 2,
+    "ws_fail_samples": 2,
+    "listener_failure_samples": 2,
+    "notes": "The two raw stock-pid flags were transient awk archive-validator processes whose command text contained moonraker.py, not stock services; actual stock PIDs were unchanged. The two WS/listener flags were before test readiness (Connection refused while root existed and Moonraker was starting); all ready-period samples passed."
+  }
+}

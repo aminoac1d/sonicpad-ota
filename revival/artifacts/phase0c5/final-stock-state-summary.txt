@@ -1,0 +1,28 @@
+Phase 0C-5 final physical-test stock and cleanup summary (sanitized)
+
+Runtime test result: PASS, 600 seconds, runner rc=0.
+Test root was removed by the runner; staging directory was removed afterward by explicit filenames and rmdir.
+No test process or test listener on 17125 remained.
+
+Stock services:
+- 4 Moonraker, 1 Klipper, 1 klipper_mcu; identical PIDs/start times before, during and after.
+- Stock listeners 7125-7128 remained present.
+- Stock HTTP states unchanged:
+  7125 HTTP 200, klippy_connected=true, klippy_state=error;
+  7126-7128 HTTP 200, klippy_connected=false, klippy_state=disconnected.
+- Pre-existing configured printer MCU endpoint was absent (/dev/serial/by-id/usb_serial_1); stock Klipper remained in that accepted degraded state.
+- Stock update activity: only the persistent passive /sbin/swupdate-progress -w watcher; no active update.
+- Stock Klipper configuration hashes before staging and after cleanup matched exactly (five files; see config-hashes-*.txt).
+- UDISK available recovered to 5,940,368 kB after staging removal.
+- No reboot, stock service restart/repair, firmware/USB/bootloader operation or stock cutover occurred.
+
+Test runtime:
+- CPython 3.12.16; Klipper source matches pinned v0.14.0; Moonraker source matches pinned v0.11.0.
+- Klipper loaded the simulated Linux MCU and became ready; Moonraker HTTP and WebSocket ready.
+- 61 ready-period independent samples: HTTP 200 and WebSocket success in all 61; listener isolation failures 0; active update events 0.
+- Minimum MemAvailable 1,336,360 kB; min UDISK 5,602,744 kB; max 1-minute load 2.70.
+- RSS maxima: Klipper 35,508 kB; Moonraker 52,128 kB; internal monitor 22,664 kB.
+- CPU average: Klipper 0.17%; Moonraker 1.24%; internal monitor 6.15%.
+- Internal monitor: 79 JSON status checks over 596.8 s (avg 7.65 s cycle), all failures empty.
+- Clock guard: guarded monotonic and asyncio resolution 1e-09 s; raw clock_getres invalid/erratic.
+- No G-code or physical printer/hardware access.

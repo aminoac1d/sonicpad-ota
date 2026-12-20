@@ -1,0 +1,46 @@
+PREFLIGHT: memory PSI unavailable (expected on Linux 4.9); using MemAvailable
+PREFLIGHT: update-state safety: SAFE: no active update; verified passive vendor /sbin/swupdate-progress -w watcher present
+PREFLIGHT: stock services: moonraker=4 klipper=1 klipper_mcu=1 klippy_uds=1
+PREFLIGHT: MemAvailable=1430740kB; UDISK free=5865048kB
+PREFLIGHT: test root=/mnt/UDISK/.c3-physical-test; bundle=/mnt/UDISK/c3-physical/runtime.tar.gz
+PREFLIGHT: test port=17125; fixed bundle SHA-256 validated
+PREFLIGHT: RESULT=PASS
+C3_PHYSICAL_TEST_EXTRACTED bundle=/mnt/UDISK/c3-physical/runtime.tar.gz sha256=b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11
+{
+  "event": "stock_snapshot",
+  "counts": {
+    "moonraker": 4,
+    "klipper": 1,
+    "mcu": 1
+  },
+  "uds": [
+    "/tmp/klippy_uds"
+  ],
+  "health": {
+    "7125": {
+      "http": 200,
+      "klippy_connected": true,
+      "klippy_state": "error"
+    },
+    "7126": {
+      "http": 200,
+      "klippy_connected": false,
+      "klippy_state": "disconnected"
+    },
+    "7127": {
+      "http": 200,
+      "klippy_connected": false,
+      "klippy_state": "disconnected"
+    },
+    "7128": {
+      "http": 200,
+      "klippy_connected": false,
+      "klippy_state": "disconnected"
+    }
+  }
+}
+C3_PHYSICAL_TEST_HEALTHY port=17125
+C3_PHYSICAL_TEST_READY port=17125 duration=600s
+health ok
+C3_PHYSICAL_TEST_COMPLETED duration=600s; no G-code commands were sent
+CLEANUP: stopped test processes and removed owned test root /mnt/UDISK/.c3-physical-test

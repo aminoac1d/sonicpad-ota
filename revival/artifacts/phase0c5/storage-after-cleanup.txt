@@ -1,0 +1,4 @@
+Filesystem           1024-blocks    Used Available Capacity Mounted on
+/dev/by-name/UDISK     5993772     37020   5940368   1% /mnt/UDISK
+ls: /mnt/UDISK/c3-physical: No such file or directory
+ls: /mnt/UDISK/.c3-physical-test: No such file or directory

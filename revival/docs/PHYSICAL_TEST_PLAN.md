@@ -1,6 +1,6 @@
 # SonicPad Revival — Phase 0C-4 Physical Test Plan
 
-**Status: preflight update-state detection corrected, offline regression/rehearsal passed (13 scenarios, 108 checks); the corrective Phase 0C-5 physical retry is approved but has not yet executed.**  
+**Status: the corrected Phase 0C-5 retry successfully completed one approved 600-second isolated physical runtime validation. See [PHASE0C5_PHYSICAL_RUNTIME_REPORT.md](PHASE0C5_PHYSICAL_RUNTIME_REPORT.md).**  
 **Date:** 2026-12-20  
 **Supersedes:** the Phase 0C-3 physical-test plan for execution purposes.  
 **Constraints:** no device writes, flashing, restarts, package installation, printer commands or hardware experiments were performed. No physical time is authorized by this document.
@@ -106,6 +106,8 @@ Rollback requires the fixed root to be a real directory with the ownership marke
 ## 8. Offline rehearsal
 
 The corrected scripts were executed under the device BusyBox shell in disposable arm64 containers using the actual C3 bundle, mock stock services matching the observed baseline, an offline `/sbin/fw_printenv` mock, and isolated `/mnt/UDISK`/`/rom` tmpfs mounts. All 11 original scenarios plus `update-regression` and `update-abort` passed (13 scenarios / 108 checks). All scenarios and results are in [PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md](PHASE0C4_PHYSICAL_RUNNER_REHEARSAL_REPORT.md); logs and machine-readable results are under `artifacts/phase0c4/rehearsal/results/`.
+
+The physical Phase 0C-5 retry then ran one 600-second test with the pinned bundle, passed preflight/runtime health/update monitoring, preserved stock services and configuration, and cleaned up. Measured results and the observation about the internal monitor's actual ~7.65-second check cycle (nominal 5-second sleep plus check work) are recorded in [PHASE0C5_PHYSICAL_RUNTIME_REPORT.md](PHASE0C5_PHYSICAL_RUNTIME_REPORT.md).
 
 ## 9. Device readiness (read-only)
 

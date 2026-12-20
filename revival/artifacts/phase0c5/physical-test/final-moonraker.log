@@ -1,0 +1,385 @@
+-------------------- Log Start | Sun Dec 20 00:26:53 2026 --------------------
+platform: Linux-4.9.191-aarch64-with-glibc2.23
+data_path: /mnt/UDISK/.c3-physical-test/data/moonraker
+is_default_data_path: False
+config_file: /mnt/UDISK/.c3-physical-test/config/moonraker.conf
+backup_config: None
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: 3dff9e508c3346dbae2597d8a536d0df
+unix_socket_path: /mnt/UDISK/.c3-physical-test/data/moonraker/comms/moonraker.sock
+structured_logging: False
+software_version: ?
+log_file: /mnt/UDISK/.c3-physical-test/data/moonraker.log
+python_version: 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]
+launch_args: /mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/python/bin/python3.12 /mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/moonraker/moonraker/moonraker.py -d /mnt/UDISK/.c3-physical-test/data/moonraker -c /mnt/UDISK/.c3-physical-test/config/moonraker.conf -l /mnt/UDISK/.c3-physical-test/data/moonraker.log
+msgspec_enabled: False
+uvloop_enabled: False
+2026-12-20 01:26:53,369 [confighelper.py:read_file()] - Configuration File '/mnt/UDISK/.c3-physical-test/config/moonraker.conf' parsed, total size: 313 B
+2026-12-20 01:26:53,370 [server.py:add_log_rollover_item()] - 
+#################### Moonraker Configuration ####################
+
+[server]
+host = 127.0.0.1
+port = 17125
+klippy_uds_address = /mnt/UDISK/.c3-physical-test/data/klippy_uds
+
+[authorization]
+trusted_clients = 
+	127.0.0.1
+
+[file_manager]
+config_path = /mnt/UDISK/.c3-physical-test/config
+log_path = /mnt/UDISK/.c3-physical-test/logs
+
+[machine]
+provider = none
+
+[history]
+
+[octoprint_compat]
+
+#################################################################
+All Configuration Files:
+/mnt/UDISK/.c3-physical-test/config/moonraker.conf
+#################################################################
+2026-12-20 01:26:53,536 [server.py:load_component()] - Component (secrets) loaded
+2026-12-20 01:26:53,579 [server.py:load_component()] - Component (template) loaded
+2026-12-20 01:26:53,589 [server.py:load_component()] - Component (klippy_connection) loaded
+2026-12-20 01:26:56,704 [application.py:__init__()] - Detected Tornado Version 6.5.8
+2026-12-20 01:26:56,707 [server.py:load_component()] - Component (application) loaded
+2026-12-20 01:26:56,872 [server.py:load_component()] - Component (websockets) loaded
+2026-12-20 01:26:56,895 [server.py:add_log_rollover_item()] - Loading Sqlite database provider. Sqlite Version: 3.55.0
+2026-12-20 01:26:56,983 [server.py:add_log_rollover_item()] - Created default SQL table namespace_store
+2026-12-20 01:26:56,999 [server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 0
+2026-12-20 01:26:57,020 [server.py:load_component()] - Component (database) loaded
+2026-12-20 01:26:57,228 [server.py:load_component()] - Component (dbus_manager) loaded
+2026-12-20 01:26:57,336 [file_manager.py:__init__()] - Using File System Observer: inotify
+2026-12-20 01:26:57,351 [server.py:add_warning()] - [file_manager]: Option 'config_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/
+2026-12-20 01:26:57,354 [server.py:add_warning()] - [file_manager]: Option 'log_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/
+2026-12-20 01:26:57,360 [server.py:load_component()] - Component (file_manager) loaded
+2026-12-20 01:26:57,447 [database.py:register_table()] - Creating table authorized_users...
+2026-12-20 01:26:57,486 [authorization.py:__init__()] - Authorization Configuration Loaded
+Trusted Clients:
+127.0.0.1
+CORS Domains:
+
+2026-12-20 01:26:57,494 [server.py:load_component()] - Component (authorization) loaded
+2026-12-20 01:26:57,504 [server.py:load_component()] - Component (klippy_apis) loaded
+2026-12-20 01:26:57,574 [server.py:add_log_rollover_item()] - 
+System Info:
+
+***python***
+  version: (3, 12, 16, 'final', 0)
+  version_string: 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 64bit
+  processor: aarch64
+  cpu_desc: ARMv8 Processor rev 4 (v8l)
+  serial_number: 
+  hardware_desc: T800
+  model: sonic_lcd
+  total_memory: 2030720
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 45
+  manufacturer: Unknown
+  oem_id: 0100
+  product_name: DG400
+  product_revision: 3.8
+  serial_number: 0172da2f
+  manufacturer_date: 9/2122
+  capacity: Unknown
+  total_bytes: 0
+
+***distribution***
+  name: Embedded Linux 1.0 (alive)
+  id: openwrt
+  version: 1.0
+  version_parts: {'major': '1', 'minor': '0', 'build_number': ''}
+  like: 
+  codename: alive
+  release_info: {'name': 'Embedded Linux', 'version_id': '1.0', 'codename': 'alive', 'id': 'openwrt'}
+  kernel_version: 4.9.191
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+2026-12-20 01:26:57,579 [server.py:load_component()] - Component (shell_command) loaded
+2026-12-20 01:26:57,579 [machine.py:__init__()] - Using System Provider: none
+2026-12-20 01:26:57,593 [server.py:add_log_rollover_item()] - Module libcamera unavailable, import failed
+2026-12-20 01:26:57,593 [server.py:load_component()] - Component (machine) loaded
+2026-12-20 01:26:57,598 [server.py:load_component()] - Component (data_store) loaded
+2026-12-20 01:26:57,602 [proc_stats.py:__init__()] - Unable to find 'vcgencmd', throttle checking disabled
+2026-12-20 01:26:57,604 [proc_stats.py:_get_cpu_thermal_file()] - Monitoring temperature using default thermal zone
+2026-12-20 01:26:57,605 [server.py:load_component()] - Component (proc_stats) loaded
+2026-12-20 01:26:57,609 [server.py:load_component()] - Component (job_state) loaded
+2026-12-20 01:26:57,620 [server.py:load_component()] - Component (job_queue) loaded
+2026-12-20 01:26:57,628 [database.py:register_table()] - Creating table job_history...
+2026-12-20 01:26:57,654 [database.py:register_table()] - Creating table job_totals...
+2026-12-20 01:26:57,668 [history.py:migrate()] - Migrating history totals from moonraker namespace...
+2026-12-20 01:26:57,711 [server.py:load_component()] - Component (history) loaded
+2026-12-20 01:26:57,768 [server.py:load_component()] - Component (http_client) loaded
+2026-12-20 01:26:57,805 [server.py:load_component()] - Component (announcements) loaded
+2026-12-20 01:26:57,816 [server.py:load_component()] - Component (webcam) loaded
+2026-12-20 01:26:57,825 [server.py:load_component()] - Component (extensions) loaded
+2026-12-20 01:26:57,837 [server.py:load_component()] - Component (octoprint_compat) loaded
+2026-12-20 01:26:57,838 [server.py:_initialize_component()] - Performing Component Post Init: [database]
+2026-12-20 01:26:57,856 [server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]
+2026-12-20 01:26:57,864 [dbus_manager.py:component_init()] - Failed to get PolKit interface: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+2026-12-20 01:26:57,864 [server.py:_initialize_component()] - Performing Component Post Init: [authorization]
+2026-12-20 01:26:57,867 [server.py:_initialize_component()] - Performing Component Post Init: [machine]
+2026-12-20 01:26:57,870 [machine.py:update_usb_ids()] - Fetching latest usb.ids file...
+2026-12-20 01:26:57,888 [machine.py:validation_init()] - Installation version in database up to date
+2026-12-20 01:26:57,902 [machine.py:_find_public_ip()] - Detected Local IP: <local-ip>
+2026-12-20 01:26:57,903 [server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+2026-12-20 01:26:57,904 [server.py:_initialize_component()] - Performing Component Post Init: [history]
+2026-12-20 01:26:57,904 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://<local-ip>
+2026-12-20 01:26:57,924 [server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+2026-12-20 01:26:57,932 [server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+2026-12-20 01:26:57,933 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://<local-ip>
+2026-12-20 01:26:57,937 [server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+2026-12-20 01:26:57,940 [extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/mnt/UDISK/.c3-physical-test/data/moonraker/comms/moonraker.sock'
+2026-12-20 01:26:57,941 [server.py:start_server()] - Starting Moonraker on (127.0.0.1, 17125), Hostname: <device>
+2026-12-20 01:26:57,943 [application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+2026-12-20 01:26:58,110 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:26:58,197 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-12-20 01:26:58,452 [server.py:add_log_rollover_item()] - Klipper Version: ?
+2026-12-20 01:26:58,453 [klippy_connection.py:_save_path_info()] - Updated Stored Klipper Source Path: /mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/klipper
+2026-12-20 01:26:58,453 [klippy_connection.py:_save_path_info()] - Updated Stored Klipper Python Path: /mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/python/bin/python3.12
+2026-12-20 01:26:58,457 [server.py:add_warning()] - Supplied path (/mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/klipper/config) for (config_examples) is invalid. Make sure
+that the path exists and is not the file system root.
+2026-12-20 01:26:58,458 [server.py:add_warning()] - Supplied path (/mnt/UDISK/.c3-physical-test/runtime/sonicpad-runtime/klipper/docs) for (docs) is invalid. Make sure
+that the path exists and is not the file system root.
+2026-12-20 01:26:58,460 [server.py:add_warning()] - file_manager: Klipper configuration file not located in 'config' folder.
+
+Klipper Config Path: /mnt/UDISK/.c3-physical-test/config/printer.cfg
+
+Config Folder: /mnt/UDISK/.c3-physical-test/data/moonraker/config
+2026-12-20 01:26:58,476 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-12-20 01:26:58,479 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-12-20 01:26:58,722 [iostream.py:_do_ssl_handshake()] - SSL Error on 14 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:26:58,729 [klippy_connection.py:_verify_klippy_requirements()] - 
+Warning, unable to detect the following printer objects:
+[display_status], [virtual_sdcard], [pause_resume]
+Please add the the above sections to printer.cfg for full Moonraker functionality.
+2026-12-20 01:26:58,736 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-12-20 01:26:58,978 [data_store.py:_init_sensors()] - No sensors found
+2026-12-20 01:26:59,365 [iostream.py:_do_ssl_handshake()] - SSL Error on 14 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:26:59,397 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2026-12-20 01:26:59,505 [machine.py:update_usb_ids()] - Writing usb.ids file...
+2026-12-20 01:26:59,601 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.88ms
+2026-12-20 01:26:59,607 [websockets.py:open()] - Websocket Opened: ID: 547700774512, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:26:59,614 [websockets.py:on_close()] - Websocket Closed: ID: 547700774512 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.02
+2026-12-20 01:26:59,977 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:00,582 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:00,585 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:00,686 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:01,274 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:01,869 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:02,457 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:03,053 [iostream.py:_do_ssl_handshake()] - SSL Error on 10 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:03,056 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+2026-12-20 01:27:09,420 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.45ms
+2026-12-20 01:27:09,421 [websockets.py:open()] - Websocket Opened: ID: 547700783968, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:27:09,427 [websockets.py:on_close()] - Websocket Closed: ID: 547700783968 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:27:19,450 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.87ms
+2026-12-20 01:27:19,450 [websockets.py:open()] - Websocket Opened: ID: 547700799152, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:27:19,455 [websockets.py:on_close()] - Websocket Closed: ID: 547700799152 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:27:29,385 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.81ms
+2026-12-20 01:27:29,385 [websockets.py:open()] - Websocket Opened: ID: 547700799584, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:27:29,390 [websockets.py:on_close()] - Websocket Closed: ID: 547700799584 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:27:39,356 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.60ms
+2026-12-20 01:27:39,357 [websockets.py:open()] - Websocket Opened: ID: 547700799200, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:27:39,363 [websockets.py:on_close()] - Websocket Closed: ID: 547700799200 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:27:49,556 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.80ms
+2026-12-20 01:27:49,556 [websockets.py:open()] - Websocket Opened: ID: 547700799632, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:27:49,561 [websockets.py:on_close()] - Websocket Closed: ID: 547700799632 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:27:59,448 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.92ms
+2026-12-20 01:27:59,448 [websockets.py:open()] - Websocket Opened: ID: 547700799680, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:27:59,453 [websockets.py:on_close()] - Websocket Closed: ID: 547700799680 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:28:09,311 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.04ms
+2026-12-20 01:28:09,312 [websockets.py:open()] - Websocket Opened: ID: 547700799680, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:28:09,318 [websockets.py:on_close()] - Websocket Closed: ID: 547700799680 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:28:19,518 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.00ms
+2026-12-20 01:28:19,519 [websockets.py:open()] - Websocket Opened: ID: 547700799920, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:28:19,523 [websockets.py:on_close()] - Websocket Closed: ID: 547700799920 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:28:29,326 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.88ms
+2026-12-20 01:28:29,327 [websockets.py:open()] - Websocket Opened: ID: 547700785376, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:28:29,331 [websockets.py:on_close()] - Websocket Closed: ID: 547700785376 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:28:39,327 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.90ms
+2026-12-20 01:28:39,327 [websockets.py:open()] - Websocket Opened: ID: 547700786096, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:28:39,331 [websockets.py:on_close()] - Websocket Closed: ID: 547700786096 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:28:49,528 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.25ms
+2026-12-20 01:28:49,529 [websockets.py:open()] - Websocket Opened: ID: 547700785376, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:28:49,536 [websockets.py:on_close()] - Websocket Closed: ID: 547700785376 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:28:59,387 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.81ms
+2026-12-20 01:28:59,388 [websockets.py:open()] - Websocket Opened: ID: 547700799968, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:28:59,392 [websockets.py:on_close()] - Websocket Closed: ID: 547700799968 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:29:09,322 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.92ms
+2026-12-20 01:29:09,323 [websockets.py:open()] - Websocket Opened: ID: 547700799536, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:29:09,328 [websockets.py:on_close()] - Websocket Closed: ID: 547700799536 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:29:19,483 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.87ms
+2026-12-20 01:29:19,483 [websockets.py:open()] - Websocket Opened: ID: 547700783296, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:29:19,489 [websockets.py:on_close()] - Websocket Closed: ID: 547700783296 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:29:29,385 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.84ms
+2026-12-20 01:29:29,386 [websockets.py:open()] - Websocket Opened: ID: 547700784016, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:29:29,390 [websockets.py:on_close()] - Websocket Closed: ID: 547700784016 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:29:39,345 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.80ms
+2026-12-20 01:29:39,345 [websockets.py:open()] - Websocket Opened: ID: 547700775424, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:29:39,350 [websockets.py:on_close()] - Websocket Closed: ID: 547700775424 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:29:49,409 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.18ms
+2026-12-20 01:29:49,409 [websockets.py:open()] - Websocket Opened: ID: 547700776960, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:29:49,416 [websockets.py:on_close()] - Websocket Closed: ID: 547700776960 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:29:59,447 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.10ms
+2026-12-20 01:29:59,447 [websockets.py:open()] - Websocket Opened: ID: 547700783872, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:29:59,452 [websockets.py:on_close()] - Websocket Closed: ID: 547700783872 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:30:09,349 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.97ms
+2026-12-20 01:30:09,350 [websockets.py:open()] - Websocket Opened: ID: 547700776816, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:30:09,354 [websockets.py:on_close()] - Websocket Closed: ID: 547700776816 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:30:19,372 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.80ms
+2026-12-20 01:30:19,372 [websockets.py:open()] - Websocket Opened: ID: 547700782000, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:30:19,379 [websockets.py:on_close()] - Websocket Closed: ID: 547700782000 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:30:29,468 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.97ms
+2026-12-20 01:30:29,468 [websockets.py:open()] - Websocket Opened: ID: 547700776480, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:30:29,473 [websockets.py:on_close()] - Websocket Closed: ID: 547700776480 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:30:39,340 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.07ms
+2026-12-20 01:30:39,341 [websockets.py:open()] - Websocket Opened: ID: 547700783680, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:30:39,345 [websockets.py:on_close()] - Websocket Closed: ID: 547700783680 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:30:49,375 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.81ms
+2026-12-20 01:30:49,375 [websockets.py:open()] - Websocket Opened: ID: 547700783200, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:30:49,380 [websockets.py:on_close()] - Websocket Closed: ID: 547700783200 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:30:59,500 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.30ms
+2026-12-20 01:30:59,501 [websockets.py:open()] - Websocket Opened: ID: 547700782816, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:30:59,506 [websockets.py:on_close()] - Websocket Closed: ID: 547700782816 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:31:09,398 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.04ms
+2026-12-20 01:31:09,399 [websockets.py:open()] - Websocket Opened: ID: 547700775424, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:31:09,403 [websockets.py:on_close()] - Websocket Closed: ID: 547700775424 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:31:19,412 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.28ms
+2026-12-20 01:31:19,413 [websockets.py:open()] - Websocket Opened: ID: 547700784928, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:31:19,417 [websockets.py:on_close()] - Websocket Closed: ID: 547700784928 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:31:29,430 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.65ms
+2026-12-20 01:31:29,431 [websockets.py:open()] - Websocket Opened: ID: 547700776816, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:31:29,436 [websockets.py:on_close()] - Websocket Closed: ID: 547700776816 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:31:39,425 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.87ms
+2026-12-20 01:31:39,426 [websockets.py:open()] - Websocket Opened: ID: 547700782384, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:31:39,431 [websockets.py:on_close()] - Websocket Closed: ID: 547700782384 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:31:49,355 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.84ms
+2026-12-20 01:31:49,356 [websockets.py:open()] - Websocket Opened: ID: 547700782816, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:31:49,360 [websockets.py:on_close()] - Websocket Closed: ID: 547700782816 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:31:59,540 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.18ms
+2026-12-20 01:31:59,541 [websockets.py:open()] - Websocket Opened: ID: 547700784016, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:31:59,548 [websockets.py:on_close()] - Websocket Closed: ID: 547700784016 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:32:09,499 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.33ms
+2026-12-20 01:32:09,500 [websockets.py:open()] - Websocket Opened: ID: 547700783680, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:32:09,505 [websockets.py:on_close()] - Websocket Closed: ID: 547700783680 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:32:19,406 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.06ms
+2026-12-20 01:32:19,407 [websockets.py:open()] - Websocket Opened: ID: 547700776480, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:32:19,412 [websockets.py:on_close()] - Websocket Closed: ID: 547700776480 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:32:29,310 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.84ms
+2026-12-20 01:32:29,311 [websockets.py:open()] - Websocket Opened: ID: 547700782864, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:32:29,322 [websockets.py:on_close()] - Websocket Closed: ID: 547700782864 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:32:39,490 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 3.10ms
+2026-12-20 01:32:39,490 [websockets.py:open()] - Websocket Opened: ID: 547700781712, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:32:39,495 [websockets.py:on_close()] - Websocket Closed: ID: 547700781712 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:32:49,413 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.79ms
+2026-12-20 01:32:49,413 [websockets.py:open()] - Websocket Opened: ID: 547700782288, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:32:49,417 [websockets.py:on_close()] - Websocket Closed: ID: 547700782288 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:32:59,348 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.78ms
+2026-12-20 01:32:59,349 [websockets.py:open()] - Websocket Opened: ID: 547700782912, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:32:59,353 [websockets.py:on_close()] - Websocket Closed: ID: 547700782912 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:33:09,578 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.48ms
+2026-12-20 01:33:09,579 [websockets.py:open()] - Websocket Opened: ID: 547700783968, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:33:09,584 [websockets.py:on_close()] - Websocket Closed: ID: 547700783968 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:33:19,397 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.77ms
+2026-12-20 01:33:19,397 [websockets.py:open()] - Websocket Opened: ID: 547700784928, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:33:19,403 [websockets.py:on_close()] - Websocket Closed: ID: 547700784928 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:33:29,320 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.78ms
+2026-12-20 01:33:29,320 [websockets.py:open()] - Websocket Opened: ID: 547700781232, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:33:29,325 [websockets.py:on_close()] - Websocket Closed: ID: 547700781232 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:33:39,527 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.31ms
+2026-12-20 01:33:39,528 [websockets.py:open()] - Websocket Opened: ID: 547700781232, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:33:39,533 [websockets.py:on_close()] - Websocket Closed: ID: 547700781232 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:33:49,540 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.69ms
+2026-12-20 01:33:49,541 [websockets.py:open()] - Websocket Opened: ID: 547700781664, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:33:49,545 [websockets.py:on_close()] - Websocket Closed: ID: 547700781664 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:33:59,303 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.36ms
+2026-12-20 01:33:59,304 [websockets.py:open()] - Websocket Opened: ID: 547700784880, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:33:59,308 [websockets.py:on_close()] - Websocket Closed: ID: 547700784880 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:34:09,551 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.39ms
+2026-12-20 01:34:09,552 [websockets.py:open()] - Websocket Opened: ID: 547700781712, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:34:09,559 [websockets.py:on_close()] - Websocket Closed: ID: 547700781712 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:34:19,544 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.88ms
+2026-12-20 01:34:19,544 [websockets.py:open()] - Websocket Opened: ID: 547700774608, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:34:19,548 [websockets.py:on_close()] - Websocket Closed: ID: 547700774608 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:34:29,390 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.19ms
+2026-12-20 01:34:29,390 [websockets.py:open()] - Websocket Opened: ID: 547700774512, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:34:29,394 [websockets.py:on_close()] - Websocket Closed: ID: 547700774512 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:34:39,440 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.92ms
+2026-12-20 01:34:39,441 [websockets.py:open()] - Websocket Opened: ID: 547700783920, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:34:39,445 [websockets.py:on_close()] - Websocket Closed: ID: 547700783920 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:34:49,616 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 3.13ms
+2026-12-20 01:34:49,617 [websockets.py:open()] - Websocket Opened: ID: 547700780176, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:34:49,630 [websockets.py:on_close()] - Websocket Closed: ID: 547700780176 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.02
+2026-12-20 01:34:59,369 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.01ms
+2026-12-20 01:34:59,369 [websockets.py:open()] - Websocket Opened: ID: 547700783680, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:34:59,374 [websockets.py:on_close()] - Websocket Closed: ID: 547700783680 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:35:09,428 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.83ms
+2026-12-20 01:35:09,429 [websockets.py:open()] - Websocket Opened: ID: 547700782576, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:35:09,433 [websockets.py:on_close()] - Websocket Closed: ID: 547700782576 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:35:19,447 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.47ms
+2026-12-20 01:35:19,448 [websockets.py:open()] - Websocket Opened: ID: 547700781088, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:35:19,454 [websockets.py:on_close()] - Websocket Closed: ID: 547700781088 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:35:29,375 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.81ms
+2026-12-20 01:35:29,376 [websockets.py:open()] - Websocket Opened: ID: 547700781712, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:35:29,380 [websockets.py:on_close()] - Websocket Closed: ID: 547700781712 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:35:39,379 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.89ms
+2026-12-20 01:35:39,380 [websockets.py:open()] - Websocket Opened: ID: 547700776720, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:35:39,384 [websockets.py:on_close()] - Websocket Closed: ID: 547700776720 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:35:49,370 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.51ms
+2026-12-20 01:35:49,371 [websockets.py:open()] - Websocket Opened: ID: 547700782528, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:35:49,376 [websockets.py:on_close()] - Websocket Closed: ID: 547700782528 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:35:59,403 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.60ms
+2026-12-20 01:35:59,404 [websockets.py:open()] - Websocket Opened: ID: 547700782144, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:35:59,408 [websockets.py:on_close()] - Websocket Closed: ID: 547700782144 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:36:09,383 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 3.86ms
+2026-12-20 01:36:09,384 [websockets.py:open()] - Websocket Opened: ID: 547700783344, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:36:09,389 [websockets.py:on_close()] - Websocket Closed: ID: 547700783344 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:36:19,363 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 4.56ms
+2026-12-20 01:36:19,364 [websockets.py:open()] - Websocket Opened: ID: 547700782240, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:36:19,370 [websockets.py:on_close()] - Websocket Closed: ID: 547700782240 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:36:29,491 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.32ms
+2026-12-20 01:36:29,492 [websockets.py:open()] - Websocket Opened: ID: 547700774512, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:36:29,499 [websockets.py:on_close()] - Websocket Closed: ID: 547700774512 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:36:39,390 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.33ms
+2026-12-20 01:36:39,390 [websockets.py:open()] - Websocket Opened: ID: 547700782240, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:36:39,394 [websockets.py:on_close()] - Websocket Closed: ID: 547700782240 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:36:49,293 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.94ms
+2026-12-20 01:36:49,294 [websockets.py:open()] - Websocket Opened: ID: 547700783440, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:36:49,298 [websockets.py:on_close()] - Websocket Closed: ID: 547700783440 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01
+2026-12-20 01:36:59,520 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.88ms
+2026-12-20 01:36:59,521 [websockets.py:open()] - Websocket Opened: ID: 547700783824, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2026-12-20 01:36:59,526 [websockets.py:on_close()] - Websocket Closed: ID: 547700783824 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.01

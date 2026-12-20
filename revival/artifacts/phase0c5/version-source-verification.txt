@@ -1,0 +1,13 @@
+Pinned source verification (read-only, local archives)
+Klipper v0.14.0 source archive: sources/upstream/c2/klipper-v0.14.0.tar.gz
+Moonraker v0.11.0 source archive: sources/upstream/c2/moonraker-v0.11.0.tar.gz
+C3 runtime bundle: artifacts/phase0c3/runtime-bundle-c3.tar.gz (SHA-256 b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11)
+
+Matched SHA-256 (bundled file == pinned source file):
+Klipper klippy/klippy.py      aa9eb47fbe3598fc814d40ed8e0b2b814a0af459fca7acab6732c59bf42e4659
+Klipper klippy/mcu.py         c525083961320e5d804e3b77522c8b81facabbe5f4f4bd625cce98dd62d6c633
+Klipper klippy/reactor.py     9ef3e8b4778c5a7535febe8437aa89e0720fc2e65e39899eaf96e0ed2953fb25
+Klipper klippy/serialhdl.py   72b1a8090d57b9ad7b03d379ce4385b35f8a3a14da709bce554a20f5aeb07dad
+Moonraker moonraker/moonraker.py c0111c255c60b3465798e4abf70de4492e1b16e016cebffe51c252a9cec94116
+
+The runtime's klippy.log reports "Git version: '?'"; Moonraker server.info reports moonraker_version "?" because the packaged source tree has no VCS metadata. The selected source files match the pinned release archives; the physical startup/readiness evidence is in the final report.

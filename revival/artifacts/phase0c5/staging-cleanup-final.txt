@@ -1,0 +1,22 @@
+=== staging before cleanup ===
+drwxr-xr-x    2 root     root          4096 Dec 20 01:24 .
+drwxr-xrwx   15 root     root          4096 Dec 20 01:37 ..
+-rw-r--r--    1 root     root         10816 Dec 20 01:23 c3_physical_lib.sh
+-rw-r--r--    1 root     root         17974 Dec 20 01:23 c3_physical_monitor.py
+-rw-r--r--    1 root     root          3489 Dec 20 01:23 c3_physical_preflight.sh
+-rw-r--r--    1 root     root          2014 Dec 20 01:23 c3_physical_rollback.sh
+-rw-r--r--    1 root     root         10562 Dec 20 01:23 c3_physical_run.sh
+-rw-r--r--    1 root     root          4815 Dec 20 01:23 c3_physical_update_check.sh
+-rw-r--r--    1 root     root      77090213 Dec 20 01:24 runtime.tar.gz
+=== test root before cleanup ===
+TEST_ROOT_ABSENT
+=== test port/test process before cleanup ===
+no_test_listener
+=== removing explicit staged files ===
+=== after cleanup ===
+STAGING_ABSENT
+TEST_ROOT_ABSENT
+no_test_listener
+Filesystem           1024-blocks    Used Available Capacity Mounted on
+df: /mnt/UDISK
+: can't find mount point
