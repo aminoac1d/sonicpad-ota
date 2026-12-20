@@ -1,0 +1,27 @@
+#!/bin/sh
+# Target-native g++ shim for the RP2040 elf2uf2 helper.
+#
+# The stock SonicPad rootfs has no host g++, but Klipper's RP2040 Makefile
+# invokes g++ only to compile lib/elf2uf2/main.cpp. This shim satisfies that
+# single rule with the pinned ARM64 elf2uf2 helper shipped beside it and
+# refuses every other g++ invocation explicitly.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+out=""
+isf2=0
+prev=""
+for a in "$@"; do
+  if [ "$prev" = "-o" ]; then out=$a; fi
+  prev=$a
+  case "$a" in
+    *lib/elf2uf2/main.cpp) isf2=1 ;;
+  esac
+done
+if [ "$isf2" = "1" ] && [ -n "$out" ]; then
+  mkdir -p "$(dirname -- "$out")"
+  cp "$here/elf2uf2-aarch64" "$out"
+  chmod 755 "$out"
+  exit 0
+fi
+echo "target g++ shim: unsupported g++ invocation (only RP2040 lib/elf2uf2/main.cpp is supported)" >&2
+exit 1

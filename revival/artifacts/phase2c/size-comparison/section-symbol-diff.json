@@ -1,0 +1,310 @@
+{
+  "allocated_sections": [
+    {
+      "section": ".bss",
+      "vendor_gcc6": 512,
+      "debian_gcc12": 520,
+      "delta": 8
+    },
+    {
+      "section": ".data",
+      "vendor_gcc6": 52,
+      "debian_gcc12": 52,
+      "delta": 0
+    },
+    {
+      "section": ".stack",
+      "vendor_gcc6": 512,
+      "debian_gcc12": 512,
+      "delta": 0
+    },
+    {
+      "section": ".text",
+      "vendor_gcc6": 36392,
+      "debian_gcc12": 43758,
+      "delta": 7366
+    },
+    {
+      "section": "NULL",
+      "vendor_gcc6": 0,
+      "debian_gcc12": 0,
+      "delta": 0
+    }
+  ],
+  "largest_symbol_growth": [
+    {
+      "symbol": "run_tasks",
+      "vendor": 0,
+      "debian": 5344,
+      "delta": 5344
+    },
+    {
+      "symbol": "sched_main.lto_priv.0",
+      "vendor": 0,
+      "debian": 1304,
+      "delta": 1304
+    },
+    {
+      "symbol": "spi_angle_task.part.0",
+      "vendor": 0,
+      "debian": 1076,
+      "delta": 1076
+    },
+    {
+      "symbol": "trigger_analog_update.lto_priv.0",
+      "vendor": 0,
+      "debian": 922,
+      "delta": 922
+    },
+    {
+      "symbol": "i2c_dev_read.lto_priv.0",
+      "vendor": 0,
+      "debian": 796,
+      "delta": 796
+    },
+    {
+      "symbol": "command_sendf.lto_priv.0",
+      "vendor": 0,
+      "debian": 624,
+      "delta": 624
+    },
+    {
+      "symbol": "spidev_transfer.lto_priv.0",
+      "vendor": 0,
+      "debian": 584,
+      "delta": 584
+    },
+    {
+      "symbol": "gpio_pwm_setup.lto_priv.0",
+      "vendor": 0,
+      "debian": 552,
+      "delta": 552
+    },
+    {
+      "symbol": "i2c_software_send_byte.lto_priv.0",
+      "vendor": 0,
+      "debian": 440,
+      "delta": 440
+    },
+    {
+      "symbol": "command_i2c_transfer.lto_priv.0",
+      "vendor": 0,
+      "debian": 352,
+      "delta": 352
+    },
+    {
+      "symbol": "adxl_query.lto_priv.0",
+      "vendor": 0,
+      "debian": 340,
+      "delta": 340
+    },
+    {
+      "symbol": "digital_load_event",
+      "vendor": 0,
+      "debian": 332,
+      "delta": 332
+    },
+    {
+      "symbol": "command_neopixel_send.lto_priv.0",
+      "vendor": 0,
+      "debian": 328,
+      "delta": 328
+    },
+    {
+      "symbol": "command_sdio_read_data.lto_priv.0",
+      "vendor": 0,
+      "debian": 316,
+      "delta": 316
+    },
+    {
+      "symbol": "ads131m0x_read_adc.lto_priv.0",
+      "vendor": 0,
+      "debian": 312,
+      "delta": 312
+    },
+    {
+      "symbol": "command_dispatch.constprop.0",
+      "vendor": 0,
+      "debian": 292,
+      "delta": 292
+    },
+    {
+      "symbol": "sdio_send_command.lto_priv.0",
+      "vendor": 0,
+      "debian": 288,
+      "delta": 288
+    },
+    {
+      "symbol": "memcpy",
+      "vendor": 22,
+      "debian": 308,
+      "delta": 286
+    },
+    {
+      "symbol": "command_sdio_write_data.lto_priv.0",
+      "vendor": 0,
+      "debian": 284,
+      "delta": 284
+    },
+    {
+      "symbol": "ldc1612_query.lto_priv.0",
+      "vendor": 0,
+      "debian": 280,
+      "delta": 280
+    },
+    {
+      "symbol": "command_config_cs1237.lto_priv.0",
+      "vendor": 0,
+      "debian": 260,
+      "delta": 260
+    },
+    {
+      "symbol": "command_sdio_set_bus.lto_priv.0",
+      "vendor": 0,
+      "debian": 260,
+      "delta": 260
+    },
+    {
+      "symbol": "command_query_lis2dw_status.lto_priv.0",
+      "vendor": 0,
+      "debian": 256,
+      "delta": 256
+    },
+    {
+      "symbol": "i2c_software_start.lto_priv.0",
+      "vendor": 0,
+      "debian": 232,
+      "delta": 232
+    },
+    {
+      "symbol": "command_queue_step.lto_priv.0",
+      "vendor": 0,
+      "debian": 228,
+      "delta": 228
+    },
+    {
+      "symbol": "command_i2c_set_sw_bus.lto_priv.0",
+      "vendor": 0,
+      "debian": 220,
+      "delta": 220
+    },
+    {
+      "symbol": "command_spi_set_bus.lto_priv.0",
+      "vendor": 0,
+      "debian": 216,
+      "delta": 216
+    },
+    {
+      "symbol": "command_query_bmi160_status.lto_priv.0",
+      "vendor": 0,
+      "debian": 212,
+      "delta": 212
+    },
+    {
+      "symbol": "command_spi_set_sw_bus.lto_priv.0",
+      "vendor": 0,
+      "debian": 212,
+      "delta": 212
+    },
+    {
+      "symbol": "gpio_peripheral.lto_priv.0",
+      "vendor": 0,
+      "debian": 208,
+      "delta": 208
+    },
+    {
+      "symbol": "memmove",
+      "vendor": 52,
+      "debian": 254,
+      "delta": 202
+    },
+    {
+      "symbol": "command_query_status_ldc1612",
+      "vendor": 0,
+      "debian": 200,
+      "delta": 200
+    },
+    {
+      "symbol": "command_spi_angle_transfer",
+      "vendor": 0,
+      "debian": 200,
+      "delta": 200
+    },
+    {
+      "symbol": "command_config_ads131m0x.lto_priv.0",
+      "vendor": 0,
+      "debian": 196,
+      "delta": 196
+    },
+    {
+      "symbol": "command_config_hd44780.lto_priv.0",
+      "vendor": 0,
+      "debian": 196,
+      "delta": 196
+    }
+  ],
+  "largest_symbol_shrink": [
+    {
+      "symbol": "run_tasks.lto_priv.150",
+      "vendor": 6580,
+      "debian": 0,
+      "delta": -6580
+    },
+    {
+      "symbol": "trigger_analog_update.lto_priv.298",
+      "vendor": 1104,
+      "debian": 0,
+      "delta": -1104
+    },
+    {
+      "symbol": "sched_main.lto_priv.27",
+      "vendor": 888,
+      "debian": 0,
+      "delta": -888
+    },
+    {
+      "symbol": "command_sendf.lto_priv.28",
+      "vendor": 564,
+      "debian": 0,
+      "delta": -564
+    },
+    {
+      "symbol": "i2c_dev_read.lto_priv.91",
+      "vendor": 536,
+      "debian": 0,
+      "delta": -536
+    },
+    {
+      "symbol": "spidev_transfer.lto_priv.85",
+      "vendor": 528,
+      "debian": 0,
+      "delta": -528
+    },
+    {
+      "symbol": "gpio_pwm_setup.lto_priv.114",
+      "vendor": 452,
+      "debian": 0,
+      "delta": -452
+    },
+    {
+      "symbol": "command_i2c_transfer.lto_priv.233",
+      "vendor": 336,
+      "debian": 0,
+      "delta": -336
+    },
+    {
+      "symbol": "command_sdio_read_data.lto_priv.240",
+      "vendor": 324,
+      "debian": 0,
+      "delta": -324
+    },
+    {
+      "symbol": "command_neopixel_send.lto_priv.248",
+      "vendor": 308,
+      "debian": 0,
+      "delta": -308
+    }
+  ],
+  "vendor_summary": "v bin=36444 sha=d8b387686e81bdc8adcc648e640fbdd5692911da010b62b2f522baff43b85cde elf=474048",
+  "x86_summary": "x bin=43812 sha=235fbebfb597f64caa1358b212d7b8fa1f371265c172452453b7798913f04be0 elf=1036000"
+}

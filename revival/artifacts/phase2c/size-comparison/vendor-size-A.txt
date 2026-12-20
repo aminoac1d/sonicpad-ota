@@ -1,0 +1,19 @@
+/v/klipper.elf  :
+section             size        addr
+.text              36392   134283264
+.data                 52   536870912
+.bss                 512   536870964
+.stack               512   536935936
+.debug_info       130594           0
+.debug_abbrev      25042           0
+.debug_loc         68744           0
+.debug_aranges      2544           0
+.debug_ranges      17400           0
+.debug_line        33717           0
+.debug_str         28221           0
+.comment             126           0
+.ARM.attributes       49           0
+.debug_frame        7716           0
+Total             351621
+
+

@@ -1,0 +1,39 @@
+SUCCESS STM32F207 klipper.bin
+SUCCESS STM32F103 klipper.bin
+SUCCESS STM32F401 klipper.bin
+SUCCESS STM32F405 klipper.bin
+SUCCESS STM32F031 klipper.bin
+SUCCESS STM32F407 klipper.bin
+SUCCESS STM32F429 klipper.bin
+SUCCESS STM32F446 klipper.bin
+FAILED STM32F042 BuildError: Klipper MCU compilation failed
+SUCCESS STM32F070 klipper.bin
+SUCCESS STM32F072 klipper.bin
+SUCCESS STM32H743 klipper.bin
+SUCCESS STM32H750 klipper.bin
+SUCCESS AVR_atmega2560 klipper.elf.hex
+SUCCESS AVR_atmega1280 klipper.elf.hex
+SUCCESS AVR_at90usb1286 klipper.elf.hex
+SUCCESS AVR_at90usb646 klipper.elf.hex
+SUCCESS AVR_atmega32u4 klipper.elf.hex
+SUCCESS AVR_atmega1284p klipper.elf.hex
+SUCCESS AVR_atmega328p klipper.elf.hex
+SUCCESS AVR_atmega644p klipper.elf.hex
+SUCCESS AVR_atmega328 klipper.elf.hex
+SUCCESS AVR_atmega168 klipper.elf.hex
+SUCCESS LPC_LPC1769 klipper.bin
+SUCCESS LPC_LPC1768 klipper.bin
+SUCCESS ATSAMD_SAMD21G18 klipper.bin
+SUCCESS ATSAMD_SAMD21E18 klipper.bin
+FAILED ATSAMD_SAMD21E15 BuildError: Klipper MCU compilation failed
+SUCCESS ATSAMD_SAMD51G19 klipper.bin
+SUCCESS ATSAMD_SAMD51J19 klipper.bin
+SUCCESS ATSAMD_SAMD51N19 klipper.bin
+SUCCESS ATSAMD_SAMD51P20 klipper.bin
+SUCCESS RP2040 klipper.uf2
+SUCCESS ATSAM_SAM3X8E klipper.bin
+SUCCESS ATSAM_SAM3X8C klipper.bin
+SUCCESS ATSAM_SAM4S8C klipper.bin
+SUCCESS ATSAM_SAM4E8E klipper.bin
+SUCCESS ATSAM_SAME70Q20B klipper.bin
+SUMMARY {"total_profiles": 38, "success": 36, "failed": 2, "seconds": 2676.1}

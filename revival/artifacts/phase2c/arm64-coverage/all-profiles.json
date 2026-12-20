@@ -1,0 +1,1130 @@
+{
+  "total_profiles": 38,
+  "success": 36,
+  "failed": 2,
+  "seconds": 2676.1,
+  "results": [
+    {
+      "profile": "ATSAM_SAM3X8C",
+      "family": "ATSAM",
+      "mcu": "sam3x8c",
+      "result": "success",
+      "seconds": 261.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 483568,
+          "sha256": "132d3a6992b1d76d74774e481269c91f1c75bfe88222807e292086e7935d473c"
+        },
+        "klipper.bin": {
+          "bytes": 35896,
+          "sha256": "6482df65ffd23e0e57c2bea529b54aa87b9e02ba8cf3597f69ffcd0cc7971b7b"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x80000",
+        "text_addr": "0x80000",
+        "text_size": 35740,
+        "flash_base": "0x80000",
+        "bootloader_offset": 0,
+        "application_addr": "0x80000",
+        "flash_limit": 524288,
+        "image_bytes": 35896,
+        "vector_sp": "0x20018000",
+        "vector_reset": "0x84235"
+      }
+    },
+    {
+      "profile": "ATSAM_SAM3X8E",
+      "family": "ATSAM",
+      "mcu": "sam3x8e",
+      "result": "success",
+      "seconds": 264.2,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 483600,
+          "sha256": "7176ab3c427633c9a91c40fb1d82193c4ab497a6a613c0915e05cfcde84fcb6b"
+        },
+        "klipper.bin": {
+          "bytes": 35988,
+          "sha256": "6e398a46064a8c4a7e5ed32a14f62a9b915b83c31b0c4223fb663afe05af9046"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x80000",
+        "text_addr": "0x80000",
+        "text_size": 35832,
+        "flash_base": "0x80000",
+        "bootloader_offset": 0,
+        "application_addr": "0x80000",
+        "flash_limit": 524288,
+        "image_bytes": 35988,
+        "vector_sp": "0x20018000",
+        "vector_reset": "0x84235"
+      }
+    },
+    {
+      "profile": "ATSAM_SAM4E8E",
+      "family": "ATSAM",
+      "mcu": "sam4e8e",
+      "result": "success",
+      "seconds": 256.3,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 498492,
+          "sha256": "ff1d3e746bcdb56040056379d8868823e50201635015a937d5e79f39b977870a"
+        },
+        "klipper.bin": {
+          "bytes": 35504,
+          "sha256": "2ef3ad5669902b07fae761a89748d899e1c5a9b2ecb6afe2b2cd7ab162e6a931"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x400000",
+        "text_addr": "0x400000",
+        "text_size": 35360,
+        "flash_base": "0x400000",
+        "bootloader_offset": 0,
+        "application_addr": "0x400000",
+        "flash_limit": 524288,
+        "image_bytes": 35504,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x4030f9"
+      }
+    },
+    {
+      "profile": "ATSAM_SAM4S8C",
+      "family": "ATSAM",
+      "mcu": "sam4s8c",
+      "result": "success",
+      "seconds": 262.5,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 489704,
+          "sha256": "eb40a1c980298bb1fbddcf6f6f8f3c1d260dd3f42d323a05864417ce966954f0"
+        },
+        "klipper.bin": {
+          "bytes": 35276,
+          "sha256": "bcadad7ca80ec306352c39e2856442ee40d0acf4f65e52d1a085c6330dc6b8ad"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x400000",
+        "text_addr": "0x400000",
+        "text_size": 35132,
+        "flash_base": "0x400000",
+        "bootloader_offset": 0,
+        "application_addr": "0x400000",
+        "flash_limit": 524288,
+        "image_bytes": 35276,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x405455"
+      }
+    },
+    {
+      "profile": "ATSAM_SAME70Q20B",
+      "family": "ATSAM",
+      "mcu": "same70q20b",
+      "result": "success",
+      "seconds": 257.1,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 492184,
+          "sha256": "37dd4065e27128d7f06b6d85b9fc857db840f7d4973117242d283016123892da"
+        },
+        "klipper.bin": {
+          "bytes": 35136,
+          "sha256": "900d66e61e7863031520f2109da26f5f97fdd7915dbe2f01b63dbd5b3c9b9583"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 35072,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 131072,
+        "image_bytes": 35136,
+        "vector_sp": "0x20420000",
+        "vector_reset": "0x320d"
+      }
+    },
+    {
+      "profile": "ATSAMD_SAMD21E15",
+      "family": "ATSAMD",
+      "mcu": "samd21e15a",
+      "result": "failed",
+      "seconds": 183.0,
+      "error": "BuildError: Klipper MCU compilation failed"
+    },
+    {
+      "profile": "ATSAMD_SAMD21E18",
+      "family": "ATSAMD",
+      "mcu": "samd21e18a",
+      "result": "success",
+      "seconds": 263.9,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 550444,
+          "sha256": "8507adf0b8497677353da83e5187ecf3307a7c04b9096dfd063b34f287a73a70"
+        },
+        "klipper.bin": {
+          "bytes": 36020,
+          "sha256": "c5ec0bc912b125fda7d4a7a856d29090992dc6ac5fda80d016e74023f65f9e95"
+        },
+        "klipper.elf.hex": {
+          "bytes": 100813,
+          "sha256": "10e21ab45b90f18e2eee7bff7e459838ab24874646ed6b7ac5acbcf4c5b1b961"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 35840,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 262144,
+        "image_bytes": 36020,
+        "vector_sp": "0x20008000",
+        "vector_reset": "0x277d"
+      }
+    },
+    {
+      "profile": "ATSAMD_SAMD21G18",
+      "family": "ATSAMD",
+      "mcu": "samd21g18a",
+      "result": "success",
+      "seconds": 276.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 550444,
+          "sha256": "0d1739e702c4171576b963e4e34342f940e54e457eeb2b368c046402049d6eac"
+        },
+        "klipper.bin": {
+          "bytes": 36044,
+          "sha256": "87be50a656ebf1c0de170311f8e8edaf395f9a27418ae598c06e1cda1b443278"
+        },
+        "klipper.elf.hex": {
+          "bytes": 100887,
+          "sha256": "24157ab0d2c1e8e6d37e1a1e2ce5e5bbe82eb51a6bba1e3b2338aa6393c65fce"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 35864,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 262144,
+        "image_bytes": 36044,
+        "vector_sp": "0x20008000",
+        "vector_reset": "0x277d"
+      }
+    },
+    {
+      "profile": "ATSAMD_SAMD51G19",
+      "family": "ATSAMD",
+      "mcu": "samd51g19a",
+      "result": "success",
+      "seconds": 286.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 547196,
+          "sha256": "4cfe9460003a6dc0c4624e5baf50b12e3e52c055e72919f8941f1ff897b0e613"
+        },
+        "klipper.bin": {
+          "bytes": 34172,
+          "sha256": "aa0da3cc2c47646fad448bac78f06a2953122448b15e90368eee46d6ad92aa71"
+        },
+        "klipper.elf.hex": {
+          "bytes": 95622,
+          "sha256": "57cfb757f8bf1d2b54ab9a61385d685a515ff44e82c75b55afb43a6b9c27787f"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 33992,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 524288,
+        "image_bytes": 34172,
+        "vector_sp": "0x20030000",
+        "vector_reset": "0x5989"
+      }
+    },
+    {
+      "profile": "ATSAMD_SAMD51J19",
+      "family": "ATSAMD",
+      "mcu": "samd51j19a",
+      "result": "success",
+      "seconds": 265.3,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 547196,
+          "sha256": "fffe92e3cccb54a871cd57f93802014ebc4df35409964a47ccd1b1b091ec85de"
+        },
+        "klipper.bin": {
+          "bytes": 34172,
+          "sha256": "db3386f75bcad8a90013b79752f92d494c57c9d4a5d6882e39c602591ca984db"
+        },
+        "klipper.elf.hex": {
+          "bytes": 95622,
+          "sha256": "cc3c3346a3c56ffdee97c1fd8ea4d56c064a837816072ce157e7eed7901758b0"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 33992,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 524288,
+        "image_bytes": 34172,
+        "vector_sp": "0x20030000",
+        "vector_reset": "0x5989"
+      }
+    },
+    {
+      "profile": "ATSAMD_SAMD51N19",
+      "family": "ATSAMD",
+      "mcu": "samd51n19a",
+      "result": "success",
+      "seconds": 272.4,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 547196,
+          "sha256": "06179cdb4ea3a6b4a5b5caa23ac03db553448c28c6b2afc6aac0645e9f0ca7b8"
+        },
+        "klipper.bin": {
+          "bytes": 34340,
+          "sha256": "f265bf8c618b2222cec4374d2d10dc4c5f9e035fa1df58dda0b99c75a105fba7"
+        },
+        "klipper.elf.hex": {
+          "bytes": 96088,
+          "sha256": "d3293a52700cbe9dd3e1e8fd41098a92743ae485f5a67b50c6a98b1e3aefaf2d"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 34160,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 524288,
+        "image_bytes": 34340,
+        "vector_sp": "0x20030000",
+        "vector_reset": "0x5989"
+      }
+    },
+    {
+      "profile": "ATSAMD_SAMD51P20",
+      "family": "ATSAMD",
+      "mcu": "samd51p20a",
+      "result": "success",
+      "seconds": 276.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 547196,
+          "sha256": "20ef00d9446b51dd266dd624195788f1b2d2d5f9a68deb0dd40e73181f17b4b1"
+        },
+        "klipper.bin": {
+          "bytes": 34340,
+          "sha256": "d3c0db8d9f2772d8f62b13721f1a2d20d9d070621936c871f1d6f19e4a96d2c0"
+        },
+        "klipper.elf.hex": {
+          "bytes": 96088,
+          "sha256": "8288ae6c762a8bc22158dc5a45dcaccb11619844aa4d15acb3c8288ceb443bc2"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 34160,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 1048576,
+        "image_bytes": 34340,
+        "vector_sp": "0x20040000",
+        "vector_reset": "0x5989"
+      }
+    },
+    {
+      "profile": "AVR_at90usb1286",
+      "family": "AVR",
+      "mcu": "at90usb1286",
+      "result": "success",
+      "seconds": 267.2,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 381372,
+          "sha256": "9ca21fc32c8d9bc1c3e3d491ffe0db654fa0b72af3dcfa2347385fac38e54436"
+        },
+        "klipper.elf.hex": {
+          "bytes": 127674,
+          "sha256": "78d43dcf9441c5e05b583078f806f4eb63f736031c96a4fdcc52b95e757f91b2"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 131072,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_at90usb646",
+      "family": "AVR",
+      "mcu": "at90usb646",
+      "result": "success",
+      "seconds": 256.8,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 381948,
+          "sha256": "341f4839df1fe66fede64c47f9c41a9b07f36d15029eaf8286bc0b139352175b"
+        },
+        "klipper.elf.hex": {
+          "bytes": 127633,
+          "sha256": "40b94c4e8d42169ef16e7f8056f4d4e2c52888bfe5cdbf2dea715fd6e9fdda57"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 65536,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega1280",
+      "family": "AVR",
+      "mcu": "atmega1280",
+      "result": "success",
+      "seconds": 262.8,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 369408,
+          "sha256": "da53f3641931f12d8f3de391885dca927d12d15eb705f8c692c2fc76bbad0405"
+        },
+        "klipper.elf.hex": {
+          "bytes": 124479,
+          "sha256": "b920c77550c36694d4ecf0fac6d28ea1a8c51fd68d8cd3ca27904752ee8c2cac"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 131072,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega1284p",
+      "family": "AVR",
+      "mcu": "atmega1284p",
+      "result": "success",
+      "seconds": 207.6,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 365768,
+          "sha256": "e4aa893477aa7d0f65d1bd214754fb044ec54aa85fbd7a6c0250d67481985936"
+        },
+        "klipper.elf.hex": {
+          "bytes": 123747,
+          "sha256": "9a57ad7e042bbf3e605217e472a7778bca8491e1b01f701197a070b817ba8cc2"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 131072,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega168",
+      "family": "AVR",
+      "mcu": "atmega168",
+      "result": "success",
+      "seconds": 224.7,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 336176,
+          "sha256": "019b6d50698a93a3aae2eed5fefd2b2060ae3b46586b646dcacb0c1843fc91d9"
+        },
+        "klipper.elf.hex": {
+          "bytes": 112828,
+          "sha256": "9d8c57feda7c5d2a3b8959564f20fe1b83270120bed3b74e3854d8170dd59a08"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 16384,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega2560",
+      "family": "AVR",
+      "mcu": "atmega2560",
+      "result": "success",
+      "seconds": 227.8,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 370012,
+          "sha256": "e08dfd647cd2aa2a4fe97008a7adaeee1a3eb73de9267bd00e9b0a84cfd3b122"
+        },
+        "klipper.elf.hex": {
+          "bytes": 126181,
+          "sha256": "8a2ba306d591a8b8d33097a56aa9cced89f586b7d60fea5b29894495ae9f9e14"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 262144,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega328",
+      "family": "AVR",
+      "mcu": "atmega328",
+      "result": "success",
+      "seconds": 207.6,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 336176,
+          "sha256": "7ef8370d678fb0d15638463586f431c773172b9ad5c4bb1a7865543cee8b9ab9"
+        },
+        "klipper.elf.hex": {
+          "bytes": 112828,
+          "sha256": "48d58e8fec7dea5ed30237ba05f54c75583c2c92635268ccc88ce7f0360eac6a"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 32768,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega328p",
+      "family": "AVR",
+      "mcu": "atmega328p",
+      "result": "success",
+      "seconds": 224.8,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 336164,
+          "sha256": "2f3421095d5ebb5d347beb33181cf5d16fd927a3571721c2103407f89fa603f2"
+        },
+        "klipper.elf.hex": {
+          "bytes": 112845,
+          "sha256": "8474001b0f05205f637a771a1fcc07230d6fff59f41bbe36ed6cdba53b5998ce"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 32768,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega32u4",
+      "family": "AVR",
+      "mcu": "atmega32u4",
+      "result": "success",
+      "seconds": 188.9,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 351992,
+          "sha256": "c44ed0db0d9733ebd7aa6cf2ca04961f6e4c2ba4da1b76c7b0ad774cd1052638"
+        },
+        "klipper.elf.hex": {
+          "bytes": 116735,
+          "sha256": "b9cdafb242d3d34cbab32bf8f02990d369cc92db9928ef393658e0aeab37da4f"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 32768,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "AVR_atmega644p",
+      "family": "AVR",
+      "mcu": "atmega644p",
+      "result": "success",
+      "seconds": 230.3,
+      "primary": "klipper.elf.hex",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 364816,
+          "sha256": "ed42a54c50539422f0aa5fdaabff723b81f0324db85441b737c9aa0fd46f922c"
+        },
+        "klipper.elf.hex": {
+          "bytes": 123616,
+          "sha256": "b9c97562c8d1e1f6f63d37018369864a8ae7d7a3e8439529fd54f09c17ec2dfd"
+        }
+      },
+      "validation": {
+        "format": "avr-elf",
+        "machine": "AVR",
+        "entry": "0x0",
+        "flash_limit": 65536,
+        "image_bytes": null
+      }
+    },
+    {
+      "profile": "LPC_LPC1768",
+      "family": "LPC176x",
+      "mcu": "lpc1768",
+      "result": "success",
+      "seconds": 310.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 487380,
+          "sha256": "d3a8b6e503e98777eb734a8f81fc7c0d1c4e7b65fa71af7d6351ccf7c535bcb1"
+        },
+        "klipper.bin": {
+          "bytes": 35496,
+          "sha256": "5251887a1a1e0b4b04be4f153a71e6595d28d8505dae9d9d9e2f31019cbe8ce2"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 35444,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 524288,
+        "image_bytes": 35496,
+        "vector_sp": "0x10007fe0",
+        "vector_reset": "0x44b9"
+      }
+    },
+    {
+      "profile": "LPC_LPC1769",
+      "family": "LPC176x",
+      "mcu": "lpc1769",
+      "result": "success",
+      "seconds": 309.6,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 487384,
+          "sha256": "ab4b74bad0b6ade2d3326d0e8e0867cfd5cfb50ed95c3b1e00209fc8e2db6ce4"
+        },
+        "klipper.bin": {
+          "bytes": 35496,
+          "sha256": "3b0e64c5d9a49cd380766871283fc97c3da90a0cf8a0fc1d981837920a0a82f3"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x0",
+        "text_addr": "0x0",
+        "text_size": 35444,
+        "flash_base": "0x0",
+        "bootloader_offset": 0,
+        "application_addr": "0x0",
+        "flash_limit": 524288,
+        "image_bytes": 35496,
+        "vector_sp": "0x10007fe0",
+        "vector_reset": "0x44b9"
+      }
+    },
+    {
+      "profile": "RP2040",
+      "family": "RP2040",
+      "mcu": "rp2040",
+      "result": "success",
+      "seconds": 265.8,
+      "primary": "klipper.uf2",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 532152,
+          "sha256": "61bb32171cb8945d437d2118d6a361dc5452cd8923c9d2e1c6c0916c0682d6bc"
+        },
+        "klipper.uf2": {
+          "bytes": 74752,
+          "sha256": "8df444e4c259faf55d7e4fc31d5b40c8f8f8c451fff2544135ca940db49fbb18"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x10000000",
+        "text_addr": "0x10000000",
+        "text_size": 928,
+        "flash_base": "0x10000000",
+        "bootloader_offset": 256,
+        "application_addr": "0x10000100",
+        "flash_limit": 2096896,
+        "image_bytes": null,
+        "vector_sp": null,
+        "vector_reset": null
+      }
+    },
+    {
+      "profile": "STM32F031",
+      "family": "STM32",
+      "mcu": "stm32f031x6",
+      "result": "success",
+      "seconds": 250.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 261200,
+          "sha256": "00ba663f21930ad3dc7c5947ced1dfb6ce1cafda132688e27f53bc10d3a9ac56"
+        },
+        "klipper.bin": {
+          "bytes": 18732,
+          "sha256": "bdfed95e8ab6236f39bdccdd560bd63169777241c20249d518730a351c933444"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8001000",
+        "text_addr": "0x8001000",
+        "text_size": 18679,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 4096,
+        "application_addr": "0x8001000",
+        "flash_limit": 28672,
+        "image_bytes": 18732,
+        "vector_sp": "0x20001000",
+        "vector_reset": "0x800204d"
+      }
+    },
+    {
+      "profile": "STM32F042",
+      "family": "STM32",
+      "mcu": "stm32f042x6",
+      "result": "failed",
+      "seconds": 140.9,
+      "error": "BuildError: Klipper MCU compilation failed"
+    },
+    {
+      "profile": "STM32F070",
+      "family": "STM32",
+      "mcu": "stm32f070xb",
+      "result": "success",
+      "seconds": 302.1,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 411904,
+          "sha256": "7644085b8ff538daa065aa5ecf588c9a25cd8f5836db95188d7e966ce9c5ea9d"
+        },
+        "klipper.bin": {
+          "bytes": 37076,
+          "sha256": "4905dc9b5ba316f927717e068ed0a0fe19705833e37c2532566fe16306fa7787"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8002000",
+        "text_addr": "0x8002000",
+        "text_size": 37012,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 8192,
+        "application_addr": "0x8002000",
+        "flash_limit": 122880,
+        "image_bytes": 37076,
+        "vector_sp": "0x20004000",
+        "vector_reset": "0x8005fd5"
+      }
+    },
+    {
+      "profile": "STM32F072",
+      "family": "STM32",
+      "mcu": "stm32f072xb",
+      "result": "success",
+      "seconds": 309.4,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 398780,
+          "sha256": "600ce60a347fb890364538e15f036ab6a42209c5f0c0895c397dfc81f54f69eb"
+        },
+        "klipper.bin": {
+          "bytes": 35432,
+          "sha256": "cec6cac60e3c419f09c62fe918b7930ed5198bbdbe26820d2bf93433128d5e31"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8002000",
+        "text_addr": "0x8002000",
+        "text_size": 35380,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 8192,
+        "application_addr": "0x8002000",
+        "flash_limit": 122880,
+        "image_bytes": 35432,
+        "vector_sp": "0x20004000",
+        "vector_reset": "0x800569d"
+      }
+    },
+    {
+      "profile": "STM32F103",
+      "family": "STM32",
+      "mcu": "stm32f103xe",
+      "result": "success",
+      "seconds": 348.2,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 397956,
+          "sha256": "7cf40ee619e5f0f42dacec956ae1486280a9be8016f637cb119f978f9fb1360d"
+        },
+        "klipper.bin": {
+          "bytes": 34756,
+          "sha256": "96575c4029d1980cb2cd5186e2488c96be457d4d9bcc98640438178660a6b53c"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8002000",
+        "text_addr": "0x8002000",
+        "text_size": 34704,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 8192,
+        "application_addr": "0x8002000",
+        "flash_limit": 57344,
+        "image_bytes": 34756,
+        "vector_sp": "0x20005000",
+        "vector_reset": "0x8005c41"
+      }
+    },
+    {
+      "profile": "STM32F207",
+      "family": "STM32",
+      "mcu": "stm32f207xx",
+      "result": "success",
+      "seconds": 345.8,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 452552,
+          "sha256": "19793dbe79b613a17d2e9c2a8ee709db9cabd6ee369f5aae64786d6421a313ae"
+        },
+        "klipper.bin": {
+          "bytes": 33008,
+          "sha256": "c3cdacc007216a4fa018e20b8f8187beb6879c8bb6346e4faf236d91bdec7256"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8008000",
+        "text_addr": "0x8008000",
+        "text_size": 32956,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 32768,
+        "application_addr": "0x8008000",
+        "flash_limit": 229376,
+        "image_bytes": 33008,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x800d58d"
+      }
+    },
+    {
+      "profile": "STM32F401",
+      "family": "STM32",
+      "mcu": "stm32f401xc",
+      "result": "success",
+      "seconds": 356.0,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 474088,
+          "sha256": "ffcc4f33db5c7c549b5483c32d8ed7b03fde073c92092f932f65c7eda301fb15"
+        },
+        "klipper.bin": {
+          "bytes": 36444,
+          "sha256": "976a3ca56ecdb23caebf8734eb0b3ec857d02107a2fcbbbe9eaf6e251ec090a5"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8010000",
+        "text_addr": "0x8010000",
+        "text_size": 36392,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 65536,
+        "application_addr": "0x8010000",
+        "flash_limit": 196608,
+        "image_bytes": 36444,
+        "vector_sp": "0x20010000",
+        "vector_reset": "0x801266d"
+      }
+    },
+    {
+      "profile": "STM32F405",
+      "family": "STM32",
+      "mcu": "stm32f405xx",
+      "result": "success",
+      "seconds": 360.6,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 475000,
+          "sha256": "e4d9baedee0b58313eca69df9c10a6d43c6dd39497bc791c1169bd1aa9343787"
+        },
+        "klipper.bin": {
+          "bytes": 36648,
+          "sha256": "5cf8694f10d54b28b4d90b2cd0e5af65412ca3f911358ea9ad1bb2efb17ba5f6"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8008000",
+        "text_addr": "0x8008000",
+        "text_size": 36584,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 32768,
+        "application_addr": "0x8008000",
+        "flash_limit": 491520,
+        "image_bytes": 36648,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x800a6b9"
+      }
+    },
+    {
+      "profile": "STM32F407",
+      "family": "STM32",
+      "mcu": "stm32f407xx",
+      "result": "success",
+      "seconds": 340.4,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 475000,
+          "sha256": "53558311e0dbab699b1fdc226efb4a2c3b5bf619d0d92190d63349f7db3c708c"
+        },
+        "klipper.bin": {
+          "bytes": 36644,
+          "sha256": "9079622db6446152f25507261ff0a588eface39220ed62663441f352951d2620"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8008000",
+        "text_addr": "0x8008000",
+        "text_size": 36580,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 32768,
+        "application_addr": "0x8008000",
+        "flash_limit": 491520,
+        "image_bytes": 36644,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x800a6b9"
+      }
+    },
+    {
+      "profile": "STM32F429",
+      "family": "STM32",
+      "mcu": "stm32f429xx",
+      "result": "success",
+      "seconds": 343.9,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 475184,
+          "sha256": "fb7484eda7c46d47cf1d61ea01e83cca811e60709b21043b14ba06c2b19f085c"
+        },
+        "klipper.bin": {
+          "bytes": 36728,
+          "sha256": "0ac55209c1c92b3141b5fb44391a163a8d7e9f7c710f9cf6f68c3b81cf9df779"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8008000",
+        "text_addr": "0x8008000",
+        "text_size": 36664,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 32768,
+        "application_addr": "0x8008000",
+        "flash_limit": 491520,
+        "image_bytes": 36728,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x800a6b9"
+      }
+    },
+    {
+      "profile": "STM32F446",
+      "family": "STM32",
+      "mcu": "stm32f446xx",
+      "result": "success",
+      "seconds": 344.5,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 474012,
+          "sha256": "99f38373f413253613fc03f4536d2c0f6119d25da76a4c5f9b5dec01424d6a78"
+        },
+        "klipper.bin": {
+          "bytes": 36708,
+          "sha256": "25f80cf85f295645fa5f461c6aa0ae2c8982a6cb76fe8e05805a4add1cfdcf58"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8008000",
+        "text_addr": "0x8008000",
+        "text_size": 36644,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 32768,
+        "application_addr": "0x8008000",
+        "flash_limit": 491520,
+        "image_bytes": 36708,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x800e3c9"
+      }
+    },
+    {
+      "profile": "STM32H743",
+      "family": "STM32",
+      "mcu": "stm32h743xx",
+      "result": "success",
+      "seconds": 320.7,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 456132,
+          "sha256": "45f49bc494ac967754306dac56e93965e580ed51b39ee862798ae5031d5a66e1"
+        },
+        "klipper.bin": {
+          "bytes": 36036,
+          "sha256": "6df771773bb85ccb6c077d7f05f2f1bdec3de4ff7dc61bfcc7dfa0fdd10b3e2f"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8020000",
+        "text_addr": "0x8020000",
+        "text_size": 35972,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 131072,
+        "application_addr": "0x8020000",
+        "flash_limit": 1966080,
+        "image_bytes": 36036,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x8023dc1"
+      }
+    },
+    {
+      "profile": "STM32H750",
+      "family": "STM32",
+      "mcu": "stm32h750xx",
+      "result": "success",
+      "seconds": 284.0,
+      "primary": "klipper.bin",
+      "outputs": {
+        "klipper.elf": {
+          "bytes": 454464,
+          "sha256": "9b0693233ea260c4e4a5a3a27195e7ba03e8311324339ec684ab5151d55eef87"
+        },
+        "klipper.bin": {
+          "bytes": 35824,
+          "sha256": "87d9dbacfbf046cb6f6431e4aef3bb379fa3659cc8c8f64a438636200af2866f"
+        }
+      },
+      "validation": {
+        "format": "arm-elf32",
+        "machine": "ARM",
+        "entry": "0x8000000",
+        "text_addr": "0x8000000",
+        "text_size": 35760,
+        "flash_base": "0x8000000",
+        "bootloader_offset": 0,
+        "application_addr": "0x8000000",
+        "flash_limit": 131072,
+        "image_bytes": 35824,
+        "vector_sp": "0x20020000",
+        "vector_reset": "0x80043d1"
+      }
+    }
+  ]
+}

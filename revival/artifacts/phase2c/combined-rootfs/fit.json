@@ -1,0 +1,33 @@
+{
+  "partition_limit_bytes": 536870912,
+  "partition_limit_mib": 512.0,
+  "baseline_sqsh_bytes": 410796032,
+  "baseline_sqsh_sha256": "400379f01d0dbbfc68000caac03778e75cd9a0cd00ce23e2317b689db322bc04",
+  "phase0c3_replacement_sqsh_bytes": 461590528,
+  "phase0c3_replacement_sqsh_sha256": "34734234d4b91be624d0dfdd3f6cba4f1e6edfb74e8b8969b0ba268949c5fdfb",
+  "combined_sqsh_bytes": 488062976,
+  "combined_sqsh_sha256": "4524eed486893cdf71499ac50267b4f47296b7f017b6a032776f6e8abb99c333",
+  "combined_mib": 465.453125,
+  "combined_fits": true,
+  "headroom_bytes": 48807936,
+  "headroom_mib": 46.546875,
+  "runtime_archive": {
+    "bytes": 77090213,
+    "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
+  },
+  "builder_source_archive": {
+    "bytes": 28161421,
+    "sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03"
+  },
+  "toolchain_strategy": "reuse vendor aarch64 arm-none-eabi-gcc 6.3.1 and avr-gcc 5.4.0 already in rootfs; no private toolchain copy; builder-owned cpp symlink and pinned ARM64 elf2uf2 helper",
+  "files_added": [
+    "/usr/share/sonicpad-runtime/runtime.tar.gz",
+    "/opt/sonicpad-mcu-builder/"
+  ],
+  "files_removed": [
+    "/usr/share/klipper",
+    "/usr/share/klippy-env",
+    "/usr/share/moonraker",
+    "/usr/share/moonraker-env"
+  ]
+}

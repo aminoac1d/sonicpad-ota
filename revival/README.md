@@ -9,7 +9,9 @@ recovery-resource verification and recovery/integration planning. Phase 2
 audited the original printer-firmware generation feature and prototyped an
 offline Klipper v0.14.0 MCU builder. Phase 2B implemented that builder, integrated
 it with the original UI in an isolated lab, and validated Generate/Export for
-STM32F401 and AVR.
+STM32F401 and AVR. Phase 2C hardened build identity, board eligibility and
+target-equivalent ARM64 support, built a measured combined rootfs prototype,
+and prepared (but did not execute) the first native ARM64 experiment.
 The work is **not** a firmware release: no firmware deployment, restore,
 flashing, service cutover or persistent installation occurred.
 
@@ -28,7 +30,18 @@ flashing, service cutover or persistent installation occurred.
 | `artifacts/phase1/` | Sanitized Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources |
 | `artifacts/phase2/` | Sanitized Phase 2 MCU-family, build-result, source-comparison and prebuilt-firmware summaries |
 | `artifacts/phase2b/` | Phase 2B UI screenshots, 15-test log, 38-profile coverage result, sanitized flow evidence and storage measurements |
-| `mcu_builder/` | Working versioned offline Klipper v0.14.0 MCU builder (source pin, service, profiles, ELF validation, Dockerfile) |
+| `artifacts/phase2c/` | Phase 2C UI evidence/screenshots, 19-test + proxy-test logs, size/map comparison, ARM64 coverage, actual combined rootfs fit and native rehearsal |
+| `mcu_builder/` | Hardened versioned offline Klipper v0.14.0 MCU builder (session-scoped service, board eligibility, target ARM64 helper/shim, routing proxy) |
+| `tools/phase2c_native_builder/` | Prepared, not executed, native ARM64 device/host experiment scripts with ownership, cleanup, metrics and stock monitoring |
+
+## Phase 2C reports
+
+- [Phase 2C engineering report](docs/PHASE2C_ENGINEERING_REPORT.md) — hardening, offline UI validation, tests, packaging and prepared native experiment.
+- [Native ARM64 builder report](docs/NATIVE_ARM64_BUILDER_REPORT.md) — target-equivalent environment, 36/38 ARM64 coverage and remaining limits.
+- [Firmware size comparison](docs/FIRMWARE_SIZE_COMPARISON.md) — exact 36,444 vs 43,812 B explanation and canonical vendor toolchain.
+- [Board eligibility matrix](docs/BOARD_ELIGIBILITY_MATRIX.md) — separated structural/config/board/hardware eligibility; Ender-3 S1 Plus profile only.
+- [Combined rootfs fit](docs/COMBINED_ROOTFS_FIT.md) — actual 488,062,976 B SquashFS fit, extraction and post-UDISK-loss regeneration.
+- [Native builder test plan](docs/NATIVE_BUILDER_TEST_PLAN.md) — prepared first reversible ARM64 physical experiment; not executed.
 
 ## Phase 2B reports
 
@@ -109,6 +122,10 @@ intentionally not resolvable from this sanitized branch.
   Dockerfile for an isolated lab image. No firmware binaries or private device
   data are committed. The `tests/phase2b` scripts are lab-only and never contact
   the real printer, real device or remote compile service.
+- Phase 2C's native ARM64 preparation uses the vendor toolchains and a private
+  Python 3.12 runtime; the prepared experiment scripts have offline rehearsal
+  only and are not run against the device. No private device identifiers,
+  credentials, keys or firmware binaries are committed here.
 
 ## Status
 
@@ -143,6 +160,15 @@ intentionally not resolvable from this sanitized branch.
   `g++`/helper, and six small-flash models remain explicit v0.14 limitations.
   No physical flashing, live service cutover or persistent device modification
   occurred.
+- **Phase 2C MCU builder hardening and native ARM64 preparation: complete
+  offline** — session-scoped identity replaces the global fallback; eligibility
+  requires a verified board profile; the 36,444 vs 43,812 B size delta is
+  explained by compiler version; target-equivalent ARM64 coverage is 36/38 with
+  the vendor toolchain; original-UI STM32 and AVR Generate/Export plus
+  failure/recovery pass; the measured combined SquashFS fits 512 MiB with
+  46.55 MiB headroom. The native physical experiment is prepared and rehearsed
+  only. No physical device writes/execution, flashing, printer commands,
+  service cutover or persistent installation occurred.
 - The device's A/B slots both contain the custom V1.11.04 rootfs; there is no
   stock fallback slot. The V1.11.04 image is not an official supported
   PhoenixSuit image.

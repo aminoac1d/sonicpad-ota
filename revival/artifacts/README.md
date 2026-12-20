@@ -1,4 +1,4 @@
-# Sanitized evidence (Phases 0C-2 to 0C-5, Phase 1, Phase 2 and Phase 2B)
+# Sanitized evidence (Phases 0C-2 to 0C-5, Phase 1, Phase 2, Phase 2B and Phase 2C)
 
 This directory contains selected small, sanitized evidence referenced by the
 reports. It deliberately omits:
@@ -32,6 +32,7 @@ Key sanitized evidence included here:
 - `phase1/` — Phase 1 hash manifests for the raw backup set, encrypted vault and official recovery resources (no raw device bytes or keys);
 - `phase2/` — Phase 2 sanitized MCU-family summary, build-result hashes, source-version comparison, UI component hashes and prebuilt firmware filename inventory (no firmware binaries).
 - `phase2b/` — Phase 2B original-UI screenshots, UI flow/hash summary, 15-test log, 38-profile coverage results and storage measurements (no firmware binaries or raw device data).
+- `phase2c/` — Phase 2C UI evidence/screenshots, 19-test and proxy-test logs, firmware size/map comparison, ARM64 36/38 coverage and failure logs, combined rootfs fit/regeneration evidence and native rehearsal (no firmware binaries or raw device data).
 
 Run the source/build/test scripts under `tools/` and `tests/` with the pinned
 versions and hashes in `sources/upstream/`; do not deploy anything without a

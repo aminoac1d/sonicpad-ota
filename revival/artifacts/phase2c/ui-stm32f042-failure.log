@@ -1,0 +1,7 @@
+build_id=9864d869378549a88be80aead7dbee04
+source_version=v0.14.0
+source_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310
++ make olddefconfig
+  Creating symbolic link out/board
+Loaded configuration '/var/lib/sonicpad-mcu-builder/workspaces/build-9864d869378549a88be80aead7dbee04-kh0l0x4f/klipper/.config'
+Configuration saved to '/var/lib/sonicpad-mcu-builder/workspaces/build-9864d869378549a88be80aead7dbee04-kh0l0x4f/klipper/.config'

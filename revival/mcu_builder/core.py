@@ -13,17 +13,16 @@ import signal
 import socket
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 import time
 import uuid
 
 from . import elfcheck
+from .constants import PINNED_SOURCE_VERSION, PINNED_SOURCE_COMMIT, PINNED_SOURCE_SHA256
+from .eligibility import evaluate_eligibility
 from .profiles import profile_by_mcu, PROFILES
-
-PINNED_SOURCE_VERSION = "v0.14.0"
-PINNED_SOURCE_COMMIT = "c9559fa04ec6b11fb1a9a1610903546319fcf310"
-PINNED_SOURCE_SHA256 = "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03"
 
 
 class BuildError(Exception):
@@ -138,7 +137,7 @@ class Builder(object):
         actual = sha256_file(self.source_archive)
         if actual != self.source_sha256:
             raise DependencyError("Klipper source archive SHA-256 mismatch")
-        for tool in ("make", "python3", "tar", "cpp"):
+        for tool in ("make", "python3", "cpp"):
             path = _which(tool, self.env)
             if not path:
                 raise DependencyError("required build dependency missing: %s" % tool)
@@ -166,6 +165,35 @@ class Builder(object):
         if free < self.min_free_bytes:
             raise DependencyError("insufficient free space: %d bytes available, need %d" %
                                   (free, self.min_free_bytes))
+
+    def _extract_pinned_source(self, dest):
+        """Extract the archive with Python (no GNU-tar dependency).
+
+        Target devices only carry BusyBox tar, whose --strip-components option
+        is absent. Python's tarfile is available in both the private Python
+        3.12 runtime and the builder image. The archive's single top-level
+        directory is stripped and every member path is checked for traversal.
+        """
+        with tarfile.open(self.source_archive, "r:gz") as tf:
+            for member in tf.getmembers():
+                raw = member.name.replace("\\", "/")
+                parts = [p for p in raw.split("/") if p not in ("", ".")]
+                if raw.startswith("/") or any(p == ".." for p in parts):
+                    raise BuildError("unsafe path in Klipper source archive")
+                if member.issym() or member.islnk():
+                    link = member.linkname.replace("\\", "/")
+                    lparts = [p for p in link.split("/") if p not in ("", ".")]
+                    if link.startswith("/") or any(p == ".." for p in lparts):
+                        raise BuildError("unsafe link in Klipper source archive")
+                    member.linkname = "/".join(lparts[1:])
+                parts = parts[1:]
+                if not parts:
+                    continue
+                member.name = "/".join(parts)
+                try:
+                    tf.extract(member, dest, filter="data")
+                except TypeError:
+                    tf.extract(member, dest)
 
     def _set_cancel(self):
         self._cancel.set()
@@ -450,11 +478,12 @@ class Builder(object):
                     shutil.copytree(source_dir, source, symlinks=True)
                 else:
                     os.makedirs(source)
-                    rc = self._run(["tar", "-xzf", self.source_archive, "-C", source,
-                                    "--strip-components=1"], workspace, log,
-                                   timeout=max(self.timeout_seconds, 300))
-                    if rc != 0:
-                        raise BuildError("failed to extract Klipper source", self._tail(log_path))
+                    try:
+                        self._extract_pinned_source(source)
+                    except (BuildError, tarfile.TarError, OSError) as ex:
+                        log.write("source extraction error: %s\n" % ex)
+                        raise BuildError("failed to extract Klipper source: %s" % ex,
+                                         self._tail(log_path))
                 with open(os.path.join(source, ".config"), "w") as f:
                     f.write(config_text)
                 if self.version_value:
@@ -531,11 +560,13 @@ class Builder(object):
                         tool_versions[name] = "unknown: %s" % ex
                 crystal_verified = bool(profile.get("verified_clock_ref") and
                                         profile["verified_clock_ref"] == facts["clock"]["label"])
-                flash_eligible = bool(crystal_verified)
-                flash_reason = "verified target clock/source path" if crystal_verified else \
-                    "clock reference not yet verified for physical flashing"
+                eligibility = evaluate_eligibility(
+                    profile, facts, structural_valid=True, effective_config_valid=True,
+                    source_version=PINNED_SOURCE_VERSION,
+                    source_commit=PINNED_SOURCE_COMMIT,
+                    source_archive_sha256=self.source_sha256)
                 manifest = {
-                    "schema": "sonicpad-mcu-build/1",
+                    "schema": "sonicpad-mcu-build/2",
                     "build_id": build_id,
                     "status": "success",
                     "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -570,8 +601,15 @@ class Builder(object):
                     "flash_eligibility": {
                         "offline_build_valid": True,
                         "crystal_verified": crystal_verified,
-                        "physical_flash_eligible": flash_eligible,
-                        "reason": flash_reason,
+                        "structural_binary_valid": eligibility["structural_binary_valid"],
+                        "effective_config_valid": eligibility["effective_config_valid"],
+                        "known_board_profile_matched": eligibility["known_board_profile_matched"],
+                        "known_board_profile_id": eligibility["known_board_profile_id"],
+                        "known_board_profile_name": eligibility["known_board_profile_name"],
+                        "known_board_mismatches": eligibility["known_board_mismatches"],
+                        "actual_hardware_validated": eligibility["actual_hardware_validated"],
+                        "physical_flash_eligible": eligibility["physical_flash_eligible"],
+                        "reason": eligibility["reason"],
                     },
                 }
                 # Copy all produced firmware files; preserve original names.

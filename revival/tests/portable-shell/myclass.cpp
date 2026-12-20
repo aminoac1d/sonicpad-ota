@@ -324,10 +324,10 @@ void MyClass::onJsonMsg(const QJsonObject &json)
     } else if (method == QLatin1String("getNetwork")) {
         QJsonArray arr;
         QJsonObject eth; eth.insert("type", "ethernet"); eth.insert("name", "eth0");
-        eth.insert("address", "192.168.178.70"); eth.insert("isIPv4", true); eth.insert("isLocalHost", false);
+        eth.insert("address", "192.0.2.10"); eth.insert("isIPv4", true); eth.insert("isLocalHost", false);
         arr.append(eth);
         QJsonObject wl; wl.insert("type", "wireless"); wl.insert("name", "wlan0");
-        wl.insert("address", "192.168.178.70"); wl.insert("isIPv4", true); wl.insert("isLocalHost", false);
+        wl.insert("address", "192.0.2.10"); wl.insert("isIPv4", true); wl.insert("isLocalHost", false);
         arr.append(wl);
         respond(method, 100, arr);
     } else if (method == QLatin1String("getMemoryInfo")) {

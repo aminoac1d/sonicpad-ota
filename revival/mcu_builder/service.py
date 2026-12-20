@@ -43,33 +43,165 @@ def env_config():
         "min_free_bytes": int(os.environ.get("MCU_BUILDER_MIN_FREE_BYTES", str(512 * 1024 * 1024))),
         "version": os.environ.get("MCU_BUILDER_VERSION", "v0.14.0+c9559fa"),
         "max_concurrent": int(os.environ.get("MCU_BUILDER_MAX_CONCURRENT", "2")),
+        "session_ttl_seconds": float(os.environ.get("MCU_BUILDER_SESSION_TTL_SECONDS", "3600")),
     }
+
+
+class BuildConflict(Exception):
+    pass
 
 
 class BuildManager(object):
     def __init__(self, config):
         self.config = config
         self.max_concurrent = int(config.get("max_concurrent", 2))
+        self.session_ttl_seconds = float(config.get("session_ttl_seconds", 3600))
         self.executor = ThreadPoolExecutor(max_workers=self.max_concurrent,
                                            thread_name_prefix="mcu-build")
         self.lock = threading.RLock()
         self.states = {}
         self.builders = {}
-        self.latest_id = None
+        self.sessions = {}
 
-    def start(self, config_text, dn=None):
-        build_id = uuid.uuid4().hex
-        state = {
-            "build_id": build_id, "status": "queued", "created": time.time(),
-            "dn_present": bool(dn), "error": None, "result": None,
+    def _new_session_locked(self, client_key=None):
+        now = time.time()
+        sid = uuid.uuid4().hex
+        self.sessions[sid] = {
+            "session_id": sid, "client_key": client_key,
+            "created": now, "last_seen": now,
+            "expires_at": now + self.session_ttl_seconds,
+            "current_build_id": None, "build_ids": [],
         }
-        builder = Builder(self.config)
+        return self.sessions[sid]
+
+    def _session_locked(self, session_id):
+        if not session_id:
+            return None
+        s = self.sessions.get(session_id)
+        if not s:
+            return None
+        if time.time() > s["expires_at"]:
+            self.sessions.pop(session_id, None)
+            return None
+        return s
+
+    def _client_sessions_locked(self, client_key):
+        """Return live sessions for a legacy (cookie-less) client scope."""
+        now = time.time()
+        out = []
+        for sid in list(self.sessions):
+            s = self.sessions.get(sid)
+            if not s:
+                continue
+            if now > s["expires_at"]:
+                self.sessions.pop(sid, None)
+                continue
+            if client_key is not None and s.get("client_key") == client_key:
+                out.append(s)
+        return out
+
+    def _resolve_session_locked(self, session_id, client_key):
+        """Resolve an explicit session cookie, or one unambiguous legacy scope.
+
+        The original vendor frontend makes cross-origin XHRs without browser
+        credentials and sends no session/build ID on its polling request. Its
+        stable association is the client address plus User-Agent. That legacy
+        scope is usable only when exactly one live session exists for it; more
+        than one is ambiguous and is rejected rather than picking a latest
+        build. An explicit cookie/session_id is always authoritative.
+        """
+        if session_id:
+            s = self._session_locked(session_id)
+            if not s:
+                return None, "session missing or expired"
+            return s, None
+        if client_key is None:
+            return None, "missing session association"
+        matches = self._client_sessions_locked(client_key)
+        if not matches:
+            return None, "missing session association"
+        if len(matches) > 1:
+            return None, "ambiguous legacy client session association"
+        return matches[0], None
+
+    def _touch_locked(self, s):
+        now = time.time()
+        s["last_seen"] = now
+        s["expires_at"] = now + self.session_ttl_seconds
+
+    def start(self, config_text, dn=None, session_id=None, client_key=None):
+        build_id = uuid.uuid4().hex
         with self.lock:
+            if session_id:
+                s = self._session_locked(session_id)
+                if not s:
+                    s = self._new_session_locked(client_key)
+            else:
+                matches = self._client_sessions_locked(client_key) if client_key is not None else []
+                if len(matches) > 1:
+                    raise BuildConflict("ambiguous legacy client session association")
+                s = matches[0] if matches else self._new_session_locked(client_key)
+            current = s.get("current_build_id")
+            if current:
+                cur = self.states.get(current)
+                if cur and cur.get("status") in ("queued", "building", "cancelling"):
+                    raise BuildConflict("a build is already in progress for this session")
+            state = {
+                "build_id": build_id, "session_id": s["session_id"],
+                "status": "queued", "created": time.time(),
+                "dn_present": bool(dn), "error": None, "result": None,
+            }
+            builder = Builder(self.config)
             self.states[build_id] = state
             self.builders[build_id] = builder
-            self.latest_id = build_id
+            s["current_build_id"] = build_id
+            s["build_ids"].append(build_id)
+            self._touch_locked(s)
         self.executor.submit(self._run, build_id, builder, config_text)
-        return build_id
+        return s["session_id"], build_id
+
+    def session_exists(self, session_id):
+        with self.lock:
+            s = self._session_locked(session_id)
+            if s:
+                self._touch_locked(s)
+                return True
+            return False
+
+    def current_build(self, session_id, requested_build_id=None, client_key=None):
+        """Resolve a session-scoped build; never fall back globally.
+
+        Returns (build_id, reason). A supplied build_id must be the current
+        build of that same session. Old builds from repeated generation are
+        intentionally not addressable through this association.
+        """
+        with self.lock:
+            s, reason = self._resolve_session_locked(session_id, client_key)
+            if not s:
+                return None, reason
+            bid = s.get("current_build_id")
+            if not bid:
+                return None, "session has no build"
+            if requested_build_id and requested_build_id != bid:
+                return None, "build is not the current build for this session"
+            if bid not in self.states:
+                return None, "build state missing"
+            self._touch_locked(s)
+            return bid, None
+
+    def session_build_for_url(self, session_id, real_path, client_key=None):
+        """Resolve the current session build and verify a path's build directory."""
+        with self.lock:
+            s, reason = self._resolve_session_locked(session_id, client_key)
+            if not s:
+                return None, reason
+            bid = s.get("current_build_id")
+            if not bid:
+                return None, "session has no build"
+            if os.path.basename(os.path.dirname(os.path.realpath(real_path))) != bid:
+                return None, "output is not the current build for this session"
+            self._touch_locked(s)
+            return bid, None
 
     def _run(self, build_id, builder, config_text):
         with self.lock:
@@ -172,18 +304,72 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("JSON body must be an object")
         return obj
 
-    def _cookie_build_id(self):
+    def _cookie_session_id(self):
         c = SimpleCookie()
         c.load(self.headers.get("Cookie", ""))
-        if "mcu_build_id" in c:
-            return c["mcu_build_id"].value
+        if "mcu_builder_session" in c:
+            return c["mcu_builder_session"].value
         return None
 
-    def _resolve_build(self):
-        bid = self._cookie_build_id()
-        if bid:
-            return bid
-        return self.manager.latest_id
+    def _request_session_id(self, query=None, body=None):
+        """Read session association from cookie or explicit session_id.
+
+        The original vendor frontend sends no build/session ID; its browser
+        cookie or unique legacy client scope is its association. Non-browser
+        clients may pass the same token as session_id in the query/body.
+        Conflicting cookie/body values are rejected, never resolved by
+        preference.
+        """
+        values = []
+        cookie = self._cookie_session_id()
+        if cookie:
+            values.append(cookie)
+        params = body.get("params") if isinstance(body, dict) and isinstance(body.get("params"), dict) else {}
+        if isinstance(body, dict):
+            for src in (body, params):
+                if isinstance(src.get("session_id"), str) and src.get("session_id"):
+                    values.append(src["session_id"])
+        if query:
+            for v in query.get("session_id", []):
+                if v:
+                    values.append(v)
+        uniq = set(values)
+        if not uniq:
+            return None, None
+        if len(uniq) > 1:
+            return None, "ambiguous session association"
+        return next(iter(uniq)), None
+
+    def _client_key(self):
+        """Stable legacy association for the original cookie-less UI."""
+        ua = self.headers.get("User-Agent", "")
+        return (self.client_address[0], ua)
+
+    def _requested_build_id(self, query=None, body=None):
+        params = body.get("params") if isinstance(body, dict) and isinstance(body.get("params"), dict) else {}
+        values = []
+        if isinstance(body, dict) and body.get("build_id"):
+            values.append(body["build_id"])
+        if isinstance(params, dict) and params.get("build_id"):
+            values.append(params["build_id"])
+        if query:
+            for v in query.get("build_id", []):
+                if v:
+                    values.append(v)
+        uniq = set(values)
+        if not uniq:
+            return None, None
+        if len(uniq) > 1:
+            return None, "ambiguous build association"
+        return next(iter(uniq)), None
+
+    def _session_cookie(self, session_id):
+        return "mcu_builder_session=%s; Path=/; HttpOnly; SameSite=Lax; Max-Age=%d" % (
+            session_id, max(1, int(self.manager.session_ttl_seconds)))
+
+    def _reject_session(self, reason):
+        self._send({"code": "1004", "msg": "MCU build session rejected: %s" % reason,
+                    "data": {"status": "rejected"}})
 
     def _method_from(self, query, body=None):
         if body and isinstance(body.get("method"), str):
@@ -211,11 +397,19 @@ class Handler(BaseHTTPRequestHandler):
         if u.path.rstrip("/") == "/settings/printer/bin":
             method = self._method_from(q)
             if method == "get_complie_klipper_result":
-                bid = self._resolve_build()
+                sid, err = self._request_session_id(q)
+                if err:
+                    self._reject_session(err)
+                    return
+                req_bid, berr = self._requested_build_id(q)
+                if berr:
+                    self._reject_session(berr)
+                    return
+                bid, reason = self.manager.current_build(sid, req_bid, client_key=self._client_key())
                 if not bid:
-                    self._send({"code": "0000", "data": {"config_url": "", "status": "unknown"}})
-                else:
-                    self._send(self.manager.public_result(bid))
+                    self._reject_session(reason)
+                    return
+                self._send(self.manager.public_result(bid))
                 return
             if method in ("get_machine_info", "printer_usb_inserted_status"):
                 self._send({"code": "0000", "data": {}})
@@ -240,18 +434,39 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(config_text, str):
                     self._send({"code": "1001", "msg": "config_text missing"}, status=400)
                     return
-                bid = self.manager.start(config_text, params.get("dn"))
-                cookie = "mcu_build_id=%s; Path=/; SameSite=Lax" % bid
-                self._send({"code": "0000", "data": {"build_id": bid, "status": "building"}},
-                           cookie=cookie)
+                sid, serr = self._request_session_id(q, body)
+                if serr and serr.startswith("ambiguous"):
+                    self._send({"code": "1005", "msg": serr}, status=400)
+                    return
+                if sid and not self.manager.session_exists(sid):
+                    sid = None  # expired cookie: start a fresh session association
+                try:
+                    sid, bid = self.manager.start(config_text, params.get("dn"), sid,
+                                                  client_key=self._client_key())
+                except BuildConflict as ex:
+                    self._send({"code": "1005", "msg": str(ex)}, status=409)
+                    return
+                self._send({"code": "0000",
+                            "data": {"build_id": bid, "session_id": sid, "status": "building"}},
+                           cookie=self._session_cookie(sid))
                 return
             if method == "get_complie_klipper_result":
-                bid = self._resolve_build()
-                self._send(self.manager.public_result(bid) if bid else
-                           {"code": "0000", "data": {"config_url": "", "status": "unknown"}})
+                sid, err = self._request_session_id(q, body)
+                if err:
+                    self._reject_session(err)
+                    return
+                req_bid, berr = self._requested_build_id(q, body)
+                if berr:
+                    self._reject_session(berr)
+                    return
+                bid, reason = self.manager.current_build(sid, req_bid, client_key=self._client_key())
+                if not bid:
+                    self._reject_session(reason)
+                    return
+                self._send(self.manager.public_result(bid))
                 return
             if method == "copy_printer_binary_to_disk":
-                self._handle_export(params)
+                self._handle_export(params, q, body)
                 return
             if method in ("line_write_printer", "line_write_printer_shell", "write_line_printer_shell",
                           "start_factory_klipper", "klipper_service_test"):
@@ -267,7 +482,19 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(config_text, str):
                 self._send({"code": "1001", "msg": "config_text missing"}, status=400)
                 return
-            bid = self.manager.start(config_text, body.get("dn"))
+            sid, serr = self._request_session_id(q, body)
+            if serr and serr.startswith("ambiguous"):
+                self._send({"code": "1005", "msg": serr}, status=400)
+                return
+            if sid and not self.manager.session_exists(sid):
+                sid = None
+            try:
+                sid, bid = self.manager.start(config_text, body.get("dn"), sid,
+                                              client_key=self._client_key())
+            except BuildConflict as ex:
+                self._send({"code": "1005", "msg": str(ex)}, status=409)
+                return
+            cookie = self._session_cookie(sid)
             # This legacy endpoint is synchronous: wait for completion, but
             # never expose an unvalidated output.
             deadline = time.time() + self.manager.config.get("timeout_seconds", 600)
@@ -276,7 +503,8 @@ class Handler(BaseHTTPRequestHandler):
                 if st and st["status"] == "success":
                     self._send({"code": "0000",
                                 "config_url": st["result"].get("config_url", ""),
-                                "build_id": bid})
+                                "build_id": bid, "session_id": sid},
+                               cookie=cookie)
                     return
                 if st and st["status"] == "failed":
                     self._send({"code": "1001", "msg": st.get("error", "build failed")}, status=500)
@@ -287,7 +515,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         self._send({"code": "1004", "msg": "not found"}, status=404)
 
-    def _handle_export(self, params):
+    def _handle_export(self, params, query=None, body=None):
+        sid, serr = self._request_session_id(query, body)
+        if serr:
+            self._send({"code": "1005", "msg": "export refused: %s" % serr}, status=400)
+            return
         url = params.get("url")
         u_path = params.get("u_path")
         if not isinstance(url, str) or not url:
@@ -298,8 +530,17 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(u_path, str):
             self._send({"code": "1001", "msg": "u_path invalid"}, status=400)
             return
+        req_bid, berr = self._requested_build_id(query, body)
+        if berr:
+            self._send({"code": "1005", "msg": "export refused: %s" % berr}, status=400)
+            return
         try:
             src = self._validated_source(url)
+            bid, reason = self.manager.session_build_for_url(sid, src, client_key=self._client_key())
+            if not bid:
+                raise ValueError(reason)
+            if req_bid and req_bid != bid:
+                raise ValueError("build is not the current build for this session")
             dest = self._resolve_export_path(u_path, os.path.basename(src))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             tmp = dest + ".tmp." + uuid.uuid4().hex
@@ -334,6 +575,8 @@ class Handler(BaseHTTPRequestHandler):
             manifest = json.load(f)
         if manifest.get("status") != "success":
             raise ValueError("build is not successful")
+        if manifest.get("build_id") != os.path.basename(build_dir):
+            raise ValueError("manifest build_id does not match its output directory")
         key = os.path.basename(real)
         expected = manifest.get("outputs", {}).get(key, {}).get("sha256")
         if not expected:

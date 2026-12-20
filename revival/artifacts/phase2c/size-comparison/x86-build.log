@@ -1,0 +1,72 @@
+gcc: arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205
+  Creating symbolic link out/board
+Loaded configuration '/tmp/x86-src-final/.config'
+Configuration saved to '/tmp/x86-src-final/.config'
+  Creating symbolic link out/board
+  Creating symbolic link out/board
+  Building out/autoconf.h
+  Compiling out/src/sched.o
+  Compiling out/src/command.o
+  Compiling out/src/basecmd.o
+  Compiling out/src/debugcmds.o
+  Compiling out/src/initial_pins.o
+  Compiling out/src/gpiocmds.o
+  Compiling out/src/stepper.o
+  Compiling out/src/endstop.o
+  Compiling out/src/trsync.o
+  Compiling out/src/adccmds.o
+  Compiling out/src/spicmds.o
+  Compiling out/src/i2ccmds.o
+  Compiling out/src/pwmcmds.o
+  Compiling out/src/sdiocmds.o
+  Compiling out/src/buttons.o
+  Compiling out/src/tmcuart.o
+  Compiling out/src/neopixel.o
+  Compiling out/src/pulse_counter.o
+  Compiling out/src/lcd_st7920.o
+  Compiling out/src/lcd_hd44780.o
+  Compiling out/src/spi_software.o
+  Compiling out/src/i2c_software.o
+  Compiling out/src/thermocouple.o
+  Compiling out/src/sensor_adxl345.o
+  Compiling out/src/sensor_lis2dw.o
+  Compiling out/src/sensor_bmi160.o
+  Compiling out/src/sensor_mpu9250.o
+  Compiling out/src/sensor_icm20948.o
+  Compiling out/src/sensor_hx71x.o
+  Compiling out/src/sensor_cs1237.o
+  Compiling out/src/sensor_ads1220.o
+  Compiling out/src/sensor_ads131m0x.o
+  Compiling out/src/sensor_ldc1612.o
+  Compiling out/src/sensor_angle.o
+  Compiling out/src/sensor_bulk.o
+  Compiling out/src/sos_filter.o
+  Compiling out/src/trigger_analog.o
+  Compiling out/src/stm32/watchdog.o
+  Compiling out/src/stm32/clockline.o
+  Compiling out/src/stm32/dfu_reboot.o
+  Compiling out/src/generic/crc16_ccitt.o
+  Compiling out/src/generic/armcm_boot.o
+  Compiling out/src/generic/armcm_irq.o
+  Compiling out/src/generic/armcm_reset.o
+  Compiling out/src/stm32/stm32f4.o
+  Compiling out/src/../lib/stm32f4/system_stm32f4xx.o
+  Compiling out/src/generic/armcm_timer.o
+  Compiling out/src/stm32/gpio.o
+  Compiling out/src/stm32/gpioperiph.o
+  Compiling out/src/stm32/adc.o
+  Compiling out/src/stm32/spi.o
+  Compiling out/src/stm32/i2c.o
+  Compiling out/src/stm32/serial.o
+  Compiling out/src/generic/serial_irq.o
+  Compiling out/src/stm32/hard_pwm.o
+  Compiling out/src/stm32/sdio.o
+  Preprocessing out/src/generic/armcm_link.ld
+  Building out/compile_time_request.o
+Loaded configuration '/tmp/x86-src-final/.config'
+Minimal configuration saved to 'out/defconfig'
+Version: v0.14.0+c9559fa-20261220_225755-9e83b98fef91
+  Linking out/klipper.elf
+  Creating bin file out/klipper.bin
+x86_rc=0
+bin_size=43812

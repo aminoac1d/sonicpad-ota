@@ -1,0 +1,49 @@
+{
+  "schema": "sonicpad-phase2c-native-builder-plan/1",
+  "dry_run": true,
+  "remote_root": "/mnt/UDISK/c6-native-builder-p2c001",
+  "bundle": "C:\\Users\\Revi\\AppData\\Local\\Temp\\c6-native-builder-y7ivycrd\\c6-native-builder-p2c001.tar.gz",
+  "bundle_bytes": 26610820,
+  "bundle_sha256": "5eb5300cd101d329589fc77a0eeef1fe63fad332e3956fa072d8237e5bdb1517",
+  "source_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+  "config_sha256": "94e4351920a443dfb4809cd0f43d8874f6a45536a4ed2ad2fdc1de57c20c6379",
+  "actions": [
+    "verify no existing /mnt/UDISK/c6-native-builder-<token> and no symlink",
+    "create owned root with mode 0700 and OWNER.json marker",
+    "copy bundle, verify SHA-256, extract under owned root",
+    "verify source SHA-256 before build",
+    "run runner with private Python 3.12; build/validate/export under owned root",
+    "capture result JSON; keep stock-service snapshots",
+    "run ownership-checked cleanup"
+  ],
+  "ssh_commands": [
+    [
+      "ssh",
+      "-p",
+      "22",
+      "root@127.0.0.1",
+      "set -eu; r=/mnt/UDISK/c6-native-builder-p2c001; test ! -e \"$r\"; test ! -L \"$r\"; mkdir -m 700 \"$r\"; printf '%s\\n' '{\"magic\":\"SONICPAD_PHASE2C_NATIVE_BUILDER_OWNER\",\"token\":\"p2c001\"}' > \"$r/OWNER.json\""
+    ],
+    [
+      "scp",
+      "-P",
+      "22",
+      "C:\\Users\\Revi\\AppData\\Local\\Temp\\c6-native-builder-y7ivycrd\\c6-native-builder-p2c001.tar.gz",
+      "root@127.0.0.1:/mnt/UDISK/c6-native-builder-p2c001/bundle.tar.gz"
+    ],
+    [
+      "ssh",
+      "-p",
+      "22",
+      "root@127.0.0.1",
+      "set -eu; cd /mnt/UDISK/c6-native-builder-p2c001; sha256sum bundle.tar.gz; test \"$(sha256sum bundle.tar.gz | awk '{print $1}')\" = 5eb5300cd101d329589fc77a0eeef1fe63fad332e3956fa072d8237e5bdb1517; tar -xzf bundle.tar.gz; /mnt/UDISK/sonicpad-runtime/python/bin/python3.12 /mnt/UDISK/c6-native-builder-p2c001/opt/sonicpad-mcu-builder/c6_native_builder_runner.py --token p2c001 --root /mnt/UDISK/c6-native-builder-p2c001/run --builder-package /mnt/UDISK/c6-native-builder-p2c001/opt/sonicpad-mcu-builder --config /mnt/UDISK/c6-native-builder-p2c001/opt/sonicpad-mcu-builder/configs/stm32f401-64k-usart1.config --source /mnt/UDISK/c6-native-builder-p2c001/opt/sonicpad-mcu-builder/mcu_builder/sources/klipper-v0.14.0.tar.gz"
+    ],
+    [
+      "ssh",
+      "-p",
+      "22",
+      "root@127.0.0.1",
+      "set -eu; if [ -e /mnt/UDISK/c6-native-builder-p2c001 ]; then /mnt/UDISK/sonicpad-runtime/python/bin/python3.12 /mnt/UDISK/c6-native-builder-p2c001/opt/sonicpad-mcu-builder/c6_native_builder_cleanup.py --root /mnt/UDISK/c6-native-builder-p2c001 --token p2c001; else echo root already cleaned by runner; fi"
+    ]
+  ]
+}

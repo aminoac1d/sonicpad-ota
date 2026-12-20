@@ -1,0 +1,179 @@
+{
+  "schema": "sonicpad-phase2c-ui-evidence/1",
+  "date": "2026-12-20",
+  "environment": {
+    "frontend": "original vendor fluidd-pad",
+    "qml": "original /usr/share/web/pad/main.qml",
+    "shell": "x86 lab sp_shell with compatible MyClass compileConfig",
+    "firmware_endpoints": "Phase 2C hardened local builder on original /settings/printer/bin/ and /api/feedback/update_klipper_bin/ contracts",
+    "routing": "targeted get_server_url proxy; only compile URL/port rewritten to same-origin local builder",
+    "usb": "simulated /mnt/exUDISK directory",
+    "external_network_contacted": false,
+    "physical_flash": false
+  },
+  "stm32f401": {
+    "build_id": "a25bbc96b14442e5a671025b0aca63c1",
+    "selector": "STMicroelectronics STM32 / STM32F401 / 64KiB bootloader / Serial USART1 PA10/PA9",
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "version": "v0.14.0"
+    },
+    "toolchain": {
+      "arm_gcc": "arm-none-eabi-gcc (15:12.2.rel1-1) 12.2.1 20221205",
+      "avr_gcc": "avr-gcc (GCC) 5.4.0",
+      "cpp": "cpp (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "make": "GNU Make 4.3"
+    },
+    "selected": {
+      "bootloader": {
+        "label": "64KiB bootloader",
+        "offset": 65536,
+        "symbol": "CONFIG_STM32_FLASH_START_10000"
+      },
+      "clock": {
+        "label": "8 MHz crystal",
+        "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+      },
+      "interface": {
+        "baud": 250000,
+        "kind": "serial",
+        "label": "Serial (on USART1 PA10/PA9)",
+        "symbol": "CONFIG_STM32_SERIAL_USART1"
+      }
+    },
+    "outputs": {
+      "klipper.bin": {
+        "bytes": 43808,
+        "sha256": "5e43b66796c854c981617d1feb5c4657b023af9b08ac756a3addce1ad5d23ac4"
+      },
+      "klipper.elf": {
+        "bytes": 1036172,
+        "sha256": "91cc3f9f874012141417b9550d7b236de5b01df24f49bfdb56c4b040909141bb"
+      }
+    },
+    "validation": {
+      "application_addr": "0x8010000",
+      "bootloader_offset": 65536,
+      "entry": "0x8010000",
+      "flash_base": "0x8000000",
+      "flash_limit": 196608,
+      "format": "arm-elf32",
+      "image_bytes": 43808,
+      "machine": "ARM",
+      "text_addr": "0x8010000",
+      "text_size": 43754,
+      "vector_reset": "0x8016d41",
+      "vector_sp": "0x20010000"
+    },
+    "version_requested": "v0.14.0+c9559fa",
+    "flash_eligibility": {
+      "actual_hardware_validated": false,
+      "crystal_verified": true,
+      "effective_config_valid": true,
+      "known_board_mismatches": [],
+      "known_board_profile_id": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+      "known_board_profile_matched": true,
+      "known_board_profile_name": "Creality Ender-3 S1 Plus (CR-FDM-V24S1-301)",
+      "offline_build_valid": true,
+      "physical_flash_eligible": true,
+      "reason": "structure and verified board-specific profile match; actual hardware validation remains separate",
+      "structural_binary_valid": true
+    },
+    "ui_generate_dialog": true,
+    "ui_export_success": true,
+    "exported_file": "klipper.bin",
+    "exported_sha256": "5e43b66796c854c981617d1feb5c4657b023af9b08ac756a3addce1ad5d23ac4",
+    "exported_hash_matches_manifest": true,
+    "screenshots": [
+      "02-firmware-tools-default.png",
+      "03-firmware-tools-configured.png",
+      "04-firmware-generated.png",
+      "05-select-export-way.png",
+      "06-firmware-export-location.png",
+      "07-export-success.png"
+    ]
+  },
+  "avr_atmega2560": {
+    "build_id": "d01ee465a21a4639a97dc4e313e5e32c",
+    "selector": "default original UI Atmega AVR / atmega2560",
+    "route": "original remote-contract /api/feedback/update_klipper_bin/ routed through targeted proxy to local builder",
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "version": "v0.14.0"
+    },
+    "outputs": {
+      "klipper.elf": {
+        "bytes": 393184,
+        "sha256": "7340c1e7a91b272a1df8f86bfc46e665f111244e8308c33842d27c2698d02ede"
+      },
+      "klipper.elf.hex": {
+        "bytes": 125731,
+        "sha256": "225fe87d28acb0e06993ed73b613344adc1a1f95f8ed1e82e4197dabcb35f79b"
+      }
+    },
+    "validation": {
+      "entry": "0x0",
+      "flash_limit": 262144,
+      "format": "avr-elf",
+      "image_bytes": null,
+      "machine": "AVR"
+    },
+    "flash_eligibility": {
+      "actual_hardware_validated": false,
+      "crystal_verified": false,
+      "effective_config_valid": true,
+      "known_board_mismatches": [],
+      "known_board_profile_id": null,
+      "known_board_profile_matched": false,
+      "known_board_profile_name": null,
+      "offline_build_valid": true,
+      "physical_flash_eligible": false,
+      "reason": "no verified board-specific profile matches this build",
+      "structural_binary_valid": true
+    },
+    "ui_generate_dialog": true,
+    "ui_export_success": true,
+    "exported_file": "klipper.elf.hex",
+    "exported_sha256": "225fe87d28acb0e06993ed73b613344adc1a1f95f8ed1e82e4197dabcb35f79b",
+    "exported_hash_matches_manifest": true,
+    "screenshots": [
+      "avr-firmware-tools-phase2c.png",
+      "avr-firmware-generated-phase2c.png",
+      "avr-export-success-phase2c.png"
+    ]
+  },
+  "failure_recovery": {
+    "failed_profile": "STM32F042 / 8KiB bootloader / USB (on PA11/PA12)",
+    "failed_build_id": "9864d869378549a88be80aead7dbee04",
+    "failed_build_published_output": false,
+    "ui_failure_toast": "Failure",
+    "failure_toast_seconds": 205.0,
+    "original_cancel_used": true,
+    "recovery_build_id": "1e541dd0c036471eb673305b2514b9e0",
+    "recovery_outputs": {
+      "klipper.bin": {
+        "bytes": 43812,
+        "sha256": "594e0a6e6bbdfbd8253cca0eae0da31e62cc2db867b1d40b0f1017090efc951a"
+      },
+      "klipper.elf": {
+        "bytes": 1036172,
+        "sha256": "58d343f6021bfdd1580c160e87975d3e75a75eb7d0530a1fcc763e661da921b5"
+      }
+    },
+    "recovery_seconds": 32.3,
+    "recovery_ui_export_dialog": true,
+    "screenshots": [
+      "08-failure-profile-selected.png",
+      "09-generate-failure.png",
+      "10-recovered-generate.png"
+    ]
+  },
+  "tests": {
+    "builder_service": "19 tests OK (full-tests.log)",
+    "routing_proxy": "4 tests OK (routing-proxy-tests.log)",
+    "arm64_coverage": "36/38 (arm64-coverage/all-profiles.json)",
+    "x86_coverage_reference": "32/38 (phase2b/coverage-all-profiles.json)"
+  }
+}

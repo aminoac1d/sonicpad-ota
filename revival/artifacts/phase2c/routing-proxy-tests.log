@@ -1,0 +1,9 @@
+test_cors_headers_pass_through (__main__.ProxyTests.test_cors_headers_pass_through) ... ok
+test_get_query_rewrite (__main__.ProxyTests.test_get_query_rewrite) ... ok
+test_get_server_url_post_is_rewritten (__main__.ProxyTests.test_get_server_url_post_is_rewritten) ... ok
+test_other_methods_pass_through_unchanged (__main__.ProxyTests.test_other_methods_pass_through_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.527s
+
+OK

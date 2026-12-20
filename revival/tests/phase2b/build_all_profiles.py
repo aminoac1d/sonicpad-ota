@@ -77,7 +77,7 @@ def one(key, profile):
         "workspace_root": "/tmp/all-profiles-work",
         "output_root": os.path.join(OUT, "builds"),
         "logs_root": "/tmp/all-profiles-logs",
-        "jobs": 2, "timeout_seconds": 600, "min_free_bytes": 64 * 1024 * 1024,
+        "jobs": 2, "timeout_seconds": 1800, "min_free_bytes": 64 * 1024 * 1024,
         "version": "v0.14.0+c9559fa",
     })
     bid = "cov-" + key

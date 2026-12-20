@@ -15,12 +15,16 @@ import time
 import unittest
 import urllib.request
 import urllib.error
+import uuid
 import http.cookiejar
 from http.server import ThreadingHTTPServer
 
 sys.path.insert(0, "/opt/sonicpad-mcu-builder")
 from mcu_builder.core import Builder, BuildError, ValidationError, DependencyError, sha256_file
-from mcu_builder.service import BuildManager, Handler
+from mcu_builder.service import BuildManager, Handler, BuildConflict
+from mcu_builder.profiles import PROFILES, profile_by_mcu
+from mcu_builder.eligibility import evaluate_eligibility
+from mcu_builder.constants import PINNED_SOURCE_VERSION, PINNED_SOURCE_COMMIT, PINNED_SOURCE_SHA256
 
 SOURCE_ARCHIVE = os.environ.get(
     "MCU_BUILDER_TEST_SOURCE_ARCHIVE",
@@ -75,6 +79,43 @@ class BuilderTests(unittest.TestCase):
         self.assertEqual(d["commit"], "c9559fa04ec6b11fb1a9a1610903546319fcf310")
         self.assertEqual(d["archive_sha256"], sha256_file(SOURCE_ARCHIVE))
         self.assertEqual(d["excluded_paths"], [])
+
+    def test_board_specific_eligibility(self):
+        p = profile_by_mcu("stm32f401xc")
+        facts = {
+            "flash_size": 0x40000, "ram_start": 0x20000000, "ram_size": 0x10000,
+            "low_level_options": False,
+            "bootloader": {"label": "64KiB bootloader", "offset": 0x10000},
+            "clock": {"label": "8 MHz crystal"},
+            "interface": {"label": "Serial (on USART1 PA10/PA9)", "kind": "serial", "baud": 250000},
+        }
+        good = evaluate_eligibility(p, facts, True, True, PINNED_SOURCE_VERSION,
+                                    PINNED_SOURCE_COMMIT, PINNED_SOURCE_SHA256)
+        self.assertTrue(good["known_board_profile_matched"])
+        self.assertTrue(good["physical_flash_eligible"])
+        self.assertFalse(good["actual_hardware_validated"])
+        # An 8 MHz crystal alone is not enough: different bootloader/interface
+        # or an unverified source pin must not match the known board.
+        for change in ("bootloader", "interface", "flash_size", "low_level_options"):
+            badfacts = json.loads(json.dumps(facts))
+            if change == "bootloader":
+                badfacts["bootloader"] = {"label": "16KiB bootloader (HID Bootloader)", "offset": 0x4000}
+            elif change == "interface":
+                badfacts["interface"] = {"label": "USB (on PA11/PA12)", "kind": "usb", "baud": None}
+            elif change == "flash_size":
+                badfacts["flash_size"] = 0x20000
+            elif change == "low_level_options":
+                badfacts["low_level_options"] = True
+            r = evaluate_eligibility(p, badfacts, True, True, PINNED_SOURCE_VERSION,
+                                     PINNED_SOURCE_COMMIT, PINNED_SOURCE_SHA256)
+            self.assertFalse(r["physical_flash_eligible"], change)
+            self.assertFalse(r["known_board_profile_matched"], change)
+        badsrc = evaluate_eligibility(p, facts, True, True, "v0.13.0", PINNED_SOURCE_COMMIT,
+                                      PINNED_SOURCE_SHA256)
+        self.assertFalse(badsrc["physical_flash_eligible"])
+        badstruct = evaluate_eligibility(p, facts, False, True, PINNED_SOURCE_VERSION,
+                                         PINNED_SOURCE_COMMIT, PINNED_SOURCE_SHA256)
+        self.assertFalse(badstruct["physical_flash_eligible"])
 
     def assert_no_output(self, build_id):
         self.assertFalse(os.path.exists(os.path.join(ROOT, "out", build_id)),
@@ -256,59 +297,198 @@ class ServiceTests(unittest.TestCase):
         return json.load(urllib.request.urlopen(
             "http://127.0.0.1:%d/settings/printer/bin/?%s" % (self.port, query), timeout=30))
 
-    def test_async_poll_export_and_tamper(self):
-        r = self.post({"method": "async_complie_klipper",
-                       "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "TEST"}})
+    def new_opener(self, user_agent=None):
+        op = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        if user_agent:
+            op.addheaders = [("User-Agent", user_agent)]
+        return op
+
+    def post_with(self, opener, body, path="/settings/printer/bin/"):
+        req = urllib.request.Request("http://127.0.0.1:%d%s" % (self.port, path),
+                                     data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            return json.load(opener.open(req, timeout=30))
+        except urllib.error.HTTPError as e:
+            return json.load(e)
+
+    def get_with(self, opener, query):
+        return json.load(opener.open(
+            "http://127.0.0.1:%d/settings/printer/bin/?%s" % (self.port, query), timeout=30))
+
+    def wait_with(self, opener, timeout=300):
+        last = None
+        for _ in range(timeout // 2):
+            last = self.get_with(opener, "method=get_complie_klipper_result")
+            if last.get("data", {}).get("status") in ("success", "failed"):
+                return last
+            time.sleep(2)
+        return last
+
+    def test_session_isolation_missing_cookie_and_repeated_generation(self):
+        a = self.new_opener("Phase2C-Session-A")
+        b = self.new_opener("Phase2C-Session-B")
+        ra = self.post_with(a, {"method": "async_complie_klipper",
+                                "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "A"}})
+        rb = self.post_with(b, {"method": "async_complie_klipper",
+                                "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "B"}})
+        self.assertEqual(ra["code"], "0000")
+        self.assertEqual(rb["code"], "0000")
+        self.assertNotEqual(ra["data"]["session_id"], rb["data"]["session_id"])
+        self.assertNotEqual(ra["data"]["build_id"], rb["data"]["build_id"])
+        la = self.wait_with(a)
+        lb = self.wait_with(b)
+        self.assertEqual(la["data"]["status"], "success")
+        self.assertEqual(lb["data"]["status"], "success")
+        self.assertEqual(la["data"]["build_id"], ra["data"]["build_id"])
+        self.assertEqual(lb["data"]["build_id"], rb["data"]["build_id"])
+        self.assertNotEqual(la["data"]["config_url"], lb["data"]["config_url"])
+
+        # No cookie and no session_id: never fall back to any global build.
+        noop = self.new_opener("Phase2C-NoSession")
+        rejected = self.get_with(noop, "method=get_complie_klipper_result")
+        self.assertNotEqual(rejected["code"], "0000")
+        self.assertFalse(rejected.get("data", {}).get("config_url"))
+        rejected_export = self.post_with(noop, {
+            "method": "copy_printer_binary_to_disk",
+            "params": {"url": la["data"]["config_url"], "u_path": "/mnt/exUDISK"}})
+        self.assertNotEqual(rejected_export["code"], "0000")
+
+        # Cookie/session_id conflict and cross-session/cross-build IDs reject.
+        ambiguous = self.get_with(
+            a, "method=get_complie_klipper_result&session_id=" + rb["data"]["session_id"])
+        self.assertNotEqual(ambiguous["code"], "0000")
+        wrong_build = self.get_with(
+            a, "method=get_complie_klipper_result&build_id=" + rb["data"]["build_id"])
+        self.assertNotEqual(wrong_build["code"], "0000")
+        cross_export = self.post_with(a, {
+            "method": "copy_printer_binary_to_disk",
+            "params": {"url": lb["data"]["config_url"], "u_path": "/mnt/exUDISK"}})
+        self.assertNotEqual(cross_export["code"], "0000")
+        good_export = self.post_with(a, {
+            "method": "copy_printer_binary_to_disk",
+            "params": {"url": la["data"]["config_url"], "u_path": "/mnt/exUDISK"}})
+        self.assertEqual(good_export["code"], "0000", good_export)
+
+        # Repeated generation in one session moves the current build; old
+        # results and old output export must no longer resolve.
+        r2 = self.post_with(a, {"method": "async_complie_klipper",
+                                "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "A2"}})
+        self.assertEqual(r2["code"], "0000")
+        self.assertNotEqual(r2["data"]["build_id"], ra["data"]["build_id"])
+        l2 = self.wait_with(a)
+        self.assertEqual(l2["data"]["status"], "success")
+        self.assertEqual(l2["data"]["build_id"], r2["data"]["build_id"])
+        old = self.get_with(a, "method=get_complie_klipper_result&build_id=" + ra["data"]["build_id"])
+        self.assertNotEqual(old["code"], "0000")
+        old_export = self.post_with(a, {
+            "method": "copy_printer_binary_to_disk",
+            "params": {"url": la["data"]["config_url"], "u_path": "/mnt/exUDISK"}})
+        self.assertNotEqual(old_export["code"], "0000")
+        new_export = self.post_with(a, {
+            "method": "copy_printer_binary_to_disk",
+            "params": {"url": l2["data"]["config_url"], "u_path": "/mnt/exUDISK"}})
+        self.assertEqual(new_export["code"], "0000", new_export)
+
+    def test_legacy_cookieless_session_and_ambiguity(self):
+        # Original vendor UI cross-origin XHR has no cookie. With exactly one
+        # session for its client scope (IP + User-Agent) polling/export resolve;
+        # a second session in the same scope makes legacy lookup ambiguous.
+        ua = "SonicPadLegacyUI/2C"
+        op = urllib.request.build_opener()
+        def post_ua(body):
+            req = urllib.request.Request("http://127.0.0.1:%d/settings/printer/bin/" % self.port,
+                                         data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json", "User-Agent": ua})
+            return json.load(op.open(req, timeout=30))
+        def get_ua(query):
+            req = urllib.request.Request("http://127.0.0.1:%d/settings/printer/bin/?%s" % (self.port, query),
+                                         headers={"User-Agent": ua})
+            return json.load(op.open(req, timeout=30))
+        r = post_ua({"method": "async_complie_klipper",
+                     "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "LEGACY"}})
         self.assertEqual(r["code"], "0000")
         bid = r["data"]["build_id"]
+        # No cookie in this opener; poll must resolve by unique legacy scope.
         last = None
-        for _ in range(240):
-            last = self.get("method=get_complie_klipper_result")
-            st = last.get("data", {}).get("status")
-            if st in ("success", "failed"):
+        for _ in range(120):
+            last = get_ua("method=get_complie_klipper_result")
+            if last.get("data", {}).get("status") in ("success", "failed"):
                 break
-            time.sleep(1)
+            time.sleep(2)
+        self.assertEqual(last["data"]["status"], "success")
+        self.assertEqual(last["data"]["build_id"], bid)
+        ex = post_ua({"method": "copy_printer_binary_to_disk",
+                      "params": {"url": last["data"]["config_url"], "u_path": "/mnt/exUDISK"}})
+        self.assertEqual(ex["code"], "0000", ex)
+        # A second session sharing the same legacy client scope makes a
+        # cookie-less lookup ambiguous and it must be rejected. An explicit
+        # stale session id creates such a second session in the same scope.
+        self.manager.start("bad config", session_id="stale-" + uuid.uuid4().hex,
+                           client_key=("127.0.0.1", ua))
+        clean = self.new_opener(ua)
+        amb = json.load(clean.open(
+            "http://127.0.0.1:%d/settings/printer/bin/?method=get_complie_klipper_result" % self.port,
+            timeout=30))
+        self.assertNotEqual(amb["code"], "0000")
+        self.assertFalse(amb.get("data", {}).get("config_url"))
+
+    def test_session_ttl_and_build_conflict(self):
+        mgr = BuildManager(bcfg(max_concurrent=1, session_ttl_seconds=0.4))
+        try:
+            sid, bid = mgr.start("bad config", session_id=None)
+            self.assertTrue(mgr.session_exists(sid))
+            with self.assertRaises(BuildConflict):
+                mgr.start("bad config", session_id=sid)
+            time.sleep(0.6)
+            b, reason = mgr.current_build(sid)
+            self.assertIsNone(b)
+            self.assertIn("session", reason or "")
+        finally:
+            mgr.cancel_all()
+            mgr.executor.shutdown(wait=False)
+
+    def test_async_poll_export_and_tamper(self):
+        op = self.new_opener()
+        r = self.post_with(op, {"method": "async_complie_klipper",
+                                "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "TEST"}})
+        self.assertEqual(r["code"], "0000")
+        bid = r["data"]["build_id"]
+        last = self.wait_with(op)
+        st = last.get("data", {}).get("status")
         self.assertEqual(st, "success", last)
         cu = last["data"]["config_url"]
-        exported = self.post({"method": "copy_printer_binary_to_disk",
-                              "params": {"url": cu, "u_path": "/mnt/exUDISK"}})
+        exported = self.post_with(op, {"method": "copy_printer_binary_to_disk",
+                                       "params": {"url": cu, "u_path": "/mnt/exUDISK"}})
         self.assertEqual(exported["code"], "0000", exported)
         dest = exported["data"]
         self.assertEqual(sha256_file(cu), sha256_file(dest))
         # Deliberately tamper with the validated output: export must refuse.
         with open(cu, "ab") as f:
             f.write(b"stale")
-        bad = self.post({"method": "copy_printer_binary_to_disk",
-                         "params": {"url": cu, "u_path": "/mnt/exUDISK"}})
+        bad = self.post_with(op, {"method": "copy_printer_binary_to_disk",
+                                  "params": {"url": cu, "u_path": "/mnt/exUDISK"}})
         self.assertNotEqual(bad["code"], "0000")
         self.assertEqual(sha256_file(dest), last["data"]["manifest"]["outputs"]["klipper.bin"]["sha256"])
 
     def test_failed_async_never_returns_stale_url(self):
         # Produce a known-good build first.
-        r = self.post({"method": "async_complie_klipper",
-                       "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "TEST"}})
-        for _ in range(240):
-            st = self.get("method=get_complie_klipper_result")
-            if st.get("data", {}).get("status") in ("success", "failed"):
-                break
-            time.sleep(1)
+        op = self.new_opener()
+        r = self.post_with(op, {"method": "async_complie_klipper",
+                                "params": {"config_text": cfg("stm32f401-64k-usart1"), "dn": "TEST"}})
+        self.assertEqual(r["code"], "0000")
+        st = self.wait_with(op)
         self.assertEqual(st["data"]["status"], "success")
-        # Then a failed config under a fresh cookie/session must not expose the
+        # Then a failed config under a fresh session must not expose the
         # previous successful binary.
-        cj2 = http.cookiejar.CookieJar()
-        op2 = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj2))
+        op2 = self.new_opener()
         req = urllib.request.Request("http://127.0.0.1:%d/settings/printer/bin/" % self.port,
                                      data=json.dumps({"method": "async_complie_klipper",
                                                       "params": {"config_text": "bad config", "dn": "TEST"}}).encode(),
                                      headers={"Content-Type": "application/json"})
         op2.open(req, timeout=30).read()
-        last = None
-        for _ in range(120):
-            last = json.load(op2.open("http://127.0.0.1:%d/settings/printer/bin/?method=get_complie_klipper_result" % self.port,
-                                      timeout=30))
-            if last.get("data", {}).get("status") in ("success", "failed"):
-                break
-            time.sleep(1)
+        last = self.wait_with(op2, timeout=240)
         self.assertEqual(last["data"]["status"], "failed")
         self.assertFalse(last["data"].get("config_url"))
 

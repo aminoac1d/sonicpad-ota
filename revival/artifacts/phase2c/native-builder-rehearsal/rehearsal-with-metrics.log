@@ -1,0 +1,97 @@
+NATIVE_BUILDER_RESULT {
+  "schema": "sonicpad-phase2c-native-builder/1",
+  "token": "rehearsal",
+  "started": 1797806003.5657659,
+  "rehearsal": true,
+  "root": "/mnt/UDISK/c6-native-builder-rehearsal",
+  "physical_flash": false,
+  "printer_commands": false,
+  "stock_before": {
+    "rehearsal": "not_applicable"
+  },
+  "source_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+  "config_sha256": "94e4351920a443dfb4809cd0f43d8874f6a45536a4ed2ad2fdc1de57c20c6379",
+  "build": {
+    "build_id": "native-rehearsal",
+    "status": "success",
+    "seconds": 213.6,
+    "outputs": {
+      "klipper.elf": {
+        "bytes": 474120,
+        "sha256": "31bede902cbba0bf5b019f71293906a7a3d68884bcc3871a9d3d168147e40ee7"
+      },
+      "klipper.bin": {
+        "bytes": 36444,
+        "sha256": "f19d7915255b6fed23fa47345a967de27541cd2523228e784de9eee08f9545c2"
+      }
+    },
+    "validation": {
+      "format": "arm-elf32",
+      "machine": "ARM",
+      "entry": "0x8010000",
+      "text_addr": "0x8010000",
+      "text_size": 36392,
+      "flash_base": "0x8000000",
+      "bootloader_offset": 65536,
+      "application_addr": "0x8010000",
+      "flash_limit": 196608,
+      "image_bytes": 36444,
+      "vector_sp": "0x20010000",
+      "vector_reset": "0x801266d"
+    },
+    "toolchain": {
+      "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+      "avr_gcc": "avr-gcc (GCC) 5.4.0",
+      "make": "GNU Make 4.3",
+      "cpp": "cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]"
+    },
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "version": "v0.14.0",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310"
+    },
+    "flash_eligibility": {
+      "offline_build_valid": true,
+      "crystal_verified": true,
+      "structural_binary_valid": true,
+      "effective_config_valid": true,
+      "known_board_profile_matched": true,
+      "known_board_profile_id": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+      "known_board_profile_name": "Creality Ender-3 S1 Plus (CR-FDM-V24S1-301)",
+      "known_board_mismatches": [],
+      "actual_hardware_validated": false,
+      "physical_flash_eligible": true,
+      "reason": "structure and verified board-specific profile match; actual hardware validation remains separate"
+    }
+  },
+  "metrics": {
+    "wall_seconds": 213.6,
+    "children_user_seconds": 252.6,
+    "children_sys_seconds": 14.98,
+    "max_rss_children_kib": 107040,
+    "peak_mem_used_bytes": 4458082304,
+    "min_mem_available_bytes": 3863281664,
+    "max_thermal_c": null,
+    "min_disk_free_bytes": 839839387648,
+    "max_load_1m": 5.63,
+    "cpu_busy_fraction": 0.0655,
+    "samples": 107,
+    "sample_errors": []
+  },
+  "export": {
+    "path": "/mnt/UDISK/c6-native-builder-rehearsal/export/klipper.bin",
+    "bytes": 36444,
+    "sha256": "f19d7915255b6fed23fa47345a967de27541cd2523228e784de9eee08f9545c2",
+    "matches_manifest": true,
+    "simulated_test_directory": true
+  },
+  "stock_after": {
+    "rehearsal": "not_applicable"
+  },
+  "ok": true,
+  "finished": 1797806219.3208413
+}
+NATIVE_BUILDER_OK
+cleanup removes only owned root: /mnt/UDISK/c6-native-builder-rehearsal
+NATIVE_BUILDER_CLEANED
+rehearsal_rc=0

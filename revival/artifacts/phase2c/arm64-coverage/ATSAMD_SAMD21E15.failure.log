@@ -1,0 +1,79 @@
+build_id=cov-ATSAMD_SAMD21E15
+source_version=v0.14.0
+source_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310
++ make olddefconfig
+  Creating symbolic link out/board
+Loaded configuration '/tmp/all-profiles-work/build-cov-ATSAMD_SAMD21E15-99fvovvj/klipper/.config'
+Configuration saved to '/tmp/all-profiles-work/build-cov-ATSAMD_SAMD21E15-99fvovvj/klipper/.config'
++ make clean
+  Creating symbolic link out/board
++ make -j2
+  Creating symbolic link out/board
+  Building out/autoconf.h
+  Compiling out/src/sched.o
+  Compiling out/src/command.o
+  Compiling out/src/basecmd.o
+  Compiling out/src/debugcmds.o
+  Compiling out/src/initial_pins.o
+  Compiling out/src/gpiocmds.o
+  Compiling out/src/stepper.o
+  Compiling out/src/endstop.o
+  Compiling out/src/trsync.o
+  Compiling out/src/adccmds.o
+  Compiling out/src/spicmds.o
+  Compiling out/src/i2ccmds.o
+  Compiling out/src/pwmcmds.o
+  Compiling out/src/buttons.o
+  Compiling out/src/tmcuart.o
+  Compiling out/src/neopixel.o
+src/neopixel.c:35:1: warning: always_inline function might not be inlinable [-Wattributes]
+ nsecs_to_ticks(uint32_t ns)
+ ^~~~~~~~~~~~~~
+  Compiling out/src/pulse_counter.o
+  Compiling out/src/lcd_st7920.o
+  Compiling out/src/spi_software.o
+  Compiling out/src/lcd_hd44780.o
+  Compiling out/src/i2c_software.o
+  Compiling out/src/thermocouple.o
+  Compiling out/src/sensor_adxl345.o
+  Compiling out/src/sensor_lis2dw.o
+  Compiling out/src/sensor_bmi160.o
+  Compiling out/src/sensor_mpu9250.o
+  Compiling out/src/sensor_icm20948.o
+  Compiling out/src/sensor_hx71x.o
+  Compiling out/src/sensor_cs1237.o
+  Compiling out/src/sensor_ads1220.o
+  Compiling out/src/sensor_ads131m0x.o
+  Compiling out/src/sensor_ldc1612.o
+  Compiling out/src/sensor_angle.o
+  Compiling out/src/sensor_bulk.o
+  Compiling out/src/sos_filter.o
+  Compiling out/src/trigger_analog.o
+  Compiling out/src/atsamd/main.o
+  Compiling out/src/atsamd/gpio.o
+  Compiling out/src/generic/crc16_ccitt.o
+  Compiling out/src/generic/armcm_boot.o
+  Compiling out/src/generic/armcm_irq.o
+  Compiling out/src/generic/armcm_reset.o
+  Compiling out/src/atsamd/usbserial.o
+  Compiling out/src/atsamd/chipid.o
+  Compiling out/src/generic/usb_cdc.o
+  Compiling out/src/atsamd/adc.o
+  Compiling out/src/atsamd/spi.o
+  Compiling out/src/atsamd/i2c.o
+  Compiling out/src/atsamd/sercom.o
+  Compiling out/src/atsamd/hard_pwm.o
+  Compiling out/src/atsamd/watchdog.o
+  Compiling out/src/atsamd/clock.o
+  Compiling out/src/atsamd/timer.o
+  Compiling out/src/generic/timer_irq.o
+  Preprocessing out/src/generic/armcm_link.ld
+  Building out/compile_time_request.o
+Loaded configuration '/tmp/all-profiles-work/build-cov-ATSAMD_SAMD21E15-99fvovvj/klipper/.config'
+Minimal configuration saved to 'out/defconfig'
+Version: v0.14.0+c9559fa-20261220_215302-<host>
+  Linking out/klipper.elf
+/usr/share/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/../../../../arm-none-eabi/bin/ld: out/klipper.elf section `.text' will not fit in region `rom'
+/usr/share/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/../../../../arm-none-eabi/bin/ld: region `rom' overflowed by 7174 bytes
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:73: out/klipper.elf] Error 1

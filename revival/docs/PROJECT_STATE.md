@@ -1,13 +1,32 @@
-# SonicPad Revival — Project State (Phase 2B)
+# SonicPad Revival — Project State (Phase 2C)
 
 **Date:** 2026-12-20  
 **Architecture:** Candidate A selected — original Creality OS/kernel/UI/hardware services plus an independent modern CPython runtime.  
 **Alternatives:** Debian, Alpine and Buildroot are frozen as fallbacks; no further development without a confirmed blocker.  
-**Phase 2B verdict:** The original MCU builder is implemented as a working versioned offline Klipper v0.14.0 builder and demonstrated end-to-end through the original UI, including simulated USB export. **32 / 38 implemented profiles built successfully**; six small-flash profiles exceed pinned Klipper v0.14 code size. The Ender-3 S1 Plus STM32F401 target builds, exports and verifies with an identical SHA-256; its 8 MHz HSE crystal is now verified. No physical flashing, printer command, live service replacement or persistent device modification occurred.  
+**Phase 2C verdict:** The builder was hardened and prepared for native ARM64. Build identity is session-scoped (no global latest fallback); physical-flash eligibility requires a verified board-specific profile and remains separate from structural/config validity and actual hardware validation. The Ender-3 S1 Plus F401 size delta is explained by compiler version. Target-equivalent ARM64 coverage is **36/38** with the vendor toolchain (only STM32F042 and SAMD21E15 still exceed flash). Original-UI STM32 and AVR Generate/Export plus a failure-and-recovery run passed offline. The actual combined SquashFS prototype fits the 512 MiB partition with 46.55 MiB headroom. Native ARM64 experiment scripts are prepared and rehearsed offline only; **no physical device writes/execution occurred**.
+**Phase 2B verdict (retained):** Original-UI builder implementation established (32/38 under the x86 Debian lab toolchain); superseded on coverage by the ARM64 vendor-toolchain result.
 **Phase 2 verdict (retained):** The original feature was broken in the installed custom V1.11.04 by the legacy `lib` exclusion; the audit and regression report remain valid.  
 **Phase 1 verdict (retained):** Preservation and recovery planning complete: encrypted backups verified; stock/legacy/revival targets defined; no restore performed; RPMB was unreadable.
 
-## 0. Phase 2B — Original UI Firmware Builder
+## 0. Phase 2C — hardening and native ARM64 preparation
+
+| Area | State |
+|---|---|
+| Build identity | `latest_id` removed; explicit session cookie/ID or one unambiguous legacy client scope; TTL, conflict and stale-export rejection; original frontend compatibility demonstrated |
+| Physical-flash eligibility | Separated structural/config/known-board-profile/hardware-validation facts; only Ender-3 S1 Plus F401 8 MHz/64 KiB/USART1 profile matches; arbitrary F401 builds rejected |
+| Firmware size | 36,444 B (vendor GCC 6.3.1) vs 43,812 B (Debian x86 GCC 12.2.1); same source/config; `+7,366 B .text` from compiler version; vendor toolchain canonical |
+| ARM64 target-equivalent builder | Vendor GCC 6.3.1 / AVR GCC 5.4.0, private Python 3.12.16, vendor `cpp` symlink, pinned ARM64 `elf2uf2` helper, Python tarfile extraction; **36/38 profiles pass** |
+| Remaining flash failures | STM32F042 (5,202 B overflow) and SAMD21E15 (7,174 B overflow) under vendor toolchain; no silent feature removal |
+| Offline production routing | `get_server_url`-only proxy rewrites compile URL/port to same-origin local builder; CORS/cookies/other methods pass through; 4 proxy tests pass |
+| Original UI validation | STM32F401 and AVR Generate/Export passed with manifest/export hash equality; STM32F042 failure toast at 205.0 s, Cancel, then F401 recovery in 32.3 s |
+| Combined rootfs prototype | Actual SquashFS **488,062,976 B (465.45 MiB)**, fits 512 MiB with **46.55 MiB headroom**; extraction and post-UDISK-loss F401 regeneration verified |
+| Native ARM64 experiment | Device/host scripts prepared with ownership marker, cleanup, hash checks, stock continuity and metric sampling; offline rehearsal completed; **not executed on device** |
+| Tests | **19 builder/service tests pass**; **4 routing proxy tests pass**; ARM64 coverage 36/38; x86 reference 32/38 |
+| Reports | [PHASE2C_ENGINEERING_REPORT.md](PHASE2C_ENGINEERING_REPORT.md), [NATIVE_ARM64_BUILDER_REPORT.md](NATIVE_ARM64_BUILDER_REPORT.md), [FIRMWARE_SIZE_COMPARISON.md](FIRMWARE_SIZE_COMPARISON.md), [BOARD_ELIGIBILITY_MATRIX.md](BOARD_ELIGIBILITY_MATRIX.md), [COMBINED_ROOTFS_FIT.md](COMBINED_ROOTFS_FIT.md), [NATIVE_BUILDER_TEST_PLAN.md](NATIVE_BUILDER_TEST_PLAN.md) |
+| Evidence | `revival/artifacts/phase2c/` — UI screenshots/flow evidence, full tests, proxy tests, size/map evidence, ARM64 coverage/failure logs, rootfs fit/regeneration, native rehearsal |
+| Physical device / flashing | **Not performed** — no physical writes, execution, flashing, printer commands, service replacement, reboot or persistent installation |
+
+## 0. Phase 2B — Original UI Firmware Builder (historical)
 
 | Area | State |
 |---|---|
@@ -150,9 +169,15 @@ Additional open items:
 | Phase 2B builder implementation | **WORKING PROTOTYPE** — 38 profiles, 32/38 full-coverage builds pass; original UI Generate/Export and simulated USB hash verification demonstrated |
 | Phase 2B physical flash eligibility | **STM32F401/8 MHz verified** (8 MHz crystal evidence); no physical flash or boot test performed |
 | Phase 2B target-device installation | **NOT STARTED** — device service wiring, `get_server_url` override, target toolchain/RP2040 host helper and rootfs seed install remain future work |
+| Phase 2C builder hardening | **DONE OFFLINE** — session-scoped identity, board-specific eligibility, compiler-size explanation, targeted routing proxy, 19 builder/service + 4 proxy tests |
+| Phase 2C ARM64 target-equivalent coverage | **DONE UNDER QEMU** — 36/38 profiles with vendor GCC 6.3.1; only STM32F042 and SAMD21E15 fail flash; no physical CPU execution |
+| Phase 2C combined rootfs fit | **MEASURED** — 488,062,976 B, fits 512 MiB with 46.55 MiB headroom; extraction and post-UDISK-loss regeneration verified |
+| Phase 2C native physical experiment | **PREPARED, NOT AUTHORIZED/RUN** — scripts, ownership/cleanup, metrics, stock continuity and offline rehearsal complete |
 | Physical restore / flash / bootloader operation | **NOT AUTHORIZED for Phase 1 recovery; not attempted** |
 | Future Revival deployment | **NOT STARTED** |
 
-**Phase 2B conclusion:** the original MCU generation feature now has a working offline implementation and an end-to-end original-UI lab demonstration. The Ender-3 S1 Plus STM32F401 target builds, validates, exports and hash-verifies firmware; its 8 MHz crystal is verified. Six small-flash profiles are explicit v0.14 code-size limitations. Physical flashing, device installation and live service cutover remain unperformed.
+**Phase 2C conclusion:** the builder is hardened for session identity, board-specific flash eligibility, canonical vendor-toolchain size behavior, target-equivalent ARM64 use, same-origin offline UI routing and a fitting combined rootfs seed. Native physical execution remains prepared but unperformed. Only the Ender-3 S1 Plus STM32F401 8 MHz board profile is structurally/profile eligible; actual hardware validation remains false.
 
-**Phase 2 conclusion (retained):** the original MCU generation feature was auditable and repairable; the installed custom V1.11.04 did not successfully generate STM32 firmware as installed. The Phase 2B builder is not installed on the device.
+**Phase 2B conclusion (retained):** the original MCU generation feature has a working offline implementation and an end-to-end original-UI demonstration; six small-flash profiles failed under the x86 Debian lab toolchain. Physical flashing, installation and live cutover remain unperformed.
+
+**Phase 2 conclusion (retained):** the installed custom V1.11.04 did not successfully generate STM32 firmware as installed. The builder is not installed on the device.
