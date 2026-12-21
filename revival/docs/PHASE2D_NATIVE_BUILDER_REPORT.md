@@ -157,4 +157,7 @@ Sanitized evidence: [physical-build.json](../artifacts/phase2d/physical-build.js
 
 Phase 2D is complete and accepted: all mandatory offline scenarios passed with external sentinels unchanged, and the single authorized native STM32F401 build succeeded, exported only to the owned temporary directory, was removed, and left stock services/configuration continuous. The physical output matches the rehearsed build in effective configuration, ELF structure and size; remaining binary differences are build metadata.
 
-The full implementation, tests, and sanitized evidence are committed on `phase0c3-hardening`; the final commit hash is reported with the handoff.
+The full implementation, tests, and sanitized evidence are committed on
+`phase2d/native-builder-corrections` (implementation/evidence commit `dfa1509`;
+this report correction is a follow-up documentation commit on the same branch).
+The final GitHub commit hash is reported with the handoff.
