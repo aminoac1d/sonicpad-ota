@@ -1,0 +1,188 @@
+{
+  "config_sha256_requested": "94e4351920a443dfb4809cd0f43d8874f6a45536a4ed2ad2fdc1de57c20c6379",
+  "effective_config": {
+    "clock_hz": 84000000,
+    "flash_size": 262144,
+    "low_level_options": false,
+    "mcu": "stm32f401xc",
+    "ram_size": 65536,
+    "ram_start": 536870912
+  },
+  "effective_config_sha256": "8083551087b35f5bc31103c038ecba0efd8333af4226c184bb3ac9d9fbae8416",
+  "flash_eligibility": {
+    "actual_hardware_validated": false,
+    "crystal_verified": true,
+    "effective_config_valid": true,
+    "known_board_mismatches": [],
+    "known_board_profile_id": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+    "known_board_profile_matched": true,
+    "known_board_profile_name": "Creality Ender-3 S1 Plus (CR-FDM-V24S1-301)",
+    "offline_build_valid": true,
+    "physical_flash_eligible": true,
+    "reason": "structure and verified board-specific profile match; actual hardware validation remains separate",
+    "structural_binary_valid": true
+  },
+  "measurements": {
+    "build_seconds": 65.959,
+    "monitor": {
+      "abort_reason": null,
+      "failures": [],
+      "max_root_growth_kb": 573547,
+      "max_schedule_delay_s": 4.076,
+      "max_thermal_c": 43.175,
+      "min_mem_available_kb": 1345044,
+      "min_udisk_free_kb": 5235924,
+      "peak_mem_used_kb": 685676,
+      "sample_count": 24
+    },
+    "resource_metrics": {
+      "children_max_rss_kib": 35752,
+      "children_system_cpu_seconds": 5.504,
+      "children_user_cpu_seconds": 42.832,
+      "note": "RUSAGE_CHILDREN covers make/gcc/compiler descendants; maxrss is peak child resident set (Linux KiB).",
+      "wall_seconds": 65.959,
+      "worker_max_rss_kib": 26364
+    },
+    "thermal_initial_readings_c": {
+      "thermal_zone0/temp": 38.552,
+      "thermal_zone1/temp": 36.542,
+      "thermal_zone2/temp": 38.552
+    },
+    "thermal_limit_c": 95.0,
+    "thermal_limit_source": "lowest readable trip point",
+    "thermal_trip_points_c": {
+      "thermal_zone0/trip_point_0_temp": 95.0,
+      "thermal_zone0/trip_point_1_temp": 100.0,
+      "thermal_zone0/trip_point_2_temp": 110.0,
+      "thermal_zone0/trip_point_3_temp": 120.0
+    }
+  },
+  "outputs": {
+    "klipper.bin": {
+      "bytes": 36444,
+      "sha256": "39a7fd951c01cf94baaa28529dc0749472b02ac6b67eea6e6e3555d886369d10"
+    },
+    "klipper.elf": {
+      "bytes": 474132,
+      "sha256": "a447933c3709d2774ccdd8259a510dd33d2fe1ce4b522a0d771c73ce0d915862"
+    }
+  },
+  "preflight_and_continuity": {
+    "config_hashes_unchanged": true,
+    "print_state_7125": {
+      "connected": true,
+      "source": "print_stats",
+      "state": "standby"
+    },
+    "stock_continuity_confirmed_by_monitor": true,
+    "stock_http_state": {
+      "7125": {
+        "klippy_connected": true,
+        "klippy_state": "error"
+      },
+      "7126": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected"
+      },
+      "7127": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected"
+      },
+      "7128": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected"
+      }
+    },
+    "stock_ports_listening": [
+      7125,
+      7126,
+      7127,
+      7128
+    ],
+    "stock_process_pids_unchanged": true,
+    "stock_processes": {
+      "klipper": 1,
+      "mcu": 1,
+      "moonraker": 4
+    },
+    "stock_processes_after": {
+      "klipper": 1,
+      "mcu": 1,
+      "moonraker": 4
+    },
+    "stock_uds": [
+      "/tmp/klippy_uds"
+    ],
+    "update_check": "SAFE: no active update; verified passive vendor /sbin/swupdate-progress -w watcher present"
+  },
+  "profile": {
+    "bootloader": {
+      "label": "64KiB bootloader",
+      "offset": 65536,
+      "symbol": "CONFIG_STM32_FLASH_START_10000"
+    },
+    "clock": {
+      "label": "8 MHz crystal",
+      "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+    },
+    "interface": {
+      "baud": 250000,
+      "kind": "serial",
+      "label": "Serial (on USART1 PA10/PA9)",
+      "symbol": "CONFIG_STM32_SERIAL_USART1"
+    }
+  },
+  "safety": {
+    "cleanup_ok": true,
+    "external_usb_exported": false,
+    "host_key_verified": true,
+    "one_native_build_only": true,
+    "persistent_builder_absent": true,
+    "persistent_runtime_absent": true,
+    "physical_flash_performed": false,
+    "post_run_owned_processes_remaining": 0,
+    "post_run_owned_roots_remaining": 0,
+    "printer_commands_sent": false,
+    "recovery": {
+      "already_absent": true,
+      "cleanup_ok": true,
+      "output": "",
+      "root_absent": true
+    },
+    "root_absent": true,
+    "transfer_hashes_verified": true
+  },
+  "schema": "sonicpad-phase2d-physical-build/1",
+  "source": {
+    "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "version": "v0.14.0"
+  },
+  "status": "passed",
+  "toolchain": {
+    "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+    "avr_gcc": "avr-gcc (GCC) 5.4.0",
+    "cpp": "cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+    "make": "GNU Make 4.3"
+  },
+  "validation": {
+    "application_addr": "0x8010000",
+    "bootloader_offset": 65536,
+    "entry": "0x8010000",
+    "flash_base": "0x8000000",
+    "flash_limit": 196608,
+    "format": "arm-elf32",
+    "image_bytes": 36444,
+    "machine": "ARM",
+    "text_addr": "0x8010000",
+    "text_size": 36392,
+    "vector_reset": "0x801266d",
+    "vector_sp": "0x20010000"
+  },
+  "version": {
+    "embedded_differs_from_rehearsal": true,
+    "embedded_value_redacted": true,
+    "requested": "v0.14.0+c9559fa",
+    "verified": true
+  }
+}

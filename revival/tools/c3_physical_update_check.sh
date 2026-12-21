@@ -61,6 +61,12 @@ for d in "$PROC_ROOT"/[0-9]*; do
     count=$((count + 1))
     pid=${d##*/}
 
+    # This check process itself carries the watcher path in its arguments
+    # (/proc /sbin/swupdate-progress ...); it can never be an updater.
+    if [ "$pid" = "$$" ]; then
+        continue
+    fi
+
     comm=""
     [ -r "$d/comm" ] && comm=$(cat "$d/comm" 2>/dev/null)
 

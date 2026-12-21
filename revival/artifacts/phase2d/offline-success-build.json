@@ -1,0 +1,99 @@
+{
+  "config_sha256_requested": "94e4351920a443dfb4809cd0f43d8874f6a45536a4ed2ad2fdc1de57c20c6379",
+  "effective_config": {
+    "clock_hz": 84000000,
+    "flash_size": 262144,
+    "low_level_options": false,
+    "mcu": "stm32f401xc",
+    "ram_size": 65536,
+    "ram_start": 536870912
+  },
+  "effective_config_sha256": "8083551087b35f5bc31103c038ecba0efd8333af4226c184bb3ac9d9fbae8416",
+  "monitor": {
+    "abort_reason": null,
+    "failures": [],
+    "max_root_growth_kb": 573548,
+    "max_schedule_delay_s": 3.822,
+    "max_thermal_c": 40.0,
+    "min_mem_available_kb": 3133060,
+    "min_udisk_free_kb": 818021712,
+    "peak_mem_used_kb": 4993272,
+    "sample_count": 87
+  },
+  "outputs": {
+    "klipper.bin": {
+      "bytes": 36444,
+      "sha256": "78e5582cbcb22fc18e452ed1a75f7b1574ab955b9196c7727e44190066d7198b"
+    },
+    "klipper.elf": {
+      "bytes": 474144,
+      "sha256": "1486a5ba0519a50c528707f8b6d4eebf125f855cfe733946d15503e9cc7c8a2b"
+    }
+  },
+  "profile": {
+    "bootloader": {
+      "label": "64KiB bootloader",
+      "offset": 65536,
+      "symbol": "CONFIG_STM32_FLASH_START_10000"
+    },
+    "clock": {
+      "label": "8 MHz crystal",
+      "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+    },
+    "interface": {
+      "baud": 250000,
+      "kind": "serial",
+      "label": "Serial (on USART1 PA10/PA9)",
+      "symbol": "CONFIG_STM32_SERIAL_USART1"
+    }
+  },
+  "resource_metrics": {
+    "children_max_rss_kib": 107136,
+    "children_system_cpu_seconds": 16.485,
+    "children_user_cpu_seconds": 241.124,
+    "note": "RUSAGE_CHILDREN covers make/gcc/compiler descendants; maxrss is peak child resident set (Linux KiB).",
+    "wall_seconds": 282.999,
+    "worker_max_rss_kib": 67052
+  },
+  "safety": {
+    "cleanup_ok": true,
+    "config_unchanged": true,
+    "owned_processes_remaining": 0,
+    "physical_flash_performed": false,
+    "printer_commands_sent": false,
+    "root_absent": true,
+    "sentinel_unchanged": true,
+    "transfer_hashes_verified": true
+  },
+  "scenario": "isolated ARM64 QEMU rehearsal",
+  "schema": "sonicpad-phase2d-offline-build/1",
+  "source": {
+    "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "version": "v0.14.0"
+  },
+  "toolchain": {
+    "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+    "avr_gcc": "avr-gcc (GCC) 5.4.0",
+    "cpp": "cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+    "make": "GNU Make 4.3"
+  },
+  "validation": {
+    "application_addr": "0x8010000",
+    "bootloader_offset": 65536,
+    "entry": "0x8010000",
+    "flash_base": "0x8000000",
+    "flash_limit": 196608,
+    "format": "arm-elf32",
+    "image_bytes": 36444,
+    "machine": "ARM",
+    "text_addr": "0x8010000",
+    "text_size": 36392,
+    "vector_reset": "0x801266d",
+    "vector_sp": "0x20010000"
+  },
+  "version": {
+    "requested": "v0.14.0+c9559fa",
+    "verified": true
+  }
+}

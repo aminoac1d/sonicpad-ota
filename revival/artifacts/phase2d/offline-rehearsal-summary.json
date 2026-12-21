@@ -1,0 +1,197 @@
+{
+  "all_passed": true,
+  "environment": "isolated ARM64 vendor rootfs chroot under QEMU using vendor BusyBox 1.27.2 and Dropbear 2015.71, the real C3 runtime archive, the real Phase 2C builder, pinned Klipper v0.14.0 source, mock stock Moonraker/Klipper/UDS/HTTP services, and test-only thermal, memory, firmware-env and process fixtures",
+  "external_sentinels": {
+    "files": 2,
+    "tmp_sentinel_sha256": "4c9d8e2c0081a8178e198c213a5fdcc6f55fb99474e49359202b742b33336740",
+    "udisk_sentinel_sha256": "b201994ff05ed390e2f22e1e509991485659191031d50d7fcceb32f37feca05d",
+    "unchanged_across_all_scenarios": true
+  },
+  "final_state": {
+    "owned_processes_remaining": 0,
+    "owned_roots_remaining": 0,
+    "sentinels_unchanged": true
+  },
+  "run_id": "055835",
+  "scenarios": [
+    {
+      "build": {
+        "binary": {
+          "bytes": 36444,
+          "matches_manifest": true,
+          "path": "/mnt/UDISK/sonicpad-phase2d-p2d-rs-success-055835/export/klipper.bin",
+          "real_usb_exported": false,
+          "sha256": "78e5582cbcb22fc18e452ed1a75f7b1574ab955b9196c7727e44190066d7198b",
+          "simulated_test_directory": true
+        },
+        "build_seconds": 282.999,
+        "effective_config_sha256": "8083551087b35f5bc31103c038ecba0efd8333af4226c184bb3ac9d9fbae8416",
+        "outputs": {
+          "klipper.bin": {
+            "bytes": 36444,
+            "sha256": "78e5582cbcb22fc18e452ed1a75f7b1574ab955b9196c7727e44190066d7198b"
+          },
+          "klipper.elf": {
+            "bytes": 474144,
+            "sha256": "1486a5ba0519a50c528707f8b6d4eebf125f855cfe733946d15503e9cc7c8a2b"
+          }
+        }
+      },
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": null,
+      "root_absent": true,
+      "scenario": "success",
+      "seconds": 496.4,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "BootstrapError: manifest file missing or not regular: runtime.tar.gz",
+      "root_absent": true,
+      "scenario": "missing-runtime",
+      "seconds": 50.9,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "BootstrapError: bundle SHA-256 mismatch",
+      "root_absent": true,
+      "scenario": "invalid-hashes",
+      "seconds": 52.3,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "BootstrapError: worker failed: BuildError: Klipper MCU compilation failed",
+      "root_absent": true,
+      "scenario": "compile-failure",
+      "seconds": 402.5,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "MonitorError: MemAvailable below baseline threshold: 102400",
+      "root_absent": true,
+      "scenario": "memory-threshold",
+      "seconds": 55.9,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "MonitorError: thermal baseline thermal_zone0/temp 85.0 C at/above limit 80.0 C",
+      "root_absent": true,
+      "scenario": "thermal-threshold",
+      "seconds": 51.8,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "MonitorError: update-state safety check (1): ACTIVE: pending update state file present: /tmp/phase2d-fixtures/update-active/upgrade.json",
+      "root_absent": true,
+      "scenario": "active-firmware-update",
+      "seconds": 52.9,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "MonitorError: monitor: stock process set/identity changed; stock port 7125 stopped listening; stock HTTP health failed: URLError(ConnectionRefusedError(111, 'Connection refused'))",
+      "root_absent": true,
+      "scenario": "stock-loss",
+      "seconds": 200.4,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "bootstrap_rc": -9,
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "host transport dropped after worker start; bootstrap/recovery completed cleanup; root absent and no owned processes remained",
+      "recovery_root_absent": true,
+      "root_absent": true,
+      "scenario": "ssh-disconnect",
+      "seconds": 205.4,
+      "sentinel_unchanged": true,
+      "ssh_disconnect_triggered": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": true,
+      "config_unchanged": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "MonitorError: termination: signal 15",
+      "root_absent": true,
+      "scenario": "interrupt-build",
+      "seconds": 203.1,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": true
+    },
+    {
+      "cleanup_ok": null,
+      "config_unchanged": true,
+      "existing_root_preserved": true,
+      "host_rc": 0,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "pre-existing root path refused creation and was preserved (expected refusal)",
+      "root_absent": false,
+      "scenario": "existing-dir",
+      "seconds": 25.8,
+      "sentinel_unchanged": true,
+      "transfer_hashes_verified": null
+    },
+    {
+      "host_rc": 1,
+      "owned_processes_remaining": 0,
+      "passed": true,
+      "reason": "ownership mismatch refused cleanup; fixture preserved until test cleanup",
+      "scenario": "ownership-mismatch",
+      "seconds": 4.4,
+      "sentinel_unchanged": true
+    }
+  ],
+  "schema": "sonicpad-phase2d-offline-rehearsal-summary/1"
+}

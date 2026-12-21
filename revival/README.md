@@ -123,9 +123,12 @@ intentionally not resolvable from this sanitized branch.
   data are committed. The `tests/phase2b` scripts are lab-only and never contact
   the real printer, real device or remote compile service.
 - Phase 2C's native ARM64 preparation uses the vendor toolchains and a private
-  Python 3.12 runtime; the prepared experiment scripts have offline rehearsal
-  only and are not run against the device. No private device identifiers,
-  credentials, keys or firmware binaries are committed here.
+  Python 3.12 runtime and passed offline rehearsal only in that phase. Phase 2D's
+  self-contained temporary-runtime runner, continuous monitor, cleanup/recovery
+  path and host orchestrator passed all 12 offline scenarios; one temporary
+  native STM32F401 build was then performed on the approved Ender-3 S1 Plus and
+  removed. No firmware binaries, device identifiers, credentials, keys or raw
+  private evidence are committed here.
 
 ## Status
 
@@ -169,6 +172,16 @@ intentionally not resolvable from this sanitized branch.
   46.55 MiB headroom. The native physical experiment is prepared and rehearsed
   only. No physical device writes/execution, flashing, printer commands,
   service cutover or persistent installation occurred.
+- **Phase 2D native builder corrections and conditional physical validation:
+  complete** — all 12 offline scenarios passed with external sentinels
+  unchanged. Exactly one temporary native STM32F401 build was executed on the
+  approved Ender-3 S1 Plus (65.959 s, 43.175 °C maximum, 36,444 B
+  `klipper.bin`), exported only inside the owned temporary root and removed.
+  Effective configuration, ELF structure and size match the ARM64 rehearsal;
+  stock services/configuration remained continuous. No MCU connection/flashing,
+  G-code, external USB export, UI/nginx change, firmware/bootloader update,
+  service cutover or persistent installation occurred. See
+  [PHASE2D_NATIVE_BUILDER_REPORT.md](docs/PHASE2D_NATIVE_BUILDER_REPORT.md).
 - The device's A/B slots both contain the custom V1.11.04 rootfs; there is no
   stock fallback slot. The V1.11.04 image is not an official supported
   PhoenixSuit image.

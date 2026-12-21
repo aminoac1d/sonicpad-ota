@@ -1,0 +1,10 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.config text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sha256 text eol=lf
+revival/mcu_builder/bin/g++ text eol=lf
+revival/mcu_builder/bin/elf2uf2-aarch64 binary
+revival/mcu_builder/sources/*.tar.gz binary

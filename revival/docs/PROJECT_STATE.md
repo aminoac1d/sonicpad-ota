@@ -1,12 +1,28 @@
-# SonicPad Revival — Project State (Phase 2C)
+# SonicPad Revival — Project State (Phase 2D)
 
-**Date:** 2026-12-20  
+**Date:** 2026-12-21  
 **Architecture:** Candidate A selected — original Creality OS/kernel/UI/hardware services plus an independent modern CPython runtime.  
 **Alternatives:** Debian, Alpine and Buildroot are frozen as fallbacks; no further development without a confirmed blocker.  
-**Phase 2C verdict:** The builder was hardened and prepared for native ARM64. Build identity is session-scoped (no global latest fallback); physical-flash eligibility requires a verified board-specific profile and remains separate from structural/config validity and actual hardware validation. The Ender-3 S1 Plus F401 size delta is explained by compiler version. Target-equivalent ARM64 coverage is **36/38** with the vendor toolchain (only STM32F042 and SAMD21E15 still exceed flash). Original-UI STM32 and AVR Generate/Export plus a failure-and-recovery run passed offline. The actual combined SquashFS prototype fits the 512 MiB partition with 46.55 MiB headroom. Native ARM64 experiment scripts are prepared and rehearsed offline only; **no physical device writes/execution occurred**.
+**Phase 2D verdict:** The native builder is self-contained, cleanup/recovery-safe and continuously monitored. All **12 offline scenarios passed**, external sentinels stayed unchanged, and **one** temporary native STM32F401 build on the approved Ender-3 S1 Plus device succeeded and was removed. Stock services/configs remained continuous; no MCU connection, flashing, G-code, USB export, service cutover or persistent installation occurred.  
+**Phase 2C verdict (historical):** The builder was hardened and prepared for native ARM64. Build identity is session-scoped (no global latest fallback); physical-flash eligibility requires a verified board-specific profile and remains separate from structural/config validity and actual hardware validation. The Ender-3 S1 Plus F401 size delta is explained by compiler version. Target-equivalent ARM64 coverage is **36/38** with the vendor toolchain (only STM32F042 and SAMD21E15 still exceed flash). Original-UI STM32 and AVR Generate/Export plus a failure-and-recovery run passed offline. The actual combined SquashFS prototype fits the 512 MiB partition with 46.55 MiB headroom. Native ARM64 experiment scripts were prepared and rehearsed offline only; **no physical device writes/execution occurred during Phase 2C**.
 **Phase 2B verdict (retained):** Original-UI builder implementation established (32/38 under the x86 Debian lab toolchain); superseded on coverage by the ARM64 vendor-toolchain result.
 **Phase 2 verdict (retained):** The original feature was broken in the installed custom V1.11.04 by the legacy `lib` exclusion; the audit and regression report remain valid.  
 **Phase 1 verdict (retained):** Preservation and recovery planning complete: encrypted backups verified; stock/legacy/revival targets defined; no restore performed; RPMB was unreadable.
+
+## 0. Phase 2D — native builder corrections and conditional physical validation
+
+| Area | State |
+|---|---|
+| Self-contained runtime | Exact C3 runtime and Phase 2C builder staged in one token-derived owned temporary root; private Python 3.12.16 used from inside that root; no persistent `/mnt/UDISK/sonicpad-runtime` assumption |
+| Ownership and cleanup | Canonical token path; existing/symlink/unexpected-parent/mismatched-marker refusal; marker-validated finally cleanup; bounded process-group termination; safe SSH-disconnect recovery |
+| Continuous monitoring | Reviewed Phase 0C-5 checks reused for stock process/PID identity, HTTP/UDS, active update detection (passive watcher allowed), printer idle state, memory/disk/root growth, thermal limits, responsiveness and new physical hardware access; monotonic scheduling; one worker |
+| Host orchestrator | Dry-run default; explicit `--execute`/`--confirm-execute`; verified SSH host identity; all transfer hashes verified; config hashes before/after; cleanup/recovery verification |
+| Offline rehearsal | **12/12 scenarios pass** in isolated ARM64 vendor rootfs/Dropbear environment with real C3 runtime, real builder and pinned source; external UDISK/tmp sentinels unchanged; no owned root/process left |
+| Physical execution | **One** temporary native STM32F401 build: 65.959 s wall, 48.336 s compiler CPU, 43.175 °C max thermal, 573 MB max root growth; `klipper.bin` 36,444 B, SHA-256 `39a7fd95…`; temporary root removed |
+| Build comparison | Effective `.config` SHA-256 `80835510…` identical to rehearsal; requested config/ELF validation/`.text`/`.data` layout identical; binary hash difference explained by build-identification metadata (23 of 36,444 bytes) |
+| Cleanup/continuity | **PASS** — owned root absent; no owned processes; stock config hashes unchanged; stock service identities/ports/UDS continuous |
+| Stop conditions | No MCU connection/flashing, G-code, external USB export, touchscreen/nginx change, firmware/bootloader update, service cutover or persistent installation |
+| Report / evidence | [PHASE2D_NATIVE_BUILDER_REPORT.md](PHASE2D_NATIVE_BUILDER_REPORT.md); `revival/artifacts/phase2d/` (sanitized summaries; firmware binaries remain private/untracked) |
 
 ## 0. Phase 2C — hardening and native ARM64 preparation
 

@@ -1,0 +1,67 @@
+{
+  "binaries": {
+    "differing_bytes": 23,
+    "physical_bytes": 36444,
+    "physical_sha256": "39a7fd951c01cf94baaa28529dc0749472b02ac6b67eea6e6e3555d886369d10",
+    "rehearsal_bytes": 36444,
+    "rehearsal_sha256": "78e5582cbcb22fc18e452ed1a75f7b1574ab955b9196c7727e44190066d7198b",
+    "size_equal": true
+  },
+  "effective_config_identical": true,
+  "effective_config_sha256": {
+    "physical": "8083551087b35f5bc31103c038ecba0efd8333af4226c184bb3ac9d9fbae8416",
+    "rehearsal": "8083551087b35f5bc31103c038ecba0efd8333af4226c184bb3ac9d9fbae8416"
+  },
+  "elf_section_layout": {
+    "command_identify_data": {
+      "difference_bytes": 1,
+      "physical_bytes": 4171,
+      "rehearsal_bytes": 4170
+    },
+    "data": {
+      "address": "0x20000000",
+      "identical": true,
+      "size_hex": "0x000034"
+    },
+    "debug_str": {
+      "difference_bytes": -12,
+      "physical_bytes": 28306,
+      "rehearsal_bytes": 28318
+    },
+    "text": {
+      "address": "0x08010000",
+      "identical": true,
+      "size_hex": "0x008e28"
+    }
+  },
+  "elfs": {
+    "physical_bytes": 474132,
+    "physical_sha256": "a447933c3709d2774ccdd8259a510dd33d2fe1ce4b522a0d771c73ce0d915862",
+    "rehearsal_bytes": 474144,
+    "rehearsal_sha256": "1486a5ba0519a50c528707f8b6d4eebf125f855cfe733946d15503e9cc7c8a2b",
+    "size_equal": false
+  },
+  "investigation": {
+    "binary_differences": "23 of 36,444 bytes differ, all inside command_identify code/data and the compressed command_identify_data block; no unexplained regions.",
+    "conclusion": "The effective configuration, selected profile, toolchain versions, ELF layout and firmware image size are identical. The binary hash difference is build metadata, not a configuration, toolchain or structural difference.",
+    "elf_differences": "The 12-byte ELF size difference matches the .debug_str size difference (28,318 -> 28,306 bytes) from different build workspace paths/host metadata. Functional .text and .data section addresses and sizes are identical.",
+    "identify_dictionary": {
+      "compressed_bytes": {
+        "physical": 4171,
+        "rehearsal": 4170
+      },
+      "dictionary_equal_without_version": true,
+      "differences_explained_by_identify_version": true,
+      "differing_dictionary_keys": [],
+      "uncompressed_bytes": {
+        "physical": 12922,
+        "rehearsal": 12922
+      },
+      "unexplained_differing_regions": []
+    },
+    "version_metadata": "Both builds report requested v0.14.0+c9559fa and verified=true. Embedded build timestamp/hostname differ by construction; the physical hostname is redacted from public evidence."
+  },
+  "requested_config_identical": true,
+  "schema": "sonicpad-phase2d-build-comparison/1",
+  "validation_identical": true
+}

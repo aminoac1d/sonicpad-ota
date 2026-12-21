@@ -1,0 +1,163 @@
+{
+  "files": [
+    {
+      "bytes": 1092,
+      "sha256": "6b8784461e146232611a6a2545fa78ec5e4ce7617d8df6488bdefc2479c519b7",
+      "source_path": "mcu_builder/Dockerfile",
+      "target_path": "builder/mcu_builder/Dockerfile"
+    },
+    {
+      "bytes": 5299,
+      "sha256": "f6e57224007e6a5c7bdee6b4e68417b23cd9dd6e88d8a0035b0c92206b8608dc",
+      "source_path": "mcu_builder/README.md",
+      "target_path": "builder/mcu_builder/README.md"
+    },
+    {
+      "bytes": 80,
+      "sha256": "a57460a151873e0630b8418d27f45981b49a8b370787a68447d8cd0055baa577",
+      "source_path": "mcu_builder/__init__.py",
+      "target_path": "builder/mcu_builder/__init__.py"
+    },
+    {
+      "bytes": 243,
+      "sha256": "9569bd989807514ac4d71ab080a79bf8e441f33f63aa1bc8dd37aeaaa65a140d",
+      "source_path": "mcu_builder/constants.py",
+      "target_path": "builder/mcu_builder/constants.py"
+    },
+    {
+      "bytes": 31691,
+      "sha256": "4f51c8c5c71e0da86fce63acf11e1432377206a464892bdedf0cbd4afa0b1190",
+      "source_path": "mcu_builder/core.py",
+      "target_path": "builder/mcu_builder/core.py"
+    },
+    {
+      "bytes": 6375,
+      "sha256": "1da9cbe9877ac4c72e0ab16ad88c7ebe9172e5958f9120e7788640e98e19df92",
+      "source_path": "mcu_builder/elfcheck.py",
+      "target_path": "builder/mcu_builder/elfcheck.py"
+    },
+    {
+      "bytes": 4649,
+      "sha256": "4652b1591903cf0cf727a44e36c47269fca4bb6aa6f3cad143e139964752907c",
+      "source_path": "mcu_builder/eligibility.py",
+      "target_path": "builder/mcu_builder/eligibility.py"
+    },
+    {
+      "bytes": 14528,
+      "sha256": "d7ba28a09188a17b0810cbe1014ddd0be75f898ea8a103da0dcb9afaed4dcb53",
+      "source_path": "mcu_builder/profiles.py",
+      "target_path": "builder/mcu_builder/profiles.py"
+    },
+    {
+      "bytes": 6889,
+      "sha256": "4fcd837774af4a66917820e37c9f465b3cb796073b8c4c4541cbd7da0d216953",
+      "source_path": "mcu_builder/routing_proxy.py",
+      "target_path": "builder/mcu_builder/routing_proxy.py"
+    },
+    {
+      "bytes": 27506,
+      "sha256": "0a2a129cf22f168dcd7825a9dd2b35ad12299f7dbf89781240308737b4daf6bd",
+      "source_path": "mcu_builder/service.py",
+      "target_path": "builder/mcu_builder/service.py"
+    },
+    {
+      "bytes": 1109,
+      "sha256": "47d1150406fbc8e6b44ca14e52b04d23781bedde6c6b2c396d374d6ffcc11472",
+      "source_path": "mcu_builder/source.json",
+      "target_path": "builder/mcu_builder/source.json"
+    },
+    {
+      "bytes": 1011368,
+      "sha256": "e19178a61219ffc45e104efb312f060535eebbbc6ba79db52cd0187fce8b2269",
+      "source_path": "mcu_builder/bin/elf2uf2-aarch64",
+      "target_path": "builder/bin/elf2uf2-aarch64"
+    },
+    {
+      "bytes": 82,
+      "sha256": "ecb87afb4a69db8b7730fa5b91a9372066e37e37b6df59e027afb8913119e6e9",
+      "source_path": "mcu_builder/bin/elf2uf2-aarch64.sha256",
+      "target_path": "builder/bin/elf2uf2-aarch64.sha256"
+    },
+    {
+      "bytes": 810,
+      "sha256": "249ca7b9f6e2dff9527fc7d5f9c9ad5e03916c90c08f24128f68ea0970f520d3",
+      "source_path": "mcu_builder/bin/g++",
+      "target_path": "builder/bin/g++"
+    },
+    {
+      "bytes": 28161421,
+      "sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "source_path": "mcu_builder/sources/klipper-v0.14.0.tar.gz",
+      "target_path": "builder/mcu_builder/sources/klipper-v0.14.0.tar.gz"
+    },
+    {
+      "bytes": 131,
+      "sha256": "94e4351920a443dfb4809cd0f43d8874f6a45536a4ed2ad2fdc1de57c20c6379",
+      "source_path": "tests/phase2b/configs/stm32f401-64k-usart1.config",
+      "target_path": "config/stm32f401-64k-usart1.config"
+    },
+    {
+      "bytes": 256,
+      "sha256": "d353f34000721325f0af2627e8aa5abf711723c9d0699e933c06b0092e6ba03e",
+      "source_path": "tests/phase2d/phase2d-bad.config",
+      "target_path": "config/phase2d-bad.config"
+    },
+    {
+      "bytes": 12092,
+      "sha256": "e59421b40f07040a3a4720526f9a9ab96dc5fdf1891b1146363a7d73cd724f2c",
+      "source_path": "tools/phase2d_native_builder/phase2d_ownership.py",
+      "target_path": "scripts/phase2d_ownership.py"
+    },
+    {
+      "bytes": 24053,
+      "sha256": "a6c5bb3514ad7732919a84d464e28fbd703024221a2691d1802c66a4e171ccd7",
+      "source_path": "tools/phase2d_native_builder/phase2d_monitor.py",
+      "target_path": "scripts/phase2d_monitor.py"
+    },
+    {
+      "bytes": 5311,
+      "sha256": "46e35a82585fa21265e7175c7d123040e755c197d8eadd361bd5b5d1a52fb93d",
+      "source_path": "tools/phase2d_native_builder/phase2d_worker.py",
+      "target_path": "scripts/phase2d_worker.py"
+    },
+    {
+      "bytes": 20939,
+      "sha256": "3792f123f68a8b1faba7fefc4318c20729c808db02a3adfd07cc8e6ffbac301d",
+      "source_path": "tools/phase2d_native_builder/phase2d_bootstrap.py",
+      "target_path": "scripts/phase2d_bootstrap.py"
+    },
+    {
+      "bytes": 33980,
+      "sha256": "503084f79a3fc3a768f404d0a28675ebbb40650ec8d867bc9b6d10d02f515f45",
+      "source_path": "tools/phase2d_native_builder/phase2d_host.py",
+      "target_path": "scripts/phase2d_host.py"
+    },
+    {
+      "bytes": 2886,
+      "sha256": "a037501cb4fbdad0e646e7da73a68d5f831902e3ee5403c1d9c48eac11fe4c12",
+      "source_path": "tools/phase2d_native_builder/generate_phase2d_pins.py",
+      "target_path": "scripts/generate_phase2d_pins.py"
+    },
+    {
+      "bytes": 5016,
+      "sha256": "f64dbd857725059816c65fac540ec0482e0e90937a8a0d58cf15c080132c0a31",
+      "source_path": "tools/c3_physical_update_check.sh",
+      "target_path": "scripts/c3_physical_update_check.sh"
+    }
+  ],
+  "runtime_archive": {
+    "bytes": 77090213,
+    "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
+  },
+  "runtime_python": {
+    "bytes": 45841129,
+    "sha256": "3f586c9162b48998394204cd1f95c5fcdcedc5aa0a250130691779804a39d202",
+    "target_path": "runtime/sonicpad-runtime/python/bin/python3.12"
+  },
+  "schema": "sonicpad-phase2d-pins/1",
+  "source": {
+    "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "release": "v0.14.0"
+  }
+}
