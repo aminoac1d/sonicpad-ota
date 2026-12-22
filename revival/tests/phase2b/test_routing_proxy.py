@@ -104,5 +104,36 @@ class ProxyTests(unittest.TestCase):
         self.assertEqual(r["data"]["klipper_complie_url"], "http://127.0.0.1")
 
 
+class DynamicOriginTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.up = ThreadingHTTPServer(("127.0.0.1", 0), Upstream)
+        cls.up.daemon_threads = True
+        cls.up_port = cls.up.server_address[1]
+        threading.Thread(target=cls.up.serve_forever, daemon=True).start()
+        cls.proxy = serve("127.0.0.1", 0,
+                          "http://127.0.0.1:%d" % cls.up_port,
+                          "http://127.0.0.1", 80, dynamic_origin=True)
+        cls.port = cls.proxy.server_address[1]
+        threading.Thread(target=cls.proxy.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.proxy.shutdown()
+        cls.proxy.server_close()
+        cls.up.shutdown()
+        cls.up.server_close()
+
+    def test_dynamic_host_origin(self):
+        import http.client
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        conn.request("GET", "/settings/machine_info/?method=get_server_url",
+                     headers={"Host": "sonicpad.test:80"})
+        data = json.loads(conn.getresponse().read())
+        conn.close()
+        self.assertEqual(data["data"]["klipper_complie_url"], "http://sonicpad.test")
+        self.assertEqual(data["data"]["klipper_complie_port"], 80)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

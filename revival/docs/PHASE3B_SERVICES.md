@@ -1,5 +1,8 @@
 # Phase 3B — candidate service rehearsal
 
+> Phase 3C supersedes the fixture- and lab-only limits below and documents the
+  real RC1 integration in [PHASE3C_RC1.md](PHASE3C_RC1.md).
+
 The [runner](../tools/phase3_services.py) starts four child processes from one trusted lab release. It uses a fresh temporary configuration, simulated MCU dictionary, debug output and a local stand-in for the Creality API. No stock ports, print jobs, USB mounts or service configuration are required. The CLI leaves release pointers unchanged.
 
 ## Reproduce

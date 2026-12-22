@@ -1,0 +1,97 @@
+{
+  "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+  "created_utc": "2026-12-21T23:59:55Z",
+  "files": {
+    "etc/init.d/klipper_service": {
+      "bytes": 1829,
+      "sha256": "1ee09edfeed0ceebeda0f0d2f104806b3e920167ade11ce41ec6512889493155"
+    },
+    "etc/init.d/moonraker_service": {
+      "bytes": 1885,
+      "sha256": "9d9e0760b7491a3a0842f0634bd490af03a6a5ba92b3e6c3c84dcceac76591ce"
+    },
+    "etc/init.d/sonicpad-builder": {
+      "bytes": 1310,
+      "sha256": "3693c75910fa34989068f4405c5ee41c39e5970184b485042efaa0ed095fa453"
+    },
+    "etc/init.d/sonicpad-health": {
+      "bytes": 476,
+      "sha256": "87c6bd439f8e4a79ac869e5e5ab0edbbc3f73da3005efb3f1f7cc00703b364ea"
+    },
+    "etc/init.d/sonicpad-routing-proxy": {
+      "bytes": 758,
+      "sha256": "95ded549c50757d46ced08d753dd49c8bd338f794e6a9d6393b192391cee6dbf"
+    },
+    "etc/init.d/sonicpad-runtime": {
+      "bytes": 181,
+      "sha256": "a20b0fd333f14e0d1aadb5890ff210ebf85f8bc4d0541a78b023715c5dafc917"
+    },
+    "etc/nginx/nginx.conf": {
+      "bytes": 42337,
+      "sha256": "e988020480dd26b6cdac8ad7bcb5225312a1f90bacb62b112ef1453a033bcbd4"
+    },
+    "etc/sonicpad-release": {
+      "bytes": 52,
+      "sha256": "6cbc4444dccedfffe79c5a9297ccda5dca342c2cad5363f98119cdd0df8632c5"
+    },
+    "usr/bin/sonicpad-release": {
+      "bytes": 435,
+      "sha256": "274d2f47e26fef8209e815fa85542b0af29a976336c0f03eca5221a43a7270e4"
+    },
+    "usr/lib/sonicpad/c3_lifecycle.py": {
+      "bytes": 14131,
+      "sha256": "336c5320829f756bdd8ab6cee271042635313a3c28eee1037f26c8846d965677"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 14001,
+      "sha256": "d4b259d04fb106cfad677ad2f225f6c0bef0de69e15125dc670bec19ac1c4e07"
+    },
+    "usr/lib/sonicpad/phase3_release.py": {
+      "bytes": 21457,
+      "sha256": "537ea347b0244a6669a410ee96f8a7a3851bcfa21ee6d66564835ff4928e6130"
+    },
+    "usr/lib/sonicpad/phase3_runtime_manager.py": {
+      "bytes": 6563,
+      "sha256": "55245e94ba5863515b47817db48e9f3392b1230282514c372d89692c61fd0ff9"
+    }
+  },
+  "new_services": [
+    "sonicpad-runtime",
+    "sonicpad-builder",
+    "sonicpad-routing-proxy",
+    "sonicpad-health"
+  ],
+  "nginx": "port 80 and 8000 /settings -> proxy 8005; builder routes -> 8070; Host forwarded",
+  "patched_services": [
+    "moonraker_service",
+    "moonraker_service.2",
+    "moonraker_service.3",
+    "moonraker_service.4",
+    "klipper_service",
+    "klipper_service.2",
+    "klipper_service.3",
+    "klipper_service.4"
+  ],
+  "release_archive_sha256": "2cefe278cd8780377e9b7b0b4321b8e3f22a670f0aa20fec770f7a74ae85a4a8",
+  "release_version": "rc1",
+  "removed_trees": [
+    "usr/share/klippy-env",
+    "usr/share/moonraker",
+    "usr/share/moonraker-env"
+  ],
+  "schema": "sonicpad-phase3c-rc1-rootfs/1",
+  "seed_archive_sha256": "2cefe278cd8780377e9b7b0b4321b8e3f22a670f0aa20fec770f7a74ae85a4a8",
+  "squashfs": {
+    "bytes": 489566208,
+    "fits": true,
+    "headroom_bytes": 47304704,
+    "partition_limit_bytes": 536870912,
+    "path": "<build>/rc1-final.sqsh",
+    "sha256": "e5b81e6a7da5a52350606572a21859e58559b809cfe72b0345564e70eac1cb2b"
+  },
+  "vendor_klipper_compatibility_dirs": [
+    "config",
+    "docs"
+  ],
+  "vendor_klipper_compatibility_files": []
+}

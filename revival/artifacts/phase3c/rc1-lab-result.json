@@ -1,0 +1,236 @@
+{
+  "logs": {
+    "builder": "/tmp/phase3-lab/logs/builder",
+    "django": "/tmp/phase3-lab/logs/django",
+    "health": "/tmp/phase3-lab/logs/health",
+    "klippy": "/tmp/phase3-lab/logs/klippy",
+    "moon": "/tmp/phase3-lab/logs/moon",
+    "nginx": "/tmp/phase3-lab/logs/nginx",
+    "proxy": "/tmp/phase3-lab/logs/proxy"
+  },
+  "ok": true,
+  "release": "/mnt/UDISK/sonicpad/releases/rc1",
+  "result": {
+    "builder_avr_sync": {
+      "config_url": "/tmp/phase3-lab/klipper_out/5dd95488d15543d7a7cb0926902c2135/klipper.elf.hex",
+      "data": {},
+      "export_exists": true,
+      "export_hash_matches": true,
+      "export_path": "/tmp/phase3-lab/export/phase3c/klipper.elf.hex",
+      "export_response": {
+        "code": "0000",
+        "data": "/tmp/phase3-lab/export/phase3c/klipper.elf.hex"
+      },
+      "export_sha256": "e26988caeeb1c07e349db61d63b96dd81af6b9c1e1597db3c0ea5743e199ec42",
+      "export_status": 200,
+      "ok": true,
+      "output_bytes": 126185,
+      "output_exists": true,
+      "output_sha256": "e26988caeeb1c07e349db61d63b96dd81af6b9c1e1597db3c0ea5743e199ec42",
+      "response": {
+        "build_id": "5dd95488d15543d7a7cb0926902c2135",
+        "code": "0000",
+        "config_url": "/tmp/phase3-lab/klipper_out/5dd95488d15543d7a7cb0926902c2135/klipper.elf.hex",
+        "session_id": "d5da4355f3e94092b0165fec2cba7e8e"
+      },
+      "status": 200
+    },
+    "builder_stm32_async": {
+      "build_id": "1d65cdbf599e4c26a40a34b5ab5b2b4a",
+      "config_url": "/tmp/phase3-lab/klipper_out/1d65cdbf599e4c26a40a34b5ab5b2b4a/klipper.bin",
+      "export_exists": true,
+      "export_hash_matches": true,
+      "export_path": "/tmp/phase3-lab/export/phase3c/klipper.bin",
+      "export_response": {
+        "code": "0000",
+        "data": "/tmp/phase3-lab/export/phase3c/klipper.bin"
+      },
+      "export_sha256": "ffefacc10009898db35e5c69266aded4ffca9cd0b15aa2cdb1429c399125adaa",
+      "export_status": 200,
+      "ok": true,
+      "output_bytes": 36444,
+      "output_exists": true,
+      "output_sha256": "ffefacc10009898db35e5c69266aded4ffca9cd0b15aa2cdb1429c399125adaa",
+      "response": {
+        "code": "0000",
+        "data": {
+          "build_id": "1d65cdbf599e4c26a40a34b5ab5b2b4a",
+          "session_id": "d5da4355f3e94092b0165fec2cba7e8e",
+          "status": "building"
+        }
+      },
+      "result": {
+        "build_id": "1d65cdbf599e4c26a40a34b5ab5b2b4a",
+        "config_url": "/tmp/phase3-lab/klipper_out/1d65cdbf599e4c26a40a34b5ab5b2b4a/klipper.bin",
+        "manifest": {
+          "build_id": "1d65cdbf599e4c26a40a34b5ab5b2b4a",
+          "build_log_sha256": "a9a15bfc558982832139ecd323b0f83c70e8142aace3a957d3069c6a77e2a1c2",
+          "build_versions": "gcc: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437] binutils: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 2.28.0.20170620",
+          "config_sha256": "94e4351920a443dfb4809cd0f43d8874f6a45536a4ed2ad2fdc1de57c20c6379",
+          "created_at": "2026-12-21T23:18:36Z",
+          "effective_config": {
+            "clock_hz": 84000000,
+            "flash_size": 262144,
+            "low_level_options": false,
+            "mcu": "stm32f401xc",
+            "ram_size": 65536,
+            "ram_start": 536870912
+          },
+          "flash_eligibility": {
+            "actual_hardware_validated": false,
+            "crystal_verified": true,
+            "effective_config_valid": true,
+            "known_board_mismatches": [],
+            "known_board_profile_id": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+            "known_board_profile_matched": true,
+            "known_board_profile_name": "Creality Ender-3 S1 Plus (CR-FDM-V24S1-301)",
+            "offline_build_valid": true,
+            "physical_flash_eligible": true,
+            "reason": "structure and verified board-specific profile match; actual hardware validation remains separate",
+            "structural_binary_valid": true
+          },
+          "outputs": {
+            "klipper.bin": {
+              "bytes": 36444,
+              "sha256": "ffefacc10009898db35e5c69266aded4ffca9cd0b15aa2cdb1429c399125adaa"
+            },
+            "klipper.elf": {
+              "bytes": 474112,
+              "sha256": "c27a219217bf7c202c24e0dd3d4cd27261effde536bf5c2cd8fb51fbd98d61f3"
+            }
+          },
+          "schema": "sonicpad-mcu-build/2",
+          "selected": {
+            "bootloader": {
+              "label": "64KiB bootloader",
+              "offset": 65536,
+              "symbol": "CONFIG_STM32_FLASH_START_10000"
+            },
+            "clock": {
+              "label": "8 MHz crystal",
+              "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+            },
+            "interface": {
+              "baud": 250000,
+              "kind": "serial",
+              "label": "Serial (on USART1 PA10/PA9)",
+              "symbol": "CONFIG_STM32_SERIAL_USART1"
+            }
+          },
+          "source": {
+            "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+            "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+            "version": "v0.14.0"
+          },
+          "status": "success",
+          "toolchain": {
+            "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+            "avr_gcc": "avr-gcc (GCC) 5.4.0",
+            "cpp": "arm-none-eabi-cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+            "make": "GNU Make 4.3"
+          },
+          "validation": {
+            "application_addr": "0x8010000",
+            "bootloader_offset": 65536,
+            "entry": "0x8010000",
+            "flash_base": "0x8000000",
+            "flash_limit": 196608,
+            "format": "arm-elf32",
+            "image_bytes": 36444,
+            "machine": "ARM",
+            "text_addr": "0x8010000",
+            "text_size": 36392,
+            "vector_reset": "0x801266d",
+            "vector_sp": "0x20010000"
+          },
+          "version": {
+            "embedded": "v0.14.0+c9559fa-20261221_231718-Revision-PC",
+            "requested": "v0.14.0+c9559fa",
+            "verified": true
+          }
+        },
+        "status": "success"
+      },
+      "status": 200
+    },
+    "health": {
+      "current": "rc1",
+      "details": {
+        "builder": true,
+        "current": "rc1",
+        "errors": [],
+        "klipper_processes": 0,
+        "klippy_connected": true,
+        "klippy_state": "ready",
+        "moonraker": true,
+        "proxy": true
+      },
+      "failure_streak": 0,
+      "healthy": true,
+      "intervals": [],
+      "last_error": null,
+      "last_sample_utc": "2026-12-21T23:15:53Z",
+      "root": "/mnt/UDISK/sonicpad",
+      "sample_count": 3,
+      "sampling": {
+        "configured_interval_s": 1.0,
+        "max_interval_s": 1.001,
+        "mean_interval_s": 1.0,
+        "min_interval_s": 1.0,
+        "sample_count": 3
+      },
+      "schema": "sonicpad-phase3-health/1",
+      "started_utc": "2026-12-21T23:15:51Z",
+      "trial": null,
+      "trial_healthy_samples": 0,
+      "trial_result": null,
+      "trial_was_present": false
+    },
+    "proxy": {
+      "direct_data": {
+        "klipper_complie_port": "//klipper-dev.cxswyjy.com",
+        "klipper_complie_url": "https",
+        "port": "//c-smart.cxswyjy.com",
+        "url": "https"
+      },
+      "host_header": "127.0.0.1",
+      "ok": true,
+      "proxied_data": {
+        "klipper_complie_port": 80,
+        "klipper_complie_url": "http://127.0.0.1",
+        "mcu_builder_routing": "same-origin-local-builder",
+        "port": "//c-smart.cxswyjy.com",
+        "url": "https"
+      },
+      "proxied_status": 200
+    },
+    "runtime": {
+      "config_file": "/mnt/UDISK/printer_config/printer.cfg",
+      "cors_allow_headers": "Origin, Accept, Content-Type, X-Requested-With, X-CRSF-Token, Authorization, X-Access-Token, X-Api-Key, CXSW-OS-LANG, CXSW_OS_LANG",
+      "cors_custom_header_allowed": true,
+      "cors_status": 204,
+      "klippy_connected": true,
+      "klippy_state": "ready",
+      "modules_expected": [
+        "display_status",
+        "pause_resume",
+        "virtual_sdcard"
+      ],
+      "modules_present": [
+        "display_status",
+        "pause_resume",
+        "virtual_sdcard"
+      ],
+      "moonraker_version": "v0.11.0+985c1d0",
+      "ok": true,
+      "software_version": "v0.14.0+c9559fa"
+    },
+    "ui": {
+      "bytes": 18215,
+      "has_fluidd": true,
+      "port_8000_status": 200
+    }
+  },
+  "schema": "sonicpad-phase3c-lab/1",
+  "work": "/tmp/phase3-lab"
+}

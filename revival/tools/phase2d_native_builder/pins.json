@@ -49,8 +49,8 @@
       "target_path": "builder/mcu_builder/profiles.py"
     },
     {
-      "bytes": 6889,
-      "sha256": "4fcd837774af4a66917820e37c9f465b3cb796073b8c4c4541cbd7da0d216953",
+      "bytes": 8000,
+      "sha256": "77cf4ebd5a5c34a85e4a5e5b82597e7b002adc87df06b9bbf587906a7f6eb991",
       "source_path": "mcu_builder/routing_proxy.py",
       "target_path": "builder/mcu_builder/routing_proxy.py"
     },

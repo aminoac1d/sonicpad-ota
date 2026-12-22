@@ -1,0 +1,19 @@
+{
+  "schema": "sonicpad-phase3c-release-update/1",
+  "tests": {
+    "install_rc2": {"ok": true, "release": "rc2"},
+    "activate_rc2_trial": {"ok": true, "current": "rc2", "previous": "rc1", "trial": true},
+    "commit_rc2": {"ok": true, "current": "rc2", "trial": null},
+    "activate_rc1_trial": {"ok": true, "current": "rc1", "previous": "rc2", "trial": true},
+    "rollback_trial": {"ok": true, "current": "rc2", "previous": "rc1", "trial": null},
+    "health_trial_commit": {"ok": true, "trial": "rc2", "samples": 3, "result": "committed"},
+    "health_trial_rollback": {"ok": true, "current_before": "rcbad", "restored": "rc1", "result": "rolled back"},
+    "unsquashfs_final": {"ok": true, "boot_seed": "rc1", "verify": true}
+  },
+  "notes": [
+    "Tests used the real rc1/rc2 release archives and vendor Python 3.7.",
+    "Health trial commit ran with real Klipper/Moonraker/builder/proxy services.",
+    "Health rollback used a disposable release with services unavailable; procd restart was not exercised in the chroot.",
+    "No physical device or USB installation was performed."
+  ]
+}

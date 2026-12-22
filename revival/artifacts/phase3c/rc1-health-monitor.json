@@ -1,0 +1,70 @@
+{
+  "logs": {
+    "builder": "/tmp/phase3-lab/logs/builder",
+    "health": "/tmp/phase3-lab/logs/health",
+    "klippy": "/tmp/phase3-lab/logs/klippy",
+    "moon": "/tmp/phase3-lab/logs/moon",
+    "proxy": "/tmp/phase3-lab/logs/proxy"
+  },
+  "ok": true,
+  "release": "/mnt/UDISK/sonicpad/releases/rc1",
+  "result": {
+    "health": {
+      "current": "rc1",
+      "details": {
+        "builder": true,
+        "current": "rc1",
+        "errors": [],
+        "klipper_processes": 0,
+        "klippy_connected": true,
+        "klippy_state": "ready",
+        "moonraker": true,
+        "proxy": true,
+        "release_python_processes": 5
+      },
+      "failure_streak": 0,
+      "healthy": true,
+      "intervals": [],
+      "last_error": null,
+      "last_sample_utc": "2026-12-21T23:35:00Z",
+      "root": "/mnt/UDISK/sonicpad",
+      "sample_count": 3,
+      "sampling": {
+        "configured_interval_s": 1.0,
+        "max_interval_s": 1.002,
+        "mean_interval_s": 1.0,
+        "min_interval_s": 0.999,
+        "sample_count": 3
+      },
+      "schema": "sonicpad-phase3-health/1",
+      "started_utc": "2026-12-21T23:34:58Z",
+      "trial": null,
+      "trial_healthy_samples": 0,
+      "trial_result": null,
+      "trial_was_present": false
+    },
+    "runtime": {
+      "config_file": "/mnt/UDISK/printer_config/printer.cfg",
+      "cors_allow_headers": "Origin, Accept, Content-Type, X-Requested-With, X-CRSF-Token, Authorization, X-Access-Token, X-Api-Key, CXSW-OS-LANG, CXSW_OS_LANG",
+      "cors_custom_header_allowed": true,
+      "cors_status": 204,
+      "klippy_connected": true,
+      "klippy_state": "ready",
+      "modules_expected": [
+        "display_status",
+        "pause_resume",
+        "virtual_sdcard"
+      ],
+      "modules_present": [
+        "display_status",
+        "pause_resume",
+        "virtual_sdcard"
+      ],
+      "moonraker_version": "v0.11.0+985c1d0",
+      "ok": true,
+      "software_version": "v0.14.0+c9559fa"
+    }
+  },
+  "schema": "sonicpad-phase3c-lab/1",
+  "work": "/tmp/phase3-lab"
+}

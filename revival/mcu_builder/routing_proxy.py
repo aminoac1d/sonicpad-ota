@@ -93,8 +93,20 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
                 doc = json.loads(body.decode("utf-8"))
                 data = doc.get("data")
                 if isinstance(data, dict):
-                    data["klipper_complie_url"] = self.server.local_origin
-                    data["klipper_complie_port"] = self.server.local_port
+                    origin = self.server.local_origin
+                    port = self.server.local_port
+                    if getattr(self.server, "dynamic_origin", False):
+                        host_header = (self.headers.get("X-Forwarded-Host") or
+                                       self.headers.get("Host") or "")
+                        host_header = host_header.split(",")[0].strip()
+                        if host_header.startswith("["):
+                            hostname = host_header.split("]")[0] + "]"
+                        else:
+                            hostname = host_header.split(":")[0]
+                        if hostname:
+                            origin = "http://" + hostname
+                    data["klipper_complie_url"] = origin
+                    data["klipper_complie_port"] = port
                     data["mcu_builder_routing"] = "same-origin-local-builder"
                     body = json.dumps(doc).encode("utf-8")
             except Exception:
@@ -137,11 +149,13 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
         self._forward()
 
 
-def serve(host, port, upstream, local_origin, local_port, verbose=False):
+def serve(host, port, upstream, local_origin, local_port, verbose=False,
+          dynamic_origin=False):
     server = ThreadingHTTPServer((host, port), RoutingProxyHandler)
     server.upstream = upstream.rstrip("/")
     server.local_origin = local_origin.rstrip("/")
     server.local_port = int(local_port)
+    server.dynamic_origin = bool(dynamic_origin)
     server.verbose = verbose
     server.daemon_threads = True
     return server
@@ -154,10 +168,15 @@ def main(argv=None):
     ap.add_argument("--upstream", default=os.environ.get("MCU_BUILDER_ROUTING_UPSTREAM", "http://127.0.0.1:8004"))
     ap.add_argument("--local-origin", default=os.environ.get("MCU_BUILDER_ROUTING_ORIGIN", "http://127.0.0.1"))
     ap.add_argument("--local-port", type=int, default=int(os.environ.get("MCU_BUILDER_ROUTING_ORIGIN_PORT", "8000")))
+    ap.add_argument("--dynamic-origin", action="store_true",
+                    default=os.environ.get("MCU_BUILDER_ROUTING_DYNAMIC_ORIGIN", "") == "1",
+                    help="rewrite the origin to the request Host header (same-origin deployment)")
     args = ap.parse_args(argv)
-    server = serve(args.host, args.port, args.upstream, args.local_origin, args.local_port)
-    print("routing proxy on %s:%d -> %s; get_server_url -> %s:%d" %
-          (args.host, args.port, args.upstream, args.local_origin, args.local_port), flush=True)
+    server = serve(args.host, args.port, args.upstream, args.local_origin, args.local_port,
+                   dynamic_origin=args.dynamic_origin)
+    print("routing proxy on %s:%d -> %s; get_server_url -> %s:%d (dynamic=%s)" %
+          (args.host, args.port, args.upstream, args.local_origin, args.local_port,
+           args.dynamic_origin), flush=True)
     try:
         server.serve_forever()
     finally:

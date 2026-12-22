@@ -1,0 +1,31 @@
+#!/bin/sh /etc/rc.common
+# Local MCU builder service for the original Generate/Export workflow.
+START=56
+STOP=10
+USE_PROCD=1
+
+CURRENT=/mnt/UDISK/sonicpad/current
+PROG=$CURRENT/python/bin/python3.12
+
+start_service() {
+    [ -x "$PROG" ] || return 1
+    mkdir -p /mnt/UDISK/sonicpad/work/workspaces \
+             /mnt/UDISK/sonicpad/work/klipper_out \
+             /mnt/UDISK/sonicpad/work/logs
+    procd_open_instance
+    procd_set_param env HOME=/root \
+        PATH=/usr/share/gcc-arm-none-eabi/bin:/usr/share/avr-gcc/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        PYTHONPATH=$CURRENT/site/guard:$CURRENT/builder \
+        LD_LIBRARY_PATH=$CURRENT/lib:/lib:/usr/lib \
+        PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 \
+        MCU_BUILDER_SOURCE_ARCHIVE=$CURRENT/builder/mcu_builder/sources/klipper-v0.14.0.tar.gz \
+        MCU_BUILDER_WORKSPACE_ROOT=/mnt/UDISK/sonicpad/work/workspaces \
+        MCU_BUILDER_OUTPUT_ROOT=/mnt/UDISK/sonicpad/work/klipper_out \
+        MCU_BUILDER_LOGS_ROOT=/mnt/UDISK/sonicpad/work/logs \
+        MCU_BUILDER_EXPORT_ROOT=/mnt/exUDISK \
+        MCU_BUILDER_TOOLCHAIN_PATH=$CURRENT/builder/bin \
+        MCU_BUILDER_JOBS=4 MCU_BUILDER_MAX_CONCURRENT=1
+    procd_set_param command $PROG -m mcu_builder.service --port 8070
+    procd_set_param respawn
+    procd_close_instance
+}

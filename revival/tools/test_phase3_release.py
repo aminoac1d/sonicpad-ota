@@ -11,13 +11,35 @@ from unittest.mock import patch
 import phase3_release as rel
 
 
-def bundle(path, names):
+FILE_MANAGER_STUB = '''class FileManager:
+    def register_data_folder(
+        self, folder_name: str, full_access: bool = False
+    ) -> pathlib.Path:
+        new_path = self.datapath.joinpath(folder_name)
+        if not new_path.exists():
+            try:
+                new_path.mkdir()
+            except Exception:
+                pass
+        self.register_directory(folder_name, str(new_path), full_access)
+        return new_path
+
+    def register_directory(self, root, path, full_access=False):
+        if path is None:
+            return False
+        path = os.path.abspath(os.path.expanduser(path))
+'''
+
+
+def bundle(path, names, contents=None):
+    contents = contents or {}
     with tarfile.open(path, 'w:gz') as f:
         for name in names:
+            data = contents.get(name, b'x')
             info = tarfile.TarInfo(name)
             info.mode = 0o755
-            info.size = 1
-            f.addfile(info, io.BytesIO(b'x'))
+            info.size = len(data)
+            f.addfile(info, io.BytesIO(data))
     return rel.lc.sha256_file(path)
 
 
@@ -35,8 +57,17 @@ class Tests(unittest.TestCase):
         for p in rel.BUILDER + (rel.SOURCE,):
             (self.b / p).parent.mkdir(exist_ok=True, parents=True)
             (self.b / p).write_bytes(b'x')
+        contents = {
+            'sonicpad-runtime/' + rel.PATCHED_RUNTIME[0]:
+                b'headers = [\n' + rel.CORS_OLD.encode() + b']\n',
+            'sonicpad-runtime/' + rel.PATCHED_RUNTIME[1]:
+                FILE_MANAGER_STUB.encode(),
+        }
         self.expected = {'commit': 'demo', 'python': rel.lc.sha256_file(self.b / 'core.py'),
-                         'runtime_sha256': bundle(self.rt, ['sonicpad-runtime/' + p for p in rel.RUNTIME])}
+                         'runtime_sha256': bundle(
+                             self.rt,
+                             ['sonicpad-runtime/' + p for p in rel.RUNTIME + rel.PATCHED_RUNTIME],
+                             contents)}
         self.source(['lib/kconfiglib/kconfiglib.py', 'lib/stm32f4/test.h'])
 
     def source(self, libs):
@@ -150,8 +181,23 @@ class Tests(unittest.TestCase):
 
     def test_tar_escape(self):
         self.expected['runtime_sha256'] = bundle(self.rt, ['../../../../config/printer.cfg'])
-        with self.assertRaises(tarfile.FilterError):
+        with self.assertRaises(ValueError):
             self.stage()
+
+    def test_version_and_cors_metadata(self):
+        path = self.stage()
+        self.assertEqual((path / 'klipper/klippy/.version').read_text().strip(),
+                         rel.VERSION_FILES['klipper/klippy/.version'])
+        self.assertEqual((path / 'moonraker/moonraker/.version').read_text().strip(),
+                         rel.VERSION_FILES['moonraker/moonraker/.version'])
+        text = (path / rel.PATCHED_RUNTIME[0]).read_text()
+        self.assertIn(rel.CORS_NEW, text)
+        self.assertNotIn(rel.CORS_OLD, text)
+        fm = (path / rel.PATCHED_RUNTIME[1]).read_text()
+        self.assertIn("def _sonicpad_path", fm)
+        self.assertIn("sonic_fixed = self._sonicpad_path(root)", fm)
+        self.assertIn("/mnt/UDISK/.crealityprint/upload", fm)
+        self.assertTrue((path / "moonraker/moonraker/components/timelapse.py").is_file())
 
 
 if __name__ == '__main__':

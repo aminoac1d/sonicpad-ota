@@ -1,5 +1,9 @@
 # Phase 3A — offline release assembly and recovery
 
+> Phase 3C supersedes the lab-only limits below with the real RC1 runtime,
+  rootfs and offline SWU candidate documented in
+  [PHASE3C_RC1.md](PHASE3C_RC1.md). Physical-device checks remain outstanding.
+
 The lab tool keeps the printing runtime and matching MCU builder under one release directory. The old Creality OS, Qt shell and Python 3.7 backend remain outside the transaction. This milestone produces no flashable firmware.
 
 ## Reproduce from the repository root

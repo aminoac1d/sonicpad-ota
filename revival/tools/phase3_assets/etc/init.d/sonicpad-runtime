@@ -1,0 +1,12 @@
+#!/bin/sh /etc/rc.common
+# Stable release bootstrap. Runs before Klipper/Moonraker (START 55).
+START=54
+STOP=10
+
+start() {
+    /usr/lib/sonicpad/runtime_boot.sh
+}
+
+stop() {
+    :
+}

@@ -1,0 +1,34 @@
+{
+  "current": "rcbad",
+  "details": {
+    "builder": false,
+    "current": "rcbad",
+    "errors": [
+      "moonraker: [Errno 111] Connection refused",
+      "builder: [Errno 111] Connection refused",
+      "proxy: [Errno 111] Connection refused"
+    ],
+    "klipper_processes": 0,
+    "moonraker": false,
+    "proxy": false
+  },
+  "failure_streak": 1,
+  "healthy": false,
+  "intervals": [],
+  "last_error": "moonraker: [Errno 111] Connection refused; builder: [Errno 111] Connection refused; proxy: [Errno 111] Connection refused",
+  "last_sample_utc": "2026-12-21T22:16:18Z",
+  "root": "/mnt/UDISK/sonicpad",
+  "sample_count": 1,
+  "sampling": {
+    "configured_interval_s": 1.0,
+    "max_interval_s": null,
+    "mean_interval_s": null,
+    "min_interval_s": null,
+    "sample_count": 1
+  },
+  "schema": "sonicpad-phase3-health/1",
+  "started_utc": "2026-12-21T22:16:13Z",
+  "trial": "rcbad",
+  "trial_healthy_samples": 0,
+  "trial_result": "rolled back"
+}
