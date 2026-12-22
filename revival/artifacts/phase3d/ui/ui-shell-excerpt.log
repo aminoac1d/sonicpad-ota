@@ -1,0 +1,41 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+PORTABLE MyClass: constructed; state dir "/mnt/UDISK"
+Sandboxing disabled by user.
+
+DevTools listening on ws://0.0.0.0:9222/devtools/browser/65fd6990-1da6-4653-aca9-89c09c7c5a67
+PORTABLE onUrlChange "http://127.0.0.1:8000"
+PORTABLE recordLogs: "qml::url>>http://127.0.0.1:8000"
+file:///sp/usr/share/web/pad/main.qml:356:17: QML Image: Cannot open: file:///usr/share/qtResource/close.png
+file:///sp/usr/share/web/pad/main.qml:329:17: QML Image: Cannot open: file:///usr/share/qtResource/fresh.png
+file:///sp/usr/share/web/pad/main.qml:307:17: QML Image: Cannot open: file:///usr/share/qtResource/home.png
+SP-SHELL: QML loaded "file:///sp/usr/share/web/pad/main.qml"
+Remote debugging server started successfully. Try pointing a Chromium-based browser to http://0.0.0.0:9222
+PORTABLE recordLogs: "qml::onLoadingChanged>>Page is currently loading., url:http://127.0.0.1:8000"
+PORTABLE onUrlChange "http://127.0.0.1:8000/"
+PORTABLE recordLogs: "qml::url>>http://127.0.0.1:8000/"
+PORTABLE onUrlChange "http://127.0.0.1:8000/#/"
+PORTABLE recordLogs: "qml::url>>http://127.0.0.1:8000/#/"
+PORTABLE getConfig "screen_direction" = "top"
+PORTABLE recordLogs: "qml::onLoadingChanged>>Page has been loaded with success., url:http://127.0.0.1:8000/#/"
+PORTABLE <- request "{\"method\":\"getStorage\"}"
+PORTABLE <- "{\"code\":100,\"data\":{},\"method\":\"getStorage\"}"
+PORTABLE onUrlChange "http://127.0.0.1:8000/#/SelectLanguage"
+PORTABLE recordLogs: "qml::url>>http://127.0.0.1:8000/#/SelectLanguage"
+PORTABLE <- request "{\"method\":\"loadfinish\"}"
+PORTABLE <- "{\"code\":100,\"data\":null,\"method\":\"loadfinish\"}"
+PORTABLE onUrlChange "http://127.0.0.1:8000/#/FirmwareTools"
+PORTABLE recordLogs: "qml::url>>http://127.0.0.1:8000/#/FirmwareTools"
+SP-SHELL: screenshot saved "/out/ui-rc2-initial.png" QSize(1024, 600)
+[183:183:1222/050210.143859:ERROR:alsa_util.cc(204)] PcmOpen: default,No such file or directory
+[183:183:1222/050210.144057:ERROR:alsa_util.cc(204)] PcmOpen: plug:default,No such file or directory
+[21:136:1222/050210.222282:ERROR:bus.cc(393)] Failed to connect to the bus: /usr/bin/dbus-launch terminated abnormally without any error message
+[21:136:1222/050210.229921:ERROR:bus.cc(393)] Failed to connect to the bus: /usr/bin/dbus-launch terminated abnormally without any error message
+[183:183:1222/050557.064092:ERROR:alsa_util.cc(204)] PcmOpen: default,No such file or directory
+[183:183:1222/050557.064367:ERROR:alsa_util.cc(204)] PcmOpen: plug:default,No such file or directory
+[21:136:1222/050557.144218:ERROR:bus.cc(393)] Failed to connect to the bus: /usr/bin/dbus-launch terminated abnormally without any error message
+[21:136:1222/050557.153697:ERROR:bus.cc(393)] Failed to connect to the bus: /usr/bin/dbus-launch terminated abnormally without any error message
+[183:183:1222/051324.747263:ERROR:alsa_util.cc(204)] PcmOpen: default,No such file or directory
+[183:183:1222/051324.749904:ERROR:alsa_util.cc(204)] PcmOpen: plug:default,No such file or directory
+[21:136:1222/051324.875571:ERROR:bus.cc(393)] Failed to connect to the bus: /usr/bin/dbus-launch terminated abnormally without any error message
+[21:136:1222/051324.885522:ERROR:bus.cc(393)] Failed to connect to the bus: /usr/bin/dbus-launch terminated abnormally without any error message
+js: WebSocket connection to 'ws://127.0.0.1:7125/websocket?token=<redacted>' failed: Connection closed before receiving a handshake response

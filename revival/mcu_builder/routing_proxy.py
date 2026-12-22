@@ -128,6 +128,15 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def do_GET(self):
+        if urlsplit(self.path).path == "/__sonicpad_health":
+            body = json.dumps({
+                "status": "ok",
+                "service": "sonicpad-routing-proxy",
+                "upstream": self.server.upstream,
+                "dynamic_origin": bool(self.server.dynamic_origin),
+            }).encode("utf-8")
+            self._send(200, "application/json", body)
+            return
         self._forward()
 
     def do_POST(self):

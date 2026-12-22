@@ -1,0 +1,267 @@
+{
+  "asset_count": 32,
+  "assets": [
+    {
+      "bytes": 22956,
+      "format": "raw-bin",
+      "path": "firmware/Q5-klipper/Robin_nano.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 22880,
+      "format": "raw-bin",
+      "path": "firmware/Q5-klipper/Robin_nano35.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 25240,
+      "format": "raw-bin",
+      "path": "firmware/SR-klipper/Robin_nano_v3.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 24548,
+      "format": "raw-bin",
+      "path": "firmware/SR-klipper/firmware.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21452,
+      "format": "raw-bin",
+      "path": "firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21440,
+      "format": "raw-bin",
+      "path": "firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 73024,
+      "format": "intel-hex",
+      "path": "firmware/klipper1284P_v02.elf.hex",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 76546,
+      "format": "intel-hex",
+      "path": "firmware/klipper2560_v02.elf.hex",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21744,
+      "format": "raw-bin",
+      "path": "firmware/klipper_103_28KBBootloader_CR10Smart_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21744,
+      "format": "raw-bin",
+      "path": "firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21720,
+      "format": "raw-bin",
+      "path": "firmware/klipper_103_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 83688,
+      "format": "intel-hex",
+      "path": "firmware/klipper_2560_prusamk3s_v02.elf.hex",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21452,
+      "format": "raw-bin",
+      "path": "firmware/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21440,
+      "format": "raw-bin",
+      "path": "firmware/klipper_401_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 23916,
+      "format": "raw-bin",
+      "path": "firmware/klipper_407_prusamini_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21752,
+      "format": "raw-bin",
+      "path": "firmware/klipper_ender7_103_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 31436,
+      "format": "raw-bin",
+      "path": "firmware/serial/3V3SE_PA23_2304_28K.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21468,
+      "format": "raw-bin",
+      "path": "firmware/serial/STM32F4_UPDATE/klipper_401_64KBBootloader_CR10Smart_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21468,
+      "format": "raw-bin",
+      "path": "firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21460,
+      "format": "raw-bin",
+      "path": "firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 73056,
+      "format": "intel-hex",
+      "path": "firmware/serial/klipper1284P_serial.elf.hex",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 74800,
+      "format": "intel-hex",
+      "path": "firmware/serial/klipper2560_serial.elf.hex",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21760,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21756,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_103_64KBBootloader_CR10Smart_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21756,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21736,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_103_serial_usart2.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21736,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_103_serial_usart3.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21468,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21768,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_ender7_103_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 21736,
+      "format": "raw-bin",
+      "path": "firmware/serial/klipper_serial_103.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 20204,
+      "format": "raw-bin",
+      "path": "firmware/serial/user/klipper_huada_460_serial.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+      "status": "legacy-quarantined"
+    },
+    {
+      "bytes": 20204,
+      "format": "raw-bin",
+      "path": "firmware/user/klipper_huada_460_v02.bin",
+      "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+      "sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+      "status": "legacy-quarantined"
+    }
+  ],
+  "generated_utc": "2026-12-22T07:18:11Z",
+  "policy": "blocked from stock UI distribution in RC2; config installs and Klipper v0.14.0 Generate/Export remain available",
+  "quarantined_path": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
+  "schema": "sonicpad-legacy-mcu-quarantine/1",
+  "stock_ui_distribution_path": "/usr/share/klipper-brain/printer_config/firmware",
+  "total_bytes": 983354
+}

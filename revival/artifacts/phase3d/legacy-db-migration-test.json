@@ -1,0 +1,200 @@
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "entries": 12,
+      "namespaces": [
+        "authorized_users",
+        "database",
+        "fluidd",
+        "gcode_metadata",
+        "history",
+        "job_history",
+        "moonraker",
+        "webcams"
+      ],
+      "slot": 1,
+      "source": "/tmp/lmdb-migration-test/.moonraker_database",
+      "source_data_bytes": 40960,
+      "source_data_sha256": "5016b8d81b4a3843388f08d687b1fbf0200a9408395a9370d1362e44208d081d",
+      "status": "migrated",
+      "target": "/tmp/lmdb-migration-test/modern/slot1/database/moonraker-sql.db",
+      "target_sha256": "06d6d54c76a9e930fadd596ed451e5811928814e4137c9816832924f60f6c9db"
+    },
+    {
+      "entries": 12,
+      "namespaces": [
+        "authorized_users",
+        "database",
+        "fluidd",
+        "gcode_metadata",
+        "history",
+        "job_history",
+        "moonraker",
+        "webcams"
+      ],
+      "slot": 2,
+      "source": "/tmp/lmdb-migration-test/.moonraker_database.2",
+      "source_data_bytes": 40960,
+      "source_data_sha256": "40bc6411ec3ffbe5f26518fcfdcfce60e321acc3a7264fe8958227e318c6fd13",
+      "status": "migrated",
+      "target": "/tmp/lmdb-migration-test/modern/slot2/database/moonraker-sql.db",
+      "target_sha256": "1f82f7195d556fa91071346fe6500e39eca19551e069aa553f53c4171486abcd"
+    },
+    {
+      "entries": 12,
+      "namespaces": [
+        "authorized_users",
+        "database",
+        "fluidd",
+        "gcode_metadata",
+        "history",
+        "job_history",
+        "moonraker",
+        "webcams"
+      ],
+      "slot": 3,
+      "source": "/tmp/lmdb-migration-test/.moonraker_database.3",
+      "source_data_bytes": 40960,
+      "source_data_sha256": "5911b792724889a75519abf21187ff724cc0e3136e14ba9ca16989fc4c727b38",
+      "status": "migrated",
+      "target": "/tmp/lmdb-migration-test/modern/slot3/database/moonraker-sql.db",
+      "target_sha256": "3b768ae9d0e346e6ba4a5a5f2c1a3355028f2c11e2a2197ca3837cac05711bfa"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "entries": 0,
+      "namespaces": [],
+      "reason": "target SQLite database exists",
+      "slot": 1,
+      "source": "/tmp/lmdb-migration-test/.moonraker_database",
+      "source_data_bytes": 40960,
+      "source_data_sha256": "5016b8d81b4a3843388f08d687b1fbf0200a9408395a9370d1362e44208d081d",
+      "status": "already-migrated",
+      "target": "/tmp/lmdb-migration-test/modern/slot1/database/moonraker-sql.db"
+    },
+    {
+      "entries": 0,
+      "namespaces": [],
+      "reason": "target SQLite database exists",
+      "slot": 2,
+      "source": "/tmp/lmdb-migration-test/.moonraker_database.2",
+      "source_data_bytes": 40960,
+      "source_data_sha256": "40bc6411ec3ffbe5f26518fcfdcfce60e321acc3a7264fe8958227e318c6fd13",
+      "status": "already-migrated",
+      "target": "/tmp/lmdb-migration-test/modern/slot2/database/moonraker-sql.db"
+    },
+    {
+      "entries": 0,
+      "namespaces": [],
+      "reason": "target SQLite database exists",
+      "slot": 3,
+      "source": "/tmp/lmdb-migration-test/.moonraker_database.3",
+      "source_data_bytes": 40960,
+      "source_data_sha256": "5911b792724889a75519abf21187ff724cc0e3136e14ba9ca16989fc4c727b38",
+      "status": "already-migrated",
+      "target": "/tmp/lmdb-migration-test/modern/slot3/database/moonraker-sql.db"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{
+  "migration_rc": 0,
+  "ok": true,
+  "originals_unchanged": true,
+  "schema": "sonicpad-phase3d-lmdb-migration-test/1",
+  "second_run_rc": 0,
+  "slots": {
+    "1": {
+      "counts": {
+        "authorized_users": 1,
+        "database": 3,
+        "fluidd": 1,
+        "gcode_metadata": 1,
+        "history": 3,
+        "job_history": 1,
+        "moonraker": 1,
+        "webcams": 1
+      },
+      "instance_id": "fixture-instance-1",
+      "integrity": "ok",
+      "migrated": true,
+      "namespaces": [
+        "authorized_users",
+        "database",
+        "fluidd",
+        "gcode_metadata",
+        "history",
+        "job_history",
+        "moonraker",
+        "webcams"
+      ]
+    },
+    "2": {
+      "counts": {
+        "authorized_users": 1,
+        "database": 3,
+        "fluidd": 1,
+        "gcode_metadata": 1,
+        "history": 3,
+        "job_history": 1,
+        "moonraker": 1,
+        "webcams": 1
+      },
+      "instance_id": "fixture-instance-2",
+      "integrity": "ok",
+      "migrated": true,
+      "namespaces": [
+        "authorized_users",
+        "database",
+        "fluidd",
+        "gcode_metadata",
+        "history",
+        "job_history",
+        "moonraker",
+        "webcams"
+      ]
+    },
+    "3": {
+      "counts": {
+        "authorized_users": 1,
+        "database": 3,
+        "fluidd": 1,
+        "gcode_metadata": 1,
+        "history": 3,
+        "job_history": 1,
+        "moonraker": 1,
+        "webcams": 1
+      },
+      "instance_id": "fixture-instance-3",
+      "integrity": "ok",
+      "migrated": true,
+      "namespaces": [
+        "authorized_users",
+        "database",
+        "fluidd",
+        "gcode_metadata",
+        "history",
+        "job_history",
+        "moonraker",
+        "webcams"
+      ]
+    }
+  },
+  "time_utc": "2026-12-22T05:18:09Z"
+}

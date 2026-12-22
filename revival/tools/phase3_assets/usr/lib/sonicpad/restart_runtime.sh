@@ -1,16 +1,7 @@
 #!/bin/sh
 # Controlled restart of the printing/runtime services after a release switch.
-# Does not touch nginx, Django, Qt, stock hardware services, UDISK configs or
-# printer calibration data.
+# The Python controller checks all printer instances, serializes operations,
+# verifies listeners/UDS/version identity, and returns a nonzero failure if any
+# service does not stop or become ready. No error suppression is used here.
 set -u
-SERVICES="klipper_service klipper_service.2 klipper_service.3 klipper_service.4 \
-moonraker_service moonraker_service.2 moonraker_service.3 moonraker_service.4 \
-sonicpad-builder sonicpad-routing-proxy"
-for s in $SERVICES; do
-    [ -x "/etc/init.d/$s" ] && /etc/init.d/"$s" stop >/dev/null 2>&1 || true
-done
-sleep 1
-for s in $SERVICES; do
-    [ -x "/etc/init.d/$s" ] && /etc/init.d/"$s" start >/dev/null 2>&1 || true
-done
-exit 0
+exec /usr/bin/python3.7 /usr/lib/sonicpad/service_control.py --root /mnt/UDISK/sonicpad restart "$@"

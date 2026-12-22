@@ -1,10 +1,17 @@
 #!/bin/sh /etc/rc.common
-# Stable release bootstrap. Runs before Klipper/Moonraker (START 55).
+# Stable release bootstrap. Runs synchronously before Klipper/Moonraker (START 55).
 START=54
 STOP=10
+DEPEND=fstab
 
 start() {
-    /usr/lib/sonicpad/runtime_boot.sh
+    i=0
+    while [ "$i" -lt 2 ]; do
+        /usr/lib/sonicpad/runtime_boot.sh && return 0
+        i=$((i + 1))
+        sleep 2
+    done
+    return 1
 }
 
 stop() {

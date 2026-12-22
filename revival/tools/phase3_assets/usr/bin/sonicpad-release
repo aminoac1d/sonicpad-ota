@@ -1,15 +1,7 @@
 #!/bin/sh
-# Runtime release CLI for RC1. Uses the preserved vendor Python 3.7 so it can
-# roll back even if a new release's private Python is broken.
+# Runtime release CLI for SonicPad. Uses preserved vendor Python 3.7 so it can
+# operate even if a new release's private Python is broken. Activation,
+# rollback and recovery include guarded service restart and verification.
 PY=/usr/bin/python3.7
 MANAGER=/usr/lib/sonicpad/phase3_runtime_manager.py
-case "${1:-}" in
-    activate|rollback)
-        "$PY" "$MANAGER" "$@" || exit $?
-        /usr/lib/sonicpad/restart_runtime.sh
-        exit $?
-        ;;
-    *)
-        exec "$PY" "$MANAGER" "$@"
-        ;;
-esac
+exec "$PY" "$MANAGER" "$@"

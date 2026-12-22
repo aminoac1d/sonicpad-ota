@@ -45,15 +45,34 @@ FM_DATA_OLD = '''    def register_data_folder(
         return new_path
 '''
 FM_DATA_NEW = '''    def _sonicpad_path(self, root: str):
-        uds = self.server.config.get("klippy_uds_address", "/tmp/klippy_uds")
-        if uds == "/tmp/klippy_uds2":
-            cfg_name, log_name = "printer_config2", "printer_logs2"
-        elif uds == "/tmp/klippy_uds3":
-            cfg_name, log_name = "printer_config3", "printer_logs3"
-        elif uds == "/tmp/klippy_uds4":
-            cfg_name, log_name = "printer_config4", "printer_logs4"
-        else:
-            cfg_name, log_name = "printer_config", "printer_logs"
+        slot = None
+        try:
+            app_args = self.server.get_app_args()
+            parent = pathlib.Path(app_args.get("config_file", "")).parent.name
+            if parent == "printer_config":
+                slot = 1
+            elif parent.startswith("printer_config"):
+                tail = parent[len("printer_config"):]
+                if tail.isdigit() and 1 <= int(tail) <= 4:
+                    slot = int(tail)
+            if slot is None:
+                data_name = pathlib.Path(app_args.get("data_path", "")).name
+                if data_name.startswith("slot") and data_name[4:].isdigit():
+                    slot = int(data_name[4:])
+        except Exception:
+            slot = None
+        if slot is None:
+            uds = self.server.config.get("klippy_uds_address", "/tmp/klippy_uds")
+            mapping = {
+                "/tmp/klippy_uds": 1,
+                "/tmp/klippy_uds2": 2,
+                "/tmp/klippy_uds3": 3,
+                "/tmp/klippy_uds4": 4,
+            }
+            slot = mapping.get(uds, 1)
+        suffix = "" if slot == 1 else str(slot)
+        cfg_name = "printer_config" + suffix
+        log_name = "printer_logs" + suffix
         fixed = {
             "config": "/mnt/UDISK/" + cfg_name,
             "logs": "/mnt/UDISK/" + log_name,
@@ -392,6 +411,9 @@ def install_archive(root, archive, expected_sha256=None, version=None,
         if expected_sha256 is not None:
             require(lc.sha256_file(archive) == expected_sha256,
                     "release archive checksum mismatch")
+        required = lc.archive_info(archive)[0] + 32 * 1024**2
+        require(shutil.disk_usage(root / "releases").free >= required,
+                "insufficient space for release archive")
         with tempfile.TemporaryDirectory(dir=root / "releases", prefix=".install-") as temp:
             work = Path(temp)
             safe_extract(archive, work)
@@ -408,6 +430,14 @@ def install_archive(root, archive, expected_sha256=None, version=None,
             os.rename(src, dest)
             sync_dir(dest.parent)
             return dest
+
+
+def uptime_seconds():
+    try:
+        with open("/proc/uptime") as f:
+            return float(f.read().split()[0])
+    except Exception:
+        return None
 
 
 def activate_release(root, version, allow_device=False):
@@ -428,6 +458,8 @@ def activate_release(root, version, allow_device=False):
             "old_current": old["current"],
             "old_previous": old["previous"],
             "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "started_uptime": uptime_seconds(),
+            "healthy_samples": 0,
         })
         (root / ".phase3-pending").unlink()
         sync_dir(root)
@@ -438,16 +470,36 @@ def commit_trial(root, allow_device=False):
     with locked(root, allow_device) as root:
         trial = root / ".phase3-trial"
         require(trial.is_file() and not trial.is_symlink(), "no pending trial")
+        data = json.loads(trial.read_text())
+        require(link_value(root, "current") == data.get("current"),
+                "active release changed since trial")
         trial.unlink()
         sync_dir(root)
         return True
+
+
+def raw_link_value(root, key):
+    """Read a release pointer without verifying the target release.
+
+    Needed when rolling back from a damaged candidate; restore() still
+    verifies the known-good target before pointing at it.
+    """
+    link = root / key
+    if not os.path.lexists(link):
+        return None
+    require(link.is_symlink(), "unexpected link")
+    target = os.readlink(link)
+    name = Path(target).name
+    require(target == "releases/" + name, "unexpected link")
+    check_name(name)
+    return name
 
 
 def _rollback_trial_locked(root):
     trial = root / ".phase3-trial"
     require(trial.is_file() and not trial.is_symlink(), "no pending trial")
     data = json.loads(trial.read_text())
-    require(link_value(root, "current") == data.get("current"),
+    require(raw_link_value(root, "current") == data.get("current"),
             "active release changed since trial")
     write_json(root / ".phase3-pending", {
         "current": data.get("old_current"),
@@ -470,13 +522,25 @@ def rollback(root, allow_device=False):
         if os.path.lexists(root / ".phase3-trial"):
             return _rollback_trial_locked(root)
         require(not os.path.lexists(root / ".phase3-pending"), "run recovery first")
-        current = link_value(root, "current")
-        previous = link_value(root, "previous")
+        current = raw_link_value(root, "current")
+        previous = raw_link_value(root, "previous")
         require(previous is not None, "no previous release")
         require(current is not None and current != previous, "nothing to roll back")
-        write_json(root / ".phase3-pending", {"current": current, "previous": previous})
+        verify(root, previous)
+        try:
+            verify(root, current)
+            current_valid = True
+        except Exception:
+            current_valid = False
+        if current_valid:
+            write_json(root / ".phase3-pending", {"current": current, "previous": previous})
+        else:
+            # The active release is damaged; restore the known-good previous
+            # pointer and leave no previous pointer to broken code.
+            write_json(root / ".phase3-pending", {"current": previous, "previous": None})
+            write_json(root / ".phase3-rollback-broken", {"release": current})
         point(root, "current", previous)
-        point(root, "previous", current)
+        point(root, "previous", current if current_valid else None)
         (root / ".phase3-pending").unlink()
         sync_dir(root)
         return previous

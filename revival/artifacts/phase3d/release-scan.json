@@ -1,0 +1,92 @@
+{
+  "benign_stock_hit_counts": {
+    "build_workspace_path": 0,
+    "deepseek_key_or_host": 0,
+    "dotenv_or_token": 0,
+    "host_user_or_machine": 0,
+    "lab_fixture_serial": 0,
+    "private_key": 5
+  },
+  "created_utc": "2026-12-22T07:20:07Z",
+  "hit_counts": {
+    "build_workspace_path": 0,
+    "deepseek_key_or_host": 0,
+    "dotenv_or_token": 0,
+    "host_user_or_machine": 0,
+    "lab_fixture_serial": 0,
+    "private_key": 5
+  },
+  "hits": {
+    "build_workspace_path": [],
+    "deepseek_key_or_host": [],
+    "dotenv_or_token": [],
+    "host_user_or_machine": [],
+    "lab_fixture_serial": [],
+    "private_key": [
+      {
+        "offset": 1424,
+        "path": "usr/share/creality-env/lib/python3.7/site-packages/cryptography/hazmat/primitives/serialization/ssh.py",
+        "sample_len": 25
+      },
+      {
+        "offset": 1752,
+        "path": "usr/share/creality-env/lib/python3.7/site-packages/cryptography/hazmat/primitives/serialization/__pycache__/ssh.cpython-37.pyc",
+        "sample_len": 25
+      },
+      {
+        "offset": 1180649,
+        "path": "usr/lib/libgio-2.0.so.0.5000.1",
+        "sample_len": 21
+      },
+      {
+        "offset": 987765,
+        "path": "usr/lib/libQt5Network.so.5.12.9",
+        "sample_len": 21
+      },
+      {
+        "offset": 1104533,
+        "path": "usr/lib/libgnutls.so.30.23.0",
+        "sample_len": 21
+      }
+    ]
+  },
+  "known_benign": {
+    "deepseek_key_or_host": "stock Django RECORD line; no credential/key pattern",
+    "private_key": "stock cryptography ssh.py PEM format constants; stock Qt/glib/gnutls binaries"
+  },
+  "limitations": [
+    "scan covers regular files up to 4 MiB and case-sensitive patterns except host_user_or_machine",
+    "no entropy/secret-classifier was run; stock vendor binaries/libraries may contain generic colliding strings",
+    "files larger than the limit and symlinks are counted but not content-scanned"
+  ],
+  "ok": true,
+  "patterns": [
+    "build_workspace_path",
+    "deepseek_key_or_host",
+    "dotenv_or_token",
+    "host_user_or_machine",
+    "lab_fixture_serial",
+    "private_key"
+  ],
+  "rootfs": "<build>/rootfs-rc2",
+  "scanned_files": 21659,
+  "schema": "sonicpad-phase3d-release-scan/1",
+  "skipped_large": 45,
+  "total_files": 21704,
+  "unresolved_hit_counts": {
+    "build_workspace_path": 0,
+    "deepseek_key_or_host": 0,
+    "dotenv_or_token": 0,
+    "host_user_or_machine": 0,
+    "lab_fixture_serial": 0,
+    "private_key": 0
+  },
+  "unresolved_hits": {
+    "build_workspace_path": [],
+    "deepseek_key_or_host": [],
+    "dotenv_or_token": [],
+    "host_user_or_machine": [],
+    "lab_fixture_serial": [],
+    "private_key": []
+  }
+}

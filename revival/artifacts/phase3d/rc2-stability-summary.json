@@ -1,0 +1,188 @@
+{
+  "child_exits": {},
+  "clean_sample_ratio": 0.99583,
+  "clean_samples": 239,
+  "disk": {
+    "free_bytes_end": 1832906752,
+    "free_bytes_min": 1832906752,
+    "free_bytes_start": 1850597376,
+    "printer_logs_bytes_end": 719582,
+    "printer_logs_bytes_start": 155139
+  },
+  "duration_seconds": 7171.7,
+  "error": null,
+  "finished": "2026-12-22T06:51:15Z",
+  "interval_seconds": 30.01,
+  "isolated_api_timeouts": 1,
+  "ok": false,
+  "processes": {
+    "builder": {
+      "alive_samples": 240,
+      "cpu_s_last": 10.66,
+      "rss_growth_mb": -40.16,
+      "rss_mb_last": 22.84,
+      "rss_mb_max": 63.9,
+      "rss_mb_mean": 30.27,
+      "rss_mb_min": 21.87,
+      "rss_min_to_max_mb": 42.04
+    },
+    "klippy_slot1": {
+      "alive_samples": 240,
+      "cpu_s_last": 102.39,
+      "rss_growth_mb": -41.43,
+      "rss_mb_last": 38.29,
+      "rss_mb_max": 79.71,
+      "rss_mb_mean": 48.3,
+      "rss_mb_min": 38.12,
+      "rss_min_to_max_mb": 41.59
+    },
+    "klippy_slot2": {
+      "alive_samples": 240,
+      "cpu_s_last": 52.03,
+      "rss_growth_mb": -43.3,
+      "rss_mb_last": 36.57,
+      "rss_mb_max": 79.87,
+      "rss_mb_mean": 45.57,
+      "rss_mb_min": 35.48,
+      "rss_min_to_max_mb": 44.39
+    },
+    "klippy_slot3": {
+      "alive_samples": 240,
+      "cpu_s_last": 54.87,
+      "rss_growth_mb": -45.28,
+      "rss_mb_last": 34.55,
+      "rss_mb_max": 79.83,
+      "rss_mb_mean": 46.03,
+      "rss_mb_min": 33.79,
+      "rss_min_to_max_mb": 46.04
+    },
+    "klippy_slot4": {
+      "alive_samples": 240,
+      "cpu_s_last": 53.18,
+      "rss_growth_mb": -43.44,
+      "rss_mb_last": 37.07,
+      "rss_mb_max": 80.51,
+      "rss_mb_mean": 47.89,
+      "rss_mb_min": 36.25,
+      "rss_min_to_max_mb": 44.26
+    },
+    "moon_slot1": {
+      "alive_samples": 240,
+      "cpu_s_last": 191.35,
+      "rss_growth_mb": -44.15,
+      "rss_mb_last": 71.52,
+      "rss_mb_max": 115.67,
+      "rss_mb_mean": 81.4,
+      "rss_mb_min": 70.09,
+      "rss_min_to_max_mb": 45.57
+    },
+    "moon_slot2": {
+      "alive_samples": 240,
+      "cpu_s_last": 175.14,
+      "rss_growth_mb": -43.68,
+      "rss_mb_last": 71.28,
+      "rss_mb_max": 114.96,
+      "rss_mb_mean": 80.21,
+      "rss_mb_min": 68.97,
+      "rss_min_to_max_mb": 46.0
+    },
+    "moon_slot3": {
+      "alive_samples": 240,
+      "cpu_s_last": 171.57,
+      "rss_growth_mb": -47.48,
+      "rss_mb_last": 67.53,
+      "rss_mb_max": 115.0,
+      "rss_mb_mean": 79.96,
+      "rss_mb_min": 67.53,
+      "rss_min_to_max_mb": 47.48
+    },
+    "moon_slot4": {
+      "alive_samples": 240,
+      "cpu_s_last": 176.62,
+      "rss_growth_mb": -51.86,
+      "rss_mb_last": 63.65,
+      "rss_mb_max": 115.51,
+      "rss_mb_mean": 76.44,
+      "rss_mb_min": 62.07,
+      "rss_min_to_max_mb": 53.45
+    },
+    "proxy": {
+      "alive_samples": 240,
+      "cpu_s_last": 60.39,
+      "rss_growth_mb": 66.7,
+      "rss_mb_last": 124.0,
+      "rss_mb_max": 159.69,
+      "rss_mb_mean": 98.52,
+      "rss_mb_min": 44.3,
+      "rss_min_to_max_mb": 115.38
+    }
+  },
+  "sample_count": 240,
+  "samples_with_api_errors": 1,
+  "samples_with_ws_failures": 0,
+  "schema": "sonicpad-phase3d-stability-summary/1",
+  "service_stable": true,
+  "slots": {
+    "1": {
+      "ok_samples": 240,
+      "print_states": [
+        "standby"
+      ],
+      "samples": 240,
+      "states": [
+        "ready"
+      ],
+      "versions": [
+        "v0.11.0+985c1d0"
+      ]
+    },
+    "2": {
+      "ok_samples": 239,
+      "print_states": [
+        "None",
+        "standby"
+      ],
+      "samples": 240,
+      "states": [
+        "None",
+        "ready"
+      ],
+      "versions": [
+        "None",
+        "v0.11.0+985c1d0"
+      ]
+    },
+    "3": {
+      "ok_samples": 240,
+      "print_states": [
+        "standby"
+      ],
+      "samples": 240,
+      "states": [
+        "ready"
+      ],
+      "versions": [
+        "v0.11.0+985c1d0"
+      ]
+    },
+    "4": {
+      "ok_samples": 240,
+      "print_states": [
+        "standby"
+      ],
+      "samples": 240,
+      "states": [
+        "ready"
+      ],
+      "versions": [
+        "v0.11.0+985c1d0"
+      ]
+    }
+  },
+  "source_schema": "sonicpad-phase3d-stability/1",
+  "started": "2026-12-22T04:51:14Z",
+  "total_api_error_samples": 1,
+  "wall_duration_seconds": 7201.0,
+  "websocket_slots_ok_max": 4,
+  "websocket_slots_ok_min": 4
+}

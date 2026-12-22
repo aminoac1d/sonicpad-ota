@@ -83,7 +83,7 @@ def main(argv=None):
     ap.add_argument("--official-rootfs", type=Path,
                     default=Path("/root/phase2/official-1.0.6.54.20"))
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--version", default="1.0.6.54.21")
+    ap.add_argument("--version", default="1.0.6.54.22")
     ap.add_argument("--timestamp", default=None)
     ap.add_argument("--skip-stock-check", action="store_true")
     ap.add_argument("--manifest", type=Path)
@@ -104,8 +104,9 @@ def main(argv=None):
     desc_text = desc.read_text(encoding="utf-8")
     require(desc_text.count("1.0.6.54.20") == 3, "unexpected official sw-description version")
     desc_text = desc_text.replace("1.0.6.54.20", version)
+    label = "RC2" if version.endswith(".22") else "RC1"
     desc_text = desc_text.replace("Firmware update for Tina Project",
-                                  "SonicPad Revival RC1 firmware update (base 1.0.6.54.20)")
+                                  "SonicPad Revival %s firmware update (base 1.0.6.54.20)" % label)
     swu_name = "t800-sonic_lcd-ab_%s.swu" % version
     swu_path = outdir / swu_name
     desc_hash = hashlib.sha256(desc_text.encode("utf-8")).hexdigest()
@@ -164,7 +165,7 @@ def main(argv=None):
                 except FileNotFoundError:
                     pass
     manifest = {
-        "schema": "sonicpad-phase3c-swu/1",
+        "schema": "sonicpad-phase3d-swu/1",
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "official Creality 1.0.6.54.20 kernel/uboot/sw-description + RC1 rootfs",
         "version": version,

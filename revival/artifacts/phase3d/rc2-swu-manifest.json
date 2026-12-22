@@ -1,0 +1,43 @@
+{
+  "base": "official Creality 1.0.6.54.20 kernel/uboot/sw-description + RC1 rootfs",
+  "config_ini": {
+    "bytes": 195,
+    "metadata": {
+      "file": "t800-sonic_lcd-ab_1.0.6.54.22.swu",
+      "hash": "a8cf107f9ea5d5d316b05b8c1849e1ff",
+      "type": "whole_machine",
+      "version": 20261222071841
+    },
+    "path": "<build>/swu/config.ini",
+    "sha256": "655bea55f403042ae4901b0f57ff5246016a704e26367616b7a7df423ef20de5"
+  },
+  "created_utc": "2026-12-22T07:18:52Z",
+  "kernel": {
+    "bytes": 10969088,
+    "sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
+  },
+  "rootfs": {
+    "bytes": 489586688,
+    "path": "<build>/rc2.sqsh",
+    "sha256": "7b266262e91cd4479671509ced3d0fbd24dc8d3a60d6af0095bcdaa16b99b49a"
+  },
+  "schema": "sonicpad-phase3d-swu/1",
+  "stock_swupdate_check": {
+    "rc": 0,
+    "tail": "Swupdate v2019.11.0\n\nLicensed under GPLv2. See source distribution for detailed copyright notices.\n\nRegistered handlers:\n\tdummy\n\tawuboot\n\tawboot0\n\tuboot\n\tbootloader\n\traw\n\trawfile\n\trawcopy\n\trdiff_image\n\trdiff_file\n\tshellscript\n\tpreinstall\n\tpostinstall\n[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:\n\tfilename sw-description\n\tsize 3672\n\tchecksum 0x3066c VERIFIED\n[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.22\n[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC2 firmware update (base 1.0.6.54.20)\n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_version = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_mode = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_software = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_param = \n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename uboot\n\tsize 1015808\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename kernel\n\tsize 10969088\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename rootfs\n\tsize 489586688\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 171\n\tnot required\nsuccessfully checked '/tmp/phase3c-swu-check/t800-sonic_lcd-ab_1.0.6.54.22.swu'\n"
+  },
+  "sw_description": {
+    "sha256": "9ceac40cb737dcb6f2859d6c91ce3adfa7ea8bc0a8aacf23d7188bf4e134368b"
+  },
+  "swu": {
+    "bytes": 501576192,
+    "md5": "a8cf107f9ea5d5d316b05b8c1849e1ff",
+    "path": "<build>/swu/t800-sonic_lcd-ab_1.0.6.54.22.swu",
+    "sha256": "1469a67e0ffe8c624b9b59bbbbc65670e5abe885e22539c352183ed6644dc4c9"
+  },
+  "uboot": {
+    "bytes": 1015808,
+    "sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "version": "1.0.6.54.22"
+}

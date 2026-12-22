@@ -26,8 +26,9 @@ def main(argv=None):
     ap.add_argument("--official-swu-dir", type=Path, required=True,
                     help="extracted official swu directory containing kernel/uboot/sw-description")
     ap.add_argument("--work", type=Path, required=True)
-    ap.add_argument("--version", default="rc1")
-    ap.add_argument("--swu-version", default="1.0.6.54.21")
+    ap.add_argument("--version", default="rc2")
+    ap.add_argument("--swu-version", default="1.0.6.54.22")
+    ap.add_argument("--rootfs-version", default="1.0.6.54.22-rc2")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     work = args.work.resolve()
@@ -49,6 +50,7 @@ def main(argv=None):
         "--official-rootfs", str(args.official_rootfs),
         "--release-archive", str(release_archive),
         "--release-version", args.version,
+        "--rootfs-version", args.rootfs_version,
         "--tree", str(rootfs_tree),
         "--squashfs", str(rootfs_image),
         "--manifest", str(rootfs_manifest),

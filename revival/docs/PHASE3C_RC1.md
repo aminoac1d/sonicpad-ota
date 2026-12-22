@@ -1,5 +1,9 @@
 # Phase 3C — real SonicPad runtime integration and RC1 assembly
 
+> RC1 artifacts and this report are preserved. The hardened successor is
+> [PHASE3D_RC2.md](PHASE3D_RC2.md), which starts from this RC1 commit
+> `63f7d4cd19b92313b50c8f0af0bff423233b466c`.
+
 Phase 3C replaces the vendor Klipper/Moonraker Python trees inside the official
 Creality 1.0.6.54.20 rootfs with one versioned runtime release, keeps the
 original Qt shell, Fluidd Pad, Django backend, printer configuration and

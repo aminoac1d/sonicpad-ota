@@ -16,6 +16,8 @@ import urllib.request
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import phase3_release as rel
+import printer_state as ps
+import service_control as sc
 
 
 def device_root(value):
@@ -69,23 +71,29 @@ def seed(root, archive, version, expected_sha256=None):
             rel.write_json(lab / ".phase3-pending",
                            {"current": current, "previous": previous})
             rel.point(lab, "current", version)
+            stale = lab / ".phase3-trial"
+            if stale.is_file():
+                try:
+                    os.replace(str(stale), str(lab / (
+                        ".phase3-trial.seed-stale." + str(int(rel.time.time())))))
+                except OSError:
+                    pass
             (lab / ".phase3-pending").unlink()
             rel.sync_dir(lab)
     return root
 
 
-def printer_busy():
-    """Best-effort guard: return True only when Moonraker reports a print."""
-    try:
-        with urllib.request.urlopen(
-                "http://127.0.0.1:7125/printer/objects/query?print_stats",
-                timeout=2) as r:
-            doc = json.loads(r.read(131072).decode("utf-8"))
-        state = (doc.get("result") or {}).get("status", {}).get(
-            "print_stats", {}).get("state")
-        return state in ("printing", "paused")
-    except Exception:
-        return None
+def printer_safety():
+    """Inspect all four configured/enabled printer instances."""
+    return ps.inspect_all()
+
+
+def safety_error(state, force=False):
+    if state.get("busy_slots"):
+        return "printing/paused on slots %r; operation refused" % state["busy_slots"]
+    if state.get("unknown_slots") and not force:
+        return "unknown printer state on slots %r; use --force only for an intentional override" % state["unknown_slots"]
+    return None
 
 
 def main(argv=None):
@@ -113,6 +121,10 @@ def main(argv=None):
             p.add_argument("--force", action="store_true")
         if name == "rollback":
             p.add_argument("--version", help="ignored; kept for script clarity")
+            p.add_argument("--force", action="store_true")
+        if name == "recover":
+            p.add_argument("--no-restart", action="store_true")
+            p.add_argument("--force", action="store_true")
 
     args = ap.parse_args(argv)
     try:
@@ -129,25 +141,87 @@ def main(argv=None):
             path = rel.verify(root, args.version)
             print(json.dumps({"ok": True, "release": str(path)}, sort_keys=True))
         elif args.command == "activate":
-            busy = printer_busy()
-            if busy and not args.force:
-                raise ValueError("printer is printing/paused; use --force only when safe")
-            rel.activate_release(root, args.version, allow_device=True)
-            print(json.dumps({"ok": True, "printer_busy": busy,
-                              "result": rel.status(root, allow_device=True)},
-                             sort_keys=True))
+            with sc.operation_lock(root):
+                safety = printer_safety()
+                err = safety_error(safety, args.force)
+                if err:
+                    raise ValueError(err)
+                rel.activate_release(root, args.version, allow_device=True)
+                code, restart = sc.restart(root, allow_unknown=args.force,
+                                           force=args.force)
+                rollback = None
+                if code == 1:
+                    try:
+                        rel.rollback_trial(root, allow_device=True)
+                        code2, restart2 = sc.restart(root, allow_unknown=True,
+                                                     force=True)
+                        rollback = {"restart_code": code2, "restart": restart2}
+                    except Exception as e:
+                        rollback = {"error": "%s: %s" % (type(e).__name__, e)}
+                print(json.dumps({
+                    "ok": code == 0,
+                    "printer_safety": safety,
+                    "restart_code": code,
+                    "restart": restart,
+                    "rollback_after_failed_restart": rollback,
+                    "result": rel.status(root, allow_device=True),
+                }, sort_keys=True))
+                if code != 0:
+                    return 1
         elif args.command == "commit":
             rel.commit_trial(root, allow_device=True)
             print(json.dumps({"ok": True, "result": rel.status(root, allow_device=True)},
                              sort_keys=True))
         elif args.command == "rollback":
-            restored = rel.rollback(root, allow_device=True)
-            print(json.dumps({"ok": True, "restored": restored,
-                              "result": rel.status(root, allow_device=True)}, sort_keys=True))
+            with sc.operation_lock(root):
+                safety = printer_safety()
+                err = safety_error(safety, args.force)
+                if err:
+                    raise ValueError(err)
+                restored = rel.rollback(root, allow_device=True)
+                code, restart = sc.restart(root, allow_unknown=args.force,
+                                           force=args.force)
+                print(json.dumps({
+                    "ok": code == 0,
+                    "restored": restored,
+                    "printer_safety": safety,
+                    "restart_code": code,
+                    "restart": restart,
+                    "result": rel.status(root, allow_device=True),
+                }, sort_keys=True))
+                if code != 0:
+                    return 1
         elif args.command == "recover":
-            restored = rel.recover(root, allow_device=True)
-            print(json.dumps({"ok": True, "restored": restored,
-                              "result": rel.status(root, allow_device=True)}, sort_keys=True))
+            with sc.operation_lock(root):
+                restored = rel.recover(root, allow_device=True)
+                if args.no_restart:
+                    print(json.dumps({"ok": True, "restored": restored,
+                                      "result": rel.status(root, allow_device=True)},
+                                     sort_keys=True))
+                else:
+                    safety = printer_safety()
+                    err = safety_error(safety, args.force)
+                    if err:
+                        print(json.dumps({
+                            "ok": False,
+                            "restored": restored,
+                            "error": err,
+                            "printer_safety": safety,
+                            "result": rel.status(root, allow_device=True),
+                        }, sort_keys=True))
+                        return 1
+                    code, restart = sc.restart(root, allow_unknown=args.force,
+                                               force=args.force)
+                    print(json.dumps({
+                        "ok": code == 0,
+                        "restored": restored,
+                        "restart_code": code,
+                        "restart": restart,
+                        "printer_safety": safety,
+                        "result": rel.status(root, allow_device=True),
+                    }, sort_keys=True))
+                    if code != 0:
+                        return 1
         elif args.command == "status":
             print(json.dumps({"ok": True, "result": rel.status(root, allow_device=True)},
                              sort_keys=True))

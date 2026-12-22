@@ -1,0 +1,42 @@
+{
+  "schema": "sonicpad-phase3d-ui-evidence/1",
+  "environment": {
+    "frontend": "original vendor /usr/share/fluidd-pad from official 1.0.6.54.20 rootfs",
+    "qml": "original vendor /usr/share/web/pad/main.qml",
+    "shell": "compatible x86_64 lab sp_shell rebuilt 2026-12-22 with updated compileConfig bridge (not vendor qt-browser)",
+    "backend": "real RC2 chroot nginx (80/8000), vendor Django 8004, routing proxy 8005, four real Moonraker 7125-7128, real builder 8070",
+    "display": "Xvfb 1024x600, QtWebEngine Remote Debugging (CDP)",
+    "state_injection": "simulated local machine serial_number and udiskStatus set through the frontend Vuex store because no real hardware/serial/USB is present",
+    "external_network_contacted": false,
+    "physical_flash": false
+  },
+  "verified": {
+    "original_frontend_loaded": true,
+    "firmware_tools_route_rendered": true,
+    "printer_model_options_rendered": true,
+    "stm32f401_selection_rendered": true,
+    "get_server_url_via_rc2_nginx": {
+      "klipper_complie_url": "http://127.0.0.1",
+      "klipper_complie_port": 80,
+      "mcu_builder_routing": "same-origin-local-builder"
+    },
+    "screenshots": [
+      "ui/02-firmware-tools-default.png",
+      "ui/03-firmware-tools-configured.png",
+      "ui/04-firmware-generated.png",
+      "ui/ui-rc2-firmware2.png"
+    ]
+  },
+  "not_verified": {
+    "generate_click_end_to_end": "After injecting simulated serial/USB state, clicking the original Generate button did not produce a compileConfig bridge request or builder build in the lab. The real Generate/Export HTTP flow through nginx and builder was verified separately (Phase 3C lab). The vendor qt-browser click-through remains a physical gate.",
+    "download_and_export_click": "Not reached because Generate did not reach the export dialog.",
+    "printer_selection_configuration_file_management_other_workflows": "Only the FirmwareTools page and STM32F401 selectors were exercised in this run; other original workflows remain hardware/regular UI validation items.",
+    "screenshots_visual_review": "Screenshots were captured by CDP and stored; the automated run did not perform OCR/visual review."
+  },
+  "limitations": [
+    "Lab shell MyClass implements a compatible bridge, not vendor qt-browser; offscreen rendering of vendor qt-browser is unavailable.",
+    "The x86 lab container reaches WSL services through socat and host.docker.internal; production uses the same-origin RC2 nginx directly.",
+    "Simulated serial and USB status were injected through the frontend store; no actual machine ID or USB was present."
+  ],
+  "time_utc": "2026-12-22T05:25:00Z"
+}

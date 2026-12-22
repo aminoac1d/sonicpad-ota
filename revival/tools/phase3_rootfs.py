@@ -125,7 +125,9 @@ def install_assets(tree):
         dest.chmod(mode)
     libdir = tree / "usr/lib/sonicpad"
     libdir.mkdir(parents=True, exist_ok=True)
-    for name in ("phase3_release.py", "c3_lifecycle.py", "phase3_runtime_manager.py"):
+    for name in ("phase3_release.py", "c3_lifecycle.py", "phase3_runtime_manager.py",
+                 "printer_state.py", "service_control.py",
+                 "legacy_moonraker_migration.py", "moonraker_config.py"):
         src = HERE / name
         require(src.is_file(), "missing runtime manager module: " + name)
         dest = libdir / name
@@ -133,9 +135,20 @@ def install_assets(tree):
         dest.chmod(0o644)
 
 
-def patch_one_init(path, is_moonraker):
+def patch_one_init(path, is_moonraker, slot):
     text = path.read_text(encoding="utf-8")
     require("USE_PROCD=1\n" in text, "unexpected init script: " + str(path))
+    gate = ("    i=0\n"
+            "    while [ ! -f /mnt/UDISK/sonicpad/state/runtime-ready ] && [ \"$i\" -lt 60 ]; do\n"
+            "        sleep 1\n"
+            "        i=$((i + 1))\n"
+            "    done\n"
+            "    [ -f /mnt/UDISK/sonicpad/state/runtime-ready ] || return 1\n")
+    if "state/runtime-ready" not in text:
+        require(text.count("start_service() {\n") == 1,
+                "unexpected start_service in " + str(path))
+        text = text.replace("start_service() {\n",
+                            "start_service() {\n" + gate, 1)
     if "CURRENT=/mnt/UDISK/sonicpad/current\n" not in text:
         text = text.replace("USE_PROCD=1\n",
                             "USE_PROCD=1\nCURRENT=/mnt/UDISK/sonicpad/current\n", 1)
@@ -162,11 +175,22 @@ def patch_one_init(path, is_moonraker):
     text = text.replace(old_env, new_env)
     require(old_script in text, "unexpected script path in " + str(path))
     text = text.replace(old_script, new_script)
+    if not is_moonraker and slot > 1:
+        old_uds = " -a /tmp/klippy_uds%d" % slot
+        require(text.count(old_uds) == 1, "unexpected Klipper UDS command in " + str(path))
+        text = text.replace(old_uds, old_uds + " -I /tmp/printer%d" % slot)
     if is_moonraker:
         old_cmd = "$CURRENT/moonraker/moonraker/moonraker.py -c "
-        new_cmd = "$CURRENT/moonraker/moonraker/moonraker.py -d /mnt/UDISK -c "
+        new_cmd = ("$CURRENT/moonraker/moonraker/moonraker.py "
+                   "-d /mnt/UDISK/.sonicpad_moonraker/slot%d -c " % slot)
         require(text.count(old_cmd) == 1, "unexpected Moonraker command in " + str(path))
         text = text.replace(old_cmd, new_cmd)
+        old_cond = 'if [[ "$md5" == "$MD5" || "$cfg_ver" != "$CFG_VERSION" ]]; then'
+        new_cond = 'if [[ "$md5" == "$MD5" ]]; then'
+        if old_cond in text:
+            # Never replace a user-customized config only because its version
+            # record is missing; migrate only the known stock default hash.
+            text = text.replace(old_cond, new_cond)
     if "procd_set_param respawn" not in text:
         require(text.count("    procd_open_instance\n") == 1,
                 "unexpected instance block in " + str(path))
@@ -178,12 +202,10 @@ def patch_one_init(path, is_moonraker):
 
 def patch_init_scripts(tree):
     initdir = tree / "etc/init.d"
-    for name in ("moonraker_service", "moonraker_service.2",
-                 "moonraker_service.3", "moonraker_service.4"):
-        patch_one_init(initdir / name, True)
-    for name in ("klipper_service", "klipper_service.2",
-                 "klipper_service.3", "klipper_service.4"):
-        patch_one_init(initdir / name, False)
+    for slot in range(1, 5):
+        suffix = "" if slot == 1 else ".%d" % slot
+        patch_one_init(initdir / ("moonraker_service" + suffix), True, slot)
+        patch_one_init(initdir / ("klipper_service" + suffix), False, slot)
 
 
 def server_blocks(text):
@@ -272,6 +294,73 @@ def patch_nginx(tree):
     path.write_text("".join(lines), encoding="utf-8")
 
 
+def quarantine_legacy_mcu(tree):
+    """Move legacy prebuilt MCU firmware out of the stock distribution path.
+
+    The originals are retained inside the rootfs under a quarantine directory
+    with a manifest. The original UI can still select printer models and
+    install stock configs, but it can no longer accidentally copy an outdated
+    v0.10.x binary as if it were the v0.14.0 host's matching firmware.
+    """
+    base = tree / "usr/share/klipper-brain"
+    src = base / "printer_config/firmware"
+    quarantine = base / "legacy-mcu-quarantine"
+    if not src.is_dir():
+        return {"status": "absent"}
+    dest = quarantine / "firmware"
+    if dest.exists():
+        return {"status": "already-quarantined", "path": str(dest)}
+    quarantine.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(src), str(dest))
+    assets = []
+    for p in sorted(dest.rglob("*")):
+        if not p.is_file():
+            continue
+        data = p.read_bytes()
+        fmt = "intel-hex" if data[:1] == b":" else "raw-bin"
+        assets.append({
+            "path": str(p.relative_to(quarantine)).replace("\\", "/"),
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "format": fmt,
+            "status": "legacy-quarantined",
+            "reason": "prebuilt firmware older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated",
+        })
+    manifest = {
+        "schema": "sonicpad-legacy-mcu-quarantine/1",
+        "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "asset_count": len(assets),
+        "total_bytes": sum(a["bytes"] for a in assets),
+        "stock_ui_distribution_path": "/usr/share/klipper-brain/printer_config/firmware",
+        "quarantined_path": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
+        "policy": "blocked from stock UI distribution in RC2; config installs and Klipper v0.14.0 Generate/Export remain available",
+        "assets": assets,
+    }
+    (quarantine / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (quarantine / "README.md").write_text(
+        "# Legacy MCU firmware quarantine\n\n"
+        "The official 1.0.6.54.20 rootfs contained prebuilt MCU firmware under\n"
+        "`printer_config/firmware`. Those images were built from older Klipper\n"
+        "versions (mostly v0.10.x, one Prusa lineage and newer vendor relabels)\n"
+        "and were not regenerated or compatibility-validated against the\n"
+        "Revival Klipper v0.14.0 host.\n\n"
+        "RC2 moves the directory here with its SHA-256 manifest so the stock\n"
+        "BootGuide model list cannot accidentally distribute or line-flash an\n"
+        "incompatible binary. The originals are retained unchanged. Printer\n"
+        "model selection and config installation still use the stock config\n"
+        "files at their original paths; firmware generation uses the local\n"
+        "v0.14.0 MCU builder (Generate/Export in the original UI).\n\n"
+        "This is reversible: moving `firmware` back to\n"
+        "`printer_config/firmware` restores the stock behaviour, but those\n"
+        "binaries must not be presented as v0.14.0 output.\n",
+        encoding="utf-8")
+    return {"status": "quarantined", "path": str(dest),
+            "asset_count": len(assets), "total_bytes": manifest["total_bytes"],
+            "manifest_sha256": hashlib.sha256(
+                (quarantine / "manifest.json").read_bytes()).hexdigest()}
+
+
 def add_rc_symlinks(tree):
     rcd = tree / "etc/rc.d"
     services = {
@@ -288,7 +377,7 @@ def add_rc_symlinks(tree):
             os.symlink("../init.d/" + name, link)
 
 
-def install_seed(tree, archive, version):
+def install_seed(tree, archive, version, rootfs_version="1.0.6.54.22-rc2"):
     seed_dir = tree / "usr/share/sonicpad-runtime"
     seed_dir.mkdir(parents=True, exist_ok=True)
     seed_name = "sonicpad-release-%s.tar.gz" % version
@@ -297,7 +386,7 @@ def install_seed(tree, archive, version):
     digest = sha256_file(dest)
     (seed_dir / (seed_name + ".sha256")).write_text(digest + "\n", encoding="utf-8")
     (tree / "etc/sonicpad-release").write_text(
-        "rootfs=1.0.6.54.21-rc1\nruntime=%s\nbase=1.0.6.54.20\n" % version,
+        "rootfs=%s\nruntime=%s\nbase=1.0.6.54.20\n" % (rootfs_version, version),
         encoding="ascii")
     return digest
 
@@ -313,7 +402,7 @@ KEY_FILES = (
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
     manifest = {
-        "schema": "sonicpad-phase3c-rc1-rootfs/1",
+        "schema": "sonicpad-phase3d-rc2-rootfs/1",
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
@@ -340,7 +429,9 @@ def build_manifest(tree, args, seed_sha, release_sha, release_version):
             manifest["files"][rel] = {"bytes": p.stat().st_size,
                                       "sha256": sha256_file(p)}
     for name in ("phase3_release.py", "c3_lifecycle.py",
-                 "phase3_runtime_manager.py", "health_supervisor.py"):
+                 "phase3_runtime_manager.py", "printer_state.py",
+                 "service_control.py", "legacy_moonraker_migration.py",
+                 "moonraker_config.py", "health_supervisor.py"):
         p = tree / "usr/lib/sonicpad" / name
         manifest["files"]["usr/lib/sonicpad/" + name] = {
             "bytes": p.stat().st_size, "sha256": sha256_file(p)}
@@ -352,7 +443,8 @@ def main(argv=None):
     ap.add_argument("--official-rootfs", type=Path, required=True,
                     help="official 1.0.6.54.20 rootfs extraction (tmp must be empty)")
     ap.add_argument("--release-archive", type=Path, required=True)
-    ap.add_argument("--release-version", default="rc1")
+    ap.add_argument("--release-version", default="rc2")
+    ap.add_argument("--rootfs-version", default="1.0.6.54.22-rc2")
     ap.add_argument("--tree", type=Path, required=True)
     ap.add_argument("--squashfs", type=Path)
     ap.add_argument("--manifest", type=Path)
@@ -369,9 +461,11 @@ def main(argv=None):
     patch_moonraker_configs(args.tree)
     patch_nginx(args.tree)
     add_rc_symlinks(args.tree)
-    seed_sha = install_seed(args.tree, archive, args.release_version)
+    seed_sha = install_seed(args.tree, archive, args.release_version,
+                            args.rootfs_version)
     manifest = build_manifest(args.tree, args, seed_sha, release_sha,
                               args.release_version)
+    manifest["legacy_mcu_quarantine"] = quarantine_legacy_mcu(args.tree)
     manifest["tree"] = str(args.tree)
     if args.squashfs:
         out = args.squashfs.resolve()

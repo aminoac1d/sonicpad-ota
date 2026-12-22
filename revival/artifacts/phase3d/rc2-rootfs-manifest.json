@@ -1,0 +1,120 @@
+{
+  "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+  "created_utc": "2026-12-22T07:18:11Z",
+  "files": {
+    "etc/init.d/klipper_service": {
+      "bytes": 2028,
+      "sha256": "fdbe846ffc859069ecfbbea5627102640dffc861b228aa4c63648797b56d8468"
+    },
+    "etc/init.d/moonraker_service": {
+      "bytes": 2078,
+      "sha256": "5519113b2e101f3c601d720ee0b44a6f6add6683105c190faaec9cc342f8498d"
+    },
+    "etc/init.d/sonicpad-builder": {
+      "bytes": 1509,
+      "sha256": "1205c2dd6120b3a5e971bfcdf667241936977b590b71590a345e736391715f89"
+    },
+    "etc/init.d/sonicpad-health": {
+      "bytes": 674,
+      "sha256": "087daffa88a3c5a4d583363f7585e45825f852e6dd1a57ba1b4a51270ee8abca"
+    },
+    "etc/init.d/sonicpad-routing-proxy": {
+      "bytes": 957,
+      "sha256": "dcc879759092c9ba4637a895a3a14373df363eee2ae4a746f1196315070bacc4"
+    },
+    "etc/init.d/sonicpad-runtime": {
+      "bytes": 320,
+      "sha256": "7d41df8750f6b794d7f804e7a2e13cbb09bfc69e7eb2fae811971504d39093b3"
+    },
+    "etc/nginx/nginx.conf": {
+      "bytes": 42337,
+      "sha256": "e988020480dd26b6cdac8ad7bcb5225312a1f90bacb62b112ef1453a033bcbd4"
+    },
+    "etc/sonicpad-release": {
+      "bytes": 52,
+      "sha256": "498ad3811eb73f3d941cd9aefbc667fbed6a18ad1968746b7751291aa7e35dfe"
+    },
+    "usr/bin/sonicpad-release": {
+      "bytes": 336,
+      "sha256": "05840f61860c0bcd33ad8126731b8a6f077e3aac476e0c53110fff95d0d8f007"
+    },
+    "usr/lib/sonicpad/c3_lifecycle.py": {
+      "bytes": 14131,
+      "sha256": "336c5320829f756bdd8ab6cee271042635313a3c28eee1037f26c8846d965677"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 21435,
+      "sha256": "d1841d49a6a731968e09da5cb84faae038e3b45559cee4146df7f637ad3ee097"
+    },
+    "usr/lib/sonicpad/legacy_moonraker_migration.py": {
+      "bytes": 9851,
+      "sha256": "cfb3715415db655c2adf6c1f5619791e7c8e714234f752ada030633fefa4e828"
+    },
+    "usr/lib/sonicpad/moonraker_config.py": {
+      "bytes": 5017,
+      "sha256": "fb6d193e152eae844932d3b101bb3412a2d382ee7af417267bc76df91da80a69"
+    },
+    "usr/lib/sonicpad/phase3_release.py": {
+      "bytes": 23857,
+      "sha256": "d859ec2c38660a2004943a8f8cfd1e5f159ed36e5287dda41c4be60c404b4f3c"
+    },
+    "usr/lib/sonicpad/phase3_runtime_manager.py": {
+      "bytes": 9838,
+      "sha256": "1eaa851ec140de5a967fd243ca3994e2748d79f4e5cd7c6aca3bed7f9ebef864"
+    },
+    "usr/lib/sonicpad/printer_state.py": {
+      "bytes": 9575,
+      "sha256": "430bad33405fa16b8246c9b694cd33f8f12368f1abf6c7fc07650e7f33d0c719"
+    },
+    "usr/lib/sonicpad/service_control.py": {
+      "bytes": 13556,
+      "sha256": "e977b359858441d1c88e9f14121014cc8ec6e9fee1b732c3b840996ed88b00c3"
+    }
+  },
+  "legacy_mcu_quarantine": {
+    "asset_count": 32,
+    "manifest_sha256": "6df29c68566866f0e71507cc92a80107ac03236a85cef1506c26a978de0b5f7c",
+    "path": "<build>/rootfs-rc2/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
+    "status": "quarantined",
+    "total_bytes": 983354
+  },
+  "new_services": [
+    "sonicpad-runtime",
+    "sonicpad-builder",
+    "sonicpad-routing-proxy",
+    "sonicpad-health"
+  ],
+  "nginx": "port 80 and 8000 /settings -> proxy 8005; builder routes -> 8070; Host forwarded",
+  "patched_services": [
+    "moonraker_service",
+    "moonraker_service.2",
+    "moonraker_service.3",
+    "moonraker_service.4",
+    "klipper_service",
+    "klipper_service.2",
+    "klipper_service.3",
+    "klipper_service.4"
+  ],
+  "release_archive_sha256": "b92ee7b893bab2375e5383c7ad4696eee6c9e09c939b4e2cf46e0e949f2dd6f5",
+  "release_version": "rc2",
+  "removed_trees": [
+    "usr/share/klippy-env",
+    "usr/share/moonraker",
+    "usr/share/moonraker-env"
+  ],
+  "schema": "sonicpad-phase3d-rc2-rootfs/1",
+  "seed_archive_sha256": "b92ee7b893bab2375e5383c7ad4696eee6c9e09c939b4e2cf46e0e949f2dd6f5",
+  "squashfs": {
+    "bytes": 489586688,
+    "fits": true,
+    "headroom_bytes": 47284224,
+    "partition_limit_bytes": 536870912,
+    "path": "<build>/rc2.sqsh",
+    "sha256": "7b266262e91cd4479671509ced3d0fbd24dc8d3a60d6af0095bcdaa16b99b49a"
+  },
+  "vendor_klipper_compatibility_dirs": [
+    "config",
+    "docs"
+  ],
+  "vendor_klipper_compatibility_files": []
+}
