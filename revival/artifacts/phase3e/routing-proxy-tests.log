@@ -1,0 +1,15 @@
+test_overload_returns_503_instead_of_unbounded_threads (__main__.BoundedQueueTests.test_overload_returns_503_instead_of_unbounded_threads) ... ok
+test_dynamic_host_origin (__main__.DynamicOriginTests.test_dynamic_host_origin) ... ok
+test_cors_headers_pass_through (__main__.ProxyTests.test_cors_headers_pass_through) ... ok
+test_get_query_rewrite (__main__.ProxyTests.test_get_query_rewrite) ... ok
+test_get_server_url_post_is_rewritten (__main__.ProxyTests.test_get_server_url_post_is_rewritten) ... ok
+test_health_reports_bounded_worker_pool (__main__.ProxyTests.test_health_reports_bounded_worker_pool) ... ok
+test_http11_keepalive_client_is_closed_after_response (__main__.ProxyTests.test_http11_keepalive_client_is_closed_after_response)
+A keepalive client must not pin a pooled worker thread forever. ... ok
+test_other_methods_pass_through_unchanged (__main__.ProxyTests.test_other_methods_pass_through_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.439s
+
+OK
+proxy_rc=0

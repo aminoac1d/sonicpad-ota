@@ -2,6 +2,7 @@
 # Prepare the versioned runtime release before Klipper/Moonraker services start.
 # Runs synchronously from /etc/init.d/sonicpad-runtime at START=54.
 set -u
+umask 022
 ROOT=/mnt/UDISK/sonicpad
 UDISK=/mnt/UDISK
 SEED_DIR=/usr/share/sonicpad-runtime
@@ -22,6 +23,18 @@ fail() {
     log "ERROR: $*"
     rm -f "$READY" 2>/dev/null || true
     exit 1
+}
+
+# Vendor services (nginx "user root", gunicorn/runserver, Klipper and
+# Moonraker) run as root. Data directories stay readable/traversable for any
+# future unprivileged reader but are never world-writable. Refuse symlinked
+# directories so a chmod cannot be redirected outside the data tree; chmod is
+# applied to directory entries only and never recursively to user files.
+secure_dir() {
+    secure_target="$1"
+    [ ! -L "$secure_target" ] || fail "refusing symlinked data directory: $secure_target"
+    mkdir -p "$secure_target" || fail "cannot create $secure_target"
+    chmod 0755 "$secure_target" || fail "cannot secure permissions on $secure_target"
 }
 
 udisk_mounted() {
@@ -52,7 +65,10 @@ if [ "$FREE_KB" -lt "$MIN_FREE_KB" ]; then
     fail "insufficient UDISK free space: ${FREE_KB} KiB < ${MIN_FREE_KB} KiB"
 fi
 
-mkdir -p "$ROOT/releases" "$ROOT/updates" "$ROOT/state" "$ROOT/work" || fail "cannot create runtime directories"
+secure_dir "$ROOT"
+for d in releases updates state work; do
+    secure_dir "$ROOT/$d"
+done
 LOG="$ROOT/state/runtime_boot.log"
 rm -f "$READY" 2>/dev/null || true
 
@@ -60,16 +76,20 @@ rm -f "$READY" 2>/dev/null || true
 # by the compatibility path mapping in the Klipper/Moonraker release.
 for d in printer_config printer_config2 printer_config3 printer_config4 \
          printer_logs printer_logs2 printer_logs3 printer_logs4; do
-    mkdir -p "/mnt/UDISK/$d" || fail "cannot create /mnt/UDISK/$d"
-    chmod 0777 "/mnt/UDISK/$d" 2>/dev/null || true
+    secure_dir "$UDISK/$d"
 done
+secure_dir "$UDISK/.crealityprint"
 for d in upload video snapshot; do
-    mkdir -p "/mnt/UDISK/.crealityprint/$d" || fail "cannot create /mnt/UDISK/.crealityprint/$d"
-    chmod 0777 "/mnt/UDISK/.crealityprint/$d" 2>/dev/null || true
+    secure_dir "$UDISK/.crealityprint/$d"
 done
+secure_dir "$UDISK/.sonicpad_moonraker"
 for d in slot1 slot2 slot3 slot4; do
-    mkdir -p "/mnt/UDISK/.sonicpad_moonraker/$d/database" || fail "cannot create Moonraker data directory $d"
+    secure_dir "$UDISK/.sonicpad_moonraker/$d"
+    secure_dir "$UDISK/.sonicpad_moonraker/$d/database"
 done
+# /mnt/UDISK itself is the pre-existing data-partition mount point (stock 1777).
+# It is intentionally not chmodded here: it is not a runtime-created data
+# directory, and every vendor service that writes to it runs as root.
 if [ ! -e /root/gcode_files ]; then
     ln -s /mnt/UDISK/.crealityprint/upload /root/gcode_files 2>/dev/null || true
 fi

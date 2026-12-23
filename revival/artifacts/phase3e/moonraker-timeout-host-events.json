@@ -1,0 +1,272 @@
+{
+  "collected_date": "2026-12-23",
+  "collection": {
+    "commands_used_for_extraction": [
+      "journalctl --since '2026-12-22 00:00:00+01:00' --until '2026-12-23 00:00:00+01:00' -k --no-pager -o short-iso  (filter: 'page allocation failure', 'Out of memory', 'Killed process', 'Workqueue:', allocator stack frames)",
+      "journalctl --since '2026-12-22 00:00:00+01:00' --until '2026-12-23 00:00:00+01:00' --no-pager -o short-iso  (filter: 'Under memory pressure'; kernel veth/docker0 messages)",
+      "PowerShell Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=2026-12-22T07:40; EndTime=2026-12-22T07:54} (local) and ProviderName='Volsnap' for the day",
+      "PowerShell Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Ntfs/Operational'; StartTime=2026-12-22T07:40; EndTime=2026-12-22T07:54} (local)"
+    ],
+    "hostname_removed": true,
+    "notes": [
+      "Journal covers the persistent WSL2 guest journal for the 2026-12-22 local day on the same boot on which the 2-hour run executed; entries were filtered to memory-pressure, page-allocation, OOM and veth-churn categories.",
+      "Windows event queries cover the second (main) stall window 07:40-07:54 local; the System log returned exactly one event and Ntfs/Operational returned exactly two events in that window.",
+      "No per-process or per-cgroup CPU/memory time series was retained by the lab harness; host evidence is post-hoc from persistent guest journal and Windows event logs.",
+      "OOM kills occurred later the same day (12:04:15Z) but not during the run window; they show the same 8GB guest remained memory-constrained."
+    ]
+  },
+  "host_environment": {
+    "note": "Values read on 2026-12-23 from the same still-running WSL guest; they describe the persistent guest configuration, not a snapshot of 2026-12-22.",
+    "platform": "WSL2 Ubuntu guest on Windows build workstation (aarch64 kernel 6.18.40.1-microsoft-standard-WSL2)",
+    "wsl_boot_local": "2026-12-21T22:39:41+01:00",
+    "wsl_config": {
+      "localhostForwarding": true,
+      "memory": "8GB",
+      "swap": "2GB"
+    },
+    "wsl_memtotal_mb": 7935,
+    "wsl_nproc_visible": 36,
+    "wsl_swap_total_mb": 2048
+  },
+  "run_window_utc": {
+    "end": "2026-12-22T06:51:15Z",
+    "start": "2026-12-22T04:51:14Z"
+  },
+  "schema": "sonicpad-phase3e-host-events/1",
+  "subject": "Host-side evidence relevant to the RC2 two-hour stability run (2026-12-22T04:51:14Z to 06:51:15Z)",
+  "timezone_note": "All timestamps are normalized to UTC. WSL journalctl and Windows event logs were recorded in local time (UTC+01:00 on 2026-12-22); the extractors converted them to UTC. Moonraker and Klipper log timestamps are already UTC.",
+  "windows_event_log": {
+    "interpretation": "At 06:46:51Z (07:46:51 local) Windows aborted a volume-C: shadow copy because its shadow-copy storage could not grow, and the shadow-copy volume on EVO500 was dismounted (surprise removal). This is concurrent host storage activity inside the stall window. It follows the first page-allocation failure (06:46:22Z) and the first Klipper stalls (06:46:16Z), so it is not established as the trigger; it is recorded as concurrent host I/O activity of uncertain causal relevance. The same Volsnap id=36 error recurs on other days, so it is not unique to this incident.",
+    "ntfs_operational_events_0740_0754_local": [
+      {
+        "device_name": "\\Device\\HarddiskVolumeShadowCopy1",
+        "id": 300,
+        "provider": "Microsoft-Windows-Ntfs",
+        "reason": "Surprise removal",
+        "time_utc": "2026-12-22T06:46:51Z",
+        "volume_label": "EVO500"
+      },
+      {
+        "device_name": "\\Device\\HarddiskVolumeShadowCopy1",
+        "id": 303,
+        "provider": "Microsoft-Windows-Ntfs",
+        "reason": "Surprise removal",
+        "time_utc": "2026-12-22T06:46:51Z",
+        "volume_label": "EVO500"
+      }
+    ],
+    "system_events_0740_0754_local": [
+      {
+        "id": 36,
+        "level": "Error",
+        "message": "The shadow copies of volume C: were aborted because the shadow copy storage could not grow due to a user imposed limit.",
+        "provider": "Volsnap",
+        "time_utc": "2026-12-22T06:46:51Z"
+      }
+    ],
+    "volsnap_id36_events_dec22_local_day": [
+      {
+        "id": 36,
+        "message": "The shadow copies of volume C: were aborted because the shadow copy storage could not grow due to a user imposed limit.",
+        "time_utc": "2026-12-22T06:46:51Z"
+      }
+    ]
+  },
+  "wsl_journal": {
+    "docker_network_churn": {
+      "minutes_with_churn_count": 39,
+      "note": "docker0 / bridge veth churn occurred throughout the run (e.g. 05:14-05:31Z, 06:15-06:25Z) without corresponding multi-second stalls, so container network churn alone is not sufficient to explain the stall windows. It is recorded only as context showing the same WSL2 guest was shared with other workloads during the run.",
+      "top_minutes_in_run_window": [
+        {
+          "count": 99,
+          "minute_utc": "2026-12-22T05:17Z"
+        },
+        {
+          "count": 67,
+          "minute_utc": "2026-12-22T05:21Z"
+        },
+        {
+          "count": 63,
+          "minute_utc": "2026-12-22T05:16Z"
+        },
+        {
+          "count": 63,
+          "minute_utc": "2026-12-22T05:23Z"
+        },
+        {
+          "count": 62,
+          "minute_utc": "2026-12-22T06:19Z"
+        }
+      ]
+    },
+    "interpretation": "Multi-second stalls of every lab process at 06:46-06:51Z and the smaller Klipper burst at 05:12:59-05:13:14Z both coincide with sustained guest 'Under memory pressure' notifications and order-7 page allocation failures whose stack passes through __alloc_pages_direct_compact. The 06:46:22Z failure is in kworker/0:1 under Workqueue 'hv_pri_chan vmbus_add_channel_work' and is followed within seconds by the first lab stalls. This is the strongest available root-cause evidence for a host/guest-wide scheduling stall.",
+    "memory_pressure_minutes_in_run_window": [
+      {
+        "count": 3,
+        "minute_utc": "2026-12-22T05:10Z"
+      },
+      {
+        "count": 3,
+        "minute_utc": "2026-12-22T05:11Z"
+      },
+      {
+        "count": 4,
+        "minute_utc": "2026-12-22T05:13Z"
+      },
+      {
+        "count": 1,
+        "minute_utc": "2026-12-22T06:45Z"
+      },
+      {
+        "count": 2,
+        "minute_utc": "2026-12-22T06:46Z"
+      },
+      {
+        "count": 4,
+        "minute_utc": "2026-12-22T06:48Z"
+      },
+      {
+        "count": 5,
+        "minute_utc": "2026-12-22T06:50Z"
+      },
+      {
+        "count": 23,
+        "minute_utc": "2026-12-22T06:51Z"
+      }
+    ],
+    "memory_pressure_minutes_outside_the_two_stall_windows_in_run_window": [],
+    "oom_events_in_run_window": [],
+    "oom_events_same_day_outside_run": [
+      {
+        "in_run_window": false,
+        "summary": "Global OOM killer invoked in the same 8GB WSL2 guest; killed processes including systemd, (sd-pam) and next-server (Next.js dev server). Outside the run window.",
+        "time_utc": "2026-12-22T12:04:15Z"
+      }
+    ],
+    "page_allocation_failures_by_utc_hour_dec22": {
+      "2026-12-21T23": 22,
+      "2026-12-22T00": 2,
+      "2026-12-22T02": 22,
+      "2026-12-22T04": 1,
+      "2026-12-22T05": 2,
+      "2026-12-22T06": 5,
+      "2026-12-22T07": 7,
+      "2026-12-22T10": 1,
+      "2026-12-22T11": 1,
+      "2026-12-22T12": 21
+    },
+    "page_allocation_failures_dec22_local_day_count": 84,
+    "page_allocation_failures_in_run_window": [
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0",
+          "__alloc_pages_noprof",
+          "vmbus_alloc_ring",
+          "__pfx_hvs_channel_cb",
+          "vmbus_open",
+          "hvs_probe",
+          "vmbus_probe",
+          "vmbus_device_register",
+          "vmbus_add_channel_work"
+        ],
+        "mode": "0xdc0(GFP_KERNEL|__GFP_ZERO)",
+        "order": 7,
+        "process": "kworker/0:2",
+        "time_utc": "2026-12-22T05:11:05Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      },
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0",
+          "__alloc_pages_noprof",
+          "vmbus_alloc_ring",
+          "__pfx_hvs_channel_cb",
+          "vmbus_open",
+          "hvs_probe",
+          "vmbus_probe",
+          "vmbus_device_register",
+          "vmbus_add_channel_work"
+        ],
+        "mode": "0xdc0(GFP_KERNEL|__GFP_ZERO)",
+        "order": 7,
+        "process": "kworker/0:2",
+        "time_utc": "2026-12-22T05:13:10Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      },
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0",
+          "__alloc_pages_noprof",
+          "vmbus_alloc_ring",
+          "__pfx_hvs_channel_cb",
+          "vmbus_open",
+          "hvs_probe",
+          "vmbus_probe",
+          "vmbus_device_register",
+          "vmbus_add_channel_work"
+        ],
+        "mode": "0xdc0(GFP_KERNEL|__GFP_ZERO)",
+        "order": 7,
+        "process": "kworker/0:1",
+        "time_utc": "2026-12-22T06:46:22Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      },
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0"
+        ],
+        "mode": "0x40c40(GFP_NOFS|__GFP_COMP)",
+        "order": 4,
+        "process": "Xwayland",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": null
+      },
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0"
+        ],
+        "mode": "0x40c40(GFP_NOFS|__GFP_COMP)",
+        "order": 4,
+        "process": "Xwayland",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": null
+      },
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0"
+        ],
+        "mode": "0x40c40(GFP_NOFS|__GFP_COMP)",
+        "order": 4,
+        "process": "Xwayland",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": null
+      },
+      {
+        "frames": [
+          "__alloc_pages_direct_compact",
+          "__alloc_pages_slowpath.constprop.0",
+          "__alloc_pages_noprof",
+          "vmbus_alloc_ring",
+          "__pfx_hvs_channel_cb",
+          "vmbus_open",
+          "hvs_probe",
+          "vmbus_probe",
+          "vmbus_device_register",
+          "vmbus_add_channel_work"
+        ],
+        "mode": "0xdc0(GFP_KERNEL|__GFP_ZERO)",
+        "order": 7,
+        "process": "kworker/0:1",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      }
+    ],
+    "total_lines_scanned_dec22_local_day": 273472
+  }
+}

@@ -29,13 +29,26 @@ REMOVE_TREES = (
 )
 KEEP_KLIPPER = (".config", "out/klipper.bin", "out/klipper.elf.hex")
 KEEP_KLIPPER_DIRS = ("config", "docs")
-BUILDER_LOCATIONS = """        location ^~ /api/feedback/update_klipper_bin {
+BUILDER_PATH_PREFIXES = ("/api/feedback/update_klipper_bin",
+                         "/settings/printer/bin")
+BUILDER_LOCATIONS = """        # Firmware generation is on-device only: the Qt browser loads the UI
+        # from 127.0.0.1, while LAN clients must not submit arbitrary builds.
+        # nginx access checks $remote_addr, not a spoofable X-Forwarded-For.
+        location ^~ /api/feedback/update_klipper_bin {
+            allow 127.0.0.1;
+            allow ::1;
+            deny all;
+            client_max_body_size 256k;
             proxy_pass http://127.0.0.1:8070;
             proxy_http_version 1.1;
             proxy_set_header Host $http_host;
             proxy_read_timeout 3600s;
         }
         location ^~ /settings/printer/bin {
+            allow 127.0.0.1;
+            allow ::1;
+            deny all;
+            client_max_body_size 256k;
             proxy_pass http://127.0.0.1:8070;
             proxy_http_version 1.1;
             proxy_set_header Host $http_host;
@@ -333,7 +346,7 @@ def quarantine_legacy_mcu(tree):
         "total_bytes": sum(a["bytes"] for a in assets),
         "stock_ui_distribution_path": "/usr/share/klipper-brain/printer_config/firmware",
         "quarantined_path": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
-        "policy": "blocked from stock UI distribution in RC2; config installs and Klipper v0.14.0 Generate/Export remain available",
+        "policy": "blocked from stock UI distribution in RC2/RC3; config installs and Klipper v0.14.0 Generate/Export remain available",
         "assets": assets,
     }
     (quarantine / "manifest.json").write_text(
@@ -345,7 +358,7 @@ def quarantine_legacy_mcu(tree):
         "versions (mostly v0.10.x, one Prusa lineage and newer vendor relabels)\n"
         "and were not regenerated or compatibility-validated against the\n"
         "Revival Klipper v0.14.0 host.\n\n"
-        "RC2 moves the directory here with its SHA-256 manifest so the stock\n"
+        "RC2/RC3 move the directory here with its SHA-256 manifest so the stock\n"
         "BootGuide model list cannot accidentally distribute or line-flash an\n"
         "incompatible binary. The originals are retained unchanged. Printer\n"
         "model selection and config installation still use the stock config\n"
@@ -402,7 +415,9 @@ KEY_FILES = (
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
     manifest = {
-        "schema": "sonicpad-phase3d-rc2-rootfs/1",
+        "schema": ("sonicpad-phase3e-rc3-rootfs/1"
+                   if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
+                   else "sonicpad-phase3d-rc2-rootfs/1"),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
@@ -420,7 +435,18 @@ def build_manifest(tree, args, seed_sha, release_sha, release_version):
             "klipper_service.3", "klipper_service.4"],
         "new_services": ["sonicpad-runtime", "sonicpad-builder",
                          "sonicpad-routing-proxy", "sonicpad-health"],
-        "nginx": "port 80 and 8000 /settings -> proxy 8005; builder routes -> 8070; Host forwarded",
+        "nginx": ("port 80 and 8000 /settings -> proxy 8005; builder routes -> 8070 "
+                  "loopback-only (allow 127.0.0.1/::1, deny all; 256k body limit); "
+                  "Host forwarded"),
+        "security": {
+            "builder_routes": list(BUILDER_PATH_PREFIXES),
+            "builder_routes_loopback_only": True,
+            "builder_allowed_clients": ["127.0.0.1", "::1"],
+            "builder_body_limit": "256k",
+            "builder_methods": "unchanged (GET/POST proxied; no limit_except)",
+            "runtime_data_dirs_mode": "0755 root-owned (runtime_boot.sh, non-recursive)",
+            "udisk_mountpoint": "stock 1777 left unchanged; data dirs beneath it are tightened",
+        },
         "files": {},
     }
     for rel in KEY_FILES:
@@ -473,8 +499,19 @@ def main(argv=None):
         if os.path.lexists(out):
             require(args.force, "squashfs output exists; use --force")
             out.unlink()
+        # Bound mksquashfs parallelism/cache so the offline build also works
+        # reliably in the constrained WSL build environment (and on small
+        # workstations) without exhausting RAM or starving WSL services.
+        squash_opts = []
+        processors = os.environ.get("SONICPAD_MKSQUASHFS_PROCESSORS", "4")
+        memory = os.environ.get("SONICPAD_MKSQUASHFS_MEM", "768M")
+        if processors:
+            squash_opts += ["-processors", processors]
+        if memory:
+            squash_opts += ["-mem", memory]
         run(["mksquashfs", str(args.tree), str(out), "-comp", "gzip",
-             "-b", "262144", "-noappend", "-no-progress", "-quiet"])
+             "-b", "262144", "-noappend", "-no-progress", "-quiet"] +
+            squash_opts)
         manifest["squashfs"] = {
             "path": str(out), "bytes": out.stat().st_size,
             "sha256": sha256_file(out),

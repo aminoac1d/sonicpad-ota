@@ -13,12 +13,22 @@ browser cookie session association intact for polling and export, without
 changing the original frontend or vendor services.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import http.client
 import json
 import os
-import urllib.error
-import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
+
+
+DEFAULT_WORKERS = 8
+DEFAULT_QUEUE = 32
+MAX_REQUEST_BYTES = 16 * 1024 * 1024
+HOP_HEADERS = frozenset((
+    "host", "connection", "proxy-connection", "keep-alive", "transfer-encoding",
+    "content-length", "date", "server", "upgrade", "te", "trailer",
+))
 
 
 def _request_method(query, raw_body, content_type):
@@ -49,6 +59,81 @@ def _request_method(query, raw_body, content_type):
     return None
 
 
+class RoutingProxyServer(HTTPServer):
+    """HTTP server with a fixed worker pool and a bounded wait queue.
+
+    Phase 3D's 2-hour lab showed the old ``ThreadingHTTPServer`` (one new
+    thread per request) growing from 44 MB to 160 MB RSS under QEMU while
+    remaining functionally healthy.  The worker-pool change removes repeated
+    thread creation from the request path; a bounded queue also gives
+    backpressure instead of spawning without limit.
+    """
+
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 64
+
+    def __init__(self, server_address, handler, max_workers=None, max_queue=None):
+        super().__init__(server_address, handler)
+        workers = int(max_workers if max_workers is not None
+                      else os.environ.get("MCU_BUILDER_ROUTING_WORKERS", DEFAULT_WORKERS))
+        workers = max(1, min(workers, 32))
+        queue = int(max_queue if max_queue is not None
+                    else os.environ.get("MCU_BUILDER_ROUTING_QUEUE", DEFAULT_QUEUE))
+        queue = max(0, min(queue, 256))
+        self.max_workers = workers
+        self.max_queue = queue
+        self._executor = ThreadPoolExecutor(max_workers=workers,
+                                            thread_name_prefix="sp-routing")
+        self._slots = threading.BoundedSemaphore(workers + queue)
+        self._closing = threading.Event()
+
+    def process_request(self, request, client_address):
+        if not self._slots.acquire(blocking=False):
+            try:
+                body = b'{"code":"proxy_busy","msg":"routing proxy is busy"}'
+                request.sendall(
+                    b"HTTP/1.1 503 Service Unavailable\r\n"
+                    b"Content-Type: application/json\r\n"
+                    b"Content-Length: " + str(len(body)).encode("ascii") +
+                    b"\r\nConnection: close\r\n\r\n" + body)
+            except Exception:
+                pass
+            finally:
+                self.shutdown_request(request)
+            return
+        try:
+            self._executor.submit(self._serve_request, request, client_address)
+        except RuntimeError:
+            # Server is shutting down.
+            self._slots.release()
+            self.shutdown_request(request)
+
+    def _serve_request(self, request, client_address):
+        try:
+            self.finish_request(request, client_address)
+        except Exception:
+            self.handle_error(request, client_address)
+        finally:
+            try:
+                self.shutdown_request(request)
+            finally:
+                self._slots.release()
+
+    def handle_error(self, request, client_address):
+        # A disconnected browser or nginx retry is not an application error;
+        # keep stderr bounded instead of printing a traceback per request.
+        if getattr(self, "verbose", False):
+            super().handle_error(request, client_address)
+
+    def server_close(self):
+        self._closing.set()
+        try:
+            super().server_close()
+        finally:
+            self._executor.shutdown(wait=True, cancel_futures=True)
+
+
 class RoutingProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -58,35 +143,46 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
 
     def _forward(self):
         raw = b""
-        length = int(self.headers.get("Content-Length", "0") or "0")
+        try:
+            length = int(self.headers.get("Content-Length", "0") or "0")
+        except ValueError:
+            self._send(400, "application/json",
+                       b'{"code":"bad_request","msg":"invalid Content-Length"}')
+            return
+        if length < 0 or length > MAX_REQUEST_BYTES:
+            self._send(413, "application/json",
+                       b'{"code":"request_too_large","msg":"request body too large"}')
+            return
         if length:
             raw = self.rfile.read(length)
-        upstream = self.server.upstream + self.path
         headers = {}
         for k, v in self.headers.items():
-            if k.lower() in ("host", "connection", "proxy-connection", "keep-alive", "transfer-encoding", "content-length"):
+            if k.lower() in HOP_HEADERS:
                 continue
             headers[k] = v
-        if raw:
+        if raw or self.command in ("POST", "PUT", "PATCH"):
             headers["Content-Length"] = str(len(raw))
-        req = urllib.request.Request(upstream, data=raw if raw or self.command in ("POST", "PUT") else None,
-                                     headers=headers, method=self.command)
-        hop = ("host", "connection", "proxy-connection", "keep-alive",
-               "transfer-encoding", "content-length", "date", "server")
+        # One short-lived upstream connection per request.  Closing it avoids
+        # retaining idle sockets/response objects in a long-running worker.
+        headers["Connection"] = "close"
+        conn = http.client.HTTPConnection(
+            self.server.upstream_host, self.server.upstream_port,
+            timeout=self.server.upstream_timeout)
         try:
-            resp = urllib.request.urlopen(req, timeout=30)
+            conn.request(self.command, self.path,
+                         body=raw if raw or self.command in ("POST", "PUT", "PATCH") else None,
+                         headers=headers)
+            resp = conn.getresponse()
             status = resp.status
             body = resp.read()
-            ctype = resp.headers.get("Content-Type", "application/octet-stream")
-            resp_headers = [(k, v) for k, v in resp.headers.items() if k.lower() not in hop]
-        except urllib.error.HTTPError as e:
-            status = e.code
-            body = e.read()
-            ctype = e.headers.get("Content-Type", "application/octet-stream") if e.headers else "text/plain"
-            resp_headers = [(k, v) for k, v in (e.headers.items() if e.headers else []) if k.lower() not in hop]
+            ctype = resp.getheader("Content-Type", "application/octet-stream")
+            resp_headers = [(k, v) for k, v in resp.getheaders()
+                            if k.lower() not in HOP_HEADERS]
         except Exception as e:
             self._send(502, "application/json", json.dumps({"code": "proxy_error", "msg": str(e)}).encode())
             return
+        finally:
+            conn.close()
         method = _request_method(urlsplit(self.path).query, raw, self.headers.get("Content-Type", ""))
         if method == "get_server_url" and "json" in (ctype or "").lower():
             try:
@@ -123,9 +219,16 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Connection", "close")
+        # BaseHTTPRequestHandler only closes when close_connection is set; the
+        # response header alone is not enough and a keep-alive client could
+        # otherwise pin one of the fixed worker threads indefinitely.
+        self.close_connection = True
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(body)
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
 
     def do_GET(self):
         if urlsplit(self.path).path == "/__sonicpad_health":
@@ -134,6 +237,8 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
                 "service": "sonicpad-routing-proxy",
                 "upstream": self.server.upstream,
                 "dynamic_origin": bool(self.server.dynamic_origin),
+                "workers": self.server.max_workers,
+                "queue": self.server.max_queue,
             }).encode("utf-8")
             self._send(200, "application/json", body)
             return
@@ -159,9 +264,19 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
 
 
 def serve(host, port, upstream, local_origin, local_port, verbose=False,
-          dynamic_origin=False):
-    server = ThreadingHTTPServer((host, port), RoutingProxyHandler)
+          dynamic_origin=False, max_workers=None, max_queue=None,
+          upstream_timeout=30.0):
+    server = RoutingProxyServer((host, port), RoutingProxyHandler,
+                                max_workers=max_workers, max_queue=max_queue)
     server.upstream = upstream.rstrip("/")
+    parsed = urlsplit(server.upstream)
+    if parsed.scheme != "http" or not parsed.hostname:
+        raise ValueError("routing proxy upstream must be an http:// URL")
+    if parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+        raise ValueError("routing proxy upstream must not contain a path")
+    server.upstream_host = parsed.hostname
+    server.upstream_port = parsed.port or 80
+    server.upstream_timeout = float(upstream_timeout)
     server.local_origin = local_origin.rstrip("/")
     server.local_port = int(local_port)
     server.dynamic_origin = bool(dynamic_origin)
@@ -180,9 +295,12 @@ def main(argv=None):
     ap.add_argument("--dynamic-origin", action="store_true",
                     default=os.environ.get("MCU_BUILDER_ROUTING_DYNAMIC_ORIGIN", "") == "1",
                     help="rewrite the origin to the request Host header (same-origin deployment)")
+    ap.add_argument("--workers", type=int,
+                    default=int(os.environ.get("MCU_BUILDER_ROUTING_WORKERS", str(DEFAULT_WORKERS))),
+                    help="fixed worker pool size (default %d)" % DEFAULT_WORKERS)
     args = ap.parse_args(argv)
     server = serve(args.host, args.port, args.upstream, args.local_origin, args.local_port,
-                   dynamic_origin=args.dynamic_origin)
+                   dynamic_origin=args.dynamic_origin, max_workers=args.workers)
     print("routing proxy on %s:%d -> %s; get_server_url -> %s:%d (dynamic=%s)" %
           (args.host, args.port, args.upstream, args.local_origin, args.local_port,
            args.dynamic_origin), flush=True)

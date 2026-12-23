@@ -1,0 +1,149 @@
+{
+  "builder_manifest": {
+    "build_id": "d959b2739cde4c07ac2bb13bba1a3b7e",
+    "config_sha256": "610c05ab617455cb8a239c1ec21e822bf6b5db0f1ccfd23e44a9552ef4414e48",
+    "outputs": {
+      "klipper.bin": {
+        "bytes": 36444,
+        "sha256": "7e3fbd747bbc63f6ed4556df69967854da73fa5839f51d8d0048b838b353ff9c"
+      },
+      "klipper.elf": {
+        "bytes": 474120,
+        "sha256": "339ee25d0f2e27e691a605edc587dafde215610704c74a35e1ff9e25b19ae1bf"
+      }
+    },
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "version": "v0.14.0"
+    },
+    "status": "success",
+    "toolchain": {
+      "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+      "avr_gcc": "avr-gcc (GCC) 5.4.0",
+      "cpp": "arm-none-eabi-cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+      "make": "GNU Make 4.3"
+    },
+    "version": {
+      "embedded": "v0.14.0+c9559fa-20261223_204024-Revision-PC",
+      "requested": "v0.14.0+c9559fa",
+      "verified": true
+    }
+  },
+  "export_verification": {
+    "builder_output_bytes": 36444,
+    "builder_output_sha256": "7e3fbd747bbc63f6ed4556df69967854da73fa5839f51d8d0048b838b353ff9c",
+    "exported_bytes": 36444,
+    "exported_path": "/mnt/exUDISK/klipper.bin",
+    "exported_sha256": "7e3fbd747bbc63f6ed4556df69967854da73fa5839f51d8d0048b838b353ff9c",
+    "hash_match": true
+  },
+  "flow": {
+    "configured": {
+      "body": "0/0 \u2103\n0/0 \u2103\n\n1 | Printer Firmware Tools\n\nPick Printer\n20:38:01\nBack\nHome\nStop\nGenerate printer firmware\nGenerate\nEnable extra low-level configuration options\nMicro-controller Architecture\nSTMicroelectronics STM32\nProcessor model\nSTM32F401\nBootloader offset\n64KiB bootloader\nCommunication interface\nSerial (on USART1 PA10/PA9)",
+      "dialogs": [],
+      "dn": "UI-LAB-RC3-0001",
+      "downloadUrl": "",
+      "hash": "#/FirmwareTools",
+      "isExportDialogShow": false,
+      "isGenerareDialogShow": false,
+      "isRequestLoading": false,
+      "udiskStatus": true
+    },
+    "environment": {
+      "display": "Xvfb 1024x600 + QtWebEngine CDP in isolated container",
+      "external_network": false,
+      "frontend": "original vendor Fluidd Pad from official 54.20 extraction",
+      "lab_state": "serial UI-LAB-RC3-0001 and inserted-USB status simulated in page only",
+      "physical_device": false,
+      "qml": "original /usr/share/web/pad/main.qml",
+      "shell": "compatible x86_64 lab sp_shell (not vendor qt-browser)",
+      "web_stack": "RC2 nginx 80/8000, vendor Django 8004, RC3 pooled routing proxy 8005, real local MCU builder 8070 (target ARM64 Python/GCC under QEMU); no Moonraker instance active during this UI run (FirmwareTools Generate/Export does not require it)"
+    },
+    "errors": [],
+    "export": {
+      "body_tail": "0/0 \u2103\n0/0 \u2103\n\n1 | Exporting firmware\n\nPick Printer\n20:41:49\nBack\nHome\nStop\nSelect an export location\nUSB stick\nNo more\nOK\n/klipper.bin Export successful!\nOK",
+      "success": true,
+      "url": "http://127.0.0.1:8000/#/FirmwareExport?downloadUrl=%2Fmnt%2FUDISK%2Fsonicpad%2Fwork%2Fklipper_out%2Fd959b2739cde4c07ac2bb13bba1a3b7e%2Fklipper.bin&chipType="
+    },
+    "export_page_body": "0/0 \u2103\n0/0 \u2103\n\n1 | Exporting firmware\n\nPick Printer\n20:41:48\nBack\nHome\nStop\nSelect an export location\nUSB stick\nNo more\nOK",
+    "finished_utc": "2026-12-23T20:41:50Z",
+    "generate": {
+      "body": "0/0 \u2103\n0/0 \u2103\n\n1 | Printer Firmware Tools\n\nPick Printer\n20:41:47\nBack\nHome\nStop\nGenerate printer firmware\nGenerate\nEnable extra low-level configuration options\nMicro-controller Architecture\nSTMicroelectronics STM32\nProcessor model\nSTM32F401\nBootloader offset\n64KiB bootloader\nCommunication interface\nSerial (on USART1 PA10/PA9)\nThe firmware file has been generated, is it exported?\nCancel\nExport",
+      "dialogs": [
+        {
+          "display": "block",
+          "text": "The firmware file has been generated, is it exported?\nCancel\nExport"
+        }
+      ],
+      "dn": "UI-LAB-RC3-0001",
+      "downloadUrl": "/mnt/UDISK/sonicpad/work/klipper_out/d959b2739cde4c07ac2bb13bba1a3b7e/klipper.bin",
+      "hash": "#/FirmwareTools",
+      "isExportDialogShow": true,
+      "isGenerareDialogShow": false,
+      "isRequestLoading": false,
+      "udiskStatus": true
+    },
+    "generate_seconds": 225.7,
+    "manual_poll_calls": [
+      {
+        "result": "polled",
+        "t": 190.6
+      },
+      {
+        "result": "polled",
+        "t": 200.6
+      },
+      {
+        "result": "polled",
+        "t": 210.7
+      },
+      {
+        "result": "polled",
+        "t": 220.7
+      }
+    ],
+    "ok": true,
+    "schema": "sonicpad-phase3e-ui-full-e2e/1",
+    "steps": [
+      {
+        "step": "page_ready",
+        "t": 2.0
+      },
+      {
+        "step": "generate_click",
+        "t": 9.1
+      },
+      {
+        "step": "export_dialog",
+        "t": 234.9
+      },
+      {
+        "ok": true,
+        "step": "cdp_reconnected_for_export"
+      },
+      {
+        "ok": true,
+        "step": "export_usb"
+      }
+    ]
+  },
+  "lab_latency_note": "The real ARM MCU compiler ran under QEMU in the lab; Generate took 225.7 s, longer than the frontend built-in ~210 s polling window. After the window, the driver called the original component searchResult() method (recorded manual_poll_calls) so the original export dialog could open. On physical hardware the Phase 2D measured build was 65.96 s, inside the window. Vendor frontend/QML were not modified.",
+  "schema": "sonicpad-phase3e-ui-e2e-consolidated/1",
+  "scope": "offline original-UI lab; no physical device/USB/printer",
+  "screenshots": [
+    "phase3e-full-01-default.png",
+    "phase3e-full-02-configured.png",
+    "phase3e-full-03-export-dialog.png",
+    "phase3e-full-04-select-export.png",
+    "phase3e-full-05-export-location.png",
+    "phase3e-full-06-export-result.png"
+  ],
+  "screenshots_notes": "Original vendor FirmwareTools UI captured via CDP; serial and USB state are lab-simulated only.",
+  "ui_run_limitations": [
+    "No Moonraker/Klipper instance was active for this UI run; header temperature showed 0/0 C and the unrelated status WebSocket was not used by the Generate/Export path.",
+    "UI was served by the preserved RC2 nginx; the RC3 nginx change is the loopback builder ACL tested separately, and the same builder/proxy endpoints were used.",
+    "Shell is the compatible x86 lab sp_shell, not vendor qt-browser; physical click-through remains a gate.",
+    "The QEMU build took 225.7 s, past the frontend built-in ~210 s poll window; the driver called the original searchResult() method for additional read-only polls after 190 s (recorded)."
+  ]
+}

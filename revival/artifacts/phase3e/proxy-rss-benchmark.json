@@ -1,0 +1,2655 @@
+{
+  "date_utc": "2026-12-23T18:55:04Z",
+  "environment": {
+    "client": "x86_64 Python: one fresh HTTP/1.1 connection per request (Connection: close)",
+    "host": "WSL2 Linux x86_64",
+    "ports": "loopback 18004 upstream / 18005 proxy only",
+    "target_runtime": "ARM64 RC2 chroot /root/phase3d-build/test-boot, CPython 3.12.16 under qemu-aarch64 binfmt",
+    "upstream": "x86_64 loopback HTTP server returning fixed JSON"
+  },
+  "findings": {
+    "interpretation": "Per-request thread creation in ThreadingHTTPServer under target QEMU/CPython caused retained allocator/per-thread memory; a fixed pre-created worker pool removes it. Explicit upstream close and response Connection: close also bound per-request resources and prevent keep-alive clients from pinning workers.",
+    "new_rss_growth": "flat after warmup: new-300 delta +372 kB; new-3000 delta +376 kB with a 47,660 kB plateau",
+    "old_rss_growth": "linear: +13,840 kB over 300 requests and +63,152 kB over 1500 requests (~42 kB/request)",
+    "thread_observation": "old thread count returned to 2-3 while RSS kept rising, so this was not an accumulating thread-count leak; new pool stays bounded and RSS is flat"
+  },
+  "limits": [
+    "The benchmark used one sequential client; concurrent UI load was not part of this synthetic run.",
+    "Old proxy's growth is reproduced under qemu-aarch64; absolute RSS values include QEMU overhead. The new proxy has not yet had a full 2-hour four-instance run (RC3 stability run is separate)."
+  ],
+  "method": "Sequential /settings/machine_info/?method=get_brain_info requests through the real routing proxy running under the target ARM64 Python/QEMU; RSS read from /proc/<pid>/status VmRSS and thread count from Threads on the chroot process. The old proxy is RC2 code; the new proxy uses a pre-created fixed ThreadPoolExecutor, bounded queue, explicit http.client connections closed per request, and sets close_connection for every response.",
+  "runs": {
+    "new_300": {
+      "delay_seconds": 0.0,
+      "delta_kb": 372,
+      "end_rss_kb": 51568,
+      "end_threads": 3,
+      "max_rss_kb": 51568,
+      "min_rss_kb": 51196,
+      "ok": true,
+      "proxy": "new",
+      "requests": 300,
+      "samples": [
+        {
+          "n": 0,
+          "rss_kb": 51196,
+          "threads": 3
+        },
+        {
+          "n": 10,
+          "rss_kb": 51544,
+          "threads": 3
+        },
+        {
+          "n": 20,
+          "rss_kb": 51552,
+          "threads": 3
+        },
+        {
+          "n": 30,
+          "rss_kb": 51552,
+          "threads": 3
+        },
+        {
+          "n": 40,
+          "rss_kb": 51552,
+          "threads": 3
+        },
+        {
+          "n": 50,
+          "rss_kb": 51552,
+          "threads": 3
+        },
+        {
+          "n": 60,
+          "rss_kb": 51556,
+          "threads": 3
+        },
+        {
+          "n": 70,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 80,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 90,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 100,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 110,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 120,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 130,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 140,
+          "rss_kb": 51560,
+          "threads": 3
+        },
+        {
+          "n": 150,
+          "rss_kb": 51564,
+          "threads": 3
+        },
+        {
+          "n": 160,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 170,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 180,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 190,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 200,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 210,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 220,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 230,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 240,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 250,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 260,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 270,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 280,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 290,
+          "rss_kb": 51568,
+          "threads": 3
+        },
+        {
+          "n": 300,
+          "rss_kb": 51568,
+          "threads": 3
+        }
+      ],
+      "start_rss_kb": 51196,
+      "start_threads": 3
+    },
+    "new_3000": {
+      "delay_seconds": 0.01,
+      "delta_kb": 376,
+      "end_rss_kb": 47660,
+      "end_threads": 3,
+      "max_rss_kb": 47660,
+      "min_rss_kb": 47284,
+      "ok": true,
+      "proxy": "new",
+      "requests": 3000,
+      "samples": [
+        {
+          "n": 0,
+          "rss_kb": 47284,
+          "threads": 3
+        },
+        {
+          "n": 10,
+          "rss_kb": 47636,
+          "threads": 3
+        },
+        {
+          "n": 20,
+          "rss_kb": 47636,
+          "threads": 3
+        },
+        {
+          "n": 30,
+          "rss_kb": 47640,
+          "threads": 3
+        },
+        {
+          "n": 40,
+          "rss_kb": 47640,
+          "threads": 3
+        },
+        {
+          "n": 50,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 60,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 70,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 80,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 90,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 100,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 110,
+          "rss_kb": 47644,
+          "threads": 3
+        },
+        {
+          "n": 120,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 130,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 140,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 150,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 160,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 170,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 180,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 190,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 200,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 210,
+          "rss_kb": 47648,
+          "threads": 3
+        },
+        {
+          "n": 220,
+          "rss_kb": 47652,
+          "threads": 3
+        },
+        {
+          "n": 230,
+          "rss_kb": 47652,
+          "threads": 3
+        },
+        {
+          "n": 240,
+          "rss_kb": 47652,
+          "threads": 3
+        },
+        {
+          "n": 250,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 260,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 270,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 280,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 290,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 300,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 310,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 320,
+          "rss_kb": 47656,
+          "threads": 3
+        },
+        {
+          "n": 330,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 340,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 350,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 360,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 370,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 380,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 390,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 400,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 410,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 420,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 430,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 440,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 450,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 460,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 470,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 480,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 490,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 500,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 510,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 520,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 530,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 540,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 550,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 560,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 570,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 580,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 590,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 600,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 610,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 620,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 630,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 640,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 650,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 660,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 670,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 680,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 690,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 700,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 710,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 720,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 730,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 740,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 750,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 760,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 770,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 780,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 790,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 800,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 810,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 820,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 830,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 840,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 850,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 860,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 870,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 880,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 890,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 900,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 910,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 920,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 930,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 940,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 950,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 960,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 970,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 980,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 990,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1000,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1010,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1020,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1030,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1040,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1050,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1060,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1070,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1080,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1090,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1100,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1110,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1120,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1130,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1140,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1150,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1160,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1170,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1180,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1190,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1200,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1210,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1220,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1230,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1240,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1250,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1260,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1270,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1280,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1290,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1300,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1310,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1320,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1330,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1340,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1350,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1360,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1370,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1380,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1390,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1400,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1410,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1420,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1430,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1440,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1450,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1460,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1470,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1480,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1490,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1500,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1510,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1520,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1530,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1540,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1550,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1560,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1570,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1580,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1590,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1600,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1610,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1620,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1630,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1640,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1650,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1660,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1670,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1680,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1690,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1700,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1710,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1720,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1730,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1740,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1750,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1760,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1770,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1780,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1790,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1800,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1810,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1820,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1830,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1840,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1850,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1860,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1870,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1880,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1890,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1900,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1910,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1920,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1930,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1940,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1950,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1960,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1970,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1980,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 1990,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2000,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2010,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2020,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2030,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2040,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2050,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2060,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2070,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2080,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2090,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2100,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2110,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2120,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2130,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2140,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2150,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2160,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2170,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2180,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2190,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2200,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2210,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2220,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2230,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2240,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2250,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2260,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2270,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2280,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2290,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2300,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2310,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2320,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2330,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2340,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2350,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2360,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2370,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2380,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2390,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2400,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2410,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2420,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2430,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2440,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2450,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2460,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2470,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2480,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2490,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2500,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2510,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2520,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2530,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2540,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2550,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2560,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2570,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2580,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2590,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2600,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2610,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2620,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2630,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2640,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2650,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2660,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2670,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2680,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2690,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2700,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2710,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2720,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2730,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2740,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2750,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2760,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2770,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2780,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2790,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2800,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2810,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2820,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2830,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2840,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2850,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2860,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2870,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2880,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2890,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2900,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2910,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2920,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2930,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2940,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2950,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2960,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2970,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2980,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 2990,
+          "rss_kb": 47660,
+          "threads": 3
+        },
+        {
+          "n": 3000,
+          "rss_kb": 47660,
+          "threads": 3
+        }
+      ],
+      "start_rss_kb": 47284,
+      "start_threads": 3
+    },
+    "old_1500": {
+      "delay_seconds": 0.01,
+      "delta_kb": 63152,
+      "end_rss_kb": 110052,
+      "end_threads": 3,
+      "max_rss_kb": 110052,
+      "min_rss_kb": 46900,
+      "ok": true,
+      "proxy": "old",
+      "requests": 1500,
+      "samples": [
+        {
+          "n": 0,
+          "rss_kb": 46900,
+          "threads": 2
+        },
+        {
+          "n": 10,
+          "rss_kb": 48872,
+          "threads": 3
+        },
+        {
+          "n": 20,
+          "rss_kb": 49208,
+          "threads": 3
+        },
+        {
+          "n": 30,
+          "rss_kb": 49568,
+          "threads": 3
+        },
+        {
+          "n": 40,
+          "rss_kb": 49948,
+          "threads": 3
+        },
+        {
+          "n": 50,
+          "rss_kb": 50348,
+          "threads": 3
+        },
+        {
+          "n": 60,
+          "rss_kb": 50752,
+          "threads": 3
+        },
+        {
+          "n": 70,
+          "rss_kb": 51172,
+          "threads": 3
+        },
+        {
+          "n": 80,
+          "rss_kb": 51580,
+          "threads": 3
+        },
+        {
+          "n": 90,
+          "rss_kb": 51996,
+          "threads": 3
+        },
+        {
+          "n": 100,
+          "rss_kb": 52408,
+          "threads": 3
+        },
+        {
+          "n": 110,
+          "rss_kb": 52820,
+          "threads": 3
+        },
+        {
+          "n": 120,
+          "rss_kb": 53240,
+          "threads": 3
+        },
+        {
+          "n": 130,
+          "rss_kb": 53640,
+          "threads": 3
+        },
+        {
+          "n": 140,
+          "rss_kb": 54056,
+          "threads": 3
+        },
+        {
+          "n": 150,
+          "rss_kb": 54472,
+          "threads": 3
+        },
+        {
+          "n": 160,
+          "rss_kb": 54892,
+          "threads": 3
+        },
+        {
+          "n": 170,
+          "rss_kb": 55304,
+          "threads": 3
+        },
+        {
+          "n": 180,
+          "rss_kb": 55708,
+          "threads": 3
+        },
+        {
+          "n": 190,
+          "rss_kb": 56128,
+          "threads": 3
+        },
+        {
+          "n": 200,
+          "rss_kb": 56544,
+          "threads": 3
+        },
+        {
+          "n": 210,
+          "rss_kb": 56952,
+          "threads": 3
+        },
+        {
+          "n": 220,
+          "rss_kb": 57364,
+          "threads": 3
+        },
+        {
+          "n": 230,
+          "rss_kb": 57776,
+          "threads": 3
+        },
+        {
+          "n": 240,
+          "rss_kb": 58196,
+          "threads": 3
+        },
+        {
+          "n": 250,
+          "rss_kb": 58604,
+          "threads": 3
+        },
+        {
+          "n": 260,
+          "rss_kb": 59016,
+          "threads": 3
+        },
+        {
+          "n": 270,
+          "rss_kb": 59428,
+          "threads": 3
+        },
+        {
+          "n": 280,
+          "rss_kb": 59840,
+          "threads": 3
+        },
+        {
+          "n": 290,
+          "rss_kb": 60256,
+          "threads": 3
+        },
+        {
+          "n": 300,
+          "rss_kb": 60664,
+          "threads": 3
+        },
+        {
+          "n": 310,
+          "rss_kb": 61076,
+          "threads": 3
+        },
+        {
+          "n": 320,
+          "rss_kb": 61492,
+          "threads": 3
+        },
+        {
+          "n": 330,
+          "rss_kb": 61900,
+          "threads": 3
+        },
+        {
+          "n": 340,
+          "rss_kb": 62304,
+          "threads": 3
+        },
+        {
+          "n": 350,
+          "rss_kb": 62732,
+          "threads": 3
+        },
+        {
+          "n": 360,
+          "rss_kb": 63140,
+          "threads": 3
+        },
+        {
+          "n": 370,
+          "rss_kb": 63548,
+          "threads": 3
+        },
+        {
+          "n": 380,
+          "rss_kb": 63964,
+          "threads": 3
+        },
+        {
+          "n": 390,
+          "rss_kb": 64368,
+          "threads": 3
+        },
+        {
+          "n": 400,
+          "rss_kb": 64788,
+          "threads": 3
+        },
+        {
+          "n": 410,
+          "rss_kb": 65200,
+          "threads": 3
+        },
+        {
+          "n": 420,
+          "rss_kb": 65604,
+          "threads": 3
+        },
+        {
+          "n": 430,
+          "rss_kb": 66020,
+          "threads": 3
+        },
+        {
+          "n": 440,
+          "rss_kb": 66428,
+          "threads": 3
+        },
+        {
+          "n": 450,
+          "rss_kb": 66848,
+          "threads": 3
+        },
+        {
+          "n": 460,
+          "rss_kb": 67256,
+          "threads": 3
+        },
+        {
+          "n": 470,
+          "rss_kb": 67672,
+          "threads": 3
+        },
+        {
+          "n": 480,
+          "rss_kb": 68080,
+          "threads": 3
+        },
+        {
+          "n": 490,
+          "rss_kb": 68492,
+          "threads": 3
+        },
+        {
+          "n": 500,
+          "rss_kb": 68908,
+          "threads": 3
+        },
+        {
+          "n": 510,
+          "rss_kb": 69304,
+          "threads": 3
+        },
+        {
+          "n": 520,
+          "rss_kb": 69720,
+          "threads": 3
+        },
+        {
+          "n": 530,
+          "rss_kb": 70136,
+          "threads": 3
+        },
+        {
+          "n": 540,
+          "rss_kb": 70552,
+          "threads": 3
+        },
+        {
+          "n": 550,
+          "rss_kb": 70964,
+          "threads": 3
+        },
+        {
+          "n": 560,
+          "rss_kb": 71376,
+          "threads": 3
+        },
+        {
+          "n": 570,
+          "rss_kb": 71784,
+          "threads": 3
+        },
+        {
+          "n": 580,
+          "rss_kb": 72196,
+          "threads": 3
+        },
+        {
+          "n": 590,
+          "rss_kb": 72604,
+          "threads": 3
+        },
+        {
+          "n": 600,
+          "rss_kb": 73020,
+          "threads": 3
+        },
+        {
+          "n": 610,
+          "rss_kb": 73428,
+          "threads": 3
+        },
+        {
+          "n": 620,
+          "rss_kb": 73840,
+          "threads": 3
+        },
+        {
+          "n": 630,
+          "rss_kb": 74244,
+          "threads": 3
+        },
+        {
+          "n": 640,
+          "rss_kb": 74664,
+          "threads": 3
+        },
+        {
+          "n": 650,
+          "rss_kb": 75076,
+          "threads": 3
+        },
+        {
+          "n": 660,
+          "rss_kb": 75484,
+          "threads": 3
+        },
+        {
+          "n": 670,
+          "rss_kb": 75900,
+          "threads": 3
+        },
+        {
+          "n": 680,
+          "rss_kb": 76312,
+          "threads": 3
+        },
+        {
+          "n": 690,
+          "rss_kb": 76724,
+          "threads": 3
+        },
+        {
+          "n": 700,
+          "rss_kb": 77136,
+          "threads": 3
+        },
+        {
+          "n": 710,
+          "rss_kb": 77548,
+          "threads": 3
+        },
+        {
+          "n": 720,
+          "rss_kb": 77948,
+          "threads": 3
+        },
+        {
+          "n": 730,
+          "rss_kb": 78368,
+          "threads": 3
+        },
+        {
+          "n": 740,
+          "rss_kb": 78780,
+          "threads": 3
+        },
+        {
+          "n": 750,
+          "rss_kb": 79196,
+          "threads": 3
+        },
+        {
+          "n": 760,
+          "rss_kb": 79604,
+          "threads": 3
+        },
+        {
+          "n": 770,
+          "rss_kb": 80016,
+          "threads": 3
+        },
+        {
+          "n": 780,
+          "rss_kb": 80424,
+          "threads": 3
+        },
+        {
+          "n": 790,
+          "rss_kb": 80840,
+          "threads": 3
+        },
+        {
+          "n": 800,
+          "rss_kb": 81248,
+          "threads": 3
+        },
+        {
+          "n": 810,
+          "rss_kb": 81664,
+          "threads": 3
+        },
+        {
+          "n": 820,
+          "rss_kb": 82076,
+          "threads": 3
+        },
+        {
+          "n": 830,
+          "rss_kb": 82484,
+          "threads": 3
+        },
+        {
+          "n": 840,
+          "rss_kb": 82896,
+          "threads": 3
+        },
+        {
+          "n": 850,
+          "rss_kb": 83308,
+          "threads": 3
+        },
+        {
+          "n": 860,
+          "rss_kb": 83720,
+          "threads": 3
+        },
+        {
+          "n": 870,
+          "rss_kb": 84128,
+          "threads": 3
+        },
+        {
+          "n": 880,
+          "rss_kb": 84540,
+          "threads": 3
+        },
+        {
+          "n": 890,
+          "rss_kb": 84948,
+          "threads": 3
+        },
+        {
+          "n": 900,
+          "rss_kb": 85364,
+          "threads": 3
+        },
+        {
+          "n": 910,
+          "rss_kb": 85844,
+          "threads": 3
+        },
+        {
+          "n": 920,
+          "rss_kb": 86180,
+          "threads": 3
+        },
+        {
+          "n": 930,
+          "rss_kb": 86596,
+          "threads": 3
+        },
+        {
+          "n": 940,
+          "rss_kb": 87008,
+          "threads": 3
+        },
+        {
+          "n": 950,
+          "rss_kb": 87420,
+          "threads": 3
+        },
+        {
+          "n": 960,
+          "rss_kb": 87836,
+          "threads": 3
+        },
+        {
+          "n": 970,
+          "rss_kb": 88244,
+          "threads": 3
+        },
+        {
+          "n": 980,
+          "rss_kb": 88656,
+          "threads": 3
+        },
+        {
+          "n": 990,
+          "rss_kb": 89068,
+          "threads": 3
+        },
+        {
+          "n": 1000,
+          "rss_kb": 89484,
+          "threads": 3
+        },
+        {
+          "n": 1010,
+          "rss_kb": 89900,
+          "threads": 3
+        },
+        {
+          "n": 1020,
+          "rss_kb": 90300,
+          "threads": 3
+        },
+        {
+          "n": 1030,
+          "rss_kb": 90716,
+          "threads": 3
+        },
+        {
+          "n": 1040,
+          "rss_kb": 91116,
+          "threads": 3
+        },
+        {
+          "n": 1050,
+          "rss_kb": 91528,
+          "threads": 3
+        },
+        {
+          "n": 1060,
+          "rss_kb": 91948,
+          "threads": 3
+        },
+        {
+          "n": 1070,
+          "rss_kb": 92364,
+          "threads": 3
+        },
+        {
+          "n": 1080,
+          "rss_kb": 92776,
+          "threads": 3
+        },
+        {
+          "n": 1090,
+          "rss_kb": 93188,
+          "threads": 3
+        },
+        {
+          "n": 1100,
+          "rss_kb": 93604,
+          "threads": 3
+        },
+        {
+          "n": 1110,
+          "rss_kb": 94012,
+          "threads": 3
+        },
+        {
+          "n": 1120,
+          "rss_kb": 94424,
+          "threads": 3
+        },
+        {
+          "n": 1130,
+          "rss_kb": 94832,
+          "threads": 3
+        },
+        {
+          "n": 1140,
+          "rss_kb": 95244,
+          "threads": 3
+        },
+        {
+          "n": 1150,
+          "rss_kb": 95656,
+          "threads": 3
+        },
+        {
+          "n": 1160,
+          "rss_kb": 96064,
+          "threads": 3
+        },
+        {
+          "n": 1170,
+          "rss_kb": 96472,
+          "threads": 3
+        },
+        {
+          "n": 1180,
+          "rss_kb": 96892,
+          "threads": 3
+        },
+        {
+          "n": 1190,
+          "rss_kb": 97292,
+          "threads": 3
+        },
+        {
+          "n": 1200,
+          "rss_kb": 97712,
+          "threads": 3
+        },
+        {
+          "n": 1210,
+          "rss_kb": 98128,
+          "threads": 3
+        },
+        {
+          "n": 1220,
+          "rss_kb": 98536,
+          "threads": 3
+        },
+        {
+          "n": 1230,
+          "rss_kb": 98948,
+          "threads": 3
+        },
+        {
+          "n": 1240,
+          "rss_kb": 99360,
+          "threads": 3
+        },
+        {
+          "n": 1250,
+          "rss_kb": 99772,
+          "threads": 3
+        },
+        {
+          "n": 1260,
+          "rss_kb": 100184,
+          "threads": 3
+        },
+        {
+          "n": 1270,
+          "rss_kb": 100588,
+          "threads": 3
+        },
+        {
+          "n": 1280,
+          "rss_kb": 100996,
+          "threads": 3
+        },
+        {
+          "n": 1290,
+          "rss_kb": 101416,
+          "threads": 3
+        },
+        {
+          "n": 1300,
+          "rss_kb": 101828,
+          "threads": 3
+        },
+        {
+          "n": 1310,
+          "rss_kb": 102240,
+          "threads": 3
+        },
+        {
+          "n": 1320,
+          "rss_kb": 102652,
+          "threads": 3
+        },
+        {
+          "n": 1330,
+          "rss_kb": 103064,
+          "threads": 3
+        },
+        {
+          "n": 1340,
+          "rss_kb": 103472,
+          "threads": 3
+        },
+        {
+          "n": 1350,
+          "rss_kb": 103888,
+          "threads": 3
+        },
+        {
+          "n": 1360,
+          "rss_kb": 104296,
+          "threads": 3
+        },
+        {
+          "n": 1370,
+          "rss_kb": 104708,
+          "threads": 3
+        },
+        {
+          "n": 1380,
+          "rss_kb": 105116,
+          "threads": 3
+        },
+        {
+          "n": 1390,
+          "rss_kb": 105520,
+          "threads": 3
+        },
+        {
+          "n": 1400,
+          "rss_kb": 105940,
+          "threads": 3
+        },
+        {
+          "n": 1410,
+          "rss_kb": 106352,
+          "threads": 3
+        },
+        {
+          "n": 1420,
+          "rss_kb": 106756,
+          "threads": 3
+        },
+        {
+          "n": 1430,
+          "rss_kb": 107176,
+          "threads": 3
+        },
+        {
+          "n": 1440,
+          "rss_kb": 107588,
+          "threads": 3
+        },
+        {
+          "n": 1450,
+          "rss_kb": 108000,
+          "threads": 3
+        },
+        {
+          "n": 1460,
+          "rss_kb": 108412,
+          "threads": 3
+        },
+        {
+          "n": 1470,
+          "rss_kb": 108820,
+          "threads": 3
+        },
+        {
+          "n": 1480,
+          "rss_kb": 109236,
+          "threads": 3
+        },
+        {
+          "n": 1490,
+          "rss_kb": 109644,
+          "threads": 3
+        },
+        {
+          "n": 1500,
+          "rss_kb": 110052,
+          "threads": 3
+        }
+      ],
+      "start_rss_kb": 46900,
+      "start_threads": 2
+    },
+    "old_300": {
+      "delay_seconds": 0.0,
+      "delta_kb": 13840,
+      "end_rss_kb": 70124,
+      "end_threads": 3,
+      "max_rss_kb": 70124,
+      "min_rss_kb": 56284,
+      "ok": true,
+      "proxy": "old",
+      "requests": 300,
+      "samples": [
+        {
+          "n": 0,
+          "rss_kb": 56284,
+          "threads": 2
+        },
+        {
+          "n": 10,
+          "rss_kb": 58316,
+          "threads": 3
+        },
+        {
+          "n": 20,
+          "rss_kb": 58668,
+          "threads": 3
+        },
+        {
+          "n": 30,
+          "rss_kb": 59032,
+          "threads": 3
+        },
+        {
+          "n": 40,
+          "rss_kb": 59408,
+          "threads": 3
+        },
+        {
+          "n": 50,
+          "rss_kb": 59796,
+          "threads": 3
+        },
+        {
+          "n": 60,
+          "rss_kb": 60184,
+          "threads": 3
+        },
+        {
+          "n": 70,
+          "rss_kb": 60600,
+          "threads": 3
+        },
+        {
+          "n": 80,
+          "rss_kb": 61000,
+          "threads": 3
+        },
+        {
+          "n": 90,
+          "rss_kb": 61420,
+          "threads": 3
+        },
+        {
+          "n": 100,
+          "rss_kb": 61824,
+          "threads": 3
+        },
+        {
+          "n": 110,
+          "rss_kb": 62240,
+          "threads": 3
+        },
+        {
+          "n": 120,
+          "rss_kb": 62652,
+          "threads": 3
+        },
+        {
+          "n": 130,
+          "rss_kb": 63064,
+          "threads": 3
+        },
+        {
+          "n": 140,
+          "rss_kb": 63480,
+          "threads": 3
+        },
+        {
+          "n": 150,
+          "rss_kb": 63884,
+          "threads": 3
+        },
+        {
+          "n": 160,
+          "rss_kb": 64300,
+          "threads": 3
+        },
+        {
+          "n": 170,
+          "rss_kb": 64660,
+          "threads": 3
+        },
+        {
+          "n": 180,
+          "rss_kb": 65116,
+          "threads": 3
+        },
+        {
+          "n": 190,
+          "rss_kb": 65536,
+          "threads": 3
+        },
+        {
+          "n": 200,
+          "rss_kb": 65952,
+          "threads": 3
+        },
+        {
+          "n": 210,
+          "rss_kb": 66360,
+          "threads": 3
+        },
+        {
+          "n": 220,
+          "rss_kb": 66832,
+          "threads": 3
+        },
+        {
+          "n": 230,
+          "rss_kb": 67180,
+          "threads": 3
+        },
+        {
+          "n": 240,
+          "rss_kb": 67600,
+          "threads": 3
+        },
+        {
+          "n": 250,
+          "rss_kb": 68064,
+          "threads": 3
+        },
+        {
+          "n": 260,
+          "rss_kb": 68476,
+          "threads": 3
+        },
+        {
+          "n": 270,
+          "rss_kb": 68888,
+          "threads": 3
+        },
+        {
+          "n": 280,
+          "rss_kb": 69292,
+          "threads": 3
+        },
+        {
+          "n": 290,
+          "rss_kb": 69648,
+          "threads": 3
+        },
+        {
+          "n": 300,
+          "rss_kb": 70124,
+          "threads": 3
+        }
+      ],
+      "start_rss_kb": 56284,
+      "start_threads": 2
+    }
+  },
+  "schema": "sonicpad-phase3e-proxy-rss-benchmark/1",
+  "scope": "offline loopback benchmark only; no device, printer, USB or physical network access"
+}

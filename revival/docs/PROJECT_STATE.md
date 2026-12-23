@@ -1,6 +1,9 @@
-# SonicPad Revival — Project State (Phase 2D)
+# SonicPad Revival — Project State (Phase 3E)
 
-**Date:** 2026-12-21  
+**Date:** 2026-12-23
+**Phase 3E verdict:** RC3 is built and offline-validated; physical acceptance is a conditional GO under the documented gates. Original-UI Generate/Export passed in the isolated original-UI lab with the real local MCU builder (QEMU latency required extra original result polls; vendor `qt-browser` remains a physical gate). The routing proxy RSS growth was fixed (fixed worker pool; flat 58 MB over the final-image lab), the isolated Moonraker timeout was correlated with WSL2 memory pressure, full-tree release integrity/loopback builder ACL/non-world-writable data dirs were added, real-config migration was validated on disposable copies (including the real stock SQLite database), and the legacy MCU quarantine impact was fully mapped (40 BootGuide card + 10 line-write models degraded; Firmware Tools Generate/Export preserved). RC3 adds a conditional minimal-write SWU candidate while retaining the full vendor-descriptor SWU as default. **No physical device, USB, printer, MCU or bootloader was touched.**
+**Phase 3E report:** [PHASE3E_RC3.md](PHASE3E_RC3.md); acceptance gates: [PHASE3E_ACCEPTANCE_RECOVERY.md](PHASE3E_ACCEPTANCE_RECOVERY.md); evidence: `revival/artifacts/phase3e/`.
+**Prior Phase 3D verdict (retained):** RC2 four-instance lab, real LMDB fixture migration, quarantine, config migration, SWU/stock validation and a 2-hour stability run (one isolated Moonraker 3 s timeout) supported an offline RC2 candidate; physical A/B boot, USB install, procd PID-1 and vendor `qt-browser` remain unvalidated.
 **Architecture:** Candidate A selected — original Creality OS/kernel/UI/hardware services plus an independent modern CPython runtime.  
 **Alternatives:** Debian, Alpine and Buildroot are frozen as fallbacks; no further development without a confirmed blocker.  
 **Phase 2D verdict:** The native builder is self-contained, cleanup/recovery-safe and continuously monitored. All **12 offline scenarios passed**, external sentinels stayed unchanged, and **one** temporary native STM32F401 build on the approved Ender-3 S1 Plus device succeeded and was removed. Stock services/configs remained continuous; no MCU connection, flashing, G-code, USB export, service cutover or persistent installation occurred.  

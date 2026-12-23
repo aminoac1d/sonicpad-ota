@@ -1,0 +1,3384 @@
+{
+  "all_samples_all_slots_ok": true,
+  "all_samples_four_websockets_ok": true,
+  "all_samples_zero_api_errors": true,
+  "created_utc": "2026-12-23T20:50:58Z",
+  "finished": "2026-12-23T20:22:15Z",
+  "interval_seconds": 15.0,
+  "ok": true,
+  "proxy_rss_mb": {
+    "delta": 0.0,
+    "first": 58.0,
+    "last": 58.0,
+    "max": 58.0,
+    "min": 58.0
+  },
+  "raw_schema": "sonicpad-phase3d-stability/1",
+  "sample_count": 24,
+  "samples": [
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.07,
+          "pid": 921,
+          "rss_bytes": 66093056
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 9.65,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.06,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 9.95,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.23,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 20.08,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 21.25,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 20.16,
+          "pid": 915,
+          "rss_bytes": 121757696
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 19.69,
+          "pid": 918,
+          "rss_bytes": 120872960
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.14,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646037504,
+        "printer_logs_bytes": 42902,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167794.679286751,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:16:15Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.08,
+          "pid": 921,
+          "rss_bytes": 66093056
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 9.72,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.13,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.02,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.31,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 20.41,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 21.59,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 20.48,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 20.01,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.15,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646037504,
+        "printer_logs_bytes": 45408,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167809.693774812,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:16:30Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.1,
+          "pid": 921,
+          "rss_bytes": 66076672
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 9.8,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.21,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.09,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.38,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 20.73,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 21.91,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 20.81,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 20.33,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.16,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646037504,
+        "printer_logs_bytes": 47488,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167824.707904208,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:16:45Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.11,
+          "pid": 921,
+          "rss_bytes": 66076672
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 9.87,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.27,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.17,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.45,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 21.05,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 22.24,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 21.12,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 20.64,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.17,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646025216,
+        "printer_logs_bytes": 49568,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167839.72261445,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:17:00Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.12,
+          "pid": 921,
+          "rss_bytes": 66371584
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 9.94,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.35,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.24,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.53,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 21.36,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 22.58,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 21.44,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 20.96,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.18,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 51648,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167854.736560931,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:17:15Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.14,
+          "pid": 921,
+          "rss_bytes": 66015232
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.02,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.42,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.31,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.6,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 21.69,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 22.9,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 21.76,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 21.29,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.19,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 53728,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167869.750982941,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:17:30Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.16,
+          "pid": 921,
+          "rss_bytes": 66310144
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.1,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.49,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.39,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.67,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 22.02,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 23.25,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 22.1,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 21.62,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.2,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 55808,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167884.7653083,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:17:45Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.17,
+          "pid": 921,
+          "rss_bytes": 66310144
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.17,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.57,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.46,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.75,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 22.33,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 23.59,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 22.41,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 21.94,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.21,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 57888,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167899.779694853,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:18:00Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.18,
+          "pid": 921,
+          "rss_bytes": 65986560
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.25,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.65,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.54,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.83,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 22.65,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 23.93,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 22.74,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 22.26,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.22,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 59968,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167914.79383718,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:18:15Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.19,
+          "pid": 921,
+          "rss_bytes": 66281472
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.31,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.72,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.61,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.9,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 22.96,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 24.23,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 23.04,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 22.56,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.23,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 62048,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167929.808327739,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:18:30Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.21,
+          "pid": 921,
+          "rss_bytes": 66273280
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.39,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.79,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.68,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 10.98,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 23.3,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 24.58,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 23.38,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 22.88,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.24,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646021120,
+        "printer_logs_bytes": 64128,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167944.82285408,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:18:45Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.22,
+          "pid": 921,
+          "rss_bytes": 66273280
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.46,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.86,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.76,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.05,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 23.62,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 24.89,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 23.69,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 23.19,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.25,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646008832,
+        "printer_logs_bytes": 66208,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167959.836865121,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:19:00Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.23,
+          "pid": 921,
+          "rss_bytes": 66568192
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.53,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 10.94,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.83,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.13,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 23.94,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 25.24,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 24.02,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 23.52,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.26,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 68288,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167974.851251638,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:19:15Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.25,
+          "pid": 921,
+          "rss_bytes": 66568192
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.61,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.02,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.91,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.21,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 24.25,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 25.56,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 24.33,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 23.83,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.27,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 70368,
+        "total_bytes": 943718400
+      },
+      "monotonic": 167989.86588598,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:19:30Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.26,
+          "pid": 921,
+          "rss_bytes": 66568192
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.69,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.09,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 10.98,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.28,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 24.6,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 25.9,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 24.66,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 24.16,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.27,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 72448,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168004.879961562,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:19:45Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.27,
+          "pid": 921,
+          "rss_bytes": 66256896
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.76,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.16,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.06,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.35,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 24.91,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 26.21,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 24.96,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 24.45,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.28,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 74528,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168019.894219229,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:20:00Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.29,
+          "pid": 921,
+          "rss_bytes": 66551808
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.83,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.23,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.13,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.42,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 25.24,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 26.55,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 25.29,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 24.77,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.29,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 76608,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168034.908668866,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:20:15Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.3,
+          "pid": 921,
+          "rss_bytes": 66551808
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.91,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.3,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.2,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.5,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 25.55,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 26.85,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 25.61,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 25.1,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.3,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 78688,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168049.923073903,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:20:30Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.31,
+          "pid": 921,
+          "rss_bytes": 66846720
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 10.99,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.38,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.28,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.58,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 25.89,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 27.19,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 25.96,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 25.42,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.31,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 646004736,
+        "printer_logs_bytes": 80768,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168064.937391345,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:20:45Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.32,
+          "pid": 921,
+          "rss_bytes": 66551808
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 11.06,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.45,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.35,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.64,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 26.2,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 27.5,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 26.27,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 25.72,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.32,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 645988352,
+        "printer_logs_bytes": 82848,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168079.951752139,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:21:00Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.33,
+          "pid": 921,
+          "rss_bytes": 66551808
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 11.13,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.52,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.42,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.72,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 26.55,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 27.85,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 26.6,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 26.03,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.32,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 645988352,
+        "printer_logs_bytes": 84928,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168094.965920572,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:21:15Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.34,
+          "pid": 921,
+          "rss_bytes": 66551808
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 11.2,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.59,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.48,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.79,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 26.86,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 28.15,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 26.9,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 26.33,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.33,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 645988352,
+        "printer_logs_bytes": 87008,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168109.98034335,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:21:30Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.36,
+          "pid": 921,
+          "rss_bytes": 66551808
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 11.27,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.67,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.56,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.86,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 27.2,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 28.5,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 27.25,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 26.64,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.34,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 645988352,
+        "printer_logs_bytes": 89088,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168124.994975429,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:21:45Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "api_errors": 0,
+      "builder": {
+        "ok": true,
+        "service": "sonicpad-mcu-builder"
+      },
+      "children": {
+        "builder": {
+          "alive": true,
+          "cpu_s": 4.37,
+          "pid": 921,
+          "rss_bytes": 66498560
+        },
+        "klippy_slot1": {
+          "alive": true,
+          "cpu_s": 11.35,
+          "pid": 881,
+          "rss_bytes": 84189184
+        },
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 11.74,
+          "pid": 884,
+          "rss_bytes": 82837504
+        },
+        "klippy_slot3": {
+          "alive": true,
+          "cpu_s": 11.63,
+          "pid": 887,
+          "rss_bytes": 82718720
+        },
+        "klippy_slot4": {
+          "alive": true,
+          "cpu_s": 11.93,
+          "pid": 890,
+          "rss_bytes": 82792448
+        },
+        "moon_slot1": {
+          "alive": true,
+          "cpu_s": 27.52,
+          "pid": 909,
+          "rss_bytes": 120303616
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 28.79,
+          "pid": 912,
+          "rss_bytes": 120868864
+        },
+        "moon_slot3": {
+          "alive": true,
+          "cpu_s": 27.55,
+          "pid": 915,
+          "rss_bytes": 122052608
+        },
+        "moon_slot4": {
+          "alive": true,
+          "cpu_s": 26.94,
+          "pid": 918,
+          "rss_bytes": 121167872
+        },
+        "proxy": {
+          "alive": true,
+          "cpu_s": 3.35,
+          "pid": 925,
+          "rss_bytes": 60817408
+        }
+      },
+      "disk": {
+        "free_bytes": 645988352,
+        "printer_logs_bytes": 91168,
+        "total_bytes": 943718400
+      },
+      "monotonic": 168140.009032573,
+      "proxy": {
+        "ok": true,
+        "service": "sonicpad-routing-proxy"
+      },
+      "slots": [
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7125,
+          "print_state": "standby",
+          "slot": 1
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7126,
+          "print_state": "standby",
+          "slot": 2
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7127,
+          "print_state": "standby",
+          "slot": 3
+        },
+        {
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "moonraker_version": "v0.11.0+985c1d0",
+          "ok": true,
+          "port": 7128,
+          "print_state": "standby",
+          "slot": 4
+        }
+      ],
+      "time": "2026-12-23T20:22:00Z",
+      "websocket": [
+        {
+          "error": null,
+          "ok": true,
+          "slot": 1
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 2
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 3
+        },
+        {
+          "error": null,
+          "ok": true,
+          "slot": 4
+        }
+      ]
+    }
+  ],
+  "schema": "sonicpad-phase3e-rc3-final-image-lab/1",
+  "scope": "offline four-instance lab on final RC3 extracted image, loopback only, no device",
+  "service_control_verify_note": "The lab harness could not import service_control because only phase3d_lab.py was copied into /opt/phase3e for this run; equivalent per-sample /server/info, print_stats and RFC6455 WebSocket checks passed for all four slots. This is a harness import omission, not a service failure.",
+  "started": "2026-12-23T20:16:15Z"
+}

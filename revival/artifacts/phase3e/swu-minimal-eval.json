@@ -1,0 +1,65 @@
+{
+  "candidate": {
+    "config_ini_sha256": "3d753c4d0a844203df727aecf57f6b139c052940d18c077d498f494599d426ef",
+    "config_metadata_roundtrip": true,
+    "descriptor_sha256": "6c38d13527642917969ce07a3f7ece267bdac945703c47d084cbc8417143ac7b",
+    "kernel_included": true,
+    "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+    "removed_awuboot_entries": 2,
+    "rootfs_included": true,
+    "rootfs_sha256": "7b266262e91cd4479671509ced3d0fbd24dc8d3a60d6af0095bcdaa16b99b49a",
+    "swu_bytes": 500559872,
+    "swu_md5": "05f14b26645675c6d819c4e5e1bc64c2",
+    "swu_sha256": "a7527ebba28d93b09e86782ce36ed176fa59d3dec541be04cfb7983c50781731",
+    "uboot_included": false,
+    "version": "1.0.6.54.23"
+  },
+  "created_utc": "2026-12-23T19:38:27Z",
+  "limits": [
+    "Stock --check validates cpio integrity and descriptor parsing, not device-side env application or boot.",
+    "The candidate rootfs here is the preserved RC2 image used as a stand-in; RC3 assembly uses the final RC3 rootfs."
+  ],
+  "private_artifacts": {
+    "config_ini": "/root/phase3e-swu-eval/config.ini",
+    "swu": "/root/phase3e-swu-eval/t800-sonic_lcd-ab_1.0.6.54.23.swu",
+    "work": "/root/phase3e-swu-eval"
+  },
+  "schema": "sonicpad-phase3e-swu-minimal-eval/1",
+  "scope": "offline evaluation; no device, USB, bootloader write or physical boot",
+  "stock_swupdate_check": {
+    "description_line": "[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC3 minimal-write update (base 1.0.6.54.20; no U-Boot write)",
+    "file_lines": [
+      "[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:",
+      "filename sw-description",
+      "[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:",
+      "filename kernel",
+      "[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:",
+      "filename rootfs",
+      "[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:",
+      "filename cpio_item_md5"
+    ],
+    "rc": 0,
+    "success": true,
+    "tail": "\tfilename rootfs\n\tsize 489586688\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 131\n\tnot required\nsuccessfully checked '/tmp/phase3e-swu-check/t800-sonic_lcd-ab_1.0.6.54.23.swu'",
+    "version_line": "[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.23"
+  },
+  "vendor_script_model": {
+    "descriptor_bootenv": "both A/B branches retain boot_partition, root_partition, systemAB_next, swu_version, build_type, swu_next; uboot/awuboot only removed from images",
+    "swupdate_cmd.sh": "runs swupdate -v ... -e \"$swu_software,$swu_mode\"; swu_next=reboot causes reboot -f after update",
+    "swupdate_cmd_ab.sh": "reads fw_printenv boot_partition; bootA -> -e stable,now_A_next_B; bootB -> -e stable,now_B_next_A"
+  },
+  "verdict": {
+    "conditions": [
+      "install candidate only from the known-good official 54.20 stock slot (B), which already carries official U-Boot 54.20; do not use to change bootloader state from an unknown bootloader",
+      "physical acceptance must confirm that swupdate core applies bootenv (boot_partition/root_partition/swu_version) without the awuboot image entry; no physical execution has been performed",
+      "keep the full vendor-descriptor SWU available as fallback; no automatic boot fallback exists"
+    ],
+    "meaning": "descriptor is accepted by stock swupdate --check and removes the U-Boot image write while preserving A/B bootenv selection",
+    "not_proven": [
+      "physical swupdate run",
+      "post-update boot",
+      "bootenv commit semantics on the actual device"
+    ],
+    "status": "CONDITIONAL-GO"
+  }
+}

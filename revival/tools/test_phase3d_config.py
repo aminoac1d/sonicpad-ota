@@ -69,6 +69,31 @@ class ConfigMigrationTests(unittest.TestCase):
         self.assertFalse(cp.getboolean("update_manager", "enable_system_updates"))
         self.assertIn("printer_1", cp.sections())
 
+    def test_builtin_update_manager_sections_are_preserved(self):
+        text = (
+            "[update_manager]\n"
+            "enable_auto_refresh: False\n\n"
+            "[update_manager moonraker]\n"
+            "channel: stable\n"
+            "refresh_interval: 24\n\n"
+            "[update_manager klipper]\n"
+            "channel: stable\n"
+            "report_anomalies: True\n\n"
+            "[update_manager client fluidd]\n"
+            "type: web\n"
+            "path: ~/fluidd\n"
+        )
+        out, changed = mc.migrate_text(text)
+        self.assertTrue(changed)
+        cp = configparser.ConfigParser(strict=False, interpolation=None)
+        cp.read_string(out)
+        self.assertIn("update_manager moonraker", cp.sections())
+        self.assertIn("update_manager klipper", cp.sections())
+        self.assertEqual(cp.get("update_manager moonraker", "channel"), "stable")
+        self.assertEqual(cp.get("update_manager klipper", "channel"), "stable")
+        self.assertNotIn("update_manager client fluidd", cp.sections())
+        self.assertIn("disabled obsolete section [update_manager client fluidd]", out)
+
 
 if __name__ == "__main__":
     unittest.main()

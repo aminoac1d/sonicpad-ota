@@ -30,11 +30,19 @@ def device_root(value):
     return root
 
 
-def validate_current(root):
+def validate_current(root, verified=()):
     try:
-        return rel.link_value(root, "current")
+        name = rel.raw_link_value(root, "current")
+        if name is not None and name not in verified:
+            rel.verify(root, name)
+        return name
     except Exception:
         return None
+
+
+def status_after(root):
+    """Report pointers after an operation that already verified the releases."""
+    return rel.status(root, allow_device=True, verify_targets=False)
 
 
 def seed(root, archive, version, expected_sha256=None):
@@ -44,6 +52,7 @@ def seed(root, archive, version, expected_sha256=None):
     if expected_sha256 and rel.lc.sha256_file(archive) != expected_sha256:
         raise ValueError("seed archive checksum mismatch")
     need_install = False
+    verified = set()
     with rel.locked(root, allow_device=True) as lab:
         dest = lab / "releases" / version
         if not dest.is_dir() or not (dest / ".phase3.json").is_file():
@@ -51,6 +60,7 @@ def seed(root, archive, version, expected_sha256=None):
         else:
             try:
                 rel.verify(lab, version)
+                verified.add(version)
             except Exception:
                 broken = lab / "releases" / (
                     version + ".corrupt." + str(int(rel.time.time())))
@@ -59,18 +69,20 @@ def seed(root, archive, version, expected_sha256=None):
     if need_install:
         rel.install_archive(root, archive, expected_sha256=expected_sha256,
                             version=version, allow_device=True)
-    rel.verify(root, version)
+        verified.add(version)
     with rel.locked(root, allow_device=True) as lab:
-        current = validate_current(lab)
+        current = validate_current(lab, verified)
         if current is None:
             # Preserve a valid previous pointer if the current pointer is broken.
             try:
-                previous = rel.link_value(lab, "previous")
+                previous = rel.raw_link_value(lab, "previous")
+                if previous is not None and previous not in verified:
+                    rel.verify(lab, previous)
             except Exception:
                 previous = None
             rel.write_json(lab / ".phase3-pending",
                            {"current": current, "previous": previous})
-            rel.point(lab, "current", version)
+            rel.point(lab, "current", version, checked=version in verified)
             stale = lab / ".phase3-trial"
             if stale.is_file():
                 try:
@@ -132,7 +144,7 @@ def main(argv=None):
         if args.command == "seed":
             seed(root, args.archive, args.version, args.sha256)
             print(json.dumps({"ok": True, "root": str(root),
-                              "result": rel.status(root, allow_device=True)}, sort_keys=True))
+                              "result": status_after(root)}, sort_keys=True))
         elif args.command == "install":
             path = rel.install_archive(root, args.archive, args.sha256, args.version,
                                        allow_device=True)
@@ -164,13 +176,13 @@ def main(argv=None):
                     "restart_code": code,
                     "restart": restart,
                     "rollback_after_failed_restart": rollback,
-                    "result": rel.status(root, allow_device=True),
+                    "result": status_after(root),
                 }, sort_keys=True))
                 if code != 0:
                     return 1
         elif args.command == "commit":
             rel.commit_trial(root, allow_device=True)
-            print(json.dumps({"ok": True, "result": rel.status(root, allow_device=True)},
+            print(json.dumps({"ok": True, "result": status_after(root)},
                              sort_keys=True))
         elif args.command == "rollback":
             with sc.operation_lock(root):
@@ -187,7 +199,7 @@ def main(argv=None):
                     "printer_safety": safety,
                     "restart_code": code,
                     "restart": restart,
-                    "result": rel.status(root, allow_device=True),
+                    "result": status_after(root),
                 }, sort_keys=True))
                 if code != 0:
                     return 1
@@ -196,7 +208,7 @@ def main(argv=None):
                 restored = rel.recover(root, allow_device=True)
                 if args.no_restart:
                     print(json.dumps({"ok": True, "restored": restored,
-                                      "result": rel.status(root, allow_device=True)},
+                                      "result": status_after(root)},
                                      sort_keys=True))
                 else:
                     safety = printer_safety()
@@ -207,7 +219,7 @@ def main(argv=None):
                             "restored": restored,
                             "error": err,
                             "printer_safety": safety,
-                            "result": rel.status(root, allow_device=True),
+                            "result": status_after(root),
                         }, sort_keys=True))
                         return 1
                     code, restart = sc.restart(root, allow_unknown=args.force,
@@ -218,7 +230,7 @@ def main(argv=None):
                         "restart_code": code,
                         "restart": restart,
                         "printer_safety": safety,
-                        "result": rel.status(root, allow_device=True),
+                        "result": status_after(root),
                     }, sort_keys=True))
                     if code != 0:
                         return 1

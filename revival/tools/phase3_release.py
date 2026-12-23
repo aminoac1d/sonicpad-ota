@@ -2,11 +2,14 @@
 import argparse
 import contextlib
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
+import stat
 import tarfile
 import tempfile
 import time
@@ -126,6 +129,45 @@ TRACKED = (RUNTIME + PATCHED_RUNTIME + tuple(VERSION_FILES) +
            tuple(COMPAT_FILES) +
            tuple(map(location, BUILDER + (SOURCE,))) + ("builder/bin/cpp",))
 
+# Exact tracked-file set of the already shipped RC1/RC2 release archives.
+# Kept frozen so later RC3 tracking changes cannot invalidate old releases
+# that must remain installable/rollback targets.
+LEGACY_TRACKED = (
+    "builder/bin/cpp",
+    "builder/bin/elf2uf2-aarch64",
+    "builder/bin/elf2uf2-aarch64.sha256",
+    "builder/bin/g++",
+    "builder/mcu_builder/__init__.py",
+    "builder/mcu_builder/constants.py",
+    "builder/mcu_builder/core.py",
+    "builder/mcu_builder/elfcheck.py",
+    "builder/mcu_builder/eligibility.py",
+    "builder/mcu_builder/profiles.py",
+    "builder/mcu_builder/routing_proxy.py",
+    "builder/mcu_builder/service.py",
+    "builder/mcu_builder/source.json",
+    "builder/mcu_builder/sources/klipper-v0.14.0.tar.gz",
+    "dict/klipper.dict",
+    "klipper/klippy/.version",
+    "klipper/klippy/klippy.py",
+    "lib/libsodium.so.18",
+    "moonraker/moonraker/.version",
+    "moonraker/moonraker/components/application.py",
+    "moonraker/moonraker/components/file_manager/file_manager.py",
+    "moonraker/moonraker/components/timelapse.py",
+    "moonraker/moonraker/moonraker.py",
+    "python/bin/python3.12",
+    "site/guard/sitecustomize.py",
+)
+
+# RC3 release manifests cover the complete release tree. RC1/RC2 archives
+# predate that format and only carry the tracked subset; they remain accepted
+# for rollback but cannot be silently downgraded for any other version name.
+FULL_MANIFEST_SCHEMA = "sonicpad-phase3e-full/1"
+RESERVED_MANIFEST = ".phase3.json"
+LEGACY_VERSION = re.compile(r"rc[12](?:-[A-Za-z0-9._-]+)?\Z")
+HEX_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+
 
 def require(ok, detail):
     if not ok:
@@ -146,13 +188,22 @@ def safe_extract(archive, dest):
                     "unsafe archive path: " + name)
             require(member.isfile() or member.isdir() or member.issym() or member.islnk(),
                     "unsupported archive member: " + name)
-            if member.issym() or member.islnk():
+            if member.issym():
                 target = member.linkname
                 require(target and not target.startswith("/"), "unsafe archive link: " + name)
                 base = Path(name).parent
                 resolved = os.path.normpath(str(base / target))
                 require(resolved != ".." and not resolved.startswith("../"),
                         "unsafe archive link: " + name)
+            elif member.islnk():
+                # Hard-link names are relative to the archive root, unlike
+                # symlink targets which are relative to the member's parent.
+                target = member.linkname
+                require(target and not target.startswith("/"), "unsafe archive link: " + name)
+                resolved = posixpath.normpath(target)
+                require(resolved not in ("", ".", "..") and
+                        not resolved.startswith("../"), "unsafe archive link: " + name)
+                require(".." not in target.split("/"), "unsafe archive link: " + name)
         tf.extractall(dest)
 
 
@@ -250,9 +301,106 @@ def locked(root, allow_device=False):
 
 def file_in(base, name):
     path = base / name
-    require(path.is_file() and base.resolve() in path.resolve().parents and
+    require(path.is_file() and not path.is_symlink() and
+            base.resolve() in path.resolve().parents and
             path.stat().st_size > 0, "missing or external file: " + name)
     return path
+
+
+def _manifest_path(value, kind):
+    require(isinstance(value, str) and value and "\x00" not in value and
+            not value.startswith("/"), "invalid %s path" % kind)
+    require(posixpath.normpath(value) == value and
+            all(part not in ("", ".", "..") for part in value.split("/")),
+            "invalid %s path" % kind)
+    return value
+
+
+def _symlink_target(name, target):
+    require(isinstance(target, str) and target and "\x00" not in target and
+            not target.startswith("/"), "unsafe symlink: " + name)
+    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), target))
+    require(resolved not in ("", ".", "..") and not resolved.startswith("../"),
+            "unsafe symlink: " + name)
+    return resolved
+
+
+def _scan_tree(root):
+    """Return every entry under root without following symlinks."""
+    root = Path(root)
+    files, symlinks, directories = {}, {}, []
+
+    def visit(prefix):
+        base = root / prefix if prefix else root
+        try:
+            with os.scandir(str(base)) as scan:
+                entries = list(scan)
+        except OSError:
+            raise ValueError("unreadable release directory: %s" % (prefix or "."))
+        for entry in entries:
+            name = entry.name if not prefix else prefix + "/" + entry.name
+            if not prefix and name == RESERVED_MANIFEST:
+                continue
+            try:
+                info = entry.stat(follow_symlinks=False)
+            except OSError:
+                raise ValueError("unreadable release entry: " + name)
+            if stat.S_ISLNK(info.st_mode):
+                target = os.readlink(entry.path)
+                _symlink_target(name, target)
+                symlinks[name] = target
+            elif stat.S_ISDIR(info.st_mode):
+                directories.append(name)
+                visit(name)
+            elif stat.S_ISREG(info.st_mode):
+                files[name] = {"bytes": info.st_size,
+                               "sha256": lc.sha256_file(entry.path)}
+            else:
+                raise ValueError("unsupported release entry: " + name)
+
+    visit("")
+    return files, symlinks, sorted(directories)
+
+
+def _tree_digest(files, symlinks, directories):
+    payload = {
+        "files": files,
+        "symlinks": {p: (v["target"] if isinstance(v, dict) else v)
+                     for p, v in symlinks.items()},
+        "directories": list(directories),
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def make_manifest(version, expected, tree):
+    """Hash every entry in a staged release tree (excluding the manifest)."""
+    files, symlinks, directories = _scan_tree(tree)
+    missing = [p for p in TRACKED if p not in files]
+    require(not missing, "missing tracked file: " + (missing[0] if missing else ""))
+    tracked = {p: files[p]["sha256"] for p in TRACKED}
+    full_files = {p: entry["sha256"] for p, entry in files.items()}
+    manifest_symlinks = {
+        p: {"target": target,
+            "sha256": hashlib.sha256(target.encode("utf-8")).hexdigest()}
+        for p, target in symlinks.items()
+    }
+    return {
+        "schema": FULL_MANIFEST_SCHEMA,
+        "version": version,
+        "pins": expected,
+        "files": tracked,
+        "full_files": full_files,
+        "symlinks": manifest_symlinks,
+        "directories": directories,
+        "full_tree": {
+            "regular_files": len(full_files),
+            "symlinks": len(manifest_symlinks),
+            "directories": len(directories),
+            "total_bytes": sum(entry["bytes"] for entry in files.values()),
+            "sha256": _tree_digest(full_files, manifest_symlinks, directories),
+        },
+    }
 
 
 def stage(root, version, runtime, builder, expected):
@@ -309,50 +457,154 @@ def stage(root, version, runtime, builder, expected):
                         and any(p.startswith("lib/kconfiglib/") for p in paths)
                         and any(p.startswith("lib/stm32f4/") for p in paths),
                         "incomplete MCU build source")
-            hashes = {p: lc.sha256_file(file_in(rt, p)) for p in TRACKED}
-            require(not os.path.lexists(rt / ".phase3.json"), "reserved metadata")
-            write_json(rt / ".phase3.json", dict(version=version, pins=expected, files=hashes))
+            require(not os.path.lexists(rt / RESERVED_MANIFEST), "reserved metadata")
+            for name in EXEC:
+                require(os.access(file_in(rt, name), os.X_OK),
+                        "not executable: " + name)
+            write_json(rt / RESERVED_MANIFEST, make_manifest(version, expected, rt))
             os.rename(rt, dest)
             sync_dir(dest.parent)
         return dest
 
 
+def _verify_legacy(path, manifest, name):
+    required = set(LEGACY_TRACKED)
+    require(isinstance(manifest.get("files"), dict) and
+            set(manifest["files"]) == required, "invalid manifest")
+    for p in EXEC:
+        require(os.access(file_in(path, p), os.X_OK), "not executable: " + p)
+    for p, digest in manifest["files"].items():
+        require(lc.sha256_file(file_in(path, p)) == digest, "changed file: " + p)
+
+
+def _verify_full(path, manifest, name):
+    require(manifest.get("schema") == FULL_MANIFEST_SCHEMA,
+            "unsupported manifest schema")
+    full_files = manifest.get("full_files")
+    symlinks = manifest.get("symlinks")
+    directories = manifest.get("directories")
+    summary = manifest.get("full_tree")
+    tracked_hashes = manifest.get("files")
+    require(isinstance(tracked_hashes, dict) and
+            set(tracked_hashes) == set(TRACKED), "invalid manifest")
+    require(isinstance(full_files, dict) and isinstance(symlinks, dict) and
+            isinstance(directories, list) and isinstance(summary, dict),
+            "invalid full manifest")
+    for p in TRACKED:
+        require(full_files.get(p) == tracked_hashes[p], "invalid manifest")
+    for p, digest in full_files.items():
+        _manifest_path(p, "file")
+        require(isinstance(digest, str) and HEX_DIGEST.fullmatch(digest),
+                "invalid file digest: " + str(p))
+    for p, entry in symlinks.items():
+        _manifest_path(p, "symlink")
+        require(isinstance(entry, dict) and set(entry) == {"target", "sha256"},
+                "invalid symlink entry: " + str(p))
+        target = entry.get("target")
+        _symlink_target(p, target)
+        require(isinstance(entry.get("sha256"), str) and
+                entry["sha256"] ==
+                hashlib.sha256(target.encode("utf-8")).hexdigest(),
+                "invalid symlink digest: " + p)
+    file_set, symlink_set, dir_set = set(full_files), set(symlinks), set()
+    require(len(directories) == len(set(directories)), "duplicate directory entry")
+    for d in directories:
+        _manifest_path(d, "directory")
+        dir_set.add(d)
+    require(not (file_set & symlink_set) and not (file_set & dir_set) and
+            not (symlink_set & dir_set), "overlapping manifest entries")
+    require(RESERVED_MANIFEST not in file_set and
+            RESERVED_MANIFEST not in symlink_set and
+            RESERVED_MANIFEST not in dir_set, "invalid manifest entry")
+    for p in list(file_set | symlink_set):
+        parent = posixpath.dirname(p)
+        while parent:
+            require(parent in dir_set, "manifest missing directory: " + parent)
+            parent = posixpath.dirname(parent)
+    require(summary.get("regular_files") == len(full_files) and
+            summary.get("symlinks") == len(symlinks) and
+            summary.get("directories") == len(directories),
+            "invalid manifest counts")
+    require(summary.get("sha256") ==
+            _tree_digest(full_files, symlinks, directories),
+            "manifest digest mismatch")
+    actual_files, actual_symlinks, actual_directories = _scan_tree(path)
+    for d in sorted(set(actual_directories) - dir_set):
+        raise ValueError("unexpected directory: " + d)
+    for d in sorted(dir_set - set(actual_directories)):
+        raise ValueError("missing directory: " + d)
+    for p in sorted(file_set & set(actual_symlinks)):
+        raise ValueError("changed file: " + p)
+    for p in sorted(symlink_set & set(actual_files)):
+        raise ValueError("changed symlink: " + p)
+    for p in sorted(set(actual_files) - file_set):
+        raise ValueError("unexpected file: " + p)
+    for p in sorted(set(actual_symlinks) - symlink_set):
+        raise ValueError("unexpected symlink: " + p)
+    for p in sorted(file_set - set(actual_files)):
+        raise ValueError("missing file: " + p)
+    for p in sorted(symlink_set - set(actual_symlinks)):
+        raise ValueError("missing symlink: " + p)
+    for p in sorted(file_set & set(actual_files)):
+        require(actual_files[p]["sha256"] == full_files[p], "changed file: " + p)
+    for p in sorted(symlink_set & set(actual_symlinks)):
+        require(actual_symlinks[p] == symlinks[p]["target"],
+                "changed symlink: " + p)
+    require(sum(entry["bytes"] for entry in actual_files.values()) ==
+            summary.get("total_bytes"), "release size mismatch")
+    for p in EXEC:
+        require(p in actual_files and os.access(path / p, os.X_OK),
+                "not executable: " + p)
+
+
 def verify_path(path, name):
     check_name(name)
     require(path.is_dir() and not path.is_symlink(), "unknown release")
-    manifest = json.loads(file_in(path, ".phase3.json").read_text())
-    required = set(TRACKED)
-    for p in EXEC:
-        require(os.access(file_in(path, p), os.X_OK), "not executable: " + p)
-    require(manifest["version"] == name and set(manifest["files"]) == required, "invalid manifest")
-    for p, digest in manifest["files"].items():
-        require(lc.sha256_file(file_in(path, p)) == digest, "changed file: " + p)
+    manifest = json.loads(file_in(path, RESERVED_MANIFEST).read_text())
+    require(isinstance(manifest, dict) and manifest.get("version") == name,
+            "invalid manifest")
+    full_format = any(k in manifest for k in
+                      ("schema", "full_files", "symlinks", "directories", "full_tree"))
+    if full_format:
+        _verify_full(path, manifest, name)
+    else:
+        # Preserve existing RC1/RC2 archives for rollback, but do not accept a
+        # downgraded manifest for a newer release.
+        require(isinstance(name, str) and LEGACY_VERSION.fullmatch(name),
+                "legacy manifest not accepted for " + str(name))
+        _verify_legacy(path, manifest, name)
     return path
+
+
+def manifest_sha256(path):
+    return lc.sha256_file(file_in(path, RESERVED_MANIFEST))
 
 
 def verify(root, name):
     return verify_path(root / "releases" / name, name)
 
 
-def link_value(root, key):
+def link_value(root, key, check=True):
     link = root / key
     if not os.path.lexists(link):
         return None
     target = os.readlink(link)
     name = Path(target).name
     require(target == "releases/" + name, "unexpected link")
-    verify(root, name)
+    if check:
+        verify(root, name)
     return name
 
 
-def point(root, key, name):
+def point(root, key, name, checked=False):
     if name is None:
         try:
             (root / key).unlink()
         except FileNotFoundError:
             pass
     else:
-        verify(root, name)
+        if not checked:
+            verify(root, name)
         lc.atomic_symlink("releases/" + name, root / key)
     sync_dir(root)
 
@@ -360,11 +612,17 @@ def point(root, key, name):
 def restore(root, journal):
     require(journal.is_file() and not journal.is_symlink(), "invalid journal")
     old = json.loads(journal.read_text())
+    require(isinstance(old, dict), "invalid journal")
+    require("current" in old and "previous" in old, "invalid journal")
+    checked = set()
     for key in ("current", "previous"):
-        if old[key] is not None:
-            verify(root, old[key])
+        name = old.get(key)
+        require(name is None or isinstance(name, str), "invalid journal")
+        if name is not None and name not in checked:
+            verify(root, name)
+            checked.add(name)
     for key in ("current", "previous"):
-        point(root, key, old[key])
+        point(root, key, old.get(key), checked=True)
     journal.unlink()
     sync_dir(root)
 
@@ -387,13 +645,18 @@ def trial(root, version, probe):
     with locked(root) as root:
         journal = root / ".phase3-pending"
         require(not os.path.lexists(journal), "run recovery first")
-        old = {key: link_value(root, key) for key in ("current", "previous")}
+        old = {key: raw_link_value(root, key) for key in ("current", "previous")}
+        checked = set()
+        for name in old.values():
+            if name is not None and name not in checked:
+                verify(root, name)
+                checked.add(name)
         require(version != old["current"], "already active")
         path = verify(root, version)
         write_json(journal, old)
         try:
-            point(root, "previous", old["current"])
-            point(root, "current", version)
+            point(root, "previous", old["current"], checked=True)
+            point(root, "current", version, checked=True)
             require(probe(path) is True, "candidate health failed")
             require(link_value(root, "current") == version, "candidate changed")
         except BaseException:
@@ -447,12 +710,18 @@ def activate_release(root, version, allow_device=False):
         require(not os.path.lexists(root / ".phase3-trial"), "pending trial; commit or roll back")
         require(isinstance(version, str), "invalid release name")
         check_name(version)
-        old = {key: link_value(root, key) for key in ("current", "previous")}
+        old = {key: raw_link_value(root, key) for key in ("current", "previous")}
         require(version != old["current"], "already active")
-        verify(root, version)
+        checked = set()
+        for name in old.values():
+            if name is not None and name not in checked:
+                verify(root, name)
+                checked.add(name)
+        path = verify(root, version)
+        anchor = manifest_sha256(path)
         write_json(root / ".phase3-pending", old)
-        point(root, "previous", old["current"])
-        point(root, "current", version)
+        point(root, "previous", old["current"], checked=True)
+        point(root, "current", version, checked=True)
         write_json(root / ".phase3-trial", {
             "current": version,
             "old_current": old["current"],
@@ -460,6 +729,8 @@ def activate_release(root, version, allow_device=False):
             "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "started_uptime": uptime_seconds(),
             "healthy_samples": 0,
+            # Binds commit to the exact manifest bytes verified at activation.
+            "manifest_sha256": anchor,
         })
         (root / ".phase3-pending").unlink()
         sync_dir(root)
@@ -471,8 +742,14 @@ def commit_trial(root, allow_device=False):
         trial = root / ".phase3-trial"
         require(trial.is_file() and not trial.is_symlink(), "no pending trial")
         data = json.loads(trial.read_text())
-        require(link_value(root, "current") == data.get("current"),
+        current = raw_link_value(root, "current")
+        require(current is not None and current == data.get("current"),
                 "active release changed since trial")
+        path = verify(root, current)
+        expected = data.get("manifest_sha256")
+        if expected is not None:
+            require(manifest_sha256(path) == expected,
+                    "release manifest changed since trial")
         trial.unlink()
         sync_dir(root)
         return True
@@ -539,20 +816,21 @@ def rollback(root, allow_device=False):
             # pointer and leave no previous pointer to broken code.
             write_json(root / ".phase3-pending", {"current": previous, "previous": None})
             write_json(root / ".phase3-rollback-broken", {"release": current})
-        point(root, "current", previous)
-        point(root, "previous", current if current_valid else None)
+        point(root, "current", previous, checked=True)
+        point(root, "previous", current if current_valid else None,
+              checked=current_valid)
         (root / ".phase3-pending").unlink()
         sync_dir(root)
         return previous
 
 
-def status(root, allow_device=False):
+def status(root, allow_device=False, verify_targets=True):
     with locked(root, allow_device) as root:
         trial = root / ".phase3-trial"
         return {
             "root": str(root),
-            "current": link_value(root, "current"),
-            "previous": link_value(root, "previous"),
+            "current": link_value(root, "current", check=verify_targets),
+            "previous": link_value(root, "previous", check=verify_targets),
             "pending": os.path.lexists(root / ".phase3-pending"),
             "trial": json.loads(trial.read_text()) if trial.is_file() else None,
         }

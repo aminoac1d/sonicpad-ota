@@ -16,9 +16,13 @@ import subprocess
 import sys
 import tempfile
 import time
+import re
 
 OFFICIAL_KERNEL_SHA = "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
 OFFICIAL_UBOOT_SHA = "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+AWUBOOT_ENTRY = re.compile(
+    r',\s*\{\s*filename\s*=\s*"uboot"\s*;\s*type\s*=\s*"awuboot"\s*;\s*\}'
+    r'\s*(?:/\*.*?\*/)?', re.S)
 
 
 def require(ok, message):
@@ -86,6 +90,9 @@ def main(argv=None):
     ap.add_argument("--version", default="1.0.6.54.22")
     ap.add_argument("--timestamp", default=None)
     ap.add_argument("--skip-stock-check", action="store_true")
+    ap.add_argument("--no-uboot", action="store_true",
+                    help="minimal-write variant: omit the awuboot image entry and "
+                         "preserve the existing U-Boot; kernel/rootfs/bootenv unchanged")
     ap.add_argument("--manifest", type=Path)
     args = ap.parse_args(argv)
     rootfs = args.rootfs_sqsh.resolve()
@@ -104,27 +111,45 @@ def main(argv=None):
     desc_text = desc.read_text(encoding="utf-8")
     require(desc_text.count("1.0.6.54.20") == 3, "unexpected official sw-description version")
     desc_text = desc_text.replace("1.0.6.54.20", version)
-    label = "RC2" if version.endswith(".22") else "RC1"
-    desc_text = desc_text.replace("Firmware update for Tina Project",
-                                  "SonicPad Revival %s firmware update (base 1.0.6.54.20)" % label)
+    preserved_bootloader = bool(args.no_uboot)
+    if preserved_bootloader:
+        require(len(AWUBOOT_ENTRY.findall(desc_text)) == 2,
+                "expected two awuboot image entries in official descriptor")
+        desc_text = AWUBOOT_ENTRY.sub("", desc_text)
+        require("awuboot" not in desc_text, "awuboot entry still present")
+    if version.endswith(".23"):
+        label, schema = "RC3", "sonicpad-phase3e-swu/1"
+    elif version.endswith(".22"):
+        label, schema = "RC2", "sonicpad-phase3d-swu/1"
+    else:
+        label, schema = "RC1", "sonicpad-phase3c-swu/1"
+    desc_text = desc_text.replace(
+        "Firmware update for Tina Project",
+        "SonicPad Revival %s %s (base 1.0.6.54.20)" % (
+            label, "minimal-write update; no U-Boot write" if preserved_bootloader
+            else "firmware update"))
     swu_name = "t800-sonic_lcd-ab_%s.swu" % version
     swu_path = outdir / swu_name
     desc_hash = hashlib.sha256(desc_text.encode("utf-8")).hexdigest()
     with tempfile.TemporaryDirectory(prefix="phase3c-swu-") as tmp:
         work = Path(tmp)
         (work / "sw-description").write_text(desc_text, encoding="utf-8")
-        shutil.copy2(uboot, work / "uboot")
+        if not preserved_bootloader:
+            shutil.copy2(uboot, work / "uboot")
         shutil.copy2(kernel, work / "kernel")
         shutil.copy2(rootfs, work / "rootfs")
         for p, mode in (("sw-description", 0o644), ("uboot", 0o755),
                         ("kernel", 0o755), ("rootfs", 0o755)):
-            (work / p).chmod(mode)
+            if (work / p).exists():
+                (work / p).chmod(mode)
         md5_lines = []
-        for p in ("sw-description", "uboot", "kernel", "rootfs"):
+        present = ["sw-description"] + ([] if preserved_bootloader else ["uboot"]) + \
+                  ["kernel", "rootfs"]
+        for p in present:
             md5_lines.append("%s  %s" % (digest(work / p, "md5"), p))
         (work / "cpio_item_md5").write_text("\n".join(md5_lines) + "\n",
                                             encoding="ascii")
-        files = b"sw-description\nuboot\nkernel\nrootfs\ncpio_item_md5\n"
+        files = ("\n".join(present + ["cpio_item_md5"]) + "\n").encode("ascii")
         with open(swu_path, "wb") as out:
             proc = subprocess.run(["cpio", "-o", "-H", "crc", "--quiet"],
                                   cwd=str(work), input=files, stdout=out,
@@ -165,9 +190,11 @@ def main(argv=None):
                 except FileNotFoundError:
                     pass
     manifest = {
-        "schema": "sonicpad-phase3d-swu/1",
+        "schema": ("sonicpad-phase3e-swu-minimal/1" if preserved_bootloader else schema),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "base": "official Creality 1.0.6.54.20 kernel/uboot/sw-description + RC1 rootfs",
+        "base": ("official Creality 1.0.6.54.20 sw-description"
+                 + ("" if preserved_bootloader else " + kernel/uboot")
+                 + " + Revival rootfs"),
         "version": version,
         "swu": {"path": str(swu_path), "bytes": swu_path.stat().st_size,
                 "sha256": digest(swu_path), "md5": digest(swu_path, "md5")},
@@ -176,7 +203,13 @@ def main(argv=None):
         "rootfs": {"path": str(rootfs), "bytes": rootfs.stat().st_size,
                    "sha256": digest(rootfs)},
         "kernel": {"sha256": digest(kernel), "bytes": kernel.stat().st_size},
-        "uboot": {"sha256": digest(uboot), "bytes": uboot.stat().st_size},
+        "uboot": ({"included": False, "preserved_existing": True,
+                   "source_sha256": OFFICIAL_UBOOT_SHA,
+                   "note": "omitted from SWU; existing U-Boot is not written"}
+                  if preserved_bootloader else
+                  {"included": True, "sha256": digest(uboot),
+                   "bytes": uboot.stat().st_size}),
+        "bootloader_write": not preserved_bootloader,
         "sw_description": {"sha256": desc_hash},
         "stock_swupdate_check": stock_result,
     }

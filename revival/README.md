@@ -15,6 +15,26 @@ and prepared (but did not execute) the first native ARM64 experiment.
 The work is **not** a firmware release: no firmware deployment, restore,
 flashing, service cutover or persistent installation occurred.
 
+## Phase 3E (current offline candidate)
+
+Phase 3E resumes from RC2 and produces an offline **RC3** candidate plus a
+final physical-acceptance procedure. It fixes the routing-proxy thread-per-
+request RSS growth, validates original-UI Generate/Export with the real local
+MCU builder, investigates the isolated Moonraker timeout, builds a conditional
+minimal-write (no U-Boot image) SWU alongside the full vendor-descriptor SWU,
+maps the legacy MCU quarantine impact, adds full-tree release integrity and
+loopback-only builder access/non-world-writable data dirs, and validates real
+configuration/SQLite migration on disposable copies. No physical device, USB,
+printer, MCU or bootloader was touched.
+
+- [Phase 3E RC3 report](docs/PHASE3E_RC3.md)
+- [Phase 3E physical acceptance and recovery](docs/PHASE3E_ACCEPTANCE_RECOVERY.md)
+- [Minimal-write SWU evaluation](docs/PHASE3E_SWU_MINIMAL_WRITE.md)
+- [Moonraker timeout investigation](docs/PHASE3E_MOONRAKER_TIMEOUT.md)
+- [Legacy MCU quarantine impact](docs/PHASE3E_QUARANTINE_IMPACT.md)
+- [Real configuration migration validation](docs/PHASE3E_MIGRATION_VALIDATION.md)
+- [Phase 3D RC2 report](docs/PHASE3D_RC2.md)
+
 ## What is here
 
 | Path | Contents |

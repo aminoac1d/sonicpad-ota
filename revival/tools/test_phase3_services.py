@@ -81,7 +81,9 @@ class Integration(unittest.TestCase):
     def execute(self, timeout=6):
         manifest = self.rt / '.phase3.json'
         data = json.loads(manifest.read_text())
-        data['files'] = {p: release.lc.sha256_file(self.rt / p) for p in release.TRACKED}
+        # The fixture substitutes runtime files after staging; refresh the
+        # complete RC3 manifest (tracked + untracked + links + directories).
+        data.update(release.make_manifest('new', data['pins'], self.rt))
         release.write_json(manifest, data)
 
         def spawn(*args, **kwargs):

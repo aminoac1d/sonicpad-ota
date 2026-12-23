@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Offline test for the targeted get_server_url routing proxy."""
 import json
+import socket
 import threading
+import time
 import unittest
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -103,6 +106,30 @@ class ProxyTests(unittest.TestCase):
         r = self.get("/settings/machine_info/?method=get_server_url")
         self.assertEqual(r["data"]["klipper_complie_url"], "http://127.0.0.1")
 
+    def test_health_reports_bounded_worker_pool(self):
+        r = self.get("/__sonicpad_health")
+        self.assertEqual(r["status"], "ok")
+        self.assertEqual(r["workers"], 8)
+        self.assertGreaterEqual(r["queue"], 0)
+
+    def test_http11_keepalive_client_is_closed_after_response(self):
+        """A keepalive client must not pin a pooled worker thread forever."""
+        s = socket.create_connection(("127.0.0.1", self.port), timeout=5)
+        s.sendall(
+            b"GET /__sonicpad_health HTTP/1.1\r\n"
+            b"Host: 127.0.0.1\r\nConnection: keep-alive\r\n\r\n")
+        chunks = []
+        while True:
+            b = s.recv(65536)
+            if not b:
+                break
+            chunks.append(b)
+        s.close()
+        raw = b"".join(chunks)
+        self.assertIn(b"200 OK", raw[:100])
+        self.assertIn(b"Connection: close", raw)
+        self.assertIn(b'"workers": 8', raw)
+
 
 class DynamicOriginTests(unittest.TestCase):
     @classmethod
@@ -133,6 +160,72 @@ class DynamicOriginTests(unittest.TestCase):
         conn.close()
         self.assertEqual(data["data"]["klipper_complie_url"], "http://sonicpad.test")
         self.assertEqual(data["data"]["klipper_complie_port"], 80)
+
+
+class SlowUpstream(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        time.sleep(0.35)
+        body = b'{"ok":true}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+class BoundedQueueTests(unittest.TestCase):
+    def setUp(self):
+        self.up = ThreadingHTTPServer(("127.0.0.1", 0), SlowUpstream)
+        self.up.daemon_threads = True
+        threading.Thread(target=self.up.serve_forever, daemon=True).start()
+        self.proxy = serve("127.0.0.1", 0,
+                           "http://127.0.0.1:%d" % self.up.server_address[1],
+                           "http://127.0.0.1", 80,
+                           max_workers=2, max_queue=1)
+        self.port = self.proxy.server_address[1]
+        threading.Thread(target=self.proxy.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.proxy.shutdown()
+        self.proxy.server_close()
+        self.up.shutdown()
+        self.up.server_close()
+
+    def test_overload_returns_503_instead_of_unbounded_threads(self):
+        results = []
+        lock = threading.Lock()
+        barrier = threading.Barrier(6)
+
+        def one():
+            barrier.wait()
+            try:
+                with urllib.request.urlopen(
+                        "http://127.0.0.1:%d/settings/machine_info/" % self.port,
+                        timeout=5) as r:
+                    code = r.status
+            except urllib.error.HTTPError as e:
+                code = e.code
+                e.close()
+            with lock:
+                results.append(code)
+
+        workers = [threading.Thread(target=one) for _ in range(6)]
+        for w in workers:
+            w.start()
+        for w in workers:
+            w.join(timeout=10)
+        self.assertFalse(any(w.is_alive() for w in workers))
+        self.assertEqual(len(results), 6)
+        self.assertIn(200, results)
+        self.assertIn(503, results)
 
 
 if __name__ == "__main__":

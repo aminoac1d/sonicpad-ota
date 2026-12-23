@@ -43,7 +43,11 @@ def migrate_text(text):
         if header is None:
             out.extend(body)
             return
-        if section.startswith("update_manager "):
+        # Only legacy web-client sections are invalid in modern Moonraker.
+        # Built-in updater subsections ([update_manager moonraker],
+        # [update_manager klipper]) carry real user channel/refresh settings
+        # and are valid v0.11 configuration; preserve them.
+        if section.startswith("update_manager client "):
             changed = True
             out.append("# sonicpad-rc2: disabled obsolete section [%s]\n" % section)
             for line in body:

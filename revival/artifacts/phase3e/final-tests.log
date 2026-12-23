@@ -1,0 +1,79 @@
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 18.653s
+
+OK
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "counts": {
+        "authorized_users": 1,
+        "namespace_store": 2
+      },
+      "integrity_ok": true,
+      "namespaces": [
+        "fluidd",
+        "moonraker"
+      ],
+      "slot": 1,
+      "source": "/tmp/tmpu27958ad/udisk/printer_data/database/moonraker-sql.db",
+      "source_bytes": 16384,
+      "source_kind": "sqlite",
+      "source_sha256": "27f449c5a7d92119e953d5fa5b62057a6798ab86a3e37b2ec3b641b60d00d41a",
+      "source_sidecars": [],
+      "status": "migrated",
+      "tables": [
+        "authorized_users",
+        "namespace_store"
+      ],
+      "target": "/tmp/tmpu27958ad/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+      "target_bytes": 16384,
+      "target_sha256": "eeed1810fc70fe5620ed22372bc0e511702fa4eb30d54a899dd166d7750085e7",
+      "user_version": 4
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "reason": "legacy source absent",
+      "slot": 1,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+test_rc=0

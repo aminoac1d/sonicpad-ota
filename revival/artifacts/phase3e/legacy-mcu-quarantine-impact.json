@@ -1,0 +1,4468 @@
+{
+  "schema": "sonicpad-phase3e-quarantine-impact/1",
+  "title": "RC2 legacy MCU firmware quarantine: impact on original printer workflows",
+  "generated_utc": "2026-12-23T19:59:34Z",
+  "method": "Offline static + runtime evaluation against the RC2 rootfs (official 1.0.6.54.20 base). Vendor settings.printer_list was executed with the rootfs's CPython 3.7.8 under qemu-aarch64; the vendor Django 2.2 backend was optionally run in a disposable overlayfs chroot and queried on loopback with temporary /mnt/UDISK and /mnt/exUDISK. No physical device, USB, printer or external network was used; no credentials are included.",
+  "inputs": {
+    "rc2_rootfs": "/root/phase3d-build/rootfs-rc2",
+    "reference_klipper_brain": "/mnt/h/Ai projects/SonicPad/artifacts/phase3c/reference/klipper-brain",
+    "audit_json": "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/artifacts/phase3d/legacy-mcu-audit.json",
+    "audit_date_utc": "2026-12-22T07:18:11Z"
+  },
+  "quarantine_state": {
+    "audit_schema": "sonicpad-legacy-mcu-quarantine/1",
+    "audit_generated_utc": "2026-12-22T07:18:11Z",
+    "audit_asset_count": 32,
+    "audit_total_bytes": 983354,
+    "audit_policy": "blocked from stock UI distribution in RC2; config installs and Klipper v0.14.0 Generate/Export remain available",
+    "stock_firmware_path": "/usr/share/klipper-brain/printer_config/firmware",
+    "quarantine_firmware_path": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
+    "stock_firmware_dir_present_after_rc2": false,
+    "stock_firmware_file_count_after_rc2": 0,
+    "quarantine_asset_count_on_disk": 32,
+    "quarantine_total_bytes_on_disk": 983354,
+    "quarantine_manifest_asset_count": 32,
+    "quarantine_manifest_total_bytes": 983354,
+    "quarantine_manifest_matches_audit": true,
+    "audit_assets_found_in_quarantine": 32,
+    "audit_assets_hash_match_in_quarantine": 32,
+    "audit_assets_hash_mismatch_in_quarantine": [],
+    "missing_in_quarantine": [],
+    "assets": [
+      {
+        "path": "firmware/Q5-klipper/Robin_nano.bin",
+        "bytes": 22956,
+        "expected_sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+        "quarantine_exists": true,
+        "quarantine_sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+        "quarantine_bytes": 22956,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/Q5-klipper/Robin_nano35.bin",
+        "bytes": 22880,
+        "expected_sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+        "quarantine_exists": true,
+        "quarantine_sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+        "quarantine_bytes": 22880,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/SR-klipper/Robin_nano_v3.bin",
+        "bytes": 25240,
+        "expected_sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+        "quarantine_exists": true,
+        "quarantine_sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+        "quarantine_bytes": 25240,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/SR-klipper/firmware.bin",
+        "bytes": 24548,
+        "expected_sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+        "quarantine_exists": true,
+        "quarantine_sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+        "quarantine_bytes": 24548,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+        "bytes": 21452,
+        "expected_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+        "quarantine_exists": true,
+        "quarantine_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+        "quarantine_bytes": 21452,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "bytes": 21440,
+        "expected_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+        "quarantine_bytes": 21440,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper1284P_v02.elf.hex",
+        "bytes": 73024,
+        "expected_sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+        "quarantine_exists": true,
+        "quarantine_sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+        "quarantine_bytes": 73024,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper2560_v02.elf.hex",
+        "bytes": 76546,
+        "expected_sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+        "quarantine_exists": true,
+        "quarantine_sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+        "quarantine_bytes": 76546,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_103_28KBBootloader_CR10Smart_v02.bin",
+        "bytes": 21744,
+        "expected_sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+        "quarantine_exists": true,
+        "quarantine_sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+        "quarantine_bytes": 21744,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+        "bytes": 21744,
+        "expected_sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+        "quarantine_exists": true,
+        "quarantine_sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+        "quarantine_bytes": 21744,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_103_v02.bin",
+        "bytes": 21720,
+        "expected_sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+        "quarantine_exists": true,
+        "quarantine_sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+        "quarantine_bytes": 21720,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_2560_prusamk3s_v02.elf.hex",
+        "bytes": 83688,
+        "expected_sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+        "quarantine_exists": true,
+        "quarantine_sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+        "quarantine_bytes": 83688,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+        "bytes": 21452,
+        "expected_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+        "quarantine_exists": true,
+        "quarantine_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+        "quarantine_bytes": 21452,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_401_v02.bin",
+        "bytes": 21440,
+        "expected_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+        "quarantine_bytes": 21440,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_407_prusamini_v02.bin",
+        "bytes": 23916,
+        "expected_sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+        "quarantine_exists": true,
+        "quarantine_sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+        "quarantine_bytes": 23916,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/klipper_ender7_103_v02.bin",
+        "bytes": 21752,
+        "expected_sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+        "quarantine_exists": true,
+        "quarantine_sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+        "quarantine_bytes": 21752,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/3V3SE_PA23_2304_28K.bin",
+        "bytes": 31436,
+        "expected_sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+        "quarantine_bytes": 31436,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/STM32F4_UPDATE/klipper_401_64KBBootloader_CR10Smart_serial.bin",
+        "bytes": 21468,
+        "expected_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "quarantine_exists": true,
+        "quarantine_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "quarantine_bytes": 21468,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+        "bytes": 21468,
+        "expected_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "quarantine_exists": true,
+        "quarantine_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "quarantine_bytes": 21468,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+        "bytes": 21460,
+        "expected_sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+        "quarantine_bytes": 21460,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper1284P_serial.elf.hex",
+        "bytes": 73056,
+        "expected_sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+        "quarantine_exists": true,
+        "quarantine_sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+        "quarantine_bytes": 73056,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper2560_serial.elf.hex",
+        "bytes": 74800,
+        "expected_sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+        "quarantine_exists": true,
+        "quarantine_sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+        "quarantine_bytes": 74800,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+        "bytes": 21760,
+        "expected_sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+        "quarantine_exists": true,
+        "quarantine_sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+        "quarantine_bytes": 21760,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_103_64KBBootloader_CR10Smart_serial.bin",
+        "bytes": 21756,
+        "expected_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+        "quarantine_bytes": 21756,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+        "bytes": 21756,
+        "expected_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+        "quarantine_bytes": 21756,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_103_serial_usart2.bin",
+        "bytes": 21736,
+        "expected_sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+        "quarantine_bytes": 21736,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_103_serial_usart3.bin",
+        "bytes": 21736,
+        "expected_sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+        "quarantine_exists": true,
+        "quarantine_sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+        "quarantine_bytes": 21736,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+        "bytes": 21468,
+        "expected_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "quarantine_exists": true,
+        "quarantine_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "quarantine_bytes": 21468,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_ender7_103_serial.bin",
+        "bytes": 21768,
+        "expected_sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+        "quarantine_exists": true,
+        "quarantine_sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+        "quarantine_bytes": 21768,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/klipper_serial_103.bin",
+        "bytes": 21736,
+        "expected_sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+        "quarantine_exists": true,
+        "quarantine_sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+        "quarantine_bytes": 21736,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/serial/user/klipper_huada_460_serial.bin",
+        "bytes": 20204,
+        "expected_sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+        "quarantine_exists": true,
+        "quarantine_sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+        "quarantine_bytes": 20204,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+        "reference_hash_matches": true
+      },
+      {
+        "path": "firmware/user/klipper_huada_460_v02.bin",
+        "bytes": 20204,
+        "expected_sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+        "quarantine_exists": true,
+        "quarantine_sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+        "quarantine_bytes": 20204,
+        "quarantine_hash_matches": true,
+        "reference_exists": true,
+        "reference_sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+        "reference_hash_matches": true
+      }
+    ],
+    "reference_klipper_brain": "/mnt/h/Ai projects/SonicPad/artifacts/phase3c/reference/klipper-brain",
+    "reference_assets_present": 32,
+    "reference_assets_hash_match": 32,
+    "reference_assets_missing": [],
+    "nginx": {
+      "etc/nginx/nginx.conf": {
+        "klipper_brain_printer_config_blocks": 2,
+        "alias_targets": [
+          "/usr/share/klipper-brain/printer_config"
+        ],
+        "quarantine_alias_present": false,
+        "autoindex_on_near_alias": true
+      },
+      "usr/share/klipper-brain/printer_config/nginx.conf": {
+        "klipper_brain_printer_config_blocks": 2,
+        "alias_targets": [
+          "/usr/share/klipper-brain/printer_config"
+        ],
+        "quarantine_alias_present": false,
+        "autoindex_on_near_alias": true
+      }
+    },
+    "nginx_quarantine_aliased": false,
+    "nginx_stock_firmware_url_before_rc2": "http://<device>:7001/klipper-brain_printer_config/firmware/<asset>",
+    "nginx_stock_firmware_url_after_rc2": "404: alias root is printer_config/ and printer_config/firmware is absent; the sibling legacy-mcu-quarantine tree is outside the alias root"
+  },
+  "printer_list": {
+    "summary": {
+      "total_models": 50,
+      "group_counts": {
+        "Ender": 27,
+        "CR": 18,
+        "Flsun": 2,
+        "Prusa": 2,
+        "Sermoon": 1
+      },
+      "category_count": 15,
+      "field_counts": {
+        "origin_bin": {
+          "nonempty": 50,
+          "unique_nonempty": 12,
+          "missing_after_rc2": 50,
+          "present_in_stock_after_rc2": 0,
+          "invalid_typo_preexisting": 2
+        },
+        "origin_serail_bin": {
+          "nonempty": 34,
+          "unique_nonempty": 9,
+          "missing_after_rc2": 34,
+          "present_in_stock_after_rc2": 0,
+          "invalid_typo_preexisting": 0
+        },
+        "line_hex": {
+          "nonempty": 13,
+          "unique_nonempty": 5,
+          "missing_after_rc2": 13,
+          "present_in_stock_after_rc2": 0,
+          "invalid_typo_preexisting": 0
+        },
+        "serial_line_hex": {
+          "nonempty": 7,
+          "unique_nonempty": 2,
+          "missing_after_rc2": 7,
+          "present_in_stock_after_rc2": 0,
+          "invalid_typo_preexisting": 0
+        }
+      },
+      "config_install": {
+        "models": 50,
+        "origin_file_exists_after_rc2": 50,
+        "origin_file_unique": 50,
+        "target": "/mnt/UDISK/printer_config/printer.cfg",
+        "verdict": "preserved"
+      },
+      "card_firmware_copy": {
+        "models_is_card": 40,
+        "usb_origin_bin_nonempty": 40,
+        "usb_origin_bin_missing_after_rc2": 40,
+        "serial_origin_serail_bin_nonempty": 34,
+        "serial_origin_serail_bin_missing_after_rc2": 34,
+        "models_with_any_source_missing": 40,
+        "target": "/mnt/exUDISK",
+        "verdict": "broken-missing-source"
+      },
+      "line_write": {
+        "models_is_line": 10,
+        "line_hex_nonempty": 10,
+        "line_hex_missing_after_rc2": 10,
+        "serial_line_hex_nonempty": 7,
+        "serial_line_hex_missing_after_rc2": 7,
+        "models_missing_line_hex": [
+          "CR-10",
+          "CR-10 S4",
+          "CR-10 S5",
+          "CR-10 V2",
+          "CR-10 V3",
+          "CR-10S Pro V2",
+          "Ender-3 Pro",
+          "Ender-5 Plus",
+          "Prusa MK3S",
+          "Prusa mini"
+        ],
+        "verdict": "broken-missing-source"
+      },
+      "referenced_firmware": {
+        "unique_files_referenced_by_printer_list": 26,
+        "quarantine_assets_total": 32,
+        "referenced_assets_in_quarantine": 26,
+        "unreferenced_quarantine_assets": [
+          "klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "klipper_401_v02.bin",
+          "serial/STM32F4_UPDATE/klipper_401_64KBBootloader_CR10Smart_serial.bin",
+          "serial/klipper_103_64KBBootloader_CR10Smart_serial.bin",
+          "serial/klipper_103_serial_usart2.bin",
+          "serial/klipper_401_64K_Bootloader_CR10Smart_serial.bin"
+        ],
+        "invalid_typo_paths": [
+          "/usr/share/klipper-brain/printer_config/firmware /klipper_103_v02.bin"
+        ],
+        "invalid_typo_models": [
+          "CR-10 S4",
+          "CR-10 S5"
+        ]
+      },
+      "cards_missing_examples": [
+        {
+          "printer_model": "Flsun Q5",
+          "chip_model": "stm32F103/STM32F407",
+          "origin_bin": "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+          "origin_bin_state": "quarantined-directory"
+        },
+        {
+          "printer_model": "Flsun SR",
+          "chip_model": "STM32F407",
+          "origin_bin": "/usr/share/klipper-brain/printer_config/firmware/SR-klipper",
+          "origin_bin_state": "quarantined-directory"
+        },
+        {
+          "printer_model": "Ender-2 Pro",
+          "chip_model": "HC32F460KETA",
+          "origin_bin": "/usr/share/klipper-brain/printer_config/firmware/user/klipper_huada_460_v02.bin",
+          "origin_bin_state": "quarantined-file"
+        },
+        {
+          "printer_model": "Ender-3 S1",
+          "chip_model": "STM32F401(V24S1_301)",
+          "origin_bin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "origin_bin_state": "quarantined-file"
+        }
+      ],
+      "printer_list_source": {
+        "method": "imported settings.printer_list.PRINTER_LIST with the rootfs vendor CPython 3.7.8 under qemu-aarch64 binfmt (QEMU_LD_PREFIX), no network",
+        "vendor_python": "/usr/bin/python3.7 (inside RC2 rootfs)",
+        "qemu_ld_prefix": "/root/phase3d-build/rootfs-rc2",
+        "pythonpath": "/usr/share/klipper-brain/CrealityPrint",
+        "module": "settings.printer_list"
+      }
+    },
+    "entries": [
+      {
+        "group": "Ender",
+        "category": "2",
+        "printer_model": "Ender-2 Pro",
+        "chip_model": "HC32F460KETA",
+        "version": [],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-2-Pro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender2pro-460.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/user/klipper_huada_460_v02.bin",
+          "firmware_rel": "user/klipper_huada_460_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/user/klipper_huada_460_serial.bin",
+          "firmware_rel": "serial/user/klipper_huada_460_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 S1",
+        "chip_model": "STM32F401(V24S1_301)",
+        "version": [
+          "V24S1_301"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/4-Ender-3-S1-STM32F103GD32F103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 S1",
+        "chip_model": "STM32F103(V24S1_301)",
+        "version": [
+          "V24S1_301"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/4-Ender-3-S1-STM32F103GD32F103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 S1 Pro",
+        "chip_model": "STM32F401(V24S1_301)",
+        "version": [
+          "V24S1_301"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/6-Ender-3-S1-Pro-STM32F401.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1pro-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 S1 Pro",
+        "chip_model": "STM32F103(V24S1_301)",
+        "version": [
+          "V24S1_301"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/6-Ender-3-S1-Pro-STM32F401.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1pro-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 V2 ABL",
+        "chip_model": "STM32F103",
+        "version": [
+          "V4.3.1",
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/5-Ender-3-v2-touch-STM32F103GD32F103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-CRtouch-V4.2.2-V4.3.1.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 V2",
+        "chip_model": "STM32F103",
+        "version": [
+          "V4.3.1",
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/2-Ender-3-v2-STM32F103GD32F103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3v2-V4.2.2-V4.3.1.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 V2 ABL",
+        "chip_model": "STM32F103",
+        "version": [
+          "V4.2.7"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/5-Ender-3-v2-touch-STM32F103GD32F103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-CRtouch-V4.2.7.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 V2",
+        "chip_model": "STM32F103",
+        "version": [
+          "V4.2.7"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/2-Ender-3-v2-STM32F103GD32F103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-V4.2.7.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 V2 Neo",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3v2_Neo.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-Neo-CRtouch-V4.2.2.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Max",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3-Max.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3max-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Max Neo",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3-max-neo.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3maxNeo-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Neo",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3-Neo.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-ender3Neo-CRtouch-V4.2.2.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Pro",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3-Pro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Pro ABL",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3Pro-touch.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-ender3pro-CRtouch-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Pro",
+        "chip_model": "STM32F103(V4.2.7)",
+        "version": [
+          "V4.2.7"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3-Pro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-V4.2.7.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Pro ABL",
+        "chip_model": "STM32F103(V4.2.7)",
+        "version": [
+          "V4.2.7"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3Pro-touch.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-CRtouch-V4.2.7.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 Pro",
+        "chip_model": "atmega1284p",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/Ender-3-Pro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-AVR1284p.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper1284P_v02.elf.hex",
+          "firmware_rel": "klipper1284P_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper1284P_serial.elf.hex",
+          "firmware_rel": "serial/klipper1284P_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 S1 Plus",
+        "chip_model": "STM32F401(V2.4)",
+        "version": [
+          "V2.4"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3S1Plus.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1plus-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "3",
+        "printer_model": "Ender-3 V3 SE",
+        "chip_model": "GD32F303RET6",
+        "version": [],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-3V3_SE.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender-3V3SE.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/3V3SE_PA23_2304_28K.bin",
+          "firmware_rel": "serial/3V3SE_PA23_2304_28K.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/3V3SE_PA23_2304_28K.bin",
+          "firmware_rel": "serial/3V3SE_PA23_2304_28K.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "5",
+        "printer_model": "Ender-5 S1",
+        "chip_model": "STM32F401(CR4NS200141C13)",
+        "version": [],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-5s1.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5s1-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "5",
+        "printer_model": "Ender-5 S1",
+        "chip_model": "STM32F401(CR4NS200141C13)",
+        "version": [],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-5s1_2.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5s1-new-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "5",
+        "printer_model": "Ender-5 Plus",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/Ender-5Plus.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5plus-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "firmware_rel": "serial/klipper2560_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "5",
+        "printer_model": "Ender-5 Pro",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-5Pro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5pro-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "5",
+        "printer_model": "Ender-5 Pro ABL",
+        "chip_model": "STM32F103(V4.2.2)",
+        "version": [
+          "V4.2.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-5Pro-touch.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5pro-CRtouch-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "6",
+        "printer_model": "Ender-6",
+        "chip_model": "STM32F103(V4.3.1)",
+        "version": [
+          "V4.3.1"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/Ender-6.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender6-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Ender",
+        "category": "7",
+        "printer_model": "Ender-7",
+        "chip_model": "STM32F103(V24S1_101_A)",
+        "version": [
+          "V24S1_101_A"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Ender-7.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender7-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_ender7_103_v02.bin",
+          "firmware_rel": "klipper_ender7_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_ender7_103_serial.bin",
+          "firmware_rel": "serial/klipper_ender7_103_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "6",
+        "printer_model": "CR-6 SE",
+        "chip_model": "STM32F103(V4.5.3/V1.1.0.3)",
+        "version": [
+          "V4.5.3",
+          "V1.1.0.3"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Cr6se-103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer--Cr6se-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+          "firmware_rel": "serial/klipper_103_serial_usart3.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "6",
+        "printer_model": "CR-6 SE",
+        "chip_model": "STM32F103(V4.5.2)",
+        "version": [
+          "V4.5.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Cr6se-103.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr6se-V4.5.2-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+          "firmware_rel": "serial/klipper_103_serial_usart3.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "6",
+        "printer_model": "CR-6 Max",
+        "chip_model": "STM32F103(V4.5.3)",
+        "version": [
+          "V4.5.3"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR-6Max.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer--Cr6max-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+          "firmware_rel": "serial/klipper_103_serial_usart3.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 Smart",
+        "chip_model": "STM32F103(V1.2)",
+        "version": [
+          "V1.2"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR10Smart.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CRC-2405V1.2-103-28Kib.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_28KBBootloader_CR10Smart_v02.bin",
+          "firmware_rel": "klipper_103_28KBBootloader_CR10Smart_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+          "firmware_rel": "serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 Smart",
+        "chip_model": "STM32F103(V2.5.S1_100)",
+        "version": [
+          "V2.5.S1_100"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR10Smart.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+          "firmware_rel": "klipper_103_64KBBootloader_CR10Smart_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+          "firmware_rel": "serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 Smart",
+        "chip_model": "STM32F401(V2.5.S1_100)",
+        "version": [
+          "V2.5.S1_100"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR10Smart.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-401-64Kib.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 Smart Pro",
+        "chip_model": "STM32F401(V2.5.S1_100)",
+        "version": [
+          "V2.5.S1_100"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR-10SmartPro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "firmware_rel": "serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 Smart Pro",
+        "chip_model": "STM32F103(V2.5.S1_100)",
+        "version": [],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR-10SmartPro.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+          "firmware_rel": "klipper_103_64KBBootloader_CR10Smart_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+          "firmware_rel": "serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10S Pro V2",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR10sProV2.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10sprov2-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "firmware_rel": "serial/klipper2560_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 V2",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-10V20518.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10v2-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 V3",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR10V3.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10v3-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "firmware_rel": "serial/klipper2560_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10",
+        "chip_model": "atmega1284p",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-10.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10-AVR1284p.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper1284P_v02.elf.hex",
+          "firmware_rel": "klipper1284P_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper1284P_serial.elf.hex",
+          "firmware_rel": "serial/klipper1284P_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 S4",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-10S4.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10s4-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware /klipper_103_v02.bin",
+          "state": "invalid-typo-preexisting",
+          "in_stock_before_rc2": false,
+          "in_stock_after_rc2": false,
+          "in_quarantine": false,
+          "note": "literal value contains a space before the slash; path did not exist before RC2 either"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "firmware_rel": "serial/klipper2560_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "10",
+        "printer_model": "CR-10 S5",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-10S5.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10s5-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware /klipper_103_v02.bin",
+          "state": "invalid-typo-preexisting",
+          "in_stock_before_rc2": false,
+          "in_stock_after_rc2": false,
+          "in_quarantine": false,
+          "note": "literal value contains a space before the slash; path did not exist before RC2 either"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "firmware_rel": "klipper2560_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "firmware_rel": "serial/klipper2560_serial.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "30",
+        "printer_model": "CR-30 PrintMill",
+        "chip_model": "STM32F103(V4.2.10)",
+        "version": [
+          "V4.2.10"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/CR-30.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr30-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "firmware_rel": "serial/klipper_serial_103.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "200",
+        "printer_model": "CR-200B",
+        "chip_model": "STM32F103(V2.4.S4.101)",
+        "version": [
+          "V2.4.S4.101"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-200B.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr200B-v2.4.S4.101-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "200",
+        "printer_model": "CR-200B",
+        "chip_model": "STM32F103(V4.2.5/V4.2.10)",
+        "version": [
+          "V4.2.5",
+          "V4.2.10"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-200B.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr200B-v4.2.5-v4.2.10-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "CR",
+        "category": "M4",
+        "printer_model": "CR-M4",
+        "chip_model": "STM32F401",
+        "version": [
+          ""
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/CR-M4.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-CrM4-401.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "firmware_rel": "STM32F4_UPDATE/klipper_401_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Flsun",
+        "category": "Q5",
+        "printer_model": "Flsun Q5",
+        "chip_model": "stm32F103/STM32F407",
+        "version": [
+          ""
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/Q5.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Flsun-Q5-407.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+          "firmware_rel": "Q5-klipper",
+          "kind": "directory",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "directory_files": [
+            "Robin_nano.bin",
+            "Robin_nano35.bin"
+          ],
+          "state": "quarantined-directory"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Flsun",
+        "category": "SR",
+        "printer_model": "Flsun SR",
+        "chip_model": "STM32F407",
+        "version": [
+          ""
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/SR.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Flsun-SR-407.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/SR-klipper",
+          "firmware_rel": "SR-klipper",
+          "kind": "directory",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "directory_files": [
+            "Robin_nano_v3.bin",
+            "firmware.bin"
+          ],
+          "state": "quarantined-directory"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      },
+      {
+        "group": "Prusa",
+        "category": "mini",
+        "printer_model": "Prusa mini",
+        "chip_model": "STM32F407",
+        "version": [
+          "V1.0.5"
+        ],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/Prusa-mini.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Prusamini-407.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_407_prusamini_v02.bin",
+          "firmware_rel": "klipper_407_prusamini_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_407_prusamini_v02.bin",
+          "firmware_rel": "klipper_407_prusamini_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "Prusa",
+        "category": "MK3S",
+        "printer_model": "Prusa MK3S",
+        "chip_model": "atmega2560",
+        "version": [],
+        "is_card": false,
+        "is_line": true,
+        "is_support_serial": false,
+        "image": "klipper-brain_printer_config/png/prusaMK3S.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Prusamk3s-AVR2560.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_407_prusamini_v02.bin",
+          "firmware_rel": "klipper_407_prusamini_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "state": "empty",
+          "path": ""
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_2560_prusamk3s_v02.elf.hex",
+          "firmware_rel": "klipper_2560_prusamk3s_v02.elf.hex",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "not-applicable",
+          "line_write": "broken-missing-source"
+        }
+      },
+      {
+        "group": "Sermoon",
+        "category": "D1",
+        "printer_model": "Sermoon D1",
+        "chip_model": "STM32F103(V4.3.1)",
+        "version": [
+          "V4.3.1"
+        ],
+        "is_card": true,
+        "is_line": false,
+        "is_support_serial": true,
+        "image": "klipper-brain_printer_config/png/Sermoon-D1.png",
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-SermoonD1-103.cfg",
+        "origin_file_exists_after_rc2": true,
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg",
+        "target_bin": "/mnt/exUDISK",
+        "origin_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "origin_serail_bin": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+          "firmware_rel": "serial/klipper_103_serial_usart3.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "line_hex": {
+          "path": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "firmware_rel": "klipper_103_v02.bin",
+          "kind": "file",
+          "in_stock_before_rc2": true,
+          "in_stock_after_rc2": false,
+          "in_quarantine": true,
+          "state": "quarantined-file"
+        },
+        "serial_line_hex": {
+          "state": "empty",
+          "path": ""
+        },
+        "flows": {
+          "config_install": "preserved",
+          "card_firmware_copy": "broken-missing-source",
+          "line_write": "not-applicable"
+        }
+      }
+    ]
+  },
+  "workflow_verdicts": [
+    {
+      "workflow": "BootGuide: printer model selection / model catalog (get_printer_new_model_list)",
+      "verdict": "preserved",
+      "detail": "50 models in 5 groups remain selectable; the endpoint returns all fields including stale origin_bin/line_hex paths. No model was removed by RC2.",
+      "evidence": [
+        "settings.printer_list.PRINTER_LIST (runtime, vendor CPython 3.7 under qemu): 50 entries; 50 with non-empty origin_bin",
+        "live GET get_printer_new_model_list category=Ender,subcategory=3 -> 19 entries; Flsun/all -> 2 entries",
+        "frontend chunk-6eb85d0b.*.js: getDeviceTypeList() calls get_printer_new_model_list; fnConfirm() copies origin_file -> target_path"
+      ]
+    },
+    {
+      "workflow": "BootGuide: printer config install on model confirm (origin_file -> /mnt/UDISK/printer_config/printer.cfg)",
+      "verdict": "preserved",
+      "detail": "All 50 PRINTER_LIST origin_file config templates exist in RC2 at their original paths. A live POST /files/ copy_file through the vendor backend created printer.cfg (normal stock adaptation: serial/rpi lines).",
+      "evidence": [
+        "config_install.origin_file_exists_after_rc2=50/50",
+        "live copy_config_printer_Ender3s1_401: code=0000, target printer.cfg exists=True",
+        "frontend chunk-6eb85d0b.*.js fnConfirm(): copy_file {origin_file: deviceInfo.origin_file, target_path: deviceInfo.target_path}"
+      ]
+    },
+    {
+      "workflow": "BootGuide: SD-card/USB firmware copy for known boards (cardFirstStep, origin_bin/origin_serail_bin -> /mnt/exUDISK)",
+      "verdict": "broken-silent",
+      "detail": "40/40 card models have a non-empty origin_bin and 34 have origin_serail_bin, but every one of them now points into the removed stock firmware/ tree (including the Flsun Q5/SR directories). The backend still answers code 0000 'success' and the wizard advances, while the kernel cp logs 'No such file or directory' and nothing is written to /mnt/exUDISK. Only the skip button (skipFirmwareImport) avoids the dead end.",
+      "evidence": [
+        "card models=40; origin_bin present=40 missing_after_rc2=40; origin_serail_bin present=34 missing=34",
+        "live: copy_file missing STM32F4/klipper_103/Flsun-Q5 all -> code 0000 success, exUDISK empty; server log 'cp: can't stat ... No such file or directory'",
+        "frontend chunk-1b823e68.*.js: origin_bin/origin_serail_bin -> copy_file target_bin (/mnt/exUDISK), success routes to cardSecondStep; skipFirmwareImport -> cardfourStep",
+        "files.models strings: cp -r '%s/firmware.bin' ... Robin_nano_v3.bin; cp -r '%s/Robin_nano.bin' ... Robin_nano35.bin; Q5-klipper/SR-klipper special cases"
+      ]
+    },
+    {
+      "workflow": "BootGuide: board line-flash for legacy AVR/STM32/Prusa boards (is_line models; line_write_printer with line_hex/serial_line_hex)",
+      "verdict": "broken-missing-firmware",
+      "detail": "10 models set is_line; all 10 have a line_hex under the removed stock firmware/ tree (and 7 also have serial_line_hex, also removed). The frontend passes those paths as config_url to line_write_printer; the backend builds avrdude (-carduino/-cwiring ... -Uflash:w:<file>) or STM32 USB-write commands. With no serial device in the probe chroot the backend returned preflight codes 4327/4328; on a connected printer the absent input file cannot be read, so line flashing cannot succeed.",
+      "evidence": [
+        "line models=10; line_hex missing=10; serial_line_hex nonempty=7 all missing",
+        "frontend chunk-6f8e5008.*.js: line_write_printer {config_url: connectType===0 ? serial_line_hex : line_hex, chip_model}",
+        "settings.models strings: PrinterBinModule.line_write_printer; 'avrdude -carduino -p'; ' -b115200 -D -Uflash:w:'; 'avrdude -cwiring -p'",
+        "live line_write probes (no USB serial attached): memset 1284 -> code 4327 'No printer USB serial port inserted!'; STM32F401 -> code 4328 'USB write printer failed!'"
+      ]
+    },
+    {
+      "workflow": "Original Firmware Tools: Generate/Export/LineBrush using the local Klipper v0.14.0 MCU builder",
+      "verdict": "preserved",
+      "detail": "The generated-firmware path uses /api/feedback/get_mcu_config/, /api/feedback/update_klipper_bin/ and /settings/printer/bin/ (async_complie_klipper / get_complie_klipper_result), then consumes the returned config_url/downloadUrl. It never reads /usr/share/klipper-brain/printer_config/firmware/.",
+      "evidence": [
+        "frontend chunk-26ea2ad3.*.js: get_mcu_config, update_klipper_bin, async_complie_klipper, config_url",
+        "frontend chunk-437b3c7b.*.js (LineBrush) and chunk-6cc9054a.*.js (Export) use builder downloadUrl with line_write_printer / copy_printer_binary_to_disk",
+        "settings.models strings: async_complie_klipper, get_complie_klipper_result, /mnt/UDISK/.crealityprint/klipper_out, /mnt/UDISK/.crealityprint/logs/klipper_mcu_make.log"
+      ]
+    },
+    {
+      "workflow": "Direct download of prebuilt firmware (nginx /klipper-brain_printer_config/firmware/... and /files/ copy_file API)",
+      "verdict": "blocked-by-quarantine-but-only-by-default-path",
+      "detail": "nginx aliases only /usr/share/klipper-brain/printer_config; the stock firmware/ directory is gone so direct URLs 404. The /files/ copy_file API has no restriction to the stock tree: a caller that supplies the sibling legacy-mcu-quarantine/firmware/<asset> path can still copy the unchanged legacy binaries to /mnt/exUDISK (verified live), and copy_file silently returns success for missing stock paths. The quarantine is a default-path removal plus manifest, not an access-control boundary.",
+      "evidence": [
+        "nginx.conf: location /klipper-brain_printer_config { alias /usr/share/klipper-brain/printer_config; autoindex on; } (no quarantine alias)",
+        "quarantine_state: stock firmware dir present=False, 32/32 quarantine hashes match audit",
+        "live: copy_file with legacy-mcu-quarantine path -> code 0000 and files appear under /mnt/exUDISK"
+      ]
+    },
+    {
+      "workflow": "Factory reset / system firmware upgrade / recovery scripts",
+      "verdict": "preserved-no-path-dependency",
+      "detail": "No script or vendor string outside the quarantine manifest/package listing references printer_config/firmware; factory reset calls /settings/system_upgrade/ method restore_factory and the config restore helpers copy config templates (not firmware/). Firmware system upgrade uses the separate FirmWareUpdateModule/SystemUpgradeModule endpoints and upgrade files, not the prebuilt MCU assets. Factory reset was not executed (destructive); this verdict is static.",
+      "evidence": [
+        "script_reference_evidence: 0 references to printer_config/firmware|legacy-mcu|STM32F4_UPDATE in init/script dirs",
+        "text_reference_scan matches: ['usr/share/klipper-brain/legacy-mcu-quarantine/manifest.json', 'usr/share/klipper-brain/legacy-mcu-quarantine/README.md']",
+        "frontend chunk-3d56b242.*.js calls POST /settings/system_upgrade/ method restore_factory with clear_* flags"
+      ]
+    }
+  ],
+  "static_evidence": {
+    "backend_strings": {
+      "settings.models": {
+        "file": "CrealityPrint/settings/models.cpython-37.so",
+        "present": true,
+        "bytes": 2693872,
+        "sha256": "4938d8c1483271709451f0b91e83e679896f120b6030d5fc88adc73f439353cd",
+        "printable_string_count": 3693,
+        "pattern_hits": {
+          "PrinterBinModule.copy_printer_binary_to_disk": true,
+          "PrinterBinModule.line_write_printer": true,
+          "PrinterBinModule.thread_line_write_printer": true,
+          "PrinterBinModule.async_line_write_printer": true,
+          "write_line_printer_shell": true,
+          "PrinterBinModule.check_write_line_printer_shell": true,
+          "PrinterBinModule.get_line_write_printer_result": true,
+          "PrinterBinModule.async_complie_klipper": true,
+          "PrinterBinModule.get_complie_klipper_result": true,
+          "NO_PRINTER_USB_SERIAL_PORT_INSERTED": true,
+          "avrdude -carduino -p": true,
+          "avrdude -cwiring -p": true,
+          " -b115200 -D -Uflash:w:": true,
+          "line_write_printer|write_line_printer_shell:ret:": true,
+          "line_write_printer|prusa write_line_shell:": true,
+          "http://klipper-dev.cxswyjy.com:8070/api/feedback/update_klipper_bin/": true,
+          "/mnt/UDISK/.crealityprint/klipper_out": true,
+          "/mnt/UDISK/.crealityprint/logs/klipper_mcu_make.log": true,
+          "/usr/share/klipper-brain/printer_config/klipper103_new.bin": true,
+          "/usr/share/klipper-brain/printer_config/STM32F4_UPDATE": true
+        },
+        "all_patterns_hit": true,
+        "stock_firmware_path_string_count": 0,
+        "stock_firmware_path_strings": []
+      },
+      "files.models": {
+        "file": "CrealityPrint/files/models.cpython-37.so",
+        "present": true,
+        "bytes": 1066928,
+        "sha256": "5a6b3ecd24698fc3348c6e7d26a5a92e560144bf8b5f42c385bdc871085e3949",
+        "printable_string_count": 1370,
+        "pattern_hits": {
+          "/bin/cp -r '%s/firmware.bin' '%s' && /bin/cp -r '%s/Robin_nano_v3.bin' '%s' && sync": true,
+          "/bin/cp -r '%s/Robin_nano.bin' '%s' && /bin/cp -r '%s/Robin_nano35.bin' '%s' && sync": true,
+          "FilesModule.copy_file": true,
+          "copy_file": true,
+          "origin_file": true,
+          "target_path": true,
+          "SR-klipper": true,
+          "Q5-klipper": true,
+          "copy file failed, rm target file:": true,
+          "copy_file {} {}": true
+        },
+        "all_patterns_hit": true,
+        "stock_firmware_path_string_count": 0,
+        "stock_firmware_path_strings": []
+      },
+      "settings.printer_list": {
+        "file": "CrealityPrint/settings/printer_list.cpython-37.so",
+        "present": true,
+        "bytes": 138144,
+        "sha256": "a7e0236ce4d9d00daea2fd52c032fd41e18b9e698500d455c46de73fd525a552",
+        "printable_string_count": 326,
+        "pattern_hits": {
+          "PRINTER_LIST": true,
+          "origin_bin": true,
+          "origin_serail_bin": true,
+          "line_hex": true,
+          "serial_line_hex": true,
+          "target_bin": true,
+          "target_path": true,
+          "origin_file": true
+        },
+        "all_patterns_hit": true,
+        "stock_firmware_path_string_count": 25,
+        "stock_firmware_path_strings": [
+          "/usr/share/klipper-brain/printer_config/firmware /klipper_103_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+          "/usr/share/klipper-brain/printer_config/firmware/SR-klipper",
+          "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper1284P_v02.elf.hex",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper_103_28KBBootloader_CR10Smart_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper_2560_prusamk3s_v02.elf.hex",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper_407_prusamini_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/klipper_ender7_103_v02.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/3V3SE_PA23_2304_28K.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper1284P_serial.elf.hex",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_ender7_103_serial.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/serial/user/klipper_huada_460_serial.bin",
+          "/usr/share/klipper-brain/printer_config/firmware/user/klipper_huada_460_v02.bin"
+        ]
+      }
+    },
+    "frontend": {
+      "chunk-6eb85d0b": {
+        "present": true,
+        "purpose": "BootGuide device/model selection: list models, confirm -> config copy -> choose card vs line branch",
+        "file": "chunk-6eb85d0b.211fbc8c.js",
+        "bytes": 22186,
+        "sha256": "81f1a72893c550d26afe87cc9edfb94b42c82b1e04e7010aa8e8acfabe59ebbe",
+        "tokens_found": [
+          "get_printer_new_model_list",
+          "get_printer_category",
+          "copy_file",
+          "origin_file",
+          "target_path",
+          "is_line",
+          "is_card",
+          "withoutUsbList",
+          "cardFirstStep",
+          "lineFirstStep",
+          "lineZeroStep"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "get_printer_new_model_list",
+            "context": "\"get\",url:\"\".concat(this.$backBaseUrl,\"/settings/machine_info/?method=get_printer_new_model_list\"),params:{category:this.mainCategory,subcategory:this.subCategory}});case 2:t=e.sent,a=t.data,\"0000\"===a.code&&(this.device"
+          },
+          {
+            "token": "get_printer_category",
+            "context": "\"get\",url:\"\".concat(this.$backBaseUrl,\"/settings/machine_info/?method=get_printer_category\")});case 2:i=e.sent,a=i.data,this.categoryAllData=(null===(t=a.data)||void 0===t?void 0:t.category)||[],Array.isArray(this.catego"
+          },
+          {
+            "token": "copy_file",
+            "context": "viceInfo,i=t.target_path,a=t.origin_file,this.isLoading=!0,n={method:\"copy_file\",params:{origin_file:a,target_path:i}},e.next=7,this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/files/\"),data:n});case 7:s"
+          },
+          {
+            "token": "origin_file",
+            "context": ",{connectType:this.radioVal}))),t=this.deviceInfo,i=t.target_path,a=t.origin_file,this.isLoading=!0,n={method:\"copy_file\",params:{origin_file:a,target_path:i}},e.next=7,this.$httpClient({method:\"post\",url:\"\".concat(this."
+          },
+          {
+            "token": "target_path",
+            "context": "s.deviceInfo),{},{connectType:this.radioVal}))),t=this.deviceInfo,i=t.target_path,a=t.origin_file,this.isLoading=!0,n={method:\"copy_file\",params:{origin_file:a,target_path:i}},e.next=7,this.$httpClient({method:\"post\",url"
+          },
+          {
+            "token": "is_line",
+            "context": "(\"0c10\"),printer_model:this.$t(\"BootGuide.otherPrintType\"),is_card:!1,is_line:!1,custom:!0}),this.deviceInfo=this.deviceList[0],this.currentDeviceIndex=0);case 5:case\"end\":return e.stop()}}),e,this)})));function t(){retu"
+          },
+          {
+            "token": "is_card",
+            "context": "sh({image:i(\"0c10\"),printer_model:this.$t(\"BootGuide.otherPrintType\"),is_card:!1,is_line:!1,custom:!0}),this.deviceInfo=this.deviceList[0],this.currentDeviceIndex=0);case 5:case\"end\":return e.stop()}}),e,this)})));functi"
+          },
+          {
+            "token": "withoutUsbList",
+            "context": ")])]),a(\"div\",{directives:[{name:\"show\",rawName:\"v-show\",value:-1===e.withoutUsbList.indexOf(e.deviceInfo.printer_model),expression:\"withoutUsbList.indexOf(deviceInfo.printer_model) === -1\"}],staticClass:\"radio-wrap-item"
+          }
+        ]
+      },
+      "chunk-1b823e68": {
+        "present": true,
+        "purpose": "BootGuide cardFirstStep: copy prebuilt firmware (origin_bin/origin_serail_bin) to target_bin (/mnt/exUDISK); skip button",
+        "file": "chunk-1b823e68.f4f4a99d.js",
+        "bytes": 3739,
+        "sha256": "7cafa4446febdf98d85b2837bdc622c98ae68578b67f3b497c3cf7a8d28c7877",
+        "tokens_found": [
+          "origin_bin",
+          "origin_serail_bin",
+          "target_bin",
+          "copy_file",
+          "/files/",
+          "skipFirmwareImport",
+          "get_brain_info",
+          "cardSecondStep",
+          "cardfourStep"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "origin_bin",
+            "context": "Loading=!0,e=JSON.parse(localStorage.getItem(\"deviceInfo\")||\"{}\"),a=e.origin_bin,i=void 0===a?\"\":a,n=e.target_bin,s=void 0===n?\"\":n,r=e.origin_serail_bin,c=e.connectType,o={method:\"copy_file\",params:{origin_file:0===c?r:"
+          },
+          {
+            "token": "origin_serail_bin",
+            "context": "a=e.origin_bin,i=void 0===a?\"\":a,n=e.target_bin,s=void 0===n?\"\":n,r=e.origin_serail_bin,c=e.connectType,o={method:\"copy_file\",params:{origin_file:0===c?r:i,target_path:s}},t.next=7,this.$httpClient({method:\"post\",url:\"\"."
+          },
+          {
+            "token": "target_bin",
+            "context": "age.getItem(\"deviceInfo\")||\"{}\"),a=e.origin_bin,i=void 0===a?\"\":a,n=e.target_bin,s=void 0===n?\"\":n,r=e.origin_serail_bin,c=e.connectType,o={method:\"copy_file\",params:{origin_file:0===c?r:i,target_path:s}},t.next=7,this.$"
+          },
+          {
+            "token": "copy_file",
+            "context": "in,s=void 0===n?\"\":n,r=e.origin_serail_bin,c=e.connectType,o={method:\"copy_file\",params:{origin_file:0===c?r:i,target_path:s}},t.next=7,this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/files/\"),data:o});"
+          },
+          {
+            "token": "/files/",
+            "context": "xt=7,this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/files/\"),data:o});case 7:u=t.sent,l=u.data,this.isLoading=!1,\"0000\"===l.code?this.$router.replace(\"/cardSecondStep\"):this.$toast.fail(this.$t(\"Common"
+          },
+          {
+            "token": "skipFirmwareImport",
+            "context": "stStepTitle\")))]),t._m(1),a(\"div\",{staticClass:\"skip_btn\",on:{click:t.skipFirmwareImport}},[t._v(t._s(t.$t(\"BtnText.skip\")))]),a(\"div\",{staticClass:\"btn_wrap\"},[a(\"van-button\",{staticClass:\"pre_step comm-step__btn\",on:{c"
+          },
+          {
+            "token": "get_brain_info",
+            "context": "\".concat(this.$backBaseUrl,\"/settings/machine_info/\"),params:{method:\"get_brain_info\"}});case 2:if(e=t.sent,a=e.data,i=a.code,n=a.data,\"0000\"==i&&n){t.next=7;break}return this.$toast.fail(this.$t(\"File.deskNotInsert\")),t"
+          },
+          {
+            "token": "cardSecondStep",
+            "context": "ent,l=u.data,this.isLoading=!1,\"0000\"===l.code?this.$router.replace(\"/cardSecondStep\"):this.$toast.fail(this.$t(\"Common.failure\"));case 11:case\"end\":return t.stop()}}),t,this)})));function e(){return t.apply(this,argumen"
+          }
+        ]
+      },
+      "chunk-6f8e5008": {
+        "present": true,
+        "purpose": "BootGuide line-write step: line_write_printer with serial_line_hex/line_hex from deviceInfo",
+        "file": "chunk-6f8e5008.e9d3487f.js",
+        "bytes": 9152,
+        "sha256": "27ebacd1cac7b33d7639272e3df2ad47e7aafc26b2da52cad1aa990d5172076e",
+        "tokens_found": [
+          "printer_usb_inserted_status",
+          "line_write_printer",
+          "serial_line_hex",
+          "line_hex",
+          "chip_model",
+          "firmwareFlash",
+          "/settings/printer/bin/"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "printer_usb_inserted_status",
+            "context": "\"get\",url:\"\".concat(this.$backBaseUrl,\"/settings/machine_info/?method=printer_usb_inserted_status\")});case 2:n=e.sent,i=n.data,this.isInserted=null===(t=i.data)||void 0===t?void 0:t.inserted_status;case 5:case\"end\":retur"
+          },
+          {
+            "token": "line_write_printer",
+            "context": "l:\"\".concat(this.$backBaseUrl,\"/settings/printer/bin/\"),data:{method:\"line_write_printer\",params:{config_url:0===t.connectType?t.serial_line_hex:t.line_hex,chip_model:t.chip_model}}});case 3:n=e.sent,i=n.data,\"0000\"===i."
+          },
+          {
+            "token": "serial_line_hex",
+            "context": "a:{method:\"line_write_printer\",params:{config_url:0===t.connectType?t.serial_line_hex:t.line_hex,chip_model:t.chip_model}}});case 3:n=e.sent,i=n.data,\"0000\"===i.code&&1===t.connectType?(clearInterval(this.timer2),this.re"
+          },
+          {
+            "token": "line_hex",
+            "context": "od:\"line_write_printer\",params:{config_url:0===t.connectType?t.serial_line_hex:t.line_hex,chip_model:t.chip_model}}});case 3:n=e.sent,i=n.data,\"0000\"===i.code&&1===t.connectType?(clearInterval(this.timer2),this.reloadKli"
+          },
+          {
+            "token": "chip_model",
+            "context": "er\",params:{config_url:0===t.connectType?t.serial_line_hex:t.line_hex,chip_model:t.chip_model}}});case 3:n=e.sent,i=n.data,\"0000\"===i.code&&1===t.connectType?(clearInterval(this.timer2),this.reloadKlipperService()):\"0000"
+          },
+          {
+            "token": "firmwareFlash",
+            "context": "tch(e.prev=e.next){case 0:this.$audioPlay(),this.isSecondStep=!0,this.firmwareFlash();case 3:case\"end\":return e.stop()}}),e,this)})));function t(){return e.apply(this,arguments)}return t}()},{key:\"firmwareFlash\",value:fu"
+          },
+          {
+            "token": "/settings/printer/bin/",
+            "context": "xt=3,this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/settings/printer/bin/\"),data:{method:\"line_write_printer\",params:{config_url:0===t.connectType?t.serial_line_hex:t.line_hex,chip_model:t.chip_model}}"
+          }
+        ]
+      },
+      "chunk-437b3c7b": {
+        "present": true,
+        "purpose": "FirmwareTools generated-firmware LineBrush step: line_write_printer with builder downloadUrl",
+        "file": "chunk-437b3c7b.eb26fa57.js",
+        "bytes": 5721,
+        "sha256": "6eff0619d0f45d9c7ecf89aeffcc0be0c37d159476aacd206e94370bdd89d95d",
+        "tokens_found": [
+          "line_write_printer",
+          "config_url",
+          "downloadUrl",
+          "chipType",
+          "printer_usb_inserted_status"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "line_write_printer",
+            "context": "l:\"\".concat(this.$backBaseUrl,\"/settings/printer/bin/\"),data:{method:\"line_write_printer\",params:{config_url:this.downloadUrl,chip_model:this.chipType}}}).finally((function(){return i.isLoading=!1}));case 7:e=t.sent,s=e."
+          },
+          {
+            "token": "config_url",
+            "context": "l,\"/settings/printer/bin/\"),data:{method:\"line_write_printer\",params:{config_url:this.downloadUrl,chip_model:this.chipType}}}).finally((function(){return i.isLoading=!1}));case 7:e=t.sent,s=e.data,this.isBrushing=!1,\"000"
+          },
+          {
+            "token": "downloadUrl",
+            "context": "ect(u[\"a\"])(t),\"isBrushSuccess\",!1),Object(d[\"a\"])(Object(u[\"a\"])(t),\"downloadUrl\",\"\"),Object(d[\"a\"])(Object(u[\"a\"])(t),\"chipType\",\"\"),t}return Object(c[\"a\"])(s,[{key:\"created\",value:function(){this.downloadUrl=this.$rou"
+          },
+          {
+            "token": "chipType",
+            "context": "Object(u[\"a\"])(t),\"downloadUrl\",\"\"),Object(d[\"a\"])(Object(u[\"a\"])(t),\"chipType\",\"\"),t}return Object(c[\"a\"])(s,[{key:\"created\",value:function(){this.downloadUrl=this.$route.query[\"downloadUrl\"],this.chipType=this.$route.q"
+          },
+          {
+            "token": "printer_usb_inserted_status",
+            "context": "\"get\",url:\"\".concat(this.$backBaseUrl,\"/settings/machine_info/?method=printer_usb_inserted_status\")});case 2:s=t.sent,i=s.data,this.isInserted=null===(e=i.data)||void 0===e?void 0:e.inserted_status;case 5:case\"end\":retur"
+          }
+        ]
+      },
+      "chunk-6cc9054a": {
+        "present": true,
+        "purpose": "FirmwareTools generated-firmware Export-to-USB step: copy_printer_binary_to_disk with builder downloadUrl",
+        "file": "chunk-6cc9054a.fd0fdb1c.js",
+        "bytes": 2902,
+        "sha256": "3dd68afad63b45ea2a24761ce7faedaf8fd3f82cf9670c1f714ff85a9a5a99be",
+        "tokens_found": [
+          "copy_printer_binary_to_disk",
+          "downloadUrl",
+          "u_path",
+          "/settings/printer/bin/"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "copy_printer_binary_to_disk",
+            "context": "ime.wrap((function(t){while(1)switch(t.prev=t.next){case 0:n={method:\"copy_printer_binary_to_disk\",params:{url:this.downloadUrl,u_path:e}},this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/settings/printe"
+          },
+          {
+            "token": "downloadUrl",
+            "context": ")(Object(s[\"a\"])(t),\"isLoading\",!1),Object(d[\"a\"])(Object(s[\"a\"])(t),\"downloadUrl\",\"\"),Object(d[\"a\"])(Object(s[\"a\"])(t),\"showExportSuccess\",!1),Object(d[\"a\"])(Object(s[\"a\"])(t),\"currentFile\",\"\"),t}return Object(c[\"a\"])(n"
+          },
+          {
+            "token": "u_path",
+            "context": ":n={method:\"copy_printer_binary_to_disk\",params:{url:this.downloadUrl,u_path:e}},this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/settings/printer/bin/\"),data:n}).then((function(t){var e=(null===t||void"
+          },
+          {
+            "token": "/settings/printer/bin/",
+            "context": ":e}},this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/settings/printer/bin/\"),data:n}).then((function(t){var e=(null===t||void 0===t?void 0:t.data)||{},n=e.code,o=e.data;a.isLoading=!1,\"0000\"===n&&o?(a.c"
+          }
+        ]
+      },
+      "chunk-26ea2ad3": {
+        "present": true,
+        "purpose": "FirmwareTools Generate: get_mcu_config, update_klipper_bin remote/local, async_complie_klipper, config_url",
+        "file": "chunk-26ea2ad3.1462fec7.js",
+        "bytes": 101094,
+        "sha256": "81a1a7157becb3ea98f90ca4b2eff82b736a97f0f632010650fd87b0896a7831",
+        "tokens_found": [
+          "get_mcu_config",
+          "update_klipper_bin",
+          "async_complie_klipper",
+          "config_url",
+          "downloadUrl",
+          "config_text"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "get_mcu_config",
+            "context": "pClient({method:\"get\",url:\"\".concat(this.$baseServeUrl,\"/api/feedback/get_mcu_config/\")}).then((function(a){var t=(null===a||void 0===a?void 0:a.data)||{},r=t.code,o=t.configMcu;\"0000\"===r?(e.firmwareConfig=o,e.configIni"
+          },
+          {
+            "token": "update_klipper_bin",
+            "context": "Client({method:\"post\",url:\"\".concat(this.$baseServeUrl,\"/api/feedback/update_klipper_bin/\"),data:{config_text:e,dn:this.dn},cancelToken:new this.$httpClient.prototype.CancelToken((function(e){a.cancelTokenBuildFn=e}))})."
+          },
+          {
+            "token": "async_complie_klipper",
+            "context": "l:\"\".concat(this.$backBaseUrl,\"/settings/printer/bin/\"),data:{method:\"async_complie_klipper\",params:{config_text:e,dn:this.dn}},cancelToken:new this.$httpClient.prototype.CancelToken((function(e){a.cancelTokenBuildFn=e})"
+          },
+          {
+            "token": "config_url",
+            "context": "pper_result\")}).then((function(a){var t=a.data;\"0000\"==t.code&&t.data.config_url?(e.isRequestLoading=!1,e.isGenerareDialogShow=!1,e.searchCount=0,e.isExportDialogShow=!0,e.downloadUrl=t.data.config_url,e.$setLog(\"klipper"
+          },
+          {
+            "token": "downloadUrl",
+            "context": "\"])(Object(u[\"a\"])(e),\"fromUrl\",\"\"),Object(_[\"a\"])(Object(u[\"a\"])(e),\"downloadUrl\",\"\"),Object(_[\"a\"])(Object(u[\"a\"])(e),\"cancelTokenFn\",null),Object(_[\"a\"])(Object(u[\"a\"])(e),\"cancelTokenBuildFn\",null),Object(_[\"a\"])(Obj"
+          },
+          {
+            "token": "config_text",
+            "context": ".concat(this.$baseServeUrl,\"/api/feedback/update_klipper_bin/\"),data:{config_text:e,dn:this.dn},cancelToken:new this.$httpClient.prototype.CancelToken((function(e){a.cancelTokenBuildFn=e}))}).then((function(e){var t=(nul"
+          }
+        ]
+      },
+      "chunk-3d56b242": {
+        "present": true,
+        "purpose": "Factory reset confirm: restore_factory -> /settings/system_upgrade/ with clear_* flags",
+        "file": "chunk-3d56b242.62e724a8.js",
+        "bytes": 3347,
+        "sha256": "3e770474073d5902b1b59569f86c475619cf18bc858f9a5b4dd2af0d2c1797fb",
+        "tokens_found": [
+          "restore_factory",
+          "/settings/system_upgrade/",
+          "clear_config_data",
+          "clear_gcode_data"
+        ],
+        "tokens_missing": [],
+        "snippets": [
+          {
+            "token": "restore_factory",
+            "context": "s;if(this.$audioPlay(),\"printing\"!==this.printerState){var e={method:\"restore_factory\",params:{clear_gcode_data:-1!==this.result.indexOf(\"gcode\"),clear_logs_data:-1!==this.result.indexOf(\"log\"),clear_video_data:-1!==this"
+          },
+          {
+            "token": "/settings/system_upgrade/",
+            "context": "\")}};this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/settings/system_upgrade/\"),data:e}).then((function(e){var a=(null===e||void 0===e?void 0:e.data)||{},n=a.code;\"0000\"===n?(t.isLoading=!0,-1!==t.resul"
+          },
+          {
+            "token": "clear_config_data",
+            "context": "ult.indexOf(\"log\"),clear_video_data:-1!==this.result.indexOf(\"video\"),clear_config_data:-1!==this.result.indexOf(\"config\")}};this.$httpClient({method:\"post\",url:\"\".concat(this.$backBaseUrl,\"/settings/system_upgrade/\"),da"
+          },
+          {
+            "token": "clear_gcode_data",
+            "context": "rinting\"!==this.printerState){var e={method:\"restore_factory\",params:{clear_gcode_data:-1!==this.result.indexOf(\"gcode\"),clear_logs_data:-1!==this.result.indexOf(\"log\"),clear_video_data:-1!==this.result.indexOf(\"video\"),"
+          }
+        ]
+      }
+    },
+    "script_references": {
+      "searched_dirs": [
+        "etc/init.d",
+        "usr/share/script",
+        "usr/lib/sonicpad",
+        "usr/bin",
+        "usr/sbin",
+        "opt"
+      ],
+      "text_files_scanned": 91,
+      "references_to_firmware_paths_or_stm32_update_dir": [],
+      "factory_reset_script_checks": [
+        {
+          "file": "etc/init.d/restore_service",
+          "mentions_printer_config": false,
+          "mentions_firmware_dir": false,
+          "size": 227
+        },
+        {
+          "file": "usr/share/script/recovery.sh",
+          "mentions_printer_config": false,
+          "mentions_firmware_dir": false,
+          "size": 3497
+        }
+      ]
+    },
+    "text_reference_scan": {
+      "needle": "printer_config/firmware",
+      "text_files_scanned": 583,
+      "matches": [
+        "usr/share/klipper-brain/legacy-mcu-quarantine/manifest.json",
+        "usr/share/klipper-brain/legacy-mcu-quarantine/README.md"
+      ]
+    },
+    "quarantine": {
+      "audit_schema": "sonicpad-legacy-mcu-quarantine/1",
+      "audit_generated_utc": "2026-12-22T07:18:11Z",
+      "audit_asset_count": 32,
+      "audit_total_bytes": 983354,
+      "audit_policy": "blocked from stock UI distribution in RC2; config installs and Klipper v0.14.0 Generate/Export remain available",
+      "stock_firmware_path": "/usr/share/klipper-brain/printer_config/firmware",
+      "quarantine_firmware_path": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
+      "stock_firmware_dir_present_after_rc2": false,
+      "stock_firmware_file_count_after_rc2": 0,
+      "quarantine_asset_count_on_disk": 32,
+      "quarantine_total_bytes_on_disk": 983354,
+      "quarantine_manifest_asset_count": 32,
+      "quarantine_manifest_total_bytes": 983354,
+      "quarantine_manifest_matches_audit": true,
+      "audit_assets_found_in_quarantine": 32,
+      "audit_assets_hash_match_in_quarantine": 32,
+      "audit_assets_hash_mismatch_in_quarantine": [],
+      "missing_in_quarantine": [],
+      "assets": [
+        {
+          "path": "firmware/Q5-klipper/Robin_nano.bin",
+          "bytes": 22956,
+          "expected_sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+          "quarantine_exists": true,
+          "quarantine_sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+          "quarantine_bytes": 22956,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "823ec2f47647da168e4a817c191cf123a4a253e41d1ca1c3d7b04fa2d767d5bb",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/Q5-klipper/Robin_nano35.bin",
+          "bytes": 22880,
+          "expected_sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+          "quarantine_exists": true,
+          "quarantine_sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+          "quarantine_bytes": 22880,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "d6ae14f77d12ab71cde879d23224d1f42dd6a900698de508a93c61cc56904b2e",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/SR-klipper/Robin_nano_v3.bin",
+          "bytes": 25240,
+          "expected_sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+          "quarantine_exists": true,
+          "quarantine_sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+          "quarantine_bytes": 25240,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "047f7e45b9b9c8d50952fe0a77fdbb719301a3a1928f1a728b0d411416c7363b",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/SR-klipper/firmware.bin",
+          "bytes": 24548,
+          "expected_sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+          "quarantine_exists": true,
+          "quarantine_sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+          "quarantine_bytes": 24548,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "f0677eda8b716ed4124fecd5e0dbc6ca8ca271964f79f8a362c3fd062c915fa0",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "bytes": 21452,
+          "expected_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+          "quarantine_exists": true,
+          "quarantine_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+          "quarantine_bytes": 21452,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+          "bytes": 21440,
+          "expected_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+          "quarantine_bytes": 21440,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper1284P_v02.elf.hex",
+          "bytes": 73024,
+          "expected_sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+          "quarantine_exists": true,
+          "quarantine_sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+          "quarantine_bytes": 73024,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "a6f6255d9383e0ae54098acd60186854e76d82a20426d043a9cc43b9d3be638c",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper2560_v02.elf.hex",
+          "bytes": 76546,
+          "expected_sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+          "quarantine_exists": true,
+          "quarantine_sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+          "quarantine_bytes": 76546,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "b8d5ba8ed69469fd3cad44ef96755eeba3868bdd880ac4b619118337c17a2584",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_103_28KBBootloader_CR10Smart_v02.bin",
+          "bytes": 21744,
+          "expected_sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+          "quarantine_exists": true,
+          "quarantine_sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+          "quarantine_bytes": 21744,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "8fcb8265505b8bb392cebda626f56e04b06417939db01d78d69e94ebfe34f464",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+          "bytes": 21744,
+          "expected_sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+          "quarantine_exists": true,
+          "quarantine_sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+          "quarantine_bytes": 21744,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "fa39d4f9eb527df854544688d8b49c0b524450d0d5f53b4466e5537ff39e7d27",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_103_v02.bin",
+          "bytes": 21720,
+          "expected_sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+          "quarantine_exists": true,
+          "quarantine_sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+          "quarantine_bytes": 21720,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "580f636bb3f8d96608ba55d36ca18db51daa192683fede4fc7fa9403f1178f67",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_2560_prusamk3s_v02.elf.hex",
+          "bytes": 83688,
+          "expected_sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+          "quarantine_exists": true,
+          "quarantine_sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+          "quarantine_bytes": 83688,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "423bfb51af734e4f4a3055f446bda93268d36a55171c44870926d33eaec9fc4c",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+          "bytes": 21452,
+          "expected_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+          "quarantine_exists": true,
+          "quarantine_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+          "quarantine_bytes": 21452,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "a9c494ecd15305aa7955ad1cbe31902d22d8cb95227a043c111f3e88662deaad",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_401_v02.bin",
+          "bytes": 21440,
+          "expected_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+          "quarantine_bytes": 21440,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "ce746dd251402fec7f999d822c1c9a84994ec555b6344de8cf34d30f59cc231d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_407_prusamini_v02.bin",
+          "bytes": 23916,
+          "expected_sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+          "quarantine_exists": true,
+          "quarantine_sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+          "quarantine_bytes": 23916,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "719373dfe957f1df72affb7bdf7c6e5ccf0f4d33828c029a1888c496204528eb",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/klipper_ender7_103_v02.bin",
+          "bytes": 21752,
+          "expected_sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+          "quarantine_exists": true,
+          "quarantine_sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+          "quarantine_bytes": 21752,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "c71156640a785112ce312bd6ee6b0dfe4c10f039b0d18cd6a15d2c201538ab83",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/3V3SE_PA23_2304_28K.bin",
+          "bytes": 31436,
+          "expected_sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+          "quarantine_bytes": 31436,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "6e2e447af9ce76360a5785a6b554a995c927cc99c9ee05cfd19f1dd9a777199d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/STM32F4_UPDATE/klipper_401_64KBBootloader_CR10Smart_serial.bin",
+          "bytes": 21468,
+          "expected_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "quarantine_exists": true,
+          "quarantine_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "quarantine_bytes": 21468,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "bytes": 21468,
+          "expected_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "quarantine_exists": true,
+          "quarantine_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "quarantine_bytes": 21468,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+          "bytes": 21460,
+          "expected_sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+          "quarantine_bytes": 21460,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "7b3a504f5ca630e60f47c14fd42d81867155473f1703a71fd89278e82995d57d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper1284P_serial.elf.hex",
+          "bytes": 73056,
+          "expected_sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+          "quarantine_exists": true,
+          "quarantine_sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+          "quarantine_bytes": 73056,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "8603185a28236f3f4e4ea81a982f484ae2e0b18f5fa9197bb85c7447c8c35c54",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper2560_serial.elf.hex",
+          "bytes": 74800,
+          "expected_sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+          "quarantine_exists": true,
+          "quarantine_sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+          "quarantine_bytes": 74800,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "314614dabef4970a21eca0119006c87946e02680ae4fe717f5f0035df63b61bd",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+          "bytes": 21760,
+          "expected_sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+          "quarantine_exists": true,
+          "quarantine_sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+          "quarantine_bytes": 21760,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "60af37a41b7850925f93e2fd18e01dd7f60e34a981bb10b191bf5260a461ad59",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_103_64KBBootloader_CR10Smart_serial.bin",
+          "bytes": 21756,
+          "expected_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+          "quarantine_bytes": 21756,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+          "bytes": 21756,
+          "expected_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+          "quarantine_bytes": 21756,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "3f5b7447fc89f0b2e1fcad0e8dfce249534c42a9c011c7438125d3308a72518d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_103_serial_usart2.bin",
+          "bytes": 21736,
+          "expected_sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+          "quarantine_bytes": 21736,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "d4945b876e764c7df9789a7f910b7a9179642f042b46ef03593a14b05e98dc1d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_103_serial_usart3.bin",
+          "bytes": 21736,
+          "expected_sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+          "quarantine_exists": true,
+          "quarantine_sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+          "quarantine_bytes": 21736,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "60bf474df792fc1079950fd22780976bc3b7d487da535dd6ba58da35386db83d",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+          "bytes": 21468,
+          "expected_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "quarantine_exists": true,
+          "quarantine_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "quarantine_bytes": 21468,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "3d0d2b096432556b2adcf68b9bfe10f130ea8bbb3420e5de73fc21f36e8c3d46",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_ender7_103_serial.bin",
+          "bytes": 21768,
+          "expected_sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+          "quarantine_exists": true,
+          "quarantine_sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+          "quarantine_bytes": 21768,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "412cc20b837abd6d887d1ed20deae7b136f3f370295c1d48d146b4fc9d12d45c",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/klipper_serial_103.bin",
+          "bytes": 21736,
+          "expected_sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+          "quarantine_exists": true,
+          "quarantine_sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+          "quarantine_bytes": 21736,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "75c50fd3453de09da0aa15cb84e82b3a355a665a4f90edeea2fc818f8094c30f",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/serial/user/klipper_huada_460_serial.bin",
+          "bytes": 20204,
+          "expected_sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+          "quarantine_exists": true,
+          "quarantine_sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+          "quarantine_bytes": 20204,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "47edc59e02cd2865be57daf14b6f6507153faee316f029110e3eb4ba194cab62",
+          "reference_hash_matches": true
+        },
+        {
+          "path": "firmware/user/klipper_huada_460_v02.bin",
+          "bytes": 20204,
+          "expected_sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+          "quarantine_exists": true,
+          "quarantine_sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+          "quarantine_bytes": 20204,
+          "quarantine_hash_matches": true,
+          "reference_exists": true,
+          "reference_sha256": "8165818b06ecff8a57335d23d989e65ddb09f27aa573c254ad07b93a3e95cec9",
+          "reference_hash_matches": true
+        }
+      ],
+      "reference_klipper_brain": "/mnt/h/Ai projects/SonicPad/artifacts/phase3c/reference/klipper-brain",
+      "reference_assets_present": 32,
+      "reference_assets_hash_match": 32,
+      "reference_assets_missing": [],
+      "nginx": {
+        "etc/nginx/nginx.conf": {
+          "klipper_brain_printer_config_blocks": 2,
+          "alias_targets": [
+            "/usr/share/klipper-brain/printer_config"
+          ],
+          "quarantine_alias_present": false,
+          "autoindex_on_near_alias": true
+        },
+        "usr/share/klipper-brain/printer_config/nginx.conf": {
+          "klipper_brain_printer_config_blocks": 2,
+          "alias_targets": [
+            "/usr/share/klipper-brain/printer_config"
+          ],
+          "quarantine_alias_present": false,
+          "autoindex_on_near_alias": true
+        }
+      },
+      "nginx_quarantine_aliased": false,
+      "nginx_stock_firmware_url_before_rc2": "http://<device>:7001/klipper-brain_printer_config/firmware/<asset>",
+      "nginx_stock_firmware_url_after_rc2": "404: alias root is printer_config/ and printer_config/firmware is absent; the sibling legacy-mcu-quarantine tree is outside the alias root"
+    }
+  },
+  "live_probe": {
+    "method": "Disposable overlayfs chroot of the RC2 rootfs (lowerdir=rootfs-rc2, private upperdir); temporary /mnt/UDISK and /mnt/exUDISK created only in the upper layer; vendor Django 2.2 started from the chroot on loopback 127.0.0.1:18014 with no network access; requests sent with Python urllib. No physical printer, USB stick or serial device is present.",
+    "port": 18015,
+    "probes": [
+      {
+        "name": "get_printer_category",
+        "method": "GET",
+        "path": "/settings/machine_info/?method=get_printer_category",
+        "http": 200,
+        "summary": {
+          "code": "0000",
+          "groups": [
+            "Ender",
+            "CR",
+            "Flsun",
+            "Prusa",
+            "Sermoon"
+          ],
+          "subcategories": {
+            "Ender": [
+              "2",
+              "3",
+              "5",
+              "6",
+              "7",
+              "all"
+            ],
+            "CR": [
+              "6",
+              "10",
+              "30",
+              "200",
+              "M4",
+              "all"
+            ],
+            "Flsun": [
+              "Q5",
+              "SR",
+              "all"
+            ],
+            "Prusa": [
+              "mini",
+              "MK3S",
+              "all"
+            ],
+            "Sermoon": [
+              "D1",
+              "all"
+            ]
+          }
+        }
+      },
+      {
+        "name": "get_printer_new_model_list_no_params",
+        "method": "GET",
+        "path": "/settings/machine_info/?method=get_printer_new_model_list",
+        "http": 200,
+        "summary": {
+          "code": "0000",
+          "count": 0,
+          "keys": [],
+          "models": [],
+          "nonempty_origin_bin": 0,
+          "origin_bin_paths": [],
+          "is_card": 0,
+          "is_line": 0
+        }
+      },
+      {
+        "name": "get_printer_new_model_list_Ender_3",
+        "method": "GET",
+        "path": "/settings/machine_info/?method=get_printer_new_model_list&category=Ender&subcategory=3",
+        "http": 200,
+        "summary": {
+          "code": "0000",
+          "count": 19,
+          "keys": [
+            "chip_model",
+            "image",
+            "is_card",
+            "is_cr_touch",
+            "is_img_touch",
+            "is_line",
+            "is_support_serial",
+            "line_hex",
+            "origin_bin",
+            "origin_file",
+            "origin_serail_bin",
+            "printer_model",
+            "serial_line_hex",
+            "target_bin",
+            "target_path",
+            "version"
+          ],
+          "models": [
+            "Ender-3 S1",
+            "Ender-3 S1",
+            "Ender-3 S1 Pro",
+            "Ender-3 S1 Pro",
+            "Ender-3 V2 ABL",
+            "Ender-3 V2",
+            "Ender-3 V2 ABL",
+            "Ender-3 V2",
+            "Ender-3 V2 Neo",
+            "Ender-3 Max",
+            "Ender-3 Max Neo",
+            "Ender-3 Neo",
+            "Ender-3 Pro",
+            "Ender-3 Pro ABL",
+            "Ender-3 Pro",
+            "Ender-3 Pro ABL",
+            "Ender-3 Pro",
+            "Ender-3 S1 Plus",
+            "Ender-3 V3 SE"
+          ],
+          "nonempty_origin_bin": 19,
+          "origin_bin_paths": [
+            "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+            "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+            "/usr/share/klipper-brain/printer_config/firmware/serial/3V3SE_PA23_2304_28K.bin"
+          ],
+          "is_card": 18,
+          "is_line": 1
+        }
+      },
+      {
+        "name": "get_printer_new_model_list_Flsun_all",
+        "method": "GET",
+        "path": "/settings/machine_info/?method=get_printer_new_model_list&category=Flsun&subcategory=all",
+        "http": 200,
+        "summary": {
+          "code": "0000",
+          "count": 2,
+          "keys": [
+            "chip_model",
+            "image",
+            "is_card",
+            "is_cr_touch",
+            "is_img_touch",
+            "is_line",
+            "is_support_serial",
+            "line_hex",
+            "origin_bin",
+            "origin_file",
+            "origin_serail_bin",
+            "printer_model",
+            "serial_line_hex",
+            "target_bin",
+            "target_path",
+            "version"
+          ],
+          "models": [
+            "Flsun Q5",
+            "Flsun SR"
+          ],
+          "nonempty_origin_bin": 2,
+          "origin_bin_paths": [
+            "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+            "/usr/share/klipper-brain/printer_config/firmware/SR-klipper"
+          ],
+          "is_card": 2,
+          "is_line": 0
+        }
+      },
+      {
+        "name": "copy_prebuilt_missing_401",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+            "target_path": "/mnt/exUDISK"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": []
+      },
+      {
+        "name": "copy_prebuilt_missing_103",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+            "target_path": "/mnt/exUDISK"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": []
+      },
+      {
+        "name": "copy_prebuilt_missing_flsun_Q5",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+            "target_path": "/mnt/exUDISK"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": []
+      },
+      {
+        "name": "copy_config_printer_Ender3s1_401",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-401.cfg",
+            "target_path": "/mnt/UDISK/printer_config/printer.cfg"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": [],
+        "target_exists": true,
+        "target_bytes": 5791
+      },
+      {
+        "name": "copy_quarantine_STM32F4_401",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+            "target_path": "/mnt/exUDISK"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": [
+          {
+            "rel": "STM32F4_UPDATE/1798055969_klipper_401_v02.bin",
+            "bytes": 21440,
+            "sha256": "ce746dd251402fec"
+          }
+        ]
+      },
+      {
+        "name": "copy_quarantine_103",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware/klipper_103_v02.bin",
+            "target_path": "/mnt/exUDISK"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": [
+          {
+            "rel": "klipper_103_v02.bin",
+            "bytes": 21720,
+            "sha256": "580f636bb3f8d966"
+          }
+        ]
+      },
+      {
+        "name": "copy_quarantine_flsun_Q5",
+        "method": "POST",
+        "path": "/files/",
+        "request": {
+          "method": "copy_file",
+          "params": {
+            "origin_file": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware/Q5-klipper",
+            "target_path": "/mnt/exUDISK"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": [
+          {
+            "rel": "Robin_nano.bin",
+            "bytes": 22956,
+            "sha256": "823ec2f47647da16"
+          },
+          {
+            "rel": "Robin_nano35.bin",
+            "bytes": 22880,
+            "sha256": "d6ae14f77d12ab71"
+          }
+        ]
+      },
+      {
+        "name": "printer_usb_inserted_status",
+        "method": "GET",
+        "path": "/settings/machine_info/?method=printer_usb_inserted_status",
+        "http": 200,
+        "summary": "{\"code\": \"0000\", \"msg\": \"success\", \"data\": {\"inserted_status\": false}}"
+      },
+      {
+        "name": "line_write_missing_1284",
+        "method": "POST",
+        "path": "/settings/printer/bin/",
+        "request": {
+          "method": "line_write_printer",
+          "params": {
+            "config_url": "/usr/share/klipper-brain/printer_config/firmware/klipper1284P_v02.elf.hex",
+            "chip_model": "atmega1284p"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "4327",
+          "msg": "No printer USB serial port inserted!"
+        }
+      },
+      {
+        "name": "line_write_missing_401",
+        "method": "POST",
+        "path": "/settings/printer/bin/",
+        "request": {
+          "method": "line_write_printer",
+          "params": {
+            "config_url": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+            "chip_model": "STM32F401"
+          }
+        },
+        "http": 200,
+        "response": {
+          "code": "4328",
+          "msg": "USB write printer failed!"
+        }
+      }
+    ],
+    "server_log_excerpt": [
+      "cat: can't open '/sys/kernel/debug/pwm': No such file or directory",
+      "cat: can't open '/sys/kernel/debug/pwm': No such file or directory",
+      "cat: can't open '/sys/kernel/debug/pwm': No such file or directory",
+      "cp: can't stat '/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin': No such file or directory",
+      "[23/Dec/2026 19:59:27] \"POST /files/ HTTP/1.1\" 200 48",
+      "cp: can't stat '/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin': No such file or directory",
+      "[23/Dec/2026 19:59:27] \"POST /files/ HTTP/1.1\" 200 48",
+      "cp: can't stat '/usr/share/klipper-brain/printer_config/firmware/Q5-klipper/Robin_nano.bin': No such file or directory",
+      "[23/Dec/2026 19:59:28] \"POST /files/ HTTP/1.1\" 200 48",
+      "[23/Dec/2026 19:59:29] \"POST /files/ HTTP/1.1\" 200 48",
+      "[23/Dec/2026 19:59:30] \"POST /files/ HTTP/1.1\" 200 48",
+      "[23/Dec/2026 19:59:30] \"POST /files/ HTTP/1.1\" 200 48",
+      "[23/Dec/2026 19:59:31] \"POST /files/ HTTP/1.1\" 200 48",
+      "last: can't open '/var/log/wtmp': No such file or directory",
+      "ls: /dev/serial/by-id: No such file or directory",
+      "ls: /dev/serial/by-id: No such file or directory"
+    ],
+    "server_log_size": 2352,
+    "findings": {
+      "available": true,
+      "model_list_returns_stale_firmware_paths": true,
+      "model_list_Ender_3_count": 19,
+      "model_list_Ender_3_nonempty_origin_bin": 19,
+      "model_list_Flsun_all_count": 2,
+      "model_list_Flsun_all_origin_bin_paths": [
+        "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+        "/usr/share/klipper-brain/printer_config/firmware/SR-klipper"
+      ],
+      "category_groups": [
+        "Ender",
+        "CR",
+        "Flsun",
+        "Prusa",
+        "Sermoon"
+      ],
+      "copy_missing_prebuilt": {
+        "STM32F4_401": {
+          "http": 200,
+          "response": {
+            "code": "0000",
+            "msg": "success"
+          },
+          "exUDISK_tree_after": [],
+          "target_exists": null
+        },
+        "STM32_103": {
+          "http": 200,
+          "response": {
+            "code": "0000",
+            "msg": "success"
+          },
+          "exUDISK_tree_after": [],
+          "target_exists": null
+        },
+        "Flsun_Q5_dir": {
+          "http": 200,
+          "response": {
+            "code": "0000",
+            "msg": "success"
+          },
+          "exUDISK_tree_after": [],
+          "target_exists": null
+        }
+      },
+      "copy_missing_prebuilt_false_success": true,
+      "copy_config_existing": {
+        "http": 200,
+        "response": {
+          "code": "0000",
+          "msg": "success"
+        },
+        "exUDISK_tree_after": [],
+        "target_exists": true
+      },
+      "copy_config_preserved": true,
+      "copy_quarantine_bypass": {
+        "copy_quarantine_STM32F4_401": {
+          "http": 200,
+          "response": {
+            "code": "0000",
+            "msg": "success"
+          },
+          "exUDISK_tree_after": [
+            {
+              "rel": "STM32F4_UPDATE/1798055969_klipper_401_v02.bin",
+              "bytes": 21440,
+              "sha256": "ce746dd251402fec"
+            }
+          ],
+          "target_exists": null
+        },
+        "copy_quarantine_103": {
+          "http": 200,
+          "response": {
+            "code": "0000",
+            "msg": "success"
+          },
+          "exUDISK_tree_after": [
+            {
+              "rel": "klipper_103_v02.bin",
+              "bytes": 21720,
+              "sha256": "580f636bb3f8d966"
+            }
+          ],
+          "target_exists": null
+        },
+        "copy_quarantine_flsun_Q5": {
+          "http": 200,
+          "response": {
+            "code": "0000",
+            "msg": "success"
+          },
+          "exUDISK_tree_after": [
+            {
+              "rel": "Robin_nano.bin",
+              "bytes": 22956,
+              "sha256": "823ec2f47647da16"
+            },
+            {
+              "rel": "Robin_nano35.bin",
+              "bytes": 22880,
+              "sha256": "d6ae14f77d12ab71"
+            }
+          ],
+          "target_exists": null
+        }
+      },
+      "quarantine_paths_copyable_via_api": true,
+      "line_write_no_serial_preflight": {
+        "printer_usb_inserted_status": "{\"code\": \"0000\", \"msg\": \"success\", \"data\": {\"inserted_status\": false}}",
+        "avr_1284_missing": {
+          "code": "4327",
+          "msg": "No printer USB serial port inserted!"
+        },
+        "stm32_401_missing": {
+          "code": "4328",
+          "msg": "USB write printer failed!"
+        }
+      },
+      "server_log_excerpt": [
+        "cat: can't open '/sys/kernel/debug/pwm': No such file or directory",
+        "cat: can't open '/sys/kernel/debug/pwm': No such file or directory",
+        "cat: can't open '/sys/kernel/debug/pwm': No such file or directory",
+        "cp: can't stat '/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin': No such file or directory",
+        "[23/Dec/2026 19:59:27] \"POST /files/ HTTP/1.1\" 200 48",
+        "cp: can't stat '/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin': No such file or directory",
+        "[23/Dec/2026 19:59:27] \"POST /files/ HTTP/1.1\" 200 48",
+        "cp: can't stat '/usr/share/klipper-brain/printer_config/firmware/Q5-klipper/Robin_nano.bin': No such file or directory",
+        "[23/Dec/2026 19:59:28] \"POST /files/ HTTP/1.1\" 200 48",
+        "[23/Dec/2026 19:59:29] \"POST /files/ HTTP/1.1\" 200 48",
+        "[23/Dec/2026 19:59:30] \"POST /files/ HTTP/1.1\" 200 48",
+        "[23/Dec/2026 19:59:30] \"POST /files/ HTTP/1.1\" 200 48",
+        "[23/Dec/2026 19:59:31] \"POST /files/ HTTP/1.1\" 200 48",
+        "last: can't open '/var/log/wtmp': No such file or directory",
+        "ls: /dev/serial/by-id: No such file or directory",
+        "ls: /dev/serial/by-id: No such file or directory"
+      ]
+    }
+  },
+  "recommendation": {
+    "decision": "KEEP quarantine; do not restore the stock prebuilt directory in RC3. Combine it with explicit blocked/generated-only behaviour and loud failures.",
+    "why_not_restore": "The 32 files are prebuilt for older Klipper releases (audit: 'older than pinned Klipper v0.14.0 host; not regenerated or compatibility-validated'). No v0.14-safe subset is demonstrated: 26 of 32 assets are referenced by PRINTER_LIST and all 26 were built before/independently of the v0.14 host; copying any of them to a printer is at best unverified and risks bricking/communication mismatch. Restoring them would re-enable silent distribution of unvalidated binaries and undo RC2's safety improvement.",
+    "why_not_just_keep_silent_quarantine": "RC2 leaves the BootGuide copy step reporting success while writing nothing, and leaves the line-write branch pointing at missing files. Model selection/config install still work, but 40/50 models take a broken USB/SD firmware-copy branch and 10/50 models take a broken line-write branch. Externally, direct nginx download is gone as intended.",
+    "recommended_rc3_actions": [
+      "Keep the 32 assets under legacy-mcu-quarantine/ with the SHA-256 manifest and README (reversible recovery).",
+      "Make failure loud: /files/ copy_file must validate origin_file exists and propagate cp/subprocess failure; return a non-0000 code and never advance BootGuide on a missing firmware source.",
+      "/settings/printer/bin/ line_write_printer must validate config_url exists and return a clear error before touching the USB/serial helper.",
+      "In BootGuide mark the prebuilt firmware branch as unavailable (or hide/skip it by default) and point users to FirmwareTools Generate/Export (v0.14.0 local builder) for MCU firmware; keep config install and the skip path.",
+      "Do not present the stale origin_bin/line_hex paths in get_printer_new_model_list as usable; either omit them or flag them legacy-blocked until per-board v0.14-built assets with manifests are available.",
+      "If board recovery images are needed later, regenerate each board from the pinned v0.14.0 source, validate it, record the exact config/source manifest, then publish those generated outputs under a new validated path (not by restoring the old prebuilt files).",
+      "Treat quarantine as an accident-prevention/reversibility control, not as authorization: a caller that can POST /files/ copy_file with the quarantine path can still copy the old binaries. If hard blocking is required, restrict copy_file origins and/or move the legacy assets to a non-API-readable store."
+    ],
+    "not_recommended": [
+      "Restoring the whole firmware/ tree (unsafe legacy binaries; reintroduces the accidental distribution RC2 fixed).",
+      "Narrowing by deleting unused assets only (the 26 referenced files are the ones that matter; 6 unreferenced files do not change any workflow).",
+      "Silent quarantine without UI/API changes (current RC2 state: broken workflows with false success)."
+    ]
+  },
+  "limitations": [
+    "No physical printer, USB stick, SD card or serial/TTY device was present; flashing and actual printer MCU recovery remain unverified physically.",
+    "The line-write live probes therefore stopped at the vendor backend's preflight errors (4327 no USB serial port / 4328 USB write failed); the missing prebuilt firmware file was not read. Static command evidence shows the same config_url path is passed to avrdude/ST-LINK style writers.",
+    "Factory reset and system upgrade were not executed (destructive/reboot paths); their verdict is static string/script analysis only.",
+    "PRINTER_LIST was evaluated with the rootfs vendor Python 3.7 under qemu-aarch64; exact platform side effects of its import are limited to the 50-entry data structure used by the UI.",
+    "The live model-list probes covered Ender/3 (19 entries) and Flsun/all (2 entries); full 50-entry classification comes from the evaluated PRINTER_LIST data, which the endpoint returns unchanged for a category.",
+    "The quarantine is reversible by design and remains readable in the rootfs. Because /files/ copy_file accepted the quarantine path in the probe, quarantine must be treated as accidental-distribution prevention, not authorization.",
+    "nginx behaviour after quarantine was inferred from the alias mapping (alias root printer_config/, firmware/ absent, no quarantine alias); no nginx process was started in the chroot."
+  ]
+}

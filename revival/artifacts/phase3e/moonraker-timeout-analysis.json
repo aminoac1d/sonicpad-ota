@@ -1,0 +1,313 @@
+{
+  "conclusion": {
+    "classification": "host/guest scheduling stall under memory pressure; not proven to be a Moonraker defect",
+    "evidence": [
+      "exactly one 3-second client-side HTTP timeout (slot 2) in 240 samples; all other 239 samples clean",
+      "all children alive at the event; next sample 30 s later healthy; all four WebSocket handshakes succeeded at the event sample",
+      "WSL journal shows memory pressure notifications throughout 06:45-06:51Z, with an order-7 page allocation failure at 06:46:22Z and again at 06:51:18Z; no OOM kill in the run window",
+      "host page-allocation failures and pressure precede and bracket the event; Windows Volsnap/ NTFS surprise-removal events at 06:46:51Z are concurrent but not established as trigger"
+    ],
+    "postmortem_action": "Do not hide or auto-retry the raw timeout in the main result. For RC3 acceptance, run stability on a quiet host (avoid WSL memory pressure) or record a separately labelled read-only retry classification; per-request timings >3 s should be logged.",
+    "uncertainty": "No per-process Moonraker/Klipper logs or per-request microsecond timestamps from this exact 2-hour run were available in the preserved copy; a simultaneous Moonraker-side stall cannot be completely excluded. However, the failure is a 3-second client timeout in one sample, not a crash, version mismatch, or persistent service failure."
+  },
+  "created_utc": "2026-12-23T19:52:12Z",
+  "event": {
+    "all_children_alive_at_event": true,
+    "children_alive_at_event": {
+      "builder": true,
+      "klippy_slot1": true,
+      "klippy_slot2": true,
+      "klippy_slot3": true,
+      "klippy_slot4": true,
+      "moon_slot1": true,
+      "moon_slot2": true,
+      "moon_slot3": true,
+      "moon_slot4": true,
+      "proxy": true
+    },
+    "client_timeout_seconds": 3.0,
+    "context": [
+      {
+        "api_errors": 0,
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 49.98,
+          "rss_bytes": 37203968
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 168.04,
+          "rss_bytes": 73723904
+        },
+        "sample_index": 237,
+        "slot_results": [
+          {
+            "error": null,
+            "ok": true,
+            "slot": 1
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 2
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 3
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 4
+          }
+        ],
+        "time_utc": "2026-12-22T06:49:14Z",
+        "websocket_slots_ok": 4
+      },
+      {
+        "api_errors": 0,
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 50.61,
+          "rss_bytes": 37982208
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 169.64,
+          "rss_bytes": 74698752
+        },
+        "sample_index": 238,
+        "slot_results": [
+          {
+            "error": null,
+            "ok": true,
+            "slot": 1
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 2
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 3
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 4
+          }
+        ],
+        "time_utc": "2026-12-22T06:49:45Z",
+        "websocket_slots_ok": 4
+      },
+      {
+        "api_errors": 1,
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 51.27,
+          "rss_bytes": 37203968
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 172.88,
+          "rss_bytes": 73576448
+        },
+        "sample_index": 239,
+        "slot_results": [
+          {
+            "error": null,
+            "ok": true,
+            "slot": 1
+          },
+          {
+            "error": "timed out",
+            "ok": false,
+            "slot": 2
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 3
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 4
+          }
+        ],
+        "time_utc": "2026-12-22T06:50:15Z",
+        "websocket_slots_ok": 4
+      },
+      {
+        "api_errors": 0,
+        "klippy_slot2": {
+          "alive": true,
+          "cpu_s": 52.03,
+          "rss_bytes": 38350848
+        },
+        "moon_slot2": {
+          "alive": true,
+          "cpu_s": 175.14,
+          "rss_bytes": 74743808
+        },
+        "sample_index": 240,
+        "slot_results": [
+          {
+            "error": null,
+            "ok": true,
+            "slot": 1
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 2
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 3
+          },
+          {
+            "error": null,
+            "ok": true,
+            "slot": 4
+          }
+        ],
+        "time_utc": "2026-12-22T06:50:45Z",
+        "websocket_slots_ok": 4
+      }
+    ],
+    "failed_request": {
+      "error": "timed out",
+      "port": 7126,
+      "sample_index": 239,
+      "slot": 2,
+      "time_utc": "2026-12-22T06:50:15Z"
+    },
+    "time_utc": "2026-12-22T06:50:15Z",
+    "websocket_handshakes_ok_at_event": true
+  },
+  "host_context": {
+    "memory_pressure_minutes_in_run_window": [
+      {
+        "count": 3,
+        "minute_utc": "2026-12-22T05:10Z"
+      },
+      {
+        "count": 3,
+        "minute_utc": "2026-12-22T05:11Z"
+      },
+      {
+        "count": 4,
+        "minute_utc": "2026-12-22T05:13Z"
+      },
+      {
+        "count": 1,
+        "minute_utc": "2026-12-22T06:45Z"
+      },
+      {
+        "count": 2,
+        "minute_utc": "2026-12-22T06:46Z"
+      },
+      {
+        "count": 4,
+        "minute_utc": "2026-12-22T06:48Z"
+      },
+      {
+        "count": 5,
+        "minute_utc": "2026-12-22T06:50Z"
+      },
+      {
+        "count": 23,
+        "minute_utc": "2026-12-22T06:51Z"
+      }
+    ],
+    "oom_events_in_run_window": [],
+    "page_allocation_failures_in_run_window": [
+      {
+        "order": 7,
+        "process": "kworker/0:2",
+        "time_utc": "2026-12-22T05:11:05Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      },
+      {
+        "order": 7,
+        "process": "kworker/0:2",
+        "time_utc": "2026-12-22T05:13:10Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      },
+      {
+        "order": 7,
+        "process": "kworker/0:1",
+        "time_utc": "2026-12-22T06:46:22Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      },
+      {
+        "order": 4,
+        "process": "Xwayland",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": null
+      },
+      {
+        "order": 4,
+        "process": "Xwayland",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": null
+      },
+      {
+        "order": 4,
+        "process": "Xwayland",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": null
+      },
+      {
+        "order": 7,
+        "process": "kworker/0:1",
+        "time_utc": "2026-12-22T06:51:18Z",
+        "workqueue": "hv_pri_chan vmbus_add_channel_work"
+      }
+    ],
+    "windows_events_concurrent": [
+      {
+        "id": 36,
+        "provider": "Volsnap",
+        "summary": "The shadow copies of volume C: were aborted because the shadow copy storage could not grow due to a user imposed limit.",
+        "time_utc": "2026-12-22T06:46:51Z"
+      },
+      {
+        "id": 300,
+        "provider": "Microsoft-Windows-Ntfs",
+        "summary": "Surprise removal",
+        "time_utc": "2026-12-22T06:46:51Z"
+      },
+      {
+        "id": 303,
+        "provider": "Microsoft-Windows-Ntfs",
+        "summary": "Surprise removal",
+        "time_utc": "2026-12-22T06:46:51Z"
+      }
+    ]
+  },
+  "run_window_utc": {
+    "end": "2026-12-22T06:51:15Z",
+    "start": "2026-12-22T04:51:14Z"
+  },
+  "sample_summary": {
+    "clean_samples": 239,
+    "error_events": [
+      {
+        "error": "timed out",
+        "port": 7126,
+        "sample_index": 239,
+        "slot": 2,
+        "time_utc": "2026-12-22T06:50:15Z"
+      }
+    ],
+    "total_samples": 240
+  },
+  "schema": "sonicpad-phase3e-moonraker-timeout-analysis/1",
+  "scope": "offline analysis of preserved RC2 two-hour lab evidence; no device access"
+}

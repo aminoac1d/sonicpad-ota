@@ -1,0 +1,281 @@
+{
+  "checks": {
+    "config_backup_matches_original": true,
+    "config_migration_helper_ok": true,
+    "config_migration_idempotent": true,
+    "config_only_client_sections_removed": true,
+    "custom_builtin_update_sections_preserved": true,
+    "decrypted_archive_hashes_match": true,
+    "real_sqlite_counts_match": true,
+    "real_sqlite_idempotent": true,
+    "real_sqlite_integrity_ok": true,
+    "real_sqlite_migrated": true,
+    "real_sqlite_source_unchanged": true
+  },
+  "config_migration": {
+    "errors": [],
+    "helper_ok": true,
+    "helper_rc": 0,
+    "idempotent_second_run": {
+      "all_statuses_unchanged": true,
+      "files_unchanged": true,
+      "helper_rc": 0
+    },
+    "slots": {
+      "1": {
+        "added_sections": [],
+        "after_sha256": "9b2be46a14e83d749ec5d7bba45dd40808f1cb366cca4ca7127218c2885c381c",
+        "backup_exists": true,
+        "backup_matches_original": true,
+        "changed": true,
+        "changed_keys": {},
+        "custom_builtin_update_sections_preserved": [
+          "update_manager moonraker",
+          "update_manager klipper"
+        ],
+        "missing_sections": [],
+        "removed_sections": [
+          "update_manager client fluidd",
+          "update_manager client mainsail"
+        ],
+        "status": "migrated"
+      },
+      "2": {
+        "added_sections": [],
+        "after_sha256": "e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7",
+        "backup_exists": false,
+        "backup_matches_original": false,
+        "changed": false,
+        "changed_keys": {},
+        "custom_builtin_update_sections_preserved": [],
+        "missing_sections": [],
+        "removed_sections": [],
+        "status": "unchanged"
+      },
+      "3": {
+        "added_sections": [],
+        "after_sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81",
+        "backup_exists": false,
+        "backup_matches_original": false,
+        "changed": false,
+        "changed_keys": {},
+        "custom_builtin_update_sections_preserved": [],
+        "missing_sections": [],
+        "removed_sections": [],
+        "status": "unchanged"
+      },
+      "4": {
+        "added_sections": [],
+        "after_sha256": "15b8805522a07c4a0983c6db9958c5e2d6330330936e914f363ed16beb6d0902",
+        "backup_exists": false,
+        "backup_matches_original": false,
+        "changed": false,
+        "changed_keys": {},
+        "custom_builtin_update_sections_preserved": [],
+        "missing_sections": [],
+        "removed_sections": [],
+        "status": "unchanged"
+      }
+    }
+  },
+  "created_utc": "2026-12-23T20:49:00Z",
+  "decrypted_archives": {
+    "UDISK-live.tar": {
+      "expected_sha256": "a24d08060b71ee0a7a724eda8b2bfcb1d53d7caf7089f3bbd5eca24c3db2c271",
+      "matches": true,
+      "present": true,
+      "sha256": "a24d08060b71ee0a7a724eda8b2bfcb1d53d7caf7089f3bbd5eca24c3db2c271"
+    },
+    "overlay-live.tar": {
+      "expected_sha256": "f9468bf26854b1484dffc0484cd939abd3054d871c1635d838f1b625ee2421d4",
+      "matches": true,
+      "present": true,
+      "sha256": "f9468bf26854b1484dffc0484cd939abd3054d871c1635d838f1b625ee2421d4"
+    }
+  },
+  "lmdb_assessment": {
+    "note": "No real LMDB data.mdb exists in the preserved UDISK tar, overlay tar or full p12 image; the earlier synthetic vendor-Python LMDB regression (phase3d_lmdb_test) remains the supporting coverage for that helper path and is not presented as real-data proof.",
+    "real_inputs_present": false,
+    "status": "NOT_APPLICABLE"
+  },
+  "privacy": "aggregate section names, counts, booleans and hashes only; no raw config values or serials",
+  "real_inventory": {
+    "lmdb_candidates": [
+      {
+        "path": "/root/phase3e-migration/udisk/.moonraker_database",
+        "present": false
+      },
+      {
+        "path": "/root/phase3e-migration/udisk/.moonraker_database.1",
+        "present": false
+      },
+      {
+        "path": "/root/phase3e-migration/udisk/.moonraker_database.2",
+        "present": false
+      },
+      {
+        "path": "/root/phase3e-migration/udisk/.moonraker_database.3",
+        "present": false
+      },
+      {
+        "path": "/root/phase3e-migration/udisk/.moonraker_database.4",
+        "present": false
+      }
+    ],
+    "lmdb_overlay_data_mdb": [],
+    "real_lmdb_present": false,
+    "slots": {
+      "1": {
+        "moonraker_conf_bytes": 1578,
+        "moonraker_conf_sha256": "a32b0879963a577c333792c30a58814a50cc03343497f6ea05fa835040c2f6bd",
+        "printer_cfg_present": true,
+        "sections": [
+          "authorization",
+          "data_store",
+          "file_manager",
+          "history",
+          "machine",
+          "octoprint_compat",
+          "server",
+          "update_manager",
+          "update_manager client fluidd",
+          "update_manager client mainsail",
+          "update_manager klipper",
+          "update_manager moonraker"
+        ],
+        "stock_record1_present": false
+      },
+      "2": {
+        "moonraker_conf_bytes": 919,
+        "moonraker_conf_sha256": "e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7",
+        "printer_cfg_present": false,
+        "sections": [
+          "authorization",
+          "data_store",
+          "file_manager",
+          "history",
+          "machine",
+          "octoprint_compat",
+          "server"
+        ],
+        "stock_record1_present": false
+      },
+      "3": {
+        "moonraker_conf_bytes": 919,
+        "moonraker_conf_sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81",
+        "printer_cfg_present": false,
+        "sections": [
+          "authorization",
+          "data_store",
+          "file_manager",
+          "history",
+          "machine",
+          "octoprint_compat",
+          "server"
+        ],
+        "stock_record1_present": false
+      },
+      "4": {
+        "moonraker_conf_bytes": 919,
+        "moonraker_conf_sha256": "15b8805522a07c4a0983c6db9958c5e2d6330330936e914f363ed16beb6d0902",
+        "printer_cfg_present": false,
+        "sections": [
+          "authorization",
+          "data_store",
+          "file_manager",
+          "history",
+          "machine",
+          "octoprint_compat",
+          "server"
+        ],
+        "stock_record1_present": false
+      }
+    },
+    "stock_sqlite": {
+      "bytes": 69632,
+      "present": true,
+      "sha256": "96b5cd1a6cc77ae550299aa8590dc2a93f6e85cca9a4033616127dd87005ff71"
+    }
+  },
+  "result": "PASS",
+  "schema": "sonicpad-phase3e-real-migration-validation/1",
+  "scope": "disposable copies of preserved real device configs; no physical device or vault mutation",
+  "sqlite_migration": {
+    "before": {
+      "counts": {
+        "authorized_users": 1,
+        "job_history": 0,
+        "job_totals": 6,
+        "namespace_store": 18,
+        "table_registry": 4
+      },
+      "integrity": "ok",
+      "source_bytes": 69632,
+      "source_sha256": "96b5cd1a6cc77ae550299aa8590dc2a93f6e85cca9a4033616127dd87005ff71",
+      "tables": [
+        "authorized_users",
+        "job_history",
+        "job_totals",
+        "namespace_store",
+        "table_registry"
+      ]
+    },
+    "errors": [],
+    "helper_ok": true,
+    "helper_rc": 0,
+    "idempotent_second_run": {
+      "helper_rc": 0,
+      "slot1_status": "already-migrated",
+      "target_unchanged": true
+    },
+    "slot1": {
+      "counts": {
+        "authorized_users": 1,
+        "job_history": 0,
+        "job_totals": 6,
+        "namespace_store": 18,
+        "table_registry": 4
+      },
+      "integrity_ok": true,
+      "namespaces": [
+        "database",
+        "fluidd",
+        "moonraker",
+        "update_manager"
+      ],
+      "source_kind": "sqlite",
+      "source_sha256": "96b5cd1a6cc77ae550299aa8590dc2a93f6e85cca9a4033616127dd87005ff71",
+      "status": "migrated",
+      "tables": [
+        "authorized_users",
+        "job_history",
+        "job_totals",
+        "namespace_store",
+        "table_registry"
+      ],
+      "target_sha256": "b2ce750291310193084ab45749eaf9476c3894d68931191fc5ec29838723fd71",
+      "user_version": 0
+    },
+    "source_unchanged": true,
+    "target": {
+      "bytes": 69632,
+      "counts": {
+        "authorized_users": 1,
+        "job_history": 0,
+        "job_totals": 6,
+        "namespace_store": 18,
+        "table_registry": 4
+      },
+      "integrity": "ok",
+      "path": "/tmp/phase3e-migration-test/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+      "sha256": "b2ce750291310193084ab45749eaf9476c3894d68931191fc5ec29838723fd71",
+      "tables": [
+        "authorized_users",
+        "job_history",
+        "job_totals",
+        "namespace_store",
+        "table_registry"
+      ]
+    }
+  }
+}

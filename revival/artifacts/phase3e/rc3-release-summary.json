@@ -1,0 +1,16 @@
+{
+  "directories": 746,
+  "full_files": 8187,
+  "full_tree": {
+    "directories": 746,
+    "regular_files": 8187,
+    "sha256": "92446b350e703e005f6ae42f0744c57ea2c3ff6d24a7f61ae2173d36925314ef",
+    "symlinks": 1049,
+    "total_bytes": 273976449
+  },
+  "manifest_schema": "sonicpad-phase3e-full/1",
+  "schema": "sonicpad-phase3e-release-summary/1",
+  "symlinks": 1049,
+  "tracked_files": 25,
+  "version": "rc3"
+}
