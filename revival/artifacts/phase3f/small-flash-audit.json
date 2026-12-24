@@ -1,0 +1,892 @@
+{
+  "catalog": {
+    "chip_models": [
+      "GD32F303RET6",
+      "HC32F460KETA",
+      "STM32F103",
+      "STM32F103(V1.2)",
+      "STM32F103(V2.4.S4.101)",
+      "STM32F103(V2.5.S1_100)",
+      "STM32F103(V24S1_101_A)",
+      "STM32F103(V24S1_301)",
+      "STM32F103(V4.2.10)",
+      "STM32F103(V4.2.2)",
+      "STM32F103(V4.2.5/V4.2.10)",
+      "STM32F103(V4.2.7)",
+      "STM32F103(V4.3.1)",
+      "STM32F103(V4.5.2)",
+      "STM32F103(V4.5.3)",
+      "STM32F103(V4.5.3/V1.1.0.3)",
+      "STM32F401",
+      "STM32F401(CR4NS200141C13)",
+      "STM32F401(V2.4)",
+      "STM32F401(V2.5.S1_100)",
+      "STM32F401(V24S1_301)",
+      "STM32F407",
+      "atmega1284p",
+      "atmega2560",
+      "stm32F103/STM32F407"
+    ],
+    "entries": 50
+  },
+  "feature_reduction": {
+    "disabled": [
+      {
+        "feature": "bit-banged I2C",
+        "symbol": "CONFIG_WANT_SOFTWARE_I2C"
+      },
+      {
+        "feature": "LIS2DW/LIS3DH accelerometers",
+        "symbol": "CONFIG_WANT_LIS2DW"
+      },
+      {
+        "feature": "LDC1612 eddy-current sensor",
+        "symbol": "CONFIG_WANT_LDC1612"
+      },
+      {
+        "feature": "HX711/HX717 ADC",
+        "symbol": "CONFIG_WANT_HX71X"
+      },
+      {
+        "feature": "CS1237 ADC",
+        "symbol": "CONFIG_WANT_CS1237"
+      },
+      {
+        "feature": "ADS1220 ADC",
+        "symbol": "CONFIG_WANT_ADS1220"
+      },
+      {
+        "feature": "ADS131M0x ADC",
+        "symbol": "CONFIG_WANT_ADS131M0X"
+      },
+      {
+        "feature": "analog homing/probing trigger",
+        "symbol": "CONFIG_WANT_TRIGGER_ANALOG"
+      },
+      {
+        "feature": "neopixel LED output",
+        "symbol": "CONFIG_WANT_NEOPIXEL"
+      }
+    ],
+    "not_a_printer_profile": true,
+    "origin": "mirrors pinned Klipper test/configs/stm32f042.config limited-code-size test set",
+    "preserved_core": [
+      "stepper",
+      "endstop",
+      "ADC",
+      "SPI",
+      "I2C",
+      "hard PWM",
+      "TMC UART",
+      "buttons",
+      "LCD",
+      "accelerometers",
+      "thermocouple",
+      "sensor angle",
+      "USB/serial"
+    ]
+  },
+  "generated_utc": "2026-12-24T02:03:59Z",
+  "pinned_source": {
+    "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "version": "v0.14.0"
+  },
+  "schema": "sonicpad-phase3f-small-flash-audit/1",
+  "scope": "offline static/build audit only; no hardware or printer commands",
+  "targets": {
+    "SAMD21E15": {
+      "baseline": {
+        "config_sha256": "954ce5943c17f90e74d19ae6678cc926d7a62882d4fe7c1728a2437a43991577",
+        "diagnostic_elf_sha256": "b969e334bf15d5159ff5e5112f0aaa78f235fe75be51306095c12998b7609eee",
+        "diagnostic_map_sha256": "17ec986017ac4cf0c7349d0e278eedd2bd7c8a4e550456707886e2be258c11ec",
+        "diagnostic_sections": {
+          ".ARM.attributes": {
+            "addr": "0",
+            "size": 48
+          },
+          ".bss": {
+            "addr": "536871092",
+            "size": 760
+          },
+          ".comment": {
+            "addr": "0",
+            "size": 126
+          },
+          ".data": {
+            "addr": "536870912",
+            "size": 180
+          },
+          ".debug_abbrev": {
+            "addr": "0",
+            "size": 27258
+          },
+          ".debug_aranges": {
+            "addr": "0",
+            "size": 2504
+          },
+          ".debug_frame": {
+            "addr": "0",
+            "size": 6748
+          },
+          ".debug_info": {
+            "addr": "0",
+            "size": 196560
+          },
+          ".debug_line": {
+            "addr": "0",
+            "size": 36060
+          },
+          ".debug_loc": {
+            "addr": "0",
+            "size": 59431
+          },
+          ".debug_ranges": {
+            "addr": "0",
+            "size": 12536
+          },
+          ".debug_str": {
+            "addr": "0",
+            "size": 34348
+          },
+          ".stack": {
+            "addr": "536874496",
+            "size": 512
+          },
+          ".text": {
+            "addr": "0",
+            "size": 32140
+          }
+        },
+        "diagnostic_text": 32140,
+        "error": "reused prior failed baseline build",
+        "result": "failed",
+        "rom_overflow_bytes": 7174
+      },
+      "bootguide_board": false,
+      "bootguide_chip_match": [],
+      "bootloader": "no bootloader; USB",
+      "decision": "Not a BootGuide board and no stock/upstream printer wiring evidence. The upstream-style limited-code-size feature set fits, but the default generic profile stays full-featured and fails closed; no silent feature removal.",
+      "family": "ATSAMD",
+      "flash_budget": 32768,
+      "flash_size": 32768,
+      "mcu": "samd21e15a",
+      "minimal_candidate": {
+        "config": "CONFIG_MACH_ATSAMD=y\nCONFIG_MACH_SAMD21E15=y\nCONFIG_WANT_SOFTWARE_I2C=n\nCONFIG_WANT_LIS2DW=n\nCONFIG_WANT_LDC1612=n\nCONFIG_WANT_HX71X=n\nCONFIG_WANT_CS1237=n\nCONFIG_WANT_ADS1220=n\nCONFIG_WANT_ADS131M0X=n\nCONFIG_WANT_TRIGGER_ANALOG=n\nCONFIG_WANT_NEOPIXEL=n\nCONFIG_BOARD_DIRECTORY=\"atsamd\"\nCONFIG_MCU=\"samd21e15a\"\nCONFIG_SAMD_FLASH_START_0000=y\nCONFIG_CLOCK_REF_X32K=y\nCONFIG_ATSAMD_USB=y\n",
+        "config_sha256": "114de74c573a88d8d5a136f285dccfcd4bc45103a65b2e85b5a60f46bc6efe68",
+        "elf_sha256": "d1417b6a46cfbe7d27a5658581ef6fc71777e5cbb030f6b5cd626b7dfa32adf4",
+        "elf_sha256_evidence": "d1417b6a46cfbe7d27a5658581ef6fc71777e5cbb030f6b5cd626b7dfa32adf4",
+        "flash_headroom": 8564,
+        "image_bytes": 24204,
+        "image_sha256": "51415df8e5fc78df04c2f3e30eca5400006911abfa7c18180f7a6e013ee109af",
+        "map_sha256": "e458ade7fe8998d98b5b0d0048c4175edbdd07ffa349dc417159385931f8fad4",
+        "ram_headroom": 2644,
+        "ram_used": 1452,
+        "result": "success",
+        "sections": {
+          ".ARM.attributes": {
+            "addr": "0",
+            "size": 48
+          },
+          ".bss": {
+            "addr": "536871096",
+            "size": 756
+          },
+          ".comment": {
+            "addr": "0",
+            "size": 126
+          },
+          ".data": {
+            "addr": "536870912",
+            "size": 184
+          },
+          ".debug_abbrev": {
+            "addr": "0",
+            "size": 24684
+          },
+          ".debug_aranges": {
+            "addr": "0",
+            "size": 2000
+          },
+          ".debug_frame": {
+            "addr": "0",
+            "size": 5004
+          },
+          ".debug_info": {
+            "addr": "0",
+            "size": 163618
+          },
+          ".debug_line": {
+            "addr": "0",
+            "size": 30454
+          },
+          ".debug_loc": {
+            "addr": "0",
+            "size": 44461
+          },
+          ".debug_ranges": {
+            "addr": "0",
+            "size": 9400
+          },
+          ".debug_str": {
+            "addr": "0",
+            "size": 27625
+          },
+          ".stack": {
+            "addr": "536874496",
+            "size": 512
+          },
+          ".text": {
+            "addr": "0",
+            "size": 24020
+          }
+        },
+        "symbols": [
+          {
+            "name": "command_parameters0",
+            "size": 1,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters19",
+            "size": 1,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters5",
+            "size": 1,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters7",
+            "size": 1,
+            "type": "T"
+          },
+          {
+            "name": "DefaultHandler",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "__aeabi_idiv0",
+            "size": 2,
+            "type": "W"
+          },
+          {
+            "name": "__aeabi_ldiv0",
+            "size": 2,
+            "type": "W"
+          },
+          {
+            "name": "command_debug_nop",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters1",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters12",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters18",
+            "size": 2,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters2",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters21",
+            "size": 2,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters22",
+            "size": 2,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters4",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters8",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters11",
+            "size": 3,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters13",
+            "size": 3,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters17",
+            "size": 3,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters20",
+            "size": 3,
+            "type": "t"
+          }
+        ],
+        "text_size": 24020,
+        "validation": {
+          "application_addr": "0x0",
+          "bootloader_offset": 0,
+          "entry": "0x0",
+          "flash_base": "0x0",
+          "flash_limit": 32768,
+          "format": "arm-elf32",
+          "image_bytes": 24204,
+          "machine": "ARM",
+          "text_addr": "0x0",
+          "text_size": 24020,
+          "vector_reset": "0x1d01",
+          "vector_sp": "0x20001000"
+        }
+      },
+      "profile_key": "ATSAMD_SAMD21E15",
+      "ram_size": 4096,
+      "removed_function_symbols": 108,
+      "symbol_reductions": [
+        {
+          "baseline": 6636,
+          "delta": 2160,
+          "minimal": 4476,
+          "name": "run_tasks"
+        },
+        {
+          "baseline": 3783,
+          "delta": 781,
+          "minimal": 3002,
+          "name": "command_identify_data"
+        },
+        {
+          "baseline": 1888,
+          "delta": 624,
+          "minimal": 1264,
+          "name": "command_index"
+        },
+        {
+          "baseline": 400,
+          "delta": 400,
+          "minimal": 0,
+          "name": "i2c_dev_read"
+        },
+        {
+          "baseline": 360,
+          "delta": 360,
+          "minimal": 0,
+          "name": "trigger_analog_update"
+        },
+        {
+          "baseline": 240,
+          "delta": 240,
+          "minimal": 0,
+          "name": "command_neopixel_send"
+        },
+        {
+          "baseline": 160,
+          "delta": 160,
+          "minimal": 0,
+          "name": "i2c_software_send_byte"
+        },
+        {
+          "baseline": 152,
+          "delta": 152,
+          "minimal": 0,
+          "name": "command_query_lis2dw_status"
+        },
+        {
+          "baseline": 136,
+          "delta": 136,
+          "minimal": 0,
+          "name": "command_i2c_set_sw_bus"
+        },
+        {
+          "baseline": 132,
+          "delta": 132,
+          "minimal": 0,
+          "name": "command_query_status_ldc1612"
+        },
+        {
+          "baseline": 116,
+          "delta": 116,
+          "minimal": 0,
+          "name": "command_config_cs1237"
+        },
+        {
+          "baseline": 108,
+          "delta": 108,
+          "minimal": 0,
+          "name": "command_query_cs1237"
+        },
+        {
+          "baseline": 104,
+          "delta": 104,
+          "minimal": 0,
+          "name": "command_trigger_analog_home"
+        },
+        {
+          "baseline": 96,
+          "delta": 96,
+          "minimal": 0,
+          "name": "command_config_hx71x"
+        },
+        {
+          "baseline": 88,
+          "delta": 88,
+          "minimal": 0,
+          "name": "command_config_ads131m0x"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "__aeabi_lmul"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "__muldi3"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "command_config_lis2dw"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "command_query_hx71x"
+        },
+        {
+          "baseline": 82,
+          "delta": 82,
+          "minimal": 0,
+          "name": "i2c_software_start"
+        }
+      ]
+    },
+    "STM32F042": {
+      "baseline": {
+        "config_sha256": "d08608e2a2b2d58729474f74930275fa8ad387bd0a473ba62894f41c68461baa",
+        "diagnostic_elf_sha256": "e5694a52b85cd7f0715b97fdc17b2c93cc44a6c041c55507f0dd559a5fd7c641",
+        "diagnostic_map_sha256": "bf5f3241cb9badea8077d57e890ecc2f1a6205fbb3f7e2ca402ce50d6073e3e7",
+        "diagnostic_sections": {
+          ".ARM.attributes": {
+            "addr": "0",
+            "size": 47
+          },
+          ".bss": {
+            "addr": "536871140",
+            "size": 460
+          },
+          ".comment": {
+            "addr": "0",
+            "size": 126
+          },
+          ".data": {
+            "addr": "536871088",
+            "size": 52
+          },
+          ".debug_abbrev": {
+            "addr": "0",
+            "size": 24246
+          },
+          ".debug_aranges": {
+            "addr": "0",
+            "size": 2504
+          },
+          ".debug_frame": {
+            "addr": "0",
+            "size": 6816
+          },
+          ".debug_info": {
+            "addr": "0",
+            "size": 126508
+          },
+          ".debug_line": {
+            "addr": "0",
+            "size": 33970
+          },
+          ".debug_loc": {
+            "addr": "0",
+            "size": 54114
+          },
+          ".debug_ranges": {
+            "addr": "0",
+            "size": 10992
+          },
+          ".debug_str": {
+            "addr": "0",
+            "size": 27452
+          },
+          ".ram_vectortable": {
+            "addr": "536870912",
+            "size": 176
+          },
+          ".stack": {
+            "addr": "536876544",
+            "size": 512
+          },
+          ".text": {
+            "addr": "134225920",
+            "size": 30956
+          }
+        },
+        "diagnostic_text": 30956,
+        "error": "reused prior failed baseline build",
+        "result": "failed",
+        "rom_overflow_bytes": 5206
+      },
+      "bootguide_board": false,
+      "bootguide_chip_match": [],
+      "bootloader": "8KiB bootloader; USART1",
+      "decision": "Not a BootGuide board and no stock/upstream printer wiring evidence. The upstream-style limited-code-size feature set fits, but the default generic profile stays full-featured and fails closed; no silent feature removal.",
+      "family": "STM32",
+      "flash_budget": 24576,
+      "flash_size": 32768,
+      "mcu": "stm32f042x6",
+      "minimal_candidate": {
+        "config": "# CONFIG_LOW_LEVEL_OPTIONS is not set\nCONFIG_MACH_STM32=y\nCONFIG_MACH_STM32F042=y\nCONFIG_WANT_SOFTWARE_I2C=n\nCONFIG_WANT_LIS2DW=n\nCONFIG_WANT_LDC1612=n\nCONFIG_WANT_HX71X=n\nCONFIG_WANT_CS1237=n\nCONFIG_WANT_ADS1220=n\nCONFIG_WANT_ADS131M0X=n\nCONFIG_WANT_TRIGGER_ANALOG=n\nCONFIG_WANT_NEOPIXEL=n\nCONFIG_BOARD_DIRECTORY=\"stm32\"\nCONFIG_MCU=\"stm32f042x6\"\nCONFIG_STM32_FLASH_START_2000=y\nCONFIG_STM32_SERIAL_USART1=y\nCONFIG_SERIAL_BAUD=250000\n",
+        "config_sha256": "222c408e27eb30832774c7c2fff0887f51fb47882216484dfe13257045ee5b9c",
+        "elf_sha256": "5c7b8ec0b3e17d32c1b7134adf4fcd1a8642ac5be2c8466f281220e0f5d0cef4",
+        "elf_sha256_evidence": "5c7b8ec0b3e17d32c1b7134adf4fcd1a8642ac5be2c8466f281220e0f5d0cef4",
+        "flash_headroom": 1584,
+        "image_bytes": 22992,
+        "image_sha256": "d66635d55e03686b6a1bcb58acb091f18ab1f308af3fcb94e7f3fc6216cb1a93",
+        "map_sha256": "0ebff52dba8f5828c8304bc6de4c090f73557a9eb411600dbc5402257dc6e7a8",
+        "ram_headroom": 4952,
+        "ram_used": 1192,
+        "result": "success",
+        "sections": {
+          ".ARM.attributes": {
+            "addr": "0",
+            "size": 47
+          },
+          ".bss": {
+            "addr": "536871140",
+            "size": 452
+          },
+          ".comment": {
+            "addr": "0",
+            "size": 126
+          },
+          ".data": {
+            "addr": "536871088",
+            "size": 52
+          },
+          ".debug_abbrev": {
+            "addr": "0",
+            "size": 20469
+          },
+          ".debug_aranges": {
+            "addr": "0",
+            "size": 1912
+          },
+          ".debug_frame": {
+            "addr": "0",
+            "size": 5028
+          },
+          ".debug_info": {
+            "addr": "0",
+            "size": 96597
+          },
+          ".debug_line": {
+            "addr": "0",
+            "size": 27436
+          },
+          ".debug_loc": {
+            "addr": "0",
+            "size": 41144
+          },
+          ".debug_ranges": {
+            "addr": "0",
+            "size": 8496
+          },
+          ".debug_str": {
+            "addr": "0",
+            "size": 20903
+          },
+          ".ram_vectortable": {
+            "addr": "536870912",
+            "size": 176
+          },
+          ".stack": {
+            "addr": "536876544",
+            "size": 512
+          },
+          ".text": {
+            "addr": "134225920",
+            "size": 22940
+          }
+        },
+        "symbols": [
+          {
+            "name": "command_parameters0",
+            "size": 1,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters19",
+            "size": 1,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters5",
+            "size": 1,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters7",
+            "size": 1,
+            "type": "T"
+          },
+          {
+            "name": "DefaultHandler",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_debug_nop",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters1",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters12",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters18",
+            "size": 2,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters2",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters21",
+            "size": 2,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters22",
+            "size": 2,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters4",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters8",
+            "size": 2,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters11",
+            "size": 3,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters13",
+            "size": 3,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters17",
+            "size": 3,
+            "type": "T"
+          },
+          {
+            "name": "command_parameters20",
+            "size": 3,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters27",
+            "size": 3,
+            "type": "t"
+          },
+          {
+            "name": "command_parameters29",
+            "size": 3,
+            "type": "t"
+          }
+        ],
+        "text_size": 22940,
+        "validation": {
+          "application_addr": "0x8002000",
+          "bootloader_offset": 8192,
+          "entry": "0x8002000",
+          "flash_base": "0x8000000",
+          "flash_limit": 24576,
+          "format": "arm-elf32",
+          "image_bytes": 22992,
+          "machine": "ARM",
+          "text_addr": "0x8002000",
+          "text_size": 22940,
+          "vector_reset": "0x8004499",
+          "vector_sp": "0x20001800"
+        }
+      },
+      "profile_key": "STM32F042",
+      "ram_size": 6144,
+      "removed_function_symbols": 106,
+      "symbol_reductions": [
+        {
+          "baseline": 5968,
+          "delta": 2012,
+          "minimal": 3956,
+          "name": "run_tasks"
+        },
+        {
+          "baseline": 3893,
+          "delta": 779,
+          "minimal": 3114,
+          "name": "command_identify_data"
+        },
+        {
+          "baseline": 1872,
+          "delta": 624,
+          "minimal": 1248,
+          "name": "command_index"
+        },
+        {
+          "baseline": 432,
+          "delta": 432,
+          "minimal": 0,
+          "name": "i2c_dev_read"
+        },
+        {
+          "baseline": 356,
+          "delta": 356,
+          "minimal": 0,
+          "name": "trigger_analog_update"
+        },
+        {
+          "baseline": 284,
+          "delta": 284,
+          "minimal": 0,
+          "name": "command_neopixel_send"
+        },
+        {
+          "baseline": 160,
+          "delta": 160,
+          "minimal": 0,
+          "name": "i2c_software_send_byte"
+        },
+        {
+          "baseline": 152,
+          "delta": 152,
+          "minimal": 0,
+          "name": "command_query_lis2dw_status"
+        },
+        {
+          "baseline": 132,
+          "delta": 132,
+          "minimal": 0,
+          "name": "command_i2c_set_sw_bus"
+        },
+        {
+          "baseline": 132,
+          "delta": 132,
+          "minimal": 0,
+          "name": "command_query_status_ldc1612"
+        },
+        {
+          "baseline": 116,
+          "delta": 116,
+          "minimal": 0,
+          "name": "command_config_cs1237"
+        },
+        {
+          "baseline": 108,
+          "delta": 108,
+          "minimal": 0,
+          "name": "command_query_cs1237"
+        },
+        {
+          "baseline": 104,
+          "delta": 104,
+          "minimal": 0,
+          "name": "command_trigger_analog_home"
+        },
+        {
+          "baseline": 92,
+          "delta": 92,
+          "minimal": 0,
+          "name": "command_config_hx71x"
+        },
+        {
+          "baseline": 88,
+          "delta": 88,
+          "minimal": 0,
+          "name": "command_config_ads131m0x"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "__aeabi_lmul"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "__muldi3"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "command_config_lis2dw"
+        },
+        {
+          "baseline": 84,
+          "delta": 84,
+          "minimal": 0,
+          "name": "command_query_hx71x"
+        },
+        {
+          "baseline": 82,
+          "delta": 82,
+          "minimal": 0,
+          "name": "i2c_software_start"
+        }
+      ]
+    }
+  },
+  "upstream_references": {
+    "-Os": "src/stm32/Makefile:21; src/atsamd/Makefile:10",
+    "HAVE_LIMITED_CODE_SIZE/optional_features": "src/Kconfig (menu at line 202); src/stm32/Kconfig:18; src/atsamd/Kconfig:17",
+    "upstream_f042_test_config": "test/configs/stm32f042.config (nine WANT_* options disabled)"
+  }
+}

@@ -1,0 +1,2078 @@
+{
+  "checks": {
+    "card_copy_validation": "simulated vendor copy + verify_bootguide_copy actual-byte verification",
+    "direct_flash_validation": "manifest-listed generated asset exists and hashes match; service unit tests cover forwarding and tamper refusal",
+    "firmware_hash_validation": "stage assets checked against manifest bytes/SHA-256",
+    "original_ui_click_through": "not_run",
+    "physical_device_or_printer": "not_run",
+    "rootfs_used": "<work>/final-extract",
+    "stage_used": "<work>/bootguide-stage"
+  },
+  "failures": [],
+  "generated_utc": "2026-12-24T03:18:50Z",
+  "rows": [
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "hc32f460_168m_pa7pa8",
+        "bytes": 24868,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/user/klipper_huada_460_v02.bin",
+        "sha256": "49f15ea558bc28ae57cfe8e6a01363daef09d3ed2babe3031a7a950fd2e8b5cf",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "HC32F460KETA",
+      "conditions": [
+        "New HC32F460 builder profile: 168MHz Kconfig first/default choice; legacy vector confirms 0x8000 application base. Physical validation required."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender2pro-460.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 1,
+      "overall_status": "restored_offline_conditional",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-2 Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "hc32f460_168m_pa7pa8",
+        "bytes": 24868,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/user/klipper_huada_460_serial.bin",
+        "sha256": "49f15ea558bc28ae57cfe8e6a01363daef09d3ed2babe3031a7a950fd2e8b5cf",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1",
+        "bytes": 36444,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "sha256": "cbbecb95e55babadaf51db406b3e2e4151333546ee70875851d33dbb024e0da7",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(V24S1_301)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 2,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 S1",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f401_64k_usart2_serial",
+        "bytes": 36476,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+        "sha256": "4b90ad7460fd4f9c0c8b3c55e1743ef26c0b67a80bee5de9056d671f52ae6512",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V24S1_301"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V24S1_301)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 3,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 S1",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V24S1_301"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1",
+        "bytes": 36444,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "sha256": "cbbecb95e55babadaf51db406b3e2e4151333546ee70875851d33dbb024e0da7",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(V24S1_301)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1pro-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 4,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 S1 Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f401_64k_usart2_serial",
+        "bytes": 36476,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+        "sha256": "4b90ad7460fd4f9c0c8b3c55e1743ef26c0b67a80bee5de9056d671f52ae6512",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V24S1_301"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V24S1_301)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1pro-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 5,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 S1 Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V24S1_301"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-CRtouch-V4.2.2-V4.3.1.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 6,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 V2 ABL",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.3.1",
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3v2-V4.2.2-V4.3.1.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 7,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 V2",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.3.1",
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-CRtouch-V4.2.7.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 8,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 V2 ABL",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.7"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-V4.2.7.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 9,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 V2",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.7"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-Neo-CRtouch-V4.2.2.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 10,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 V2 Neo",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3max-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 11,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Max",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3maxNeo-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 12,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Max Neo",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [
+        "V4.2.2 config warns it may carry GD32F103 instead of STM32F103; the shared F103 28KiB build disables SWD at startup so it covers both documented chips."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-ender3Neo-CRtouch-V4.2.2.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 13,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Neo",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [
+        "V4.2.2 config warns it may carry GD32F103 instead of STM32F103; the shared F103 28KiB build disables SWD at startup so it covers both documented chips."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 14,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [
+        "V4.2.2 config warns it may carry GD32F103 instead of STM32F103; the shared F103 28KiB build disables SWD at startup so it covers both documented chips."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-ender3pro-CRtouch-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 15,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Pro ABL",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.7)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-V4.2.7.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 16,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.7"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.7)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-CRtouch-V4.2.7.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 17,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Pro ABL",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.7"
+      ]
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega1284p",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-AVR1284p.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega1284p_uart0",
+          "bytes": 123751,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper1284P_serial.elf.hex",
+          "sha256": "31d8e1d15d0252c1cc39efcd3b8f56b4af92087b644c5e040441cf66bae5c84e",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega1284p_uart0",
+          "bytes": 123751,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper1284P_v02.elf.hex",
+          "sha256": "31d8e1d15d0252c1cc39efcd3b8f56b4af92087b644c5e040441cf66bae5c84e",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "Ender",
+      "id": 18,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 Pro",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1",
+        "bytes": 36444,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "sha256": "cbbecb95e55babadaf51db406b3e2e4151333546ee70875851d33dbb024e0da7",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(V2.4)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1plus-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 19,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 S1 Plus",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f401_64k_usart2_serial",
+        "bytes": 36476,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+        "sha256": "4b90ad7460fd4f9c0c8b3c55e1743ef26c0b67a80bee5de9056d671f52ae6512",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V2.4"
+      ]
+    },
+    {
+      "card_copy_verification": "blocked before vendor; no copy success",
+      "card_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/3V3SE_PA23_2304_28K.bin",
+        "reason": "no proven v0.14 target/asset",
+        "status": "blocked_missing_generated_asset"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "GD32F303RET6",
+      "conditions": [
+        "GD32F303RET6 has no pinned Klipper v0.14 target/profile and no proven v0.14 build; legacy vendor binary remains quarantined only."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender-3V3SE.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 20,
+      "overall_status": "blocked_unsupported",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-3 V3 SE",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/3V3SE_PA23_2304_28K.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1",
+        "bytes": 36444,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "sha256": "cbbecb95e55babadaf51db406b3e2e4151333546ee70875851d33dbb024e0da7",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(CR4NS200141C13)",
+      "conditions": [
+        "Ender-5 S1 direct-serial wiring is not documented in stock/upstream configs; shared serial_401 build is USART2 for the S1 family and is unverified for this model. USB BootGuide flow is the supported default."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5s1-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 21,
+      "overall_status": "restored_offline_conditional",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-5 S1",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f401_64k_usart2_serial",
+        "bytes": 36476,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+        "sha256": "4b90ad7460fd4f9c0c8b3c55e1743ef26c0b67a80bee5de9056d671f52ae6512",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1",
+        "bytes": 36444,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "sha256": "cbbecb95e55babadaf51db406b3e2e4151333546ee70875851d33dbb024e0da7",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(CR4NS200141C13)",
+      "conditions": [
+        "Ender-5 S1 direct-serial wiring is not documented in stock/upstream configs; shared serial_401 build is USART2 for the S1 family and is unverified for this model. USB BootGuide flow is the supported default."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5s1-new-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 22,
+      "overall_status": "restored_offline_conditional",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-5 S1",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f401_64k_usart2_serial",
+        "bytes": 36476,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_serial_401.bin",
+        "sha256": "4b90ad7460fd4f9c0c8b3c55e1743ef26c0b67a80bee5de9056d671f52ae6512",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5plus-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "Ender",
+      "id": 23,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-5 Plus",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5pro-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 24,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-5 Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5pro-CRtouch-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 25,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-5 Pro ABL",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.3.1)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender6-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 26,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-6",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.3.1"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_ender7_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V24S1_101_A)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender7-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Ender",
+      "id": 27,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "Ender-7",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_ender7_103_serial.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V24S1_101_A"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.5.3/V1.1.0.3)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer--Cr6se-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 28,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "CR-6 SE",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f103_28k_usart3_serial",
+        "bytes": 34724,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+        "sha256": "cc7302c8f9caf4021c2b7656baf3f3f8ff45a1049e57f9aa0c123f6235f7c371",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.5.3",
+        "V1.1.0.3"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.5.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr6se-V4.5.2-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 29,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "CR-6 SE",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f103_28k_usart3_serial",
+        "bytes": 34724,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+        "sha256": "cc7302c8f9caf4021c2b7656baf3f3f8ff45a1049e57f9aa0c123f6235f7c371",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.5.2"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.5.3)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer--Cr6max-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 30,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "CR-6 Max",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f103_28k_usart3_serial",
+        "bytes": 34724,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+        "sha256": "cc7302c8f9caf4021c2b7656baf3f3f8ff45a1049e57f9aa0c123f6235f7c371",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.5.3"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_28KBBootloader_CR10Smart_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V1.2)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CRC-2405V1.2-103-28Kib.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 31,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 Smart",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_28KBBootloader_CR10Smart_serial.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V1.2"
+      ]
+    },
+    {
+      "card_copy_verification": "blocked before vendor; no copy success",
+      "card_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+        "reason": "no proven v0.14 target/asset",
+        "status": "blocked_missing_generated_asset"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V2.5.S1_100)",
+      "conditions": [
+        "Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leaves 0 application bytes. No valid v0.14 F103 64KiB build exists without changing pinned source."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 32,
+      "overall_status": "blocked_unsupported",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 Smart",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V2.5.S1_100"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1_pa0",
+        "bytes": 36500,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+        "sha256": "c5fc2fbe005638617d211782722aa3bfec233e0b664f69f5d7dddf8ca3ae1573",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(V2.5.S1_100)",
+      "conditions": [
+        "Shared vendor 64KiB F401 path is built with PA0 high because CR-10 Smart Pro requires it; the non-Pro CR-10 Smart config does not use PA0."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-401-64Kib.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 33,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 Smart",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V2.5.S1_100"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1_pa0",
+        "bytes": 36500,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_64KBbootloader_CR10Smart_v02.bin",
+        "sha256": "c5fc2fbe005638617d211782722aa3bfec233e0b664f69f5d7dddf8ca3ae1573",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401(V2.5.S1_100)",
+      "conditions": [
+        "Stock config requires PA0 GPIO high at startup; generated build sets CONFIG_INITIAL_PINS=PA0."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 34,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 Smart Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/STM32F4_UPDATE/klipper_401_64K_Bootloader_CR10Smart_serial.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V2.5.S1_100"
+      ]
+    },
+    {
+      "card_copy_verification": "blocked before vendor; no copy success",
+      "card_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
+        "reason": "no proven v0.14 target/asset",
+        "status": "blocked_missing_generated_asset"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V2.5.S1_100)",
+      "conditions": [
+        "Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leaves 0 application bytes. The F401 Smart Pro variant (row 34) is restored; use it only if the board really has an STM32F401."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 35,
+      "overall_status": "blocked_unsupported",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 Smart Pro",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10sprov2-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "CR",
+      "id": 36,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10S Pro V2",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10v2-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "status": "not_provided_by_vendor"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "CR",
+      "id": 37,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 V2",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10v3-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "CR",
+      "id": 38,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 V3",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega1284p",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10-AVR1284p.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega1284p_uart0",
+          "bytes": 123751,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper1284P_serial.elf.hex",
+          "sha256": "31d8e1d15d0252c1cc39efcd3b8f56b4af92087b644c5e040441cf66bae5c84e",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega1284p_uart0",
+          "bytes": 123751,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper1284P_v02.elf.hex",
+          "sha256": "31d8e1d15d0252c1cc39efcd3b8f56b4af92087b644c5e040441cf66bae5c84e",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "CR",
+      "id": 39,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10s4-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "CR",
+      "id": 40,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 S4",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10s5-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper2560_serial.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper2560_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "CR",
+      "id": 41,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "CR-10 S5",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.10)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr30-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 42,
+      "overall_status": "restored_offline_usb_only",
+      "physical_verification": "not_run",
+      "printer_model": "CR-30 PrintMill",
+      "serial_firmware": {
+        "applicable": true,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_serial_103.bin",
+        "reason": "serial interface not proven or vendor path conflicts across models",
+        "status": "blocked_missing_generated_asset"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.10"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V2.4.S4.101)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr200B-v2.4.S4.101-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 43,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "CR-200B",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V2.4.S4.101"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.2.5/V4.2.10)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr200B-v4.2.5-v4.2.10-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 44,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "CR-200B",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.2.5",
+        "V4.2.10"
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f401_64k_usart1",
+        "bytes": 36444,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/STM32F4_UPDATE/klipper_401_v02.bin",
+        "sha256": "cbbecb95e55babadaf51db406b3e2e4151333546ee70875851d33dbb024e0da7",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F401",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-CrM4-401.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "CR",
+      "id": 45,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "CR-M4",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        ""
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "directory",
+        "files": {
+          "Robin_nano.bin": {
+            "bytes": 34724,
+            "sha256": "fb515d7df8ce00ccbd1a76c4b4f6a2517a84661b5fd0717e9a65deb808d6cd6d"
+          },
+          "Robin_nano35.bin": {
+            "bytes": 36740,
+            "sha256": "476f2bf37df3cca2e5ee0bc76c42f4143250410c3ddcb2f4387d36832f266319"
+          }
+        },
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/Q5-klipper",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "stm32F103/STM32F407",
+      "conditions": [
+        "Flsun Q5 directory contains both generated variants: Robin_nano.bin (STM32F103 28KiB USART3, MKS XOR) and Robin_nano35.bin (STM32F407 32KiB USART3 + !PC6,!PD13). F407 settings rest on community evidence; confirm board revision before flashing."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Flsun-Q5-407.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Flsun",
+      "id": 46,
+      "overall_status": "restored_offline_conditional",
+      "physical_verification": "not_run",
+      "printer_model": "Flsun Q5",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        ""
+      ]
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "directory",
+        "files": {
+          "Robin_nano_v3.bin": {
+            "bytes": 39260,
+            "sha256": "2b0072ce3bdf79d694f0eee917fe6d0ef62572a460081463f4a6a790a6b401dd"
+          }
+        },
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/SR-klipper",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F407",
+      "conditions": [
+        "Flsun SR directory contains Robin_nano_v3.bin (MKS Robin Nano V3: STM32F407 48KiB 8MHz USB) only. The legacy firmware.bin (early SKR variant) was not generated/validated; confirm board is MKS Robin Nano V3."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Flsun-SR-407.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Flsun",
+      "id": 47,
+      "overall_status": "restored_offline_conditional_mks_only",
+      "physical_verification": "not_run",
+      "printer_model": "Flsun SR",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        ""
+      ]
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "STM32F407",
+      "conditions": [
+        "Prusa Mini STM32F407 128KiB+512B bootloader, USB; direct flash request is forwarded to the original vendor implementation only when the generated asset path exists."
+      ],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Prusamini-407.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "status": "not_provided_by_vendor"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "f407_128k512_usb_prusa",
+          "bytes": 39264,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_407_prusamini_v02.bin",
+          "sha256": "d5a4f081b04cc7772f2302962dfeb36a849f0bd612b02881014cd64191427189",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "Prusa",
+      "id": 48,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "Prusa mini",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V1.0.5"
+      ]
+    },
+    {
+      "card_firmware": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "catalog_is_card": false,
+      "catalog_is_line": true,
+      "chip_model": "atmega2560",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Prusamk3s-AVR2560.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": true,
+        "dispatcher": "forward to original vendor /settings/printer/bin line_write_printer; only manifest-listed config_url accepted",
+        "serial": {
+          "status": "not_provided_by_vendor"
+        },
+        "status": "generated",
+        "usb": {
+          "build": "avr_atmega2560_uart0",
+          "bytes": 126185,
+          "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_2560_prusamk3s_v02.elf.hex",
+          "sha256": "6a1a6d4810dc1fd4157f1fe6c7e6f9efb10d0cdb565ab4648691ceb4e26b3357",
+          "status": "generated"
+        }
+      },
+      "direct_flash_verification": "generated asset hash verified; runtime guard forwards only verified asset",
+      "group": "Prusa",
+      "id": 49,
+      "overall_status": "restored_offline_direct_flash",
+      "physical_verification": "not_run",
+      "printer_model": "Prusa MK3S",
+      "serial_firmware": {
+        "applicable": false,
+        "status": "not_supported"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": []
+    },
+    {
+      "card_copy_verification": "simulated copy + runtime hash verification passed",
+      "card_firmware": {
+        "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_28k_usart1_gd32safe",
+        "bytes": 34744,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin",
+        "sha256": "2ff9c13ef672035e80f20637d09601c67aa94f1872cdbb9ab069b9e15607dace",
+        "status": "generated"
+      },
+      "catalog_is_card": true,
+      "catalog_is_line": false,
+      "chip_model": "STM32F103(V4.3.1)",
+      "conditions": [],
+      "config_install": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-SermoonD1-103.cfg",
+        "status": "present"
+      },
+      "direct_flash": {
+        "applicable": false,
+        "status": "not_applicable"
+      },
+      "group": "Sermoon",
+      "id": 50,
+      "overall_status": "restored_offline",
+      "physical_verification": "not_run",
+      "printer_model": "Sermoon D1",
+      "serial_firmware": {
+        "applicable": true,
+        "build": "f103_28k_usart3_serial",
+        "bytes": 34724,
+        "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin",
+        "sha256": "cc7302c8f9caf4021c2b7656baf3f3f8ff45a1049e57f9aa0c123f6235f7c371",
+        "status": "generated"
+      },
+      "ui_selection": "catalog-driven original UI model list (50 rows); original-UI click-through not rerun",
+      "version": [
+        "V4.3.1"
+      ]
+    }
+  ],
+  "schema": "sonicpad-phase3f-bootguide-acceptance/1",
+  "scope": "offline catalogue/asset/runtime-guard acceptance; physical and original-UI click-through not run",
+  "source": {
+    "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "klipper_version": "v0.14.0"
+  },
+  "summary": {
+    "asset_files": 18,
+    "checks": {
+      "card_blocked": 3,
+      "card_generated": 37,
+      "config_paths_checked": 50,
+      "copy_verified": 37,
+      "direct_blocked": 0,
+      "direct_generated": 10,
+      "serial_blocked": 24,
+      "serial_generated": 10
+    },
+    "directory_assets": 2,
+    "failures": 0,
+    "models": 50,
+    "result": "pass",
+    "status_counts": {
+      "blocked_unsupported": 3,
+      "restored_offline": 11,
+      "restored_offline_conditional": 4,
+      "restored_offline_conditional_mks_only": 1,
+      "restored_offline_direct_flash": 10,
+      "restored_offline_usb_only": 21
+    }
+  }
+}

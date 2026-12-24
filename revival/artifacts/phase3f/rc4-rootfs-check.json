@@ -1,0 +1,14 @@
+{
+  "all_files_8005": true,
+  "bootguide_manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+  "files_blocks": 3,
+  "generated_files": 18,
+  "nginx_syntax_note": "syntax check run in disposable extraction after creating stock /tmp targets of /var symlink (log/nginx, run, lib/nginx/body)",
+  "nginx_syntax_rc": 0,
+  "nginx_syntax_tail": [
+    "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok",
+    "nginx: configuration file /etc/nginx/nginx.conf test is successful"
+  ],
+  "quarantine_files": 32,
+  "release": "rootfs=1.0.6.54.24-rc4\nruntime=rc4\nbase=1.0.6.54.20"
+}

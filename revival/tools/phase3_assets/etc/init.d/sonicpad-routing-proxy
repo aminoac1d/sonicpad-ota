@@ -19,7 +19,8 @@ start_service() {
     procd_set_param env HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin \
         PYTHONPATH=$CURRENT/site/guard:$CURRENT/builder \
         LD_LIBRARY_PATH=$CURRENT/lib:/lib:/usr/lib \
-        PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+        PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 \
+        MCU_BUILDER_BOOTGUIDE_MANIFEST=/usr/share/klipper-brain/bootguide-manifest.json
     procd_set_param command $PROG -m mcu_builder.routing_proxy \
         --port 8005 --upstream http://127.0.0.1:8004 \
         --local-origin http://127.0.0.1 --local-port 80 --dynamic-origin

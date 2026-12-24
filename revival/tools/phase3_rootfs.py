@@ -303,8 +303,45 @@ def patch_nginx(tree):
     for start, end in reversed(targets):
         block = "".join(lines[start:end])
         block = patch_settings_block(block)
+        block, _ = patch_files_block(block)
         lines[start:end] = block.splitlines(keepends=True)
-    path.write_text("".join(lines), encoding="utf-8")
+    # Guard every `/files` proxy, including alternative frontend ports (for
+    # example Mainsail on 8819), so the BootGuide firmware check cannot be
+    # bypassed through another nginx server block.
+    updated, files_count = patch_files_block("".join(lines))
+    require(files_count >= 1, "nginx /files proxy block not found")
+    path.write_text(updated, encoding="utf-8")
+
+
+def patch_files_block(block):
+    """Route /files through the routing proxy so firmware copies can be guarded.
+
+    The original vendor Django backend still performs config installs and
+    non-firmware file operations. The proxy only intercepts BootGuide firmware
+    copy_file requests, checks the generated manifest and verifies the copied
+    bytes; everything else is forwarded unchanged.
+    """
+    lines = block.splitlines(keepends=True)
+    count = 0
+    i = 0
+    while i < len(lines):
+        if not re.match(r"^\s*location\s+/files\s*\{\s*$", lines[i]):
+            i += 1
+            continue
+        depth = 0
+        end = None
+        for j in range(i, len(lines)):
+            depth += lines[j].count("{") - lines[j].count("}")
+            if j > i and depth == 0:
+                end = j
+                break
+        require(end is not None, "nginx /files location is unbalanced")
+        for j in range(i + 1, end):
+            if re.match(r"^\s*proxy_pass\s+http://127\.0\.0\.1:8004;\s*$", lines[j]):
+                lines[j] = lines[j].replace(":8004;", ":8005;", 1)
+                count += 1
+        i = end + 1
+    return "".join(lines), count
 
 
 def quarantine_legacy_mcu(tree):
@@ -372,6 +409,54 @@ def quarantine_legacy_mcu(tree):
             "asset_count": len(assets), "total_bytes": manifest["total_bytes"],
             "manifest_sha256": hashlib.sha256(
                 (quarantine / "manifest.json").read_bytes()).hexdigest()}
+
+
+def install_bootguide_assets(tree, stage):
+    """Install generated v0.14 BootGuide assets and their runtime manifest.
+
+    The legacy originals stay under legacy-mcu-quarantine. Only files listed
+    in the generated manifest are exposed at the stock firmware paths, and
+    every copied asset is hash-verified against that manifest.
+    """
+    stage = Path(stage).resolve()
+    src = stage / "firmware"
+    manifest_path = stage / "bootguide-manifest.json"
+    require(src.is_dir(), "BootGuide stage firmware directory missing: %s" % src)
+    require(manifest_path.is_file(), "BootGuide stage manifest missing")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    require(manifest.get("schema") == "sonicpad-phase3f-bootguide-manifest/1",
+            "unexpected BootGuide manifest schema")
+    base = tree / "usr/share/klipper-brain"
+    dest = base / "printer_config/firmware"
+    require(not dest.exists(), "generated BootGuide destination already exists: %s" % dest)
+    shutil.copytree(src, dest, symlinks=False)
+    copied = 0
+    for abs_path, rec in (manifest.get("assets") or {}).items():
+        rel = rec["rel"]
+        p = dest / rel
+        require(p.is_file() and not p.is_symlink(), "generated BootGuide asset missing: %s" % rel)
+        require(p.stat().st_size == rec["bytes"] and sha256_file(p) == rec["sha256"],
+                "generated BootGuide asset hash mismatch: %s" % rel)
+        copied += 1
+    for abs_path, rec in (manifest.get("directory_assets") or {}).items():
+        d = dest / rec["rel"]
+        require(d.is_dir() and not d.is_symlink(), "generated BootGuide directory missing: %s" % rec["rel"])
+        actual = sorted(p.name for p in d.iterdir() if p.is_file())
+        expected = sorted((rec.get("files") or {}).keys())
+        require(actual == expected, "generated BootGuide directory contents mismatch: %s" % rec["rel"])
+        for name, frec in (rec.get("files") or {}).items():
+            p = d / name
+            require(p.stat().st_size == frec["bytes"] and sha256_file(p) == frec["sha256"],
+                    "generated BootGuide directory member hash mismatch: %s/%s" % (rec["rel"], name))
+    shutil.copy2(manifest_path, base / "bootguide-manifest.json")
+    if (stage / "README.txt").is_file():
+        shutil.copy2(stage / "README.txt", base / "bootguide-README.txt")
+    return {"status": "installed",
+            "asset_files": copied,
+            "directory_assets": len(manifest.get("directory_assets") or {}),
+            "manifest_sha256": sha256_file(base / "bootguide-manifest.json"),
+            "manifest_path": "/usr/share/klipper-brain/bootguide-manifest.json",
+            "models": len(manifest.get("models") or [])}
 
 
 def add_rc_symlinks(tree):
@@ -474,6 +559,8 @@ def main(argv=None):
     ap.add_argument("--tree", type=Path, required=True)
     ap.add_argument("--squashfs", type=Path)
     ap.add_argument("--manifest", type=Path)
+    ap.add_argument("--bootguide-assets", type=Path,
+                    help="stage directory produced by phase3f_bootguide_pipeline.py")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     archive = args.release_archive.resolve()
@@ -492,6 +579,9 @@ def main(argv=None):
     manifest = build_manifest(args.tree, args, seed_sha, release_sha,
                               args.release_version)
     manifest["legacy_mcu_quarantine"] = quarantine_legacy_mcu(args.tree)
+    if args.bootguide_assets:
+        manifest["bootguide_assets"] = install_bootguide_assets(
+            args.tree, args.bootguide_assets)
     manifest["tree"] = str(args.tree)
     if args.squashfs:
         out = args.squashfs.resolve()

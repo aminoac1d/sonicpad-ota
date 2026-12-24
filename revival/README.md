@@ -15,7 +15,24 @@ and prepared (but did not execute) the first native ARM64 experiment.
 The work is **not** a firmware release: no firmware deployment, restore,
 flashing, service cutover or persistent installation occurred.
 
-## Phase 3E (current offline candidate)
+## Phase 3F (current offline candidate)
+
+Phase 3F resumes from RC3 and produces an offline **RC4** candidate. It
+restores the BootGuide workflow with generated pinned-Klipper v0.14.0 assets
+for 37/40 card models and 10/10 line-write models, explicitly blocks the three
+unsupported/ambiguous rows, guards `/files` copies with actual-byte
+verification and verifies direct-flash asset identity before forwarding to the
+vendor implementation. It also audits the two non-BootGuide small-flash
+profiles (STM32F042 and SAMD21E15) and keeps their generic defaults
+fail-closed. No physical device, USB, printer, MCU or bootloader was touched.
+
+- [Phase 3F RC4 report](docs/PHASE3F_RC4.md)
+- [Phase 3F BootGuide 50-model matrix](docs/PHASE3F_BOOTGUIDE_MATRIX.md)
+- [Phase 3F MCU optimization report](docs/PHASE3F_MCU_OPTIMIZATION.md)
+- [Phase 3F physical acceptance and recovery](docs/PHASE3F_ACCEPTANCE_RECOVERY.md)
+- [Phase 3E RC3 report](docs/PHASE3E_RC3.md)
+
+## Phase 3E (previous offline candidate)
 
 Phase 3E resumes from RC2 and produces an offline **RC3** candidate plus a
 final physical-acceptance procedure. It fixes the routing-proxy thread-per-

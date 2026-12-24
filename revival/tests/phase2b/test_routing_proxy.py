@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Offline test for the targeted get_server_url routing proxy."""
 import json
+import hashlib
+import os
 import socket
+import tempfile
 import threading
 import time
 import unittest
@@ -226,6 +229,133 @@ class BoundedQueueTests(unittest.TestCase):
         self.assertEqual(len(results), 6)
         self.assertIn(200, results)
         self.assertIn(503, results)
+
+
+class GuardUpstream(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    calls = 0
+    lie = False
+    export_root = None
+    data = b"generated-v014-test-bytes"
+
+    def log_message(self, *a):
+        pass
+
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length", "0") or "0")
+        body = self.rfile.read(n) if n else b""
+        GuardUpstream.calls += 1
+        if b'"copy_file"' in body:
+            if not GuardUpstream.lie:
+                os.makedirs(GuardUpstream.export_root, exist_ok=True)
+                with open(os.path.join(GuardUpstream.export_root, "copied.bin"), "wb") as f:
+                    f.write(GuardUpstream.data)
+            out = b'{"code":"0000","msg":"success"}'
+        else:
+            out = b'{"code":"0000","msg":"success","data":{"unchanged":true}}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
+
+class BootGuideGuardTests(unittest.TestCase):
+    """Runtime guard: only manifest-listed generated assets may be copied and
+    a reported success must be backed by actual expected bytes on the USB."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.export = os.path.join(cls.tmp.name, "exudisk")
+        os.makedirs(cls.export)
+        GuardUpstream.export_root = cls.export
+        data = GuardUpstream.data
+        origin = "/usr/share/klipper-brain/printer_config/firmware/test.bin"
+        cls.origin = origin
+        manifest = {
+            "schema": "sonicpad-phase3f-bootguide-manifest/1",
+            "assets": {origin: {"kind": "file", "sha256": hashlib.sha256(data).hexdigest(),
+                                "bytes": len(data)}},
+            "directory_assets": {},
+        }
+        cls.manifest = os.path.join(cls.tmp.name, "manifest.json")
+        with open(cls.manifest, "w") as f:
+            json.dump(manifest, f)
+        cls.up = ThreadingHTTPServer(("127.0.0.1", 0), GuardUpstream)
+        cls.up.daemon_threads = True
+        threading.Thread(target=cls.up.serve_forever, daemon=True).start()
+        cls.proxy = serve("127.0.0.1", 0,
+                          "http://127.0.0.1:%d" % cls.up.server_address[1],
+                          "http://127.0.0.1", 8000,
+                          bootguide_manifest=cls.manifest,
+                          bootguide_export_root=cls.export)
+        cls.port = cls.proxy.server_address[1]
+        threading.Thread(target=cls.proxy.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.proxy.shutdown()
+        cls.proxy.server_close()
+        cls.up.shutdown()
+        cls.up.server_close()
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        GuardUpstream.lie = False
+        for p in os.listdir(self.export):
+            fp = os.path.join(self.export, p)
+            if os.path.isfile(fp):
+                os.unlink(fp)
+
+    def post(self, path, body):
+        req = urllib.request.Request("http://127.0.0.1:%d%s" % (self.port, path),
+                                     data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        return json.load(urllib.request.urlopen(req, timeout=10))
+
+    def test_unknown_firmware_is_blocked_before_vendor(self):
+        calls = GuardUpstream.calls
+        r = self.post("/files/", {"method": "copy_file", "params": {
+            "origin_file": "/usr/share/klipper-brain/printer_config/firmware/missing.bin",
+            "target_path": "/mnt/exUDISK"}})
+        self.assertEqual(r["code"], "1005")
+        self.assertIn("no generated v0.14", r["msg"])
+        self.assertEqual(GuardUpstream.calls, calls)
+
+    def test_quarantine_source_is_blocked(self):
+        calls = GuardUpstream.calls
+        r = self.post("/files/", {"method": "copy_file", "params": {
+            "origin_file": "/usr/share/klipper-brain/legacy-mcu-quarantine/firmware/klipper_103_v02.bin",
+            "target_path": "/mnt/exUDISK"}})
+        self.assertEqual(r["code"], "1005")
+        self.assertIn("quarantined", r["msg"])
+        self.assertEqual(GuardUpstream.calls, calls)
+
+    def test_manifest_asset_is_copied_and_actual_bytes_verified(self):
+        r = self.post("/files/", {"method": "copy_file", "params": {
+            "origin_file": self.origin, "target_path": "/mnt/exUDISK"}})
+        self.assertEqual(r["code"], "0000")
+        self.assertTrue(os.path.isfile(os.path.join(self.export, "copied.bin")))
+
+    def test_reported_success_without_expected_bytes_becomes_explicit_error(self):
+        GuardUpstream.lie = True
+        r = self.post("/files/", {"method": "copy_file", "params": {
+            "origin_file": self.origin, "target_path": "/mnt/exUDISK"}})
+        self.assertEqual(r["code"], "1005")
+        self.assertIn("verified v0.14 firmware bytes were not found", r["msg"])
+
+    def test_traversal_target_is_refused(self):
+        r = self.post("/files/", {"method": "copy_file", "params": {
+            "origin_file": self.origin, "target_path": "/mnt/exUDISK/../etc"}})
+        self.assertEqual(r["code"], "1005")
+        self.assertIn("under /mnt/exUDISK", r["msg"])
+
+    def test_config_install_passes_through_unverified(self):
+        r = self.post("/files/", {"method": "copy_file", "params": {
+            "origin_file": "/usr/share/klipper-brain/printer_config/config/printer.cfg",
+            "target_path": "/mnt/UDISK/printer_config/printer.cfg"}})
+        self.assertEqual(r["code"], "0000")
 
 
 if __name__ == "__main__":

@@ -66,6 +66,10 @@ def make_config(p):
         lines = ["CONFIG_MACH_RPXXXX=y", "CONFIG_MACH_RP2040=y",
                  'CONFIG_BOARD_DIRECTORY="rp2040"', 'CONFIG_MCU="rp2040"',
                  "CONFIG_RPXXXX_FLASH_START_0100=y", "CONFIG_RPXXXX_USB=y"]
+    elif fam == "HC32F460":
+        lines = ["CONFIG_MACH_HC32F460=y", "CONFIG_HC32F460_SERIAL_PA7_PA8=y",
+                 "CONFIG_HC32F460_FLASH_APPLICATION_ADDRESS_0x008000=y",
+                 "CONFIG_HC32F460_CLOCK_SPEED_168M=y"]
     else:
         raise RuntimeError("unhandled family " + fam)
     return "\n".join(lines) + "\n"

@@ -14,6 +14,7 @@ changing the original frontend or vendor services.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import http.client
 import json
 import os
@@ -25,10 +26,124 @@ from urllib.parse import urlsplit
 DEFAULT_WORKERS = 8
 DEFAULT_QUEUE = 32
 MAX_REQUEST_BYTES = 16 * 1024 * 1024
+BOOTGUIDE_EXPORT_ROOT = "/mnt/exUDISK"
+BOOTGUIDE_ERROR_CODE = "1005"
 HOP_HEADERS = frozenset((
     "host", "connection", "proxy-connection", "keep-alive", "transfer-encoding",
     "content-length", "date", "server", "upgrade", "te", "trailer",
 ))
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _snapshot_tree(root):
+    """Map relative file path -> (size, mtime_ns); bounded to regular files."""
+    out = {}
+    if not root or not os.path.isdir(root):
+        return out
+    for dirpath, _dirnames, filenames in os.walk(root, followlinks=False):
+        for fn in filenames:
+            p = os.path.join(dirpath, fn)
+            try:
+                st = os.lstat(p)
+                if not os.path.isfile(p) or os.path.islink(p):
+                    continue
+                out[os.path.relpath(p, root)] = (st.st_size, st.st_mtime_ns)
+            except OSError:
+                continue
+    return out
+
+
+def bootguide_guard_decision(path, query, raw_body, content_type, manifest_path):
+    """Return a guard decision for a /files/ copy request.
+
+    None means "not a firmware copy; pass through unchanged". A dict with
+    ``error`` means reject before contacting the vendor backend. Otherwise the
+    dict carries manifest identity and a pre-copy target snapshot to verify the
+    actual bytes after the vendor backend returns.
+    """
+    if (path or "").rstrip("/") != "/files":
+        return None
+    if _request_method(query, raw_body, content_type) != "copy_file":
+        return None
+    if not raw_body or "json" not in (content_type or "").lower():
+        return None
+    try:
+        doc = json.loads(raw_body.decode("utf-8"))
+    except Exception:
+        return None
+    params = doc.get("params") if isinstance(doc, dict) else None
+    if not isinstance(params, dict):
+        return None
+    origin = params.get("origin_file") or ""
+    target = params.get("target_path") or ""
+    if not isinstance(origin, str) or not isinstance(target, str):
+        return {"error": "invalid firmware copy request"}
+    firmware_marker = "/printer_config/firmware/"
+    quarantine_marker = "legacy-mcu-quarantine"
+    if firmware_marker not in origin and quarantine_marker not in origin:
+        return None
+    if quarantine_marker in origin:
+        return {"error": "legacy MCU firmware is quarantined and cannot be copied; "
+                         "use a generated v0.14 BootGuide asset or Firmware Tools"}
+    if not manifest_path:
+        return {"error": "BootGuide manifest is not configured; refusing firmware copy"}
+    try:
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    except Exception as e:
+        return {"error": "BootGuide manifest unavailable: %s" % type(e).__name__}
+    assets = manifest.get("assets") or {}
+    dirs = manifest.get("directory_assets") or {}
+    expected = []
+    if origin in assets and assets[origin].get("kind") == "file":
+        expected = [(assets[origin].get("sha256"), assets[origin].get("bytes"))]
+    elif origin in dirs and dirs[origin].get("kind") == "directory":
+        expected = [(v.get("sha256"), v.get("bytes"))
+                    for v in (dirs[origin].get("files") or {}).values()]
+    else:
+        return {"error": "no generated v0.14 BootGuide firmware is available for "
+                         "this model/board variant; copy was blocked instead of reporting success"}
+    raw_target = target.replace("\\", "/")
+    norm_target = os.path.normpath(raw_target)
+    if ".." in raw_target.split("/") or not (
+            norm_target == BOOTGUIDE_EXPORT_ROOT or
+            norm_target.startswith(BOOTGUIDE_EXPORT_ROOT + "/")):
+        return {"error": "BootGuide firmware copy target must be under /mnt/exUDISK"}
+    return {"origin": origin, "target": norm_target, "expected": expected,
+            "manifest": manifest}
+
+
+def verify_bootguide_copy(decision, export_local):
+    """Return an error string when a reported-success copy lacks expected bytes."""
+    before = decision.get("_before")
+    after = _snapshot_tree(export_local)
+    expected = {(sha, size) for sha, size in decision.get("expected", [])
+                if sha and isinstance(size, int)}
+    found = set()
+    for rel, (size, mtime_ns) in after.items():
+        if before is not None and before.get(rel) == (size, mtime_ns):
+            continue
+        if not any(size == exp_size for _sha, exp_size in expected):
+            continue
+        try:
+            digest = _sha256_file(os.path.join(export_local, rel))
+        except OSError:
+            continue
+        for sha, exp_size in expected:
+            if size == exp_size and digest == sha:
+                found.add((sha, exp_size))
+    missing = expected - found
+    if not expected or missing:
+        return ("copy reported success but verified v0.14 firmware bytes were not found "
+                "on the target; refusing false success")
+    return None
 
 
 def _request_method(query, raw_body, content_type):
@@ -155,6 +270,27 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
             return
         if length:
             raw = self.rfile.read(length)
+        parsed_path = urlsplit(self.path)
+        content_type = self.headers.get("Content-Type", "")
+        guard_decision = bootguide_guard_decision(
+            parsed_path.path, parsed_path.query, raw, content_type,
+            getattr(self.server, "bootguide_manifest", None))
+        if guard_decision and guard_decision.get("error"):
+            msg = guard_decision["error"]
+            self._send(200, "application/json",
+                       json.dumps({"code": BOOTGUIDE_ERROR_CODE, "msg": msg,
+                                  "data": {"reason": msg}}).encode("utf-8"))
+            return
+        guard_export_local = None
+        if guard_decision:
+            export_root = getattr(self.server, "bootguide_export_root", None)
+            target = guard_decision["target"]
+            if export_root:
+                suffix = target[len(BOOTGUIDE_EXPORT_ROOT):].lstrip("/")
+                guard_export_local = os.path.join(export_root, suffix) if suffix else export_root
+            else:
+                guard_export_local = target
+            guard_decision["_before"] = _snapshot_tree(guard_export_local)
         headers = {}
         for k, v in self.headers.items():
             if k.lower() in HOP_HEADERS:
@@ -183,6 +319,18 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
             return
         finally:
             conn.close()
+        if guard_decision and status == 200:
+            try:
+                doc = json.loads(body.decode("utf-8"))
+            except Exception:
+                doc = None
+            if isinstance(doc, dict) and doc.get("code") == "0000":
+                err = verify_bootguide_copy(guard_decision, guard_export_local)
+                if err:
+                    body = json.dumps({"code": BOOTGUIDE_ERROR_CODE, "msg": err,
+                                       "data": {"reason": err}}).encode("utf-8")
+                    ctype = "application/json"
+                    resp_headers = []
         method = _request_method(urlsplit(self.path).query, raw, self.headers.get("Content-Type", ""))
         if method == "get_server_url" and "json" in (ctype or "").lower():
             try:
@@ -239,6 +387,7 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
                 "dynamic_origin": bool(self.server.dynamic_origin),
                 "workers": self.server.max_workers,
                 "queue": self.server.max_queue,
+                "bootguide_guard": bool(getattr(self.server, "bootguide_manifest", None)),
             }).encode("utf-8")
             self._send(200, "application/json", body)
             return
@@ -265,7 +414,8 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
 
 def serve(host, port, upstream, local_origin, local_port, verbose=False,
           dynamic_origin=False, max_workers=None, max_queue=None,
-          upstream_timeout=30.0):
+          upstream_timeout=30.0, bootguide_manifest=None,
+          bootguide_export_root=None):
     server = RoutingProxyServer((host, port), RoutingProxyHandler,
                                 max_workers=max_workers, max_queue=max_queue)
     server.upstream = upstream.rstrip("/")
@@ -280,6 +430,8 @@ def serve(host, port, upstream, local_origin, local_port, verbose=False,
     server.local_origin = local_origin.rstrip("/")
     server.local_port = int(local_port)
     server.dynamic_origin = bool(dynamic_origin)
+    server.bootguide_manifest = bootguide_manifest
+    server.bootguide_export_root = bootguide_export_root
     server.verbose = verbose
     server.daemon_threads = True
     return server
@@ -298,9 +450,18 @@ def main(argv=None):
     ap.add_argument("--workers", type=int,
                     default=int(os.environ.get("MCU_BUILDER_ROUTING_WORKERS", str(DEFAULT_WORKERS))),
                     help="fixed worker pool size (default %d)" % DEFAULT_WORKERS)
+    ap.add_argument("--bootguide-manifest",
+                    default=os.environ.get("MCU_BUILDER_BOOTGUIDE_MANIFEST",
+                                           "/usr/share/klipper-brain/bootguide-manifest.json"),
+                    help="generated BootGuide manifest used to guard /files/ firmware copies")
+    ap.add_argument("--bootguide-export-root",
+                    default=os.environ.get("MCU_BUILDER_BOOTGUIDE_EXPORT_ROOT") or None,
+                    help="local map for /mnt/exUDISK during isolated labs")
     args = ap.parse_args(argv)
     server = serve(args.host, args.port, args.upstream, args.local_origin, args.local_port,
-                   dynamic_origin=args.dynamic_origin, max_workers=args.workers)
+                   dynamic_origin=args.dynamic_origin, max_workers=args.workers,
+                   bootguide_manifest=args.bootguide_manifest,
+                   bootguide_export_root=args.bootguide_export_root)
     print("routing proxy on %s:%d -> %s; get_server_url -> %s:%d (dynamic=%s)" %
           (args.host, args.port, args.upstream, args.local_origin, args.local_port,
            args.dynamic_origin), flush=True)

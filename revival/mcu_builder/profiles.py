@@ -114,6 +114,59 @@ PROFILES["STM32F401"]["verification_source"] = (
     "official SonicPad STM32F401 prebuilt firmware PLLCFGR=0x07412A04 (8 MHz HSE)"
 )
 
+# Huada HC32F460 (Klipper v0.14.0 src/hc32f460/Kconfig and
+# config/printer-creality-ender2pro-hc32-2022.cfg). This profile is builder
+# support for the Ender-2 Pro HC32 board, not a reconstructed vendor UI menu:
+# the stock UI's HC32 menu data is incomplete. The pinned Kconfig defaults
+# select application address 0x8000 and 168 MHz; the vendor legacy HC32 image
+# vector table (initial SP 0x20000000, reset 0x8071) independently confirms
+# the 0x8000 application base. Flash is 256 KiB, SRAM 32 KiB.
+PROFILES["HC32F460"] = {
+    "key": "HC32F460",
+    "family": "HC32F460",
+    "mcu": "HC32F460",
+    "machine": "arm",
+    "arch_symbol": "CONFIG_MACH_HC32F460",
+    "model_symbol": "CONFIG_MACH_HC32F460",
+    "flash_base": 0,
+    "flash_size": 0x40000,
+    "ram_start": 0x1FFF8000,
+    "ram_size": 0x8000,
+    "clock_hz": 168000000,
+    "bootloaders": {
+        "8KiB bootloader (HC32F460 0x8000 application)": {
+            "symbol": "CONFIG_HC32F460_FLASH_APPLICATION_ADDRESS_0x008000",
+            "offset": 0x8000,
+        },
+        "48KiB bootloader (HC32F460 0xC000 application)": {
+            "symbol": "CONFIG_HC32F460_FLASH_APPLICATION_ADDRESS_0x00C000",
+            "offset": 0xC000,
+        },
+        "64KiB bootloader (HC32F460 0x10000 application)": {
+            "symbol": "CONFIG_HC32F460_FLASH_APPLICATION_ADDRESS_0x010000",
+            "offset": 0x10000,
+        },
+    },
+    "clocks": {
+        "168 MHz": {"symbol": "CONFIG_HC32F460_CLOCK_SPEED_168M"},
+        "200 MHz": {"symbol": "CONFIG_HC32F460_CLOCK_SPEED_200M"},
+    },
+    "interfaces": {
+        "Serial (PA7 & PA8)": {"symbol": "CONFIG_HC32F460_SERIAL_PA7_PA8", "kind": "serial"},
+        "Serial (PA13 & PA14)": {"symbol": "CONFIG_HC32F460_SERIAL_PA13_PA14", "kind": "serial"},
+        "Serial (PA3 & PA2)": {"symbol": "CONFIG_HC32F460_SERIAL_PA3_PA2", "kind": "serial"},
+        "Serial (PH2 & PB10)": {"symbol": "CONFIG_HC32F460_SERIAL_PH2_PB10", "kind": "serial"},
+        "Serial (PA15 & PA9)": {"symbol": "CONFIG_HC32F460_SERIAL_PA15_PA9", "kind": "serial"},
+        "Serial (PC0 & PC1)": {"symbol": "CONFIG_HC32F460_SERIAL_PC0_PC1", "kind": "serial"},
+    },
+    "verified_clock_ref": None,
+    "verification_source": (
+        "pinned Klipper v0.14.0 config/printer-creality-ender2pro-hc32-2022.cfg "
+        "and src/hc32f460/Kconfig (0x8000 default application, 168 MHz first choice); "
+        "vendor legacy HC32 image vector reset 0x8071 confirms 0x8000 application base"
+    ),
+}
+
 # AVR profiles (Klipper v0.14.0 src/avr/Kconfig). The AVR build has no MCU
 # bootloader-offset choice, so the profile uses a synthetic "No bootloader"
 # entry; the hex output is checked against the device flash capacity.

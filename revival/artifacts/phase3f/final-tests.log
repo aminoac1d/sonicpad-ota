@@ -1,0 +1,156 @@
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "counts": {
+        "authorized_users": 1,
+        "namespace_store": 2
+      },
+      "integrity_ok": true,
+      "namespaces": [
+        "fluidd",
+        "moonraker"
+      ],
+      "slot": 1,
+      "source": "/tmp/tmpnym6xlah/udisk/printer_data/database/moonraker-sql.db",
+      "source_bytes": 16384,
+      "source_kind": "sqlite",
+      "source_sha256": "27f449c5a7d92119e953d5fa5b62057a6798ab86a3e37b2ec3b641b60d00d41a",
+      "source_sidecars": [],
+      "status": "migrated",
+      "tables": [
+        "authorized_users",
+        "namespace_store"
+      ],
+      "target": "/tmp/tmpnym6xlah/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+      "target_bytes": 16384,
+      "target_sha256": "eeed1810fc70fe5620ed22372bc0e511702fa4eb30d54a899dd166d7750085e7",
+      "user_version": 4
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "reason": "legacy source absent",
+      "slot": 1,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+test_bad_paths (test_phase3_release.Tests.test_bad_paths) ... ok
+test_bad_runtime (test_phase3_release.Tests.test_bad_runtime) ... ok
+test_duplicate (test_phase3_release.Tests.test_duplicate) ... ok
+test_exclusive (test_phase3_release.Tests.test_exclusive) ... ok
+test_first_boot_failure (test_phase3_release.Tests.test_first_boot_failure) ... ok
+test_missing_lib (test_phase3_release.Tests.test_missing_lib) ... ok
+test_modified_candidate (test_phase3_release.Tests.test_modified_candidate) ... ok
+test_native_layout (test_phase3_release.Tests.test_native_layout) ... ok
+test_process_loss (test_phase3_release.Tests.test_process_loss) ... ok
+test_published_pins (test_phase3_release.Tests.test_published_pins) ... ok
+test_space (test_phase3_release.Tests.test_space) ... ok
+test_switch_and_restore (test_phase3_release.Tests.test_switch_and_restore) ... ok
+test_tar_escape (test_phase3_release.Tests.test_tar_escape) ... ok
+test_version_and_cors_metadata (test_phase3_release.Tests.test_version_and_cors_metadata) ... ok
+test_wrong_builder (test_phase3_release.Tests.test_wrong_builder) ... ok
+test_early_exit (test_phase3_services.Integration.test_early_exit) ... ok
+test_missing_module (test_phase3_services.Integration.test_missing_module) ... ok
+test_services_together (test_phase3_services.Integration.test_services_together) ... ok
+test_unrelated_listener (test_phase3_services.Integration.test_unrelated_listener) ... ok
+test_wrong_builder_identity (test_phase3_services.Integration.test_wrong_builder_identity) ... ok
+test_wrong_config (test_phase3_services.Integration.test_wrong_config) ... ok
+test_archive_checksum_refused (test_phase3c_runtime.ProductionReleaseTests.test_archive_checksum_refused) ... ok
+test_corrupted_release_refused (test_phase3c_runtime.ProductionReleaseTests.test_corrupted_release_refused) ... ok
+test_incomplete_extraction_refused (test_phase3c_runtime.ProductionReleaseTests.test_incomplete_extraction_refused) ... ok
+test_install_activate_commit_rollback (test_phase3c_runtime.ProductionReleaseTests.test_install_activate_commit_rollback) ... ok
+test_insufficient_space_refused (test_phase3c_runtime.ProductionReleaseTests.test_insufficient_space_refused) ... ok
+test_rollback_from_damaged_trial_release (test_phase3c_runtime.ProductionReleaseTests.test_rollback_from_damaged_trial_release) ... ok
+test_builtin_update_manager_sections_are_preserved (test_phase3d_config.ConfigMigrationTests.test_builtin_update_manager_sections_are_preserved) ... ok
+test_existing_system_updates_not_duplicated (test_phase3d_config.ConfigMigrationTests.test_existing_system_updates_not_duplicated) ... ok
+test_migrates_warnings_and_is_idempotent (test_phase3d_config.ConfigMigrationTests.test_migrates_warnings_and_is_idempotent) ... ok
+test_result_parses (test_phase3d_config.ConfigMigrationTests.test_result_parses) ... ok
+test_section_with_inline_comment (test_phase3d_config.ConfigMigrationTests.test_section_with_inline_comment) ... ok
+test_section_without_trailing_newline (test_phase3d_config.ConfigMigrationTests.test_section_without_trailing_newline) ... ok
+test_all_idle_configured_and_unused (test_phase3d_printer_state.PrinterStateTests.test_all_idle_configured_and_unused) ... ok
+test_busy_on_second_slot_blocks (test_phase3d_printer_state.PrinterStateTests.test_busy_on_second_slot_blocks) ... ok
+test_klipper_disconnected_is_unknown_or_failed (test_phase3d_printer_state.PrinterStateTests.test_klipper_disconnected_is_unknown_or_failed) ... ok
+test_missing_print_stats_is_unknown (test_phase3d_printer_state.PrinterStateTests.test_missing_print_stats_is_unknown) ... ok
+test_slot_service_names_use_dots (test_phase3d_printer_state.PrinterStateTests.test_slot_service_names_use_dots) ... ok
+test_unreachable_configured_slot_is_not_unused (test_phase3d_printer_state.PrinterStateTests.test_unreachable_configured_slot_is_not_unused) ... ok
+test_allowed_internal_symlink_can_be_changed_or_escaped (test_phase3e_integrity.FullTreeTests.test_allowed_internal_symlink_can_be_changed_or_escaped) ... ok
+test_extra_and_missing_directory_detected (test_phase3e_integrity.FullTreeTests.test_extra_and_missing_directory_detected) ... ok
+test_extra_file_detected (test_phase3e_integrity.FullTreeTests.test_extra_file_detected) ... ok
+test_extra_symlink_and_unsafe_symlink_detected (test_phase3e_integrity.FullTreeTests.test_extra_symlink_and_unsafe_symlink_detected) ... ok
+test_full_manifest_covers_every_entry (test_phase3e_integrity.FullTreeTests.test_full_manifest_covers_every_entry) ... ok
+test_install_activate_commit_rejects_tamper (test_phase3e_integrity.FullTreeTests.test_install_activate_commit_rejects_tamper) ... ok
+test_install_rejects_archive_with_untracked_file (test_phase3e_integrity.FullTreeTests.test_install_rejects_archive_with_untracked_file) ... ok
+test_manifest_downgrade_only_allowed_for_legacy_rc1_rc2 (test_phase3e_integrity.FullTreeTests.test_manifest_downgrade_only_allowed_for_legacy_rc1_rc2) ... ok
+test_missing_file_detected (test_phase3e_integrity.FullTreeTests.test_missing_file_detected) ... ok
+test_modified_untracked_file_detected (test_phase3e_integrity.FullTreeTests.test_modified_untracked_file_detected) ... ok
+test_pack_install_and_verify_preserve_symlinks_and_extra_files (test_phase3e_integrity.FullTreeTests.test_pack_install_and_verify_preserve_symlinks_and_extra_files) ... ok
+test_tracked_file_replaced_by_symlink_detected (test_phase3e_integrity.FullTreeTests.test_tracked_file_replaced_by_symlink_detected) ... ok
+test_trial_commit_and_manifest_anchor (test_phase3e_integrity.FullTreeTests.test_trial_commit_and_manifest_anchor) ... ok
+test_truncated_or_modified_tracked_file_detected (test_phase3e_integrity.FullTreeTests.test_truncated_or_modified_tracked_file_detected) ... ok
+test_unsafe_symlink_refused_during_stage (test_phase3e_integrity.FullTreeTests.test_unsafe_symlink_refused_during_stage) ... ok
+test_copy_migration_preserves_source_and_is_idempotent (test_phase3e_migration.LegacySqliteMigrationTests.test_copy_migration_preserves_source_and_is_idempotent) ... ok
+test_main_falls_back_to_sqlite_when_lmdb_absent (test_phase3e_migration.LegacySqliteMigrationTests.test_main_falls_back_to_sqlite_when_lmdb_absent) ... ok
+test_main_reports_absent_slots_without_creating_databases (test_phase3e_migration.LegacySqliteMigrationTests.test_main_reports_absent_slots_without_creating_databases) ... ok
+test_real_custom_builtin_sections_survive (test_phase3e_migration.UpdateManagerPreservationTests.test_real_custom_builtin_sections_survive) ... ok
+test_builder_location_template_is_loopback_only (test_phase3e_permissions.BuilderAccessControl.test_builder_location_template_is_loopback_only) ... ok
+test_patched_nginx_applies_acl_only_to_builder_routes (test_phase3e_permissions.BuilderAccessControl.test_patched_nginx_applies_acl_only_to_builder_routes) ... ok
+test_no_world_writable_modes_are_created (test_phase3e_permissions.RuntimeBootPermissions.test_no_world_writable_modes_are_created) ... ok
+test_runtime_umask_and_existing_stock_dirs_are_tightened (test_phase3e_permissions.RuntimeBootPermissions.test_runtime_umask_and_existing_stock_dirs_are_tightened) ... ok
+test_shell_syntax (test_phase3e_permissions.RuntimeBootPermissions.test_shell_syntax) ... ok
+test_all_fifty_models_have_a_manifest_row (test_phase3f_bootguide.BootGuideArtifacts.test_all_fifty_models_have_a_manifest_row) ... ok
+test_catalog_is_clean_utf8_and_inventory_is_complete (test_phase3f_bootguide.BootGuideArtifacts.test_catalog_is_clean_utf8_and_inventory_is_complete) ... ok
+test_each_generated_status_has_a_manifest_asset (test_phase3f_bootguide.BootGuideArtifacts.test_each_generated_status_has_a_manifest_asset) ... ok
+test_generated_asset_references_exist_and_are_not_quarantine_paths (test_phase3f_bootguide.BootGuideArtifacts.test_generated_asset_references_exist_and_are_not_quarantine_paths) ... ok
+test_unknown_or_ambiguous_targets_fail_closed (test_phase3f_bootguide.BootGuideArtifacts.test_unknown_or_ambiguous_targets_fail_closed) ... ok
+test_direct_flash_disabled_without_vendor_upstream (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_disabled_without_vendor_upstream) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 403 -
+ok
+test_direct_flash_forwards_verified_asset_to_vendor (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_forwards_verified_asset_to_vendor) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+ok
+test_direct_flash_refuses_tampered_asset (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_refuses_tampered_asset) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+ok
+test_direct_flash_requires_manifest_listed_generated_asset (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_requires_manifest_listed_generated_asset) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+ok
+test_quarantine_then_install_generated_assets (test_phase3f_bootguide.RootfsBootGuideInstall.test_quarantine_then_install_generated_assets) ... ok
+test_tampered_stage_member_is_refused (test_phase3f_bootguide.RootfsBootGuideInstall.test_tampered_stage_member_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 22.223s
+
+OK

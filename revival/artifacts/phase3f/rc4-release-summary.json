@@ -1,0 +1,151 @@
+{
+  "base": "official Creality SonicPad 1.0.6.54.20",
+  "bootguide_acceptance": {
+    "asset_files": 18,
+    "checks": {
+      "card_blocked": 3,
+      "card_generated": 37,
+      "config_paths_checked": 50,
+      "copy_verified": 37,
+      "direct_blocked": 0,
+      "direct_generated": 10,
+      "serial_blocked": 24,
+      "serial_generated": 10
+    },
+    "directory_assets": 2,
+    "failures": 0,
+    "models": 50,
+    "result": "pass",
+    "status_counts": {
+      "blocked_unsupported": 3,
+      "restored_offline": 11,
+      "restored_offline_conditional": 4,
+      "restored_offline_conditional_mks_only": 1,
+      "restored_offline_direct_flash": 10,
+      "restored_offline_usb_only": 21
+    }
+  },
+  "created_utc": "2026-12-24T03:19:36Z",
+  "final_image_lab": {
+    "all_children_alive": true,
+    "api_errors": 0,
+    "ok": true,
+    "proxy_rss_bytes": {
+      "first": 65392640,
+      "last": 65392640,
+      "max": 65392640,
+      "min": 65392640
+    },
+    "samples": 16,
+    "service_control_verify": {
+      "error": "ModuleNotFoundError: No module named 'service_control'",
+      "ok": false
+    },
+    "websocket_ok": 64,
+    "websocket_total": 64
+  },
+  "full_swu": {
+    "config_ini": {
+      "bytes": 195,
+      "metadata": {
+        "file": "t800-sonic_lcd-ab_1.0.6.54.24.swu",
+        "hash": "bfd25b281a9cd8c1f53a92ebb119ad7b",
+        "type": "whole_machine",
+        "version": 20261224024531
+      },
+      "path": "<work>/swu-rc4/config.ini",
+      "sha256": "cf8cc222fa075760046f2665b6e39fdabae079ee0e836f62f0195fbb973bdd12"
+    },
+    "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+    "schema": "sonicpad-phase3f-swu/1",
+    "stock_swupdate_check_rc": 0,
+    "swu": {
+      "bytes": 502370816,
+      "md5": "bfd25b281a9cd8c1f53a92ebb119ad7b",
+      "path": "<work>/swu-rc4/t800-sonic_lcd-ab_1.0.6.54.24.swu",
+      "sha256": "0254e201fcbe4bdee0a04af15c5fbb3da783ea7404f76d6c9a8355bf4495d716"
+    },
+    "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e",
+    "version": "1.0.6.54.24"
+  },
+  "minimal_swu": {
+    "config_ini": {
+      "bytes": 195,
+      "metadata": {
+        "file": "t800-sonic_lcd-ab_1.0.6.54.24.swu",
+        "hash": "7911c93a40049d7722d3bf23ee7fcc98",
+        "type": "whole_machine",
+        "version": 20261224024557
+      },
+      "path": "<work>/swu-rc4-minimal/config.ini",
+      "sha256": "e5f0bdc8126ba4388d2739b0a7cb4bfe0f427163f06c7b911822a4a02321c0bc"
+    },
+    "schema": "sonicpad-phase3f-swu-minimal/1",
+    "stock_swupdate_check_rc": 0,
+    "swu": {
+      "bytes": 501354496,
+      "md5": "7911c93a40049d7722d3bf23ee7fcc98",
+      "path": "<work>/swu-rc4-minimal/t800-sonic_lcd-ab_1.0.6.54.24.swu",
+      "sha256": "31b9cc4b218dc2802ddb1943ec51f8f64860522fe8c4f744091224108e431732"
+    },
+    "version": "1.0.6.54.24"
+  },
+  "release_scan": {
+    "ok": true,
+    "scanned_files": 21679,
+    "skipped_large": 45,
+    "total_files": 21724,
+    "unresolved_hit_counts": {
+      "build_workspace_path": 0,
+      "deepseek_key_or_host": 0,
+      "dotenv_or_token": 0,
+      "host_user_or_machine": 0,
+      "lab_fixture_serial": 0,
+      "private_key": 0
+    }
+  },
+  "release_version": "rc4",
+  "rootfs": {
+    "bootguide_assets": {
+      "asset_files": 18,
+      "directory_assets": 2,
+      "manifest_path": "/usr/share/klipper-brain/bootguide-manifest.json",
+      "manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+      "models": 50,
+      "status": "installed"
+    },
+    "legacy_quarantine": {
+      "asset_count": 32,
+      "total_bytes": 983354
+    },
+    "release_archive_sha256": "b466ab9ce58bfdcdcde18b2cdec48c069723150846ce8264660a53d6b968aa97",
+    "squashfs": {
+      "bytes": 490381312,
+      "fits": true,
+      "headroom_bytes": 46489600,
+      "partition_limit_bytes": 536870912,
+      "path": "<work>/rootfs-rc4.sqsh",
+      "sha256": "08dc93d54247194cc46d04753eda579b8138e1d29bcc5e7f7a6c1d280790d615"
+    }
+  },
+  "rootfs_check": {
+    "all_files_8005": true,
+    "bootguide_manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+    "files_blocks": 3,
+    "generated_files": 18,
+    "nginx_syntax_note": "syntax check run in disposable extraction after creating stock /tmp targets of /var symlink (log/nginx, run, lib/nginx/body)",
+    "nginx_syntax_rc": 0,
+    "nginx_syntax_tail": [
+      "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok",
+      "nginx: configuration file /etc/nginx/nginx.conf test is successful"
+    ],
+    "quarantine_files": 32,
+    "release": "rootfs=1.0.6.54.24-rc4\nruntime=rc4\nbase=1.0.6.54.20"
+  },
+  "schema": "sonicpad-phase3f-rc4-summary/1",
+  "source_pin": {
+    "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "klipper_commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "klipper_version": "v0.14.0"
+  }
+}

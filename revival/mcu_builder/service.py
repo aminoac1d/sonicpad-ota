@@ -8,6 +8,7 @@ command. No device or network access is performed by the builder itself.
 """
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import signal
@@ -18,7 +19,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from http.cookies import SimpleCookie
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, urlsplit
 
 from .core import (Builder, BuildError, PINNED_SOURCE_SHA256, sha256_file)
 from .profiles import PROFILES
@@ -44,6 +45,10 @@ def env_config():
         "version": os.environ.get("MCU_BUILDER_VERSION", "v0.14.0+c9559fa"),
         "max_concurrent": int(os.environ.get("MCU_BUILDER_MAX_CONCURRENT", "2")),
         "session_ttl_seconds": float(os.environ.get("MCU_BUILDER_SESSION_TTL_SECONDS", "3600")),
+        "bootguide_manifest": os.environ.get(
+            "MCU_BUILDER_BOOTGUIDE_MANIFEST",
+            "/usr/share/klipper-brain/bootguide-manifest.json"),
+        "vendor_flash_upstream": os.environ.get("MCU_BUILDER_VENDOR_FLASH_UPSTREAM", "").strip(),
     }
 
 
@@ -468,7 +473,10 @@ class Handler(BaseHTTPRequestHandler):
             if method == "copy_printer_binary_to_disk":
                 self._handle_export(params, q, body)
                 return
-            if method in ("line_write_printer", "line_write_printer_shell", "write_line_printer_shell",
+            if method == "line_write_printer":
+                self._handle_line_write(method, params, body, q)
+                return
+            if method in ("line_write_printer_shell", "write_line_printer_shell",
                           "start_factory_klipper", "klipper_service_test"):
                 self._send({"code": "1005", "msg": "physical flashing is disabled in the offline builder prototype"},
                            status=403)
@@ -559,6 +567,86 @@ class Handler(BaseHTTPRequestHandler):
             self._send({"code": "0000", "data": dest})
         except Exception as ex:
             self._send({"code": "1005", "msg": "export refused: %s" % ex}, status=400)
+
+    def _handle_line_write(self, method, params, body, query=None):
+        """Forward a proven BootGuide direct-flash request to original vendor code.
+
+        Physical flashing is never performed by this builder or in offline
+        tests. The original vendor Django backend remains responsible for the
+        hardware operation. This path is enabled only when
+        MCU_BUILDER_VENDOR_FLASH_UPSTREAM is configured and the requested
+        firmware is an exact manifest-listed generated v0.14 asset.
+        """
+        upstream = self.manager.config.get("vendor_flash_upstream") or ""
+        if not upstream:
+            self._send({"code": "1005", "msg": "physical flashing is disabled in the offline builder prototype"},
+                       status=403)
+            return
+        config_url = params.get("config_url")
+        if not isinstance(config_url, str) or not config_url:
+            self._send({"code": "1005", "msg": "line_write_printer requires config_url"}, status=400)
+            return
+        manifest_path = self.manager.config.get("bootguide_manifest")
+        try:
+            with open(manifest_path, "r", encoding="utf-8") as f:
+                manifest = json.load(f)
+        except Exception as ex:
+            self._send({"code": "1005", "msg": "BootGuide manifest unavailable for direct flash: %s" % type(ex).__name__})
+            return
+        assets = manifest.get("assets") or {}
+        rec = assets.get(config_url)
+        if not isinstance(rec, dict) or rec.get("kind") != "file":
+            self._send({"code": "1005",
+                        "msg": "direct flash blocked: no generated v0.14 BootGuide asset for this model/board",
+                        "data": {"status": "blocked"}})
+            return
+        if (not os.path.isabs(config_url) or ".." in config_url.split("/") or
+                config_url != os.path.normpath(config_url)):
+            self._send({"code": "1005",
+                        "msg": "direct flash blocked: firmware path is outside the generated BootGuide tree",
+                        "data": {"status": "blocked"}})
+            return
+        try:
+            if os.path.islink(config_url) or not os.path.isfile(config_url):
+                raise ValueError("asset missing or not a regular file")
+            if os.path.getsize(config_url) != rec.get("bytes"):
+                raise ValueError("asset size mismatch")
+            if sha256_file(config_url) != rec.get("sha256"):
+                raise ValueError("asset hash mismatch")
+        except Exception as ex:
+            self._send({"code": "1005",
+                        "msg": "direct flash blocked: generated BootGuide asset failed verification: %s" % ex,
+                        "data": {"status": "blocked"}})
+            return
+        parsed = urlsplit(upstream)
+        if parsed.scheme != "http" or not parsed.hostname:
+            self._send({"code": "1005", "msg": "vendor flash upstream is not configured as http://"}, status=502)
+            return
+        target = "/settings/printer/bin/"
+        qs = getattr(self, "path", "").split("?", 1)
+        if len(qs) == 2 and qs[1]:
+            target += "?" + qs[1]
+        raw = json.dumps(body).encode("utf-8")
+        conn = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=60)
+        try:
+            conn.request("POST", target, body=raw,
+                         headers={"Content-Type": "application/json",
+                                  "Content-Length": str(len(raw)),
+                                  "Connection": "close"})
+            resp = conn.getresponse()
+            status = resp.status
+            payload = resp.read()
+        except Exception as ex:
+            self._send({"code": "1005", "msg": "vendor direct-flash backend unavailable: %s" % type(ex).__name__}, status=502)
+            return
+        finally:
+            conn.close()
+        try:
+            doc = json.loads(payload.decode("utf-8"))
+        except Exception:
+            self._send({"code": "1005", "msg": "vendor direct-flash backend returned non-JSON"}, status=502)
+            return
+        self._send(doc, status=status if 200 <= status < 300 else 502)
 
     def _validated_source(self, url):
         root = os.path.realpath(self.manager.config["output_root"])

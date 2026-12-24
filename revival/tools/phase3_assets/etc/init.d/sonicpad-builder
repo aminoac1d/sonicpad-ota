@@ -30,6 +30,8 @@ start_service() {
         MCU_BUILDER_LOGS_ROOT=/mnt/UDISK/sonicpad/work/logs \
         MCU_BUILDER_EXPORT_ROOT=/mnt/exUDISK \
         MCU_BUILDER_TOOLCHAIN_PATH=$CURRENT/builder/bin \
+        MCU_BUILDER_BOOTGUIDE_MANIFEST=/usr/share/klipper-brain/bootguide-manifest.json \
+        MCU_BUILDER_VENDOR_FLASH_UPSTREAM=http://127.0.0.1:8004 \
         MCU_BUILDER_JOBS=4 MCU_BUILDER_MAX_CONCURRENT=1
     procd_set_param command $PROG -m mcu_builder.service --port 8070
     procd_set_param respawn

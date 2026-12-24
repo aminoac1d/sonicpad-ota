@@ -96,10 +96,22 @@ class BuilderAccessControl(unittest.TestCase):
             "        location /settings {\n"
             "            proxy_pass http://127.0.0.1:8004;\n"
             "        }\n"
+            "        location /files {\n"
+            "            proxy_pass http://127.0.0.1:8004;\n"
+            "        }\n"
             "    }\n"
             "    server {\n"
             "        listen 8000;\n"
             "        location /settings {\n"
+            "            proxy_pass http://127.0.0.1:8004;\n"
+            "        }\n"
+            "        location /files {\n"
+            "            proxy_pass http://127.0.0.1:8004;\n"
+            "        }\n"
+            "    }\n"
+            "    server {\n"
+            "        listen 8819;\n"
+            "        location /files {\n"
             "            proxy_pass http://127.0.0.1:8004;\n"
             "        }\n"
             "    }\n"
@@ -129,6 +141,10 @@ class BuilderAccessControl(unittest.TestCase):
             self.assertNotIn("allow 127.0.0.1;", block)
             self.assertNotIn("deny all;", block)
             self.assertNotIn("client_max_body_size", block)
+        files = location_blocks(patched, r"^\s*location /files\s*\{\s*$")
+        self.assertEqual(len(files), 3)
+        for block in files:
+            self.assertIn("proxy_pass http://127.0.0.1:8005;", block)
 
 
 if __name__ == "__main__":

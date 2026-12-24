@@ -494,8 +494,15 @@ class Builder(object):
                     raise ValidationError("make olddefconfig failed", self._tail(log_path))
                 with open(os.path.join(source, ".config")) as f:
                     effective_text = f.read()
-                effective, _ = parse_kconfig(effective_text)
-                facts = self._validate_effective(requested, effective, profile)
+                effective, effective_unset = parse_kconfig(effective_text)
+                # Kconfig writes disabled symbols as "# CONFIG_X is not set".
+                # Treat those as explicit "n" during request validation so a
+                # caller can deliberately disable optional features instead of
+                # being told that Kconfig dropped the requested key.
+                effective_checked = dict(effective)
+                for key in effective_unset:
+                    effective_checked.setdefault(key, "n")
+                facts = self._validate_effective(requested, effective_checked, profile)
                 # Use the effective config as the canonical request for artifacts.
                 config_sha = hashlib.sha256(config_text.encode("utf-8")).hexdigest()
                 rc = self._run(["make", "clean"], source, log)
