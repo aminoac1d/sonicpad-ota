@@ -1,0 +1,60 @@
+{
+  "schema": "sonicpad-phase3f-rc5-summary/1",
+  "created_utc": "2026-12-24T17:03:36Z",
+  "scope": "offline reproducible next-release build; not flashed",
+  "release_version": "rc5",
+  "swu_version": "1.0.6.54.25",
+  "rootfs_version": "1.0.6.54.25-rc5",
+  "build": {
+    "script": "revival/tools/phase3_build_rc5.py",
+    "work_root": "<wsl>:/root/phase3f-rc5-build",
+    "private_artifacts": "H:/Ai projects/SonicPad/artifacts/phase3c/private/rc5",
+    "runtime_pin": {
+      "archive": "artifacts/phase0c3/runtime-bundle-c3.tar.gz",
+      "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
+    },
+    "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+    "fixed_fixes_included": [
+      "300-second runtime-ready init gate (phase3_rootfs + sonicpad-builder/routing-proxy/health assets)",
+      "health_supervisor.moonraker_matcher normalized path comparison",
+      "RC5 / .25 labels and reproducible build entry point"
+    ]
+  },
+  "artifacts": {
+    "rc5.sqsh": {"bytes": 490381312, "sha256": "a6b2d9582f057e6ca215ab141f30286999ecf7238ec1ad405a32b65362afbc3c", "headroom_bytes": 46489600},
+    "release-rc5.tar.gz": {"bytes": 103280748, "sha256": "34b0b168304f737ea5198a3added5ed5d4aa32d03f2ca7e1c7ad82beb9d9f4a4"},
+    "full": {
+      "swu": {"name": "t800-sonic_lcd-ab_1.0.6.54.25.swu", "bytes": 502370816, "sha256": "598467b7f92b8937542ffed2ba1f16b4873eca0de340a529e685c2640166b641", "md5": "5c823e1de563b8882abfa5731d4233a9"},
+      "config_ini": {"bytes": 195, "sha256": "55b8447759567d8c18b7b28fbf15acff87f5d9046cea8aab668542ed3f6213af"},
+      "sw_description_sha256": "a58df76365b885ed0cb3ed29f26a82e65b345e7321d891158769376fb56c7f09",
+      "uboot_included": true,
+      "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+      "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e",
+      "stock_swupdate_check": {"rc": 0, "result": "successfully checked"},
+      "manifest_sha256": "2748284e07f6ba8ef22ccb236210ee99459233eaf1424269a17d22e24e9fd867"
+    },
+    "minimal": {
+      "swu": {"name": "t800-sonic_lcd-ab_1.0.6.54.25.swu", "bytes": 501354496, "sha256": "8c0315107eb15563267aa75edb31ec388fe206db21cf8ac39bc2d0d5b3c53425", "md5": "6d278493dea8ec879a4d2a27a0228db9"},
+      "config_ini": {"bytes": 195, "sha256": "b0268729b4c79e743f8fa014fa310117c7e22d3aad940a0ea1f50a1baae4b92e"},
+      "sw_description_sha256": "08a314d68a7039792b08909ef5de68b92457088f96966159162382040254fbeb",
+      "uboot_included": false,
+      "stock_swupdate_check": {"rc": 0, "result": "successfully checked"},
+      "manifest_sha256": "ce9899bdbfb6a669d67443d22e1baadc58859a09c456baa912938f1783a57a70"
+    },
+    "rootfs_manifest_sha256": "ba640e3f6d506959686d223b1f17507a55b30007c9ca4ed389a86f8d60928a78",
+    "private_sha256sums": {"entries": 9, "all_ok": true}
+  },
+  "fixed_content_checks": {
+    "rootfs_tree": "<wsl>:/root/phase3f-rc5-build/rootfs-rc5",
+    "all_11_init_scripts_wait_300": true,
+    "no_60_second_wait": true,
+    "health_supervisor_matches_live_hotfix": true,
+    "pre_guard_live_hotfix_12_of_12_hashes_match_built_rootfs": true,
+    "bootguide_generated_files": 18,
+    "bootguide_quarantine_files": 32,
+    "release_file": "rootfs=1.0.6.54.25-rc5\nruntime=rc5\nbase=1.0.6.54.20\n",
+    "tested_with": ["stock swupdate --check", "rootfs file/hash verification", "91 Phase 3 tests", "14 routing proxy tests", "private SHA256SUMS check"]
+  },
+  "flashed": false,
+  "notes": "RC5 incorporates the permanent source fixes in the next reproducible USB release. Current device stays on RC4 slot B with the persistent overlay hotfix; RC5 has not been installed or physically booted."
+}

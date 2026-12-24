@@ -156,3 +156,44 @@ Build the next release candidate from the fixed source, **RC5 /
   Git, binary artifacts not pushed);
 - final report with slot A hashes, update/boot health evidence and any
   residual limitations.
+
+## 7. Implementation addendum — shared overlay and slot-A preservation
+
+During implementation it was confirmed that `/overlay/upper` (ext4 on
+`rootfs_data`) is mounted by both A/B slots by the legacy `mount_root` logic.
+Legacy slot A has its own `/etc/rc.d/S55klipper_service*` and
+`S55moonraker_service*` symlinks, so patching only `/etc/init.d/...` in the
+shared overlay would have shadowed slot A's original init scripts with RC4
+versions. That would not satisfy the requirement to preserve slot A even
+though the raw p5/p7 partitions stayed unchanged.
+
+To close this without another SWU flash or a bootloader change:
+
+1. The Phase 1 encrypted `mmcblk0p7` backup was decrypted locally and its
+   raw SHA-256 matched the preserved `rootfsA` hash
+   `71341330b45102908ab219228a6e60eced9b21dcba163336f642ecc98af3d9b6`.
+2. The eight actual legacy Klipper/Moonraker init scripts were extracted
+   from that verified backup and committed byte-exact under
+   `revival/tools/phase3f_legacy_a_init/` (hashes in
+   `phase3f_rc4_slot_a_compat.py`).
+3. `phase3f_rc4_slot_a_compat.py` installs them to
+   `/usr/lib/sonicpad/legacy-a-init/` and prefixes the eight overlay
+   `/etc/init.d` scripts with:
+   `if [ ! -f /etc/sonicpad-release ]; then exec /usr/lib/sonicpad/legacy-a-init/<name> ...; fi`.
+   Slot B has `/etc/sonicpad-release` and keeps the RC4 hotfixed scripts;
+   legacy slot A does not have that file and delegates to its originals.
+4. The legacy scripts are wrapped in a backup snapshot under the same hotfix
+   root (`.../slot-a-compat`); guards and exact legacy hashes are verified
+   after reboot.
+
+Regression tests in `test_phase3f_rc4_slot_a_compat.py` cover the exact
+legacy hashes, guard idempotence/validation, apply/verify/rollback and a
+disposable shell delegation simulation for both missing/present release
+markers. The final clean reboot was approved by the owner after this
+compatibility guard was installed.
+
+RC5 does not require this overlay guard because its fixed RC4 init scripts
+are built directly into the new `rootfsB` image; slot A is a separate
+partition. RC5 was built before the guard was added, and its rootfs matches
+the 12 pre-guard hotfix files byte-for-byte. The live slot-B overlay has the
+guard only to make the no-SWU hotfix safe for the shared overlay.

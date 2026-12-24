@@ -8,3 +8,4 @@
 revival/mcu_builder/bin/g++ text eol=lf
 revival/mcu_builder/bin/elf2uf2-aarch64 binary
 revival/mcu_builder/sources/*.tar.gz binary
+revival/tools/phase3f_legacy_a_init/* binary

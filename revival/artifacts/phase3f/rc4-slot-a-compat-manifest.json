@@ -1,0 +1,67 @@
+{
+  "backup_root": "/mnt/UDISK/sonicpad/hotfix/rc4-postboot-20261224T164829Z/slot-a-compat",
+  "created_utc": "2026-12-24T17:41:36Z",
+  "guarded_init_scripts": [
+    "klipper_service",
+    "klipper_service.2",
+    "klipper_service.3",
+    "klipper_service.4",
+    "moonraker_service",
+    "moonraker_service.2",
+    "moonraker_service.3",
+    "moonraker_service.4"
+  ],
+  "legacy_dir": "/usr/lib/sonicpad/legacy-a-init",
+  "legacy_files": [
+    {
+      "bytes": 3201,
+      "installed": true,
+      "legacy": "klipper_service",
+      "sha256": "48d2c7917f884626359cb2d9647fa8b6447088ee78f20e5196dc8129801d3cf3"
+    },
+    {
+      "bytes": 1237,
+      "installed": true,
+      "legacy": "klipper_service.2",
+      "sha256": "b1eea9f67eccbfe416228f37a4603c6670e776d9198bef862fdd4bda7709be75"
+    },
+    {
+      "bytes": 1237,
+      "installed": true,
+      "legacy": "klipper_service.3",
+      "sha256": "f25c6ee41eb7296cb745e4515d10801aa056b69c8477007f537a173f6830af73"
+    },
+    {
+      "bytes": 1237,
+      "installed": true,
+      "legacy": "klipper_service.4",
+      "sha256": "98a7e6146003567202d4d5102800c142efbce429586ebe997e2c1525ddd52c29"
+    },
+    {
+      "bytes": 1720,
+      "installed": true,
+      "legacy": "moonraker_service",
+      "sha256": "45fd781009064e7df59d4f88b1107bb943ee2ec6bcee87e9cc6a6688798db4c2"
+    },
+    {
+      "bytes": 1797,
+      "installed": true,
+      "legacy": "moonraker_service.2",
+      "sha256": "6fec64573d5ae690901106f2af6265028e6ef92ba434d0bdfc2b3877310d8eb2"
+    },
+    {
+      "bytes": 1797,
+      "installed": true,
+      "legacy": "moonraker_service.3",
+      "sha256": "19ac4f1f16d89892da1b465ca2daa07d41d66ed9a180cbf7e6e135459a5318d4"
+    },
+    {
+      "bytes": 1797,
+      "installed": true,
+      "legacy": "moonraker_service.4",
+      "sha256": "5e448d6dc9d7960f5aafe09f9dfc3f363e5a7d7a8f9483c8d2ab88a140dac7c2"
+    }
+  ],
+  "legacy_source": "Phase 1 rootfsA backup SHA-256 71341330b45102908ab219228a6e60eced9b21dcba163336f642ecc98af3d9b6",
+  "schema": "sonicpad-phase3f-rc4-slot-a-compat/1"
+}

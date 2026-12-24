@@ -1,0 +1,116 @@
+{
+  "backup_root": "/mnt/UDISK/sonicpad/hotfix/rc4-postboot-20261224T164829Z",
+  "created_utc": "2026-12-24T16:48:29Z",
+  "files": [
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "02b32f7821241fd83034e3c7077ea9968981f6068d221d5c8f06b79a7455774c",
+      "patched_sha256": "ff6af2115bb3a2d17e45234bef58c3797a253a632c269154aa1cf96295de8bf3",
+      "path": "etc/init.d/sonicpad-builder"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "df5445838603ae72ba941bd5674991bd8b82b501bf1846d8805c408bd5809b32",
+      "patched_sha256": "11712d31a0874617add20dae63c15db224c8c6dbf2ef52ddf9e3efd161e5943d",
+      "path": "etc/init.d/sonicpad-routing-proxy"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "087daffa88a3c5a4d583363f7585e45825f852e6dd1a57ba1b4a51270ee8abca",
+      "patched_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+      "path": "etc/init.d/sonicpad-health"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "fdbe846ffc859069ecfbbea5627102640dffc861b228aa4c63648797b56d8468",
+      "patched_sha256": "d32577ccac3d56024332df9094791b769f665ddd2ffa750e60c72a601f601f89",
+      "path": "etc/init.d/klipper_service"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "ff9fb7791a1c3349851e5960532ff00c316ab5d7406a4519ec8107e5056026e7",
+      "patched_sha256": "dd891ed599962f3362d8d996167ebecd47c813807f52b50d1617b34fa303697f",
+      "path": "etc/init.d/klipper_service.2"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "b24182ac088cca6dfb2f114570841a30e6152e68ac0685c911cbfb325adcce6d",
+      "patched_sha256": "b54097274c61f5f9989caf30d04320db0e58d7f51e1fe13c6a93cffe00e56f55",
+      "path": "etc/init.d/klipper_service.3"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "a8f01a530f5b1d088f190f3731aede6fa3abf6b3f76ec414e35d4a0d04e10d1c",
+      "patched_sha256": "cd77771d7c25168017f46e00e3666af5f8f0bb9245a60f244c55fef201ac3167",
+      "path": "etc/init.d/klipper_service.4"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "5519113b2e101f3c601d720ee0b44a6f6add6683105c190faaec9cc342f8498d",
+      "patched_sha256": "97f440bd2d043c680e8a4b79d443df97e43b170be3b18e60f1eb31c8758e45db",
+      "path": "etc/init.d/moonraker_service"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "ea0df41accce4f2e0782f47063cd68c1ff9600b5994875d10015e4b5f4583140",
+      "patched_sha256": "a77a90d167b772b1034881a8adc3bcf0f0eef0d9dbdcfd56ba5238b1ab51b940",
+      "path": "etc/init.d/moonraker_service.2"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "52720d9ca71428c90bbc6c5b779a0eabaf864a24470ad2b5936ba84c1202dc3c",
+      "patched_sha256": "1338b758a18112606399009662ffd55ea0a59b073f9f16f33a281181fb6c4274",
+      "path": "etc/init.d/moonraker_service.3"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "init",
+      "original_mode": 493,
+      "original_sha256": "506629091b7264cbbd2f41e71ac255dc33ca0f5b9f7393546e881b2b6545a405",
+      "patched_sha256": "699e4e69602225a2b3a459ee1e9ce6e4994bff04ddf46b122e49c7218fd01d32",
+      "path": "etc/init.d/moonraker_service.4"
+    },
+    {
+      "already_patched": false,
+      "changed": true,
+      "kind": "health",
+      "original_mode": 493,
+      "original_sha256": "d1841d49a6a731968e09da5cb84faae038e3b45559cee4146df7f637ad3ee097",
+      "patched_sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
+      "path": "usr/lib/sonicpad/health_supervisor.py"
+    }
+  ],
+  "runtime_wait_seconds": 300,
+  "schema": "sonicpad-phase3f-rc4-hotfix/1"
+}

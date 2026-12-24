@@ -5,6 +5,21 @@ No SonicPad, printer MCU, USB drive, FEL tool or bootloader was touched in
 Phase 3F. The reference device remains untouched. Complete every gate before
 any write; stop immediately on any failed gate or unexpected result.
 
+> **Post-execution update (2026-12-24):** The direct full RC4 A-to-B
+> installation was subsequently executed after reassessment and owner approval,
+> with slot A raw partitions preserved. The first RC4 boot exposed a startup
+> wait race and a Moonraker health-path mismatch; both were hotfixed
+> persistently on slot B without another SWU flash, plus a shared-overlay
+> guard preserving legacy slot A init behavior. The repaired slot B passed a
+> final owner-approved clean reboot with all services auto-starting and
+> `health.json` `healthy:true`. No printer MCU was flashed. See
+> [PHASE3F_RC4_POSTBOOT_HOTFIX_REPORT.md](PHASE3F_RC4_POSTBOOT_HOTFIX_REPORT.md)
+> and
+> [rc4-postboot-hotfix-validation.json](../artifacts/phase3f/rc4-postboot-hotfix-validation.json).
+> A next reproducible USB release, RC5 / 1.0.6.54.25, contains the permanent
+> fixes and was built offline but not flashed. This document remains the
+> pre-write acceptance procedure.
+
 ## 1. RC4 artifacts and preconditions
 
 Primary RC4 candidate (**full vendor descriptor**, same A/B + U-Boot write path

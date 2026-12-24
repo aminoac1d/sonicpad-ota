@@ -1,0 +1,89 @@
+{
+  "schema": "sonicpad-phase3f-rc4-postboot-hotfix-validation/1",
+  "created_utc": "2026-12-24T18:20:55Z",
+  "scope": "physical persistent slot-B hotfix validation and offline RC5 rebuild; no SWU/FEL/USB write and no printer MCU flash",
+  "verdict": "PASS: both RC4 post-boot root causes fixed persistently without SWU flash; final owner-approved clean reboot auto-started all services with health true; slot A raw partitions preserved and legacy slot-A init delegation installed; RC5 reproducible release built offline with permanent fixes.",
+  "documented_plan": {
+    "commit": "75ed184",
+    "path": "revival/docs/PHASE3F_RC4_POSTBOOT_HOTFIX_PLAN.md"
+  },
+  "source_fix_commit": "2cfe9d8",
+  "root_causes": [
+    "runtime-ready wait in init scripts was 60 seconds while first RC4 runtime_boot completed later; early service starts returned without procd instances and were not retried",
+    "health_supervisor.moonraker_matcher compared raw argv config bytes; init scripts pass /mnt/UDISK//printer_config... while printer_state reports /mnt/UDISK/printer_config..., so all four live Moonraker instances counted as 0 freshness",
+    "shared writable overlay /overlay/upper is used by both A/B slots; bare patched klipper/moonraker init scripts would also shadow legacy slot-A scripts, so legacy-A delegates and guards were added during the hotfix"
+  ],
+  "persistent_slot_b_repair": {
+    "backup_root": "/mnt/UDISK/sonicpad/hotfix/rc4-postboot-20261224T164829Z",
+    "hotfix_applied_utc": "2026-12-24T16:48:29Z",
+    "initial_files_patched": 12,
+    "wait_seconds": 300,
+    "hotfix_manifest_artifact": "revival/artifacts/phase3f/rc4-postboot-hotfix-manifest.json",
+    "slot_a_compat_backup_root": "/mnt/UDISK/sonicpad/hotfix/rc4-postboot-20261224T164829Z/slot-a-compat",
+    "slot_a_compat_applied_utc": "2026-12-24T17:41:36Z",
+    "slot_a_compat_manifest_artifact": "revival/artifacts/phase3f/rc4-slot-a-compat-manifest.json",
+    "legacy_delegates_installed": 8,
+    "guarded_init_scripts": 8,
+    "legacy_source": "Phase 1 rootfsA backup SHA-256 71341330b45102908ab219228a6e60eced9b21dcba163336f642ecc98af3d9b6 (decrypted and hash-verified locally)",
+    "legacy_delegate_dir": "/usr/lib/sonicpad/legacy-a-init",
+    "guard_semantics": "if /etc/sonicpad-release absent (legacy A), exec legacy-a-init/<name> with original action/args; RC4 B has the release marker and runs the hotfixed RC4 script",
+    "user_data_untouched": "No user data deleted or rewritten by the hotfix tooling; only runtime overlay files, hotfix backup snapshots and normal runtime state/logs were created."
+  },
+  "approval_and_reboots": {
+    "first_clean_reboot": {"approved": true, "ports_7125_to_7128_up_utc": "2026-12-24T16:54:06Z", "result": "all services auto-started, health true, hotfix manifest 12/12"},
+    "slot_a_compat_discovery": "After first reboot, shared-overlay analysis found legacy slot A has its own /etc/rc.d/S55 klipper/moonraker symlinks; bare RC4 init overrides would shadow legacy A. Installed legacy-A delegates and guards, syntax/enabled checks passed.",
+    "final_clean_reboot": {"approved": true, "ports_down_utc": "2026-12-24T18:17:08Z", "ssh_http_back_utc": "2026-12-24T18:17:21Z", "ports_7125_to_7128_up_utc": "2026-12-24T18:18:01Z", "manual_service_starts_after_reboot": false}
+  },
+  "final_post_reboot_verification": {
+    "checked_utc": "2026-12-24T18:20:55Z",
+    "uptime": "up 4 min",
+    "release": "rootfs=1.0.6.54.24-rc4\nruntime=rc4\nbase=1.0.6.54.20",
+    "cmdline_root": "/dev/mmcblk0p8",
+    "boot_env": {"boot_partition": "bootB", "root_partition": "rootfsB", "swu_version": "1.0.6.54.24", "systemAB_next": "B", "build_type": "release"},
+    "pending_update": false,
+    "pending_files_absent": ["/tmp/upgrade.json", "/tmp/swupdate_param_file"],
+    "listeners": {"7125": true, "7126": true, "7127": true, "7128": true, "8005_loopback": true, "8070_loopback": true, "80": true, "22": true},
+    "auto_started_examples": {"klipper_slot1_pid": 1998, "builder_pid": 2005, "routing_proxy_pid": 1994, "health_supervisor_pid": 1961},
+    "health": {"healthy": true, "current": "rc4", "trial": null, "trial_result": null, "failure_streak": 0, "verify_ok": true, "sample_count": 47, "freshness": {"builder": 1, "klipper_slot_1": 1, "moonraker_slot_1": 1, "moonraker_slot_2": 1, "moonraker_slot_3": 1, "moonraker_slot_4": 1, "proxy": 1}},
+    "health_last_error_note": "health.json still carries a last_error string from early boot samples (Moonraker ports not yet reachable); final healthy=true, failure_streak=0 and verify_ok=true. This is a stale diagnostic, not a current failure.",
+    "guards": {"guarded_scripts": 8, "guards_valid": true, "legacy_delegates_exact": true},
+    "core_fixed_hashes_ok": true,
+    "moonraker_version": "v0.11.0+985c1d0",
+    "klippy_slot1": {"state": "error", "print_state": "standby", "cause": "printer MCU absent/off as owner-confirmed; no active print or heating"},
+    "slots_2_to_4": "Moonraker reachable; no printer config/Klipper; print_stats 404 expected",
+    "slot_a_preserved": {"bootA_p5": "84eeb658e208ac823ae41c4bdca4468023f6b9a060156e59808bdb0500bd354d", "rootfsA_p7": "71341330b45102908ab219228a6e60eced9b21dcba163336f642ecc98af3d9b6"},
+    "slot_b": {"bootB_p6": "6154e17faf1e8d33f51d46e41bfde0fa4276d1184b22f2a96e34bd4e2bbe9bf8", "rootfsB_p8": "6551891fd9056f392bfb7c9ce72fcc6ed9378ec3f2c91b13aaf9edeca01a9e9d"},
+    "printer_mcu_flashed": false,
+    "swu_flash_this_task": false
+  },
+  "regression_tests": {"phase3_tests_passed": 91, "routing_proxy_tests_passed": 14, "new_hotfix_tests": 17, "result": "PASS"},
+  "rc5_next_reproducible_release": {
+    "version": "rc5",
+    "swu_version": "1.0.6.54.25",
+    "rootfs_version": "1.0.6.54.25-rc5",
+    "build_script": "revival/tools/phase3_build_rc5.py",
+    "build_work": "<wsl>/root/phase3f-rc5-build",
+    "private_artifacts": "H:/Ai projects/SonicPad/artifacts/phase3c/private/rc5",
+    "artifacts": {
+      "rc5.sqsh": {"bytes": 490381312, "sha256": "a6b2d9582f057e6ca215ab141f30286999ecf7238ec1ad405a32b65362afbc3c"},
+      "release-rc5.tar.gz": {"bytes": 103280748, "sha256": "34b0b168304f737ea5198a3added5ed5d4aa32d03f2ca7e1c7ad82beb9d9f4a4"},
+      "full_swu": {"bytes": 502370816, "sha256": "598467b7f92b8937542ffed2ba1f16b4873eca0de340a529e685c2640166b641", "md5": "5c823e1de563b8882abfa5731d4233a9"},
+      "full_config_ini": {"bytes": 195, "sha256": "55b8447759567d8c18b7b28fbf15acff87f5d9046cea8aab668542ed3f6213af"},
+      "minimal_swu": {"bytes": 501354496, "sha256": "8c0315107eb15563267aa75edb31ec388fe206db21cf8ac39bc2d0d5b3c53425", "md5": "6d278493dea8ec879a4d2a27a0228db9"},
+      "minimal_config_ini": {"bytes": 195, "sha256": "b0268729b4c79e743f8fa014fa310117c7e22d3aad940a0ea1f50a1baae4b92e"},
+      "rootfs_manifest": {"sha256": "ba640e3f6d506959686d223b1f17507a55b30007c9ca4ed389a86f8d60928a78"},
+      "full_swu_manifest": {"sha256": "2748284e07f6ba8ef22ccb236210ee99459233eaf1424269a17d22e24e9fd867"},
+      "minimal_swu_manifest": {"sha256": "ce9899bdbfb6a669d67443d22e1baadc58859a09c456baa912938f1783a57a70"}
+    },
+    "stock_swupdate_check": {"full": "successfully checked rc=0", "minimal": "successfully checked rc=0"},
+    "fixed_files_in_rc5_rootfs": "11 init scripts have exactly one 300-second runtime-ready wait (no 60-second wait); health_supervisor.py has normalized Moonraker matcher; all 12 pre-guard fixed file hashes matched the live hotfix; generated BootGuide files 18, quarantine files 32",
+    "private_sha256sums": "all 9 entries OK",
+    "flashed": false
+  },
+  "residual_limitations": [
+    "RC5 was built and statically/stock-tool verified offline; it was not flashed or physically booted in this task.",
+    "Slot A was not booted; preservation is evidenced by unchanged raw p5/p7 hashes, byte-exact legacy delegates from decrypted rootfsA backup hash 71341330..., and a shell simulation test of the guard delegation. Actual legacy-A boot was not performed.",
+    "Printer MCU is absent/off as previously confirmed; Klipper slot1 reports error and no printing/motion/heating/BootGuide hardware test was run. No MCU flash was performed.",
+    "health.json retains a stale last_error diagnostic from early boot even though final health is true/failure_streak 0; this is cosmetic and not a root-cause failure."
+  ]
+}
