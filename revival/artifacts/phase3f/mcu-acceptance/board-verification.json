@@ -1,0 +1,26 @@
+{
+  "schema": "sonicpad-phase3g-mcu-board-verification/1",
+  "recorded_utc": "2026-12-24T21:40:00Z",
+  "verification_method": "owner physically inspected the powered-off, unplugged printer and confirmed the mainboard and MCU markings in response to the operator's ask_user_question; no photograph was attached",
+  "owner_confirmed": true,
+  "printer_model": "Ender-3 S1 Plus",
+  "mainboard_marking_reported": "CR-FDM-V24S1-301 / V24S1_301 (V2.4)",
+  "mcu_chip_reported": "STM32F401",
+  "expected_mcu_variants": ["STM32F401RCT6", "STM32F401RC"],
+  "expected_bootloader": "64KiB bootloader",
+  "expected_application_address": "0x8010000",
+  "expected_interface": "USART1 PA10/PA9",
+  "expected_baud": 250000,
+  "matches_exported_profile": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+  "printer_powered_off_usb_disconnected": true,
+  "microsd_card_and_reader_available": true,
+  "sonicpad_serial_device_absent_at_check": true,
+  "sonicpad_usb_devices_at_check": ["USB stick abcd:1234 General UDisk"],
+  "exported_firmware": {
+    "path": "/mnt/exUDISK/klipper.bin",
+    "build_id": "3749a3f208d644a7a1617be94b83cea3",
+    "bytes": 36444,
+    "sha256": "10c982220138a1830107602ff89741afe211ea72648bf2df305fa7e284ecda47"
+  },
+  "approval_gate": "manual MCU flashing not yet approved at this record; owner approval requested separately"
+}

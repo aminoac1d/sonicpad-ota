@@ -1,0 +1,202 @@
+{
+  "backup_manifests": {
+    "/mnt/UDISK/sonicpad/hotfix/virtual-sdcard-20261224T224140Z": {
+      "canonical_upload_path": "/mnt/UDISK/.crealityprint/upload",
+      "created_utc": "2026-12-24T22:41:40Z",
+      "gcode_files_after": [],
+      "gcode_files_before": [],
+      "gcode_files_preserved": true,
+      "gcode_files_symlink": "unchanged",
+      "root": "/",
+      "rows": [
+        {
+          "changed": true,
+          "existed": true,
+          "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+          "old_sha256": "cfa56d497b9794ee070d386f981d205e384be299e3549cd8d88bc061e89b80d6",
+          "rel": "mnt/UDISK/printer_config/cx_printer.cfg"
+        },
+        {
+          "changed": true,
+          "existed": false,
+          "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+          "old_sha256": null,
+          "rel": "mnt/UDISK/printer_config2/cx_printer.cfg"
+        },
+        {
+          "changed": true,
+          "existed": false,
+          "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+          "old_sha256": null,
+          "rel": "mnt/UDISK/printer_config3/cx_printer.cfg"
+        },
+        {
+          "changed": true,
+          "existed": false,
+          "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+          "old_sha256": null,
+          "rel": "mnt/UDISK/printer_config4/cx_printer.cfg"
+        },
+        {
+          "changed": true,
+          "existed": true,
+          "new_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+          "old_sha256": "4e7e15d2cb9240a2a6b44b5c41070c98694bef8fb7284a578379ffae138c8d59",
+          "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg"
+        }
+      ],
+      "schema": "sonicpad-phase3g-virtual-sdcard-fix/1",
+      "udisk": "/mnt/UDISK"
+    },
+    "/mnt/UDISK/sonicpad/hotfix/virtual-sdcard-hook-20261224T224138Z": {
+      "backup_root": "/mnt/UDISK/sonicpad/hotfix/virtual-sdcard-hook-20261224T224138Z",
+      "created_utc": "2026-12-24T22:41:38Z",
+      "rows": [
+        {
+          "changed": true,
+          "existed": true,
+          "new_sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e",
+          "old_sha256": "452fe98d887764971c61e02a48e2c5229b66059340c522bdb7e1bddbb6c96683",
+          "rel": "usr/lib/sonicpad/runtime_boot.sh"
+        },
+        {
+          "changed": true,
+          "existed": false,
+          "new_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+          "old_sha256": null,
+          "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py"
+        }
+      ],
+      "schema": "sonicpad-phase3g-virtual-sdcard-hotfix/1"
+    }
+  },
+  "collected_utc": "2026-12-24T22:47:45Z",
+  "expected_generated_build": {
+    "build_id": "3749a3f208d644a7a1617be94b83cea3",
+    "manifest_path": "/mnt/exUDISK/klipper.bin (exported from build)",
+    "version_embedded": "v0.14.0+c9559fa-20261224_215947-spad-d399",
+    "version_requested": "v0.14.0+c9559fa"
+  },
+  "firmware_version_matches_generated": false,
+  "health": {
+    "current": "rc4",
+    "failure_streak": 0,
+    "freshness": {
+      "builder": 1,
+      "klipper_slot_1": 1,
+      "moonraker_slot_1": 1,
+      "moonraker_slot_2": 1,
+      "moonraker_slot_3": 1,
+      "moonraker_slot_4": 1,
+      "proxy": 1
+    },
+    "healthy": true,
+    "trial": null,
+    "verify_ok": true
+  },
+  "mcu": {
+    "mcu_build_versions": "gcc: (15:8-2019-q3-1+b1) 8.3.1 20190703 (release) [gcc-8-branch revision 273027] binutils: (2.35.2-2+14+b2) 2.35.2",
+    "mcu_constants": {
+      "ADC_MAX": 4095,
+      "CLOCK_FREQ": 84000000,
+      "MCU": "stm32f401xc",
+      "RESERVE_PINS_serial": "PA10,PA9",
+      "SERIAL_BAUD": 250000
+    },
+    "mcu_version": "v0.13.0-628-g373f200c"
+  },
+  "moonraker": {
+    "klippy_connected": true,
+    "klippy_state": "ready",
+    "registered_directories": [
+      "config",
+      "logs",
+      "gcodes",
+      "config_examples",
+      "docs"
+    ],
+    "warnings": []
+  },
+  "printer_info": {
+    "config_file": "/mnt/UDISK//printer_config/printer.cfg",
+    "cpu_info": "4 core ARMv8 Processor rev 4 (v8l)",
+    "group_id": 0,
+    "hostname": "spad-d399",
+    "klipper_path": "/mnt/UDISK/sonicpad/releases/rc4/klipper",
+    "log_file": "/mnt/UDISK//printer_logs/klippy.log",
+    "process_id": 3021,
+    "python_path": "/mnt/UDISK/sonicpad/current/python/bin/python3.12",
+    "software_version": "v0.14.0+c9559fa",
+    "state": "ready",
+    "state_message": "Printer is ready",
+    "user_id": 0
+  },
+  "root_gcode_files_symlink": {
+    "is_symlink": true,
+    "target": "/mnt/UDISK//.crealityprint/upload"
+  },
+  "runtime_boot": {
+    "fix_script_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+    "hook_markers": 2,
+    "sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e"
+  },
+  "schema": "sonicpad-phase3g-mcu-and-virtual-sdcard-status/1",
+  "serial": {
+    "by_id": [
+      "usb_serial_2"
+    ],
+    "config_sha256": "707ea2ed5df1e9097889fc71b185b85058976ce1737952393c4a72d2544c5ec1",
+    "printer_cfg_serial_lines": [
+      "serial: /dev/serial/by-id/usb_serial_2"
+    ],
+    "serial_backup_exists": true,
+    "serial_backup_path": "/mnt/UDISK/printer_config/printer.cfg.pre-serial-20261224T221008Z.bak",
+    "serial_backup_sha256": "30d5643ba62abb67a7db59b2340fd386b40252347dda494854ffb2b9a930e182"
+  },
+  "slot_cx_printer_configs": {
+    "printer_config": {
+      "exists": true,
+      "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "text": "[virtual_sdcard]\npath: /mnt/UDISK/.crealityprint/upload\n"
+    },
+    "printer_config2": {
+      "exists": true,
+      "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "text": "[virtual_sdcard]\npath: /mnt/UDISK/.crealityprint/upload\n"
+    },
+    "printer_config3": {
+      "exists": true,
+      "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "text": "[virtual_sdcard]\npath: /mnt/UDISK/.crealityprint/upload\n"
+    },
+    "printer_config4": {
+      "exists": true,
+      "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "text": "[virtual_sdcard]\npath: /mnt/UDISK/.crealityprint/upload\n"
+    }
+  },
+  "temperatures": {
+    "extruder": {
+      "power": 0.0,
+      "target": 0.0,
+      "temperature": 19.79
+    },
+    "heater_bed": {
+      "power": 0.0,
+      "target": 0.0,
+      "temperature": 16.94
+    }
+  },
+  "upload_files_after_cleanup": [],
+  "virtual_sdcard": {
+    "file_path": null,
+    "file_position": 0,
+    "file_size": 0,
+    "is_active": false,
+    "progress": 0.0
+  },
+  "webhooks": {
+    "state": "ready",
+    "state_message": "Printer is ready"
+  }
+}

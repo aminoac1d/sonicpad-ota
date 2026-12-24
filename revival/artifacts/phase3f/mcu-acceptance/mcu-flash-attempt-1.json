@@ -1,0 +1,47 @@
+{
+  "schema": "sonicpad-phase3g-mcu-flash-attempt/1",
+  "attempt": 1,
+  "date_local": "2026-12-24/25 Europe/Berlin",
+  "owner_approved": true,
+  "approval_scope": "manual SD-card flash of exported candidate SHA-256 10c982220138a1830107602ff89741afe211ea72648bf2df305fa7e284ecda47 to confirmed CR-FDM-V24S1-301 / STM32F401 mainboard",
+  "board_verification_ref": "board-verification.json",
+  "slot_used_reported_by_owner": "external/front SD card slot on printer base",
+  "screen_during_wait_reported_by_owner": "normal old screen/icons, no visible change",
+  "cycle_reported_by_owner": "flash cycle complete; SD removed; USB reconnected; printer powered on",
+  "card_inspection_after_attempt": {
+    "root_entries": ["System Volume Information", "klipper.bin.tmp.0681aea9802743ca8fe1dd6db6fbadfe"],
+    "stm32f4_update_folder_present": false,
+    "candidate_bin_present": false,
+    "incomplete_temp_file": "klipper.bin.tmp.0681aea9802743ca8fe1dd6db6fbadfe",
+    "owner_note": "no STM32F4_UPDATE folder; investigate incomplete file preparation, verify SHA-256 and prepare correct SD-card layout before retrying"
+  },
+  "root_cause": "SD card preparation was incomplete: the card contained an unfinished export/copy temp artifact at root, no STM32F4_UPDATE folder and no candidate .bin. The front SD slot was the correct mainboard update slot; the bootloader skipped the update because the required layout was absent. The old MCU firmware remained intact.",
+  "host_after_attempt": {
+    "software_version": "v0.14.0+c9559fa",
+    "state": "ready",
+    "serial_by_id": "usb_serial_2",
+    "serial_config_change": "printer.cfg [mcu] serial updated from usb_serial_1 to usb_serial_2; backup /mnt/UDISK/printer_config/printer.cfg.pre-serial-20261224T221008Z.bak"
+  },
+  "mcu_after_attempt": {
+    "mcu_version": "v0.13.0-628-g373f200c",
+    "mcu_build_versions": "gcc: (15:8-2019-q3-1+b1) 8.3.1 20190703 (release) [gcc-8-branch revision 273027] binutils: (2.35.2-2+14+b2) 2.35.2",
+    "mcu_constants": {
+      "MCU": "stm32f401xc",
+      "CLOCK_FREQ": 84000000,
+      "RESERVE_PINS_serial": "PA10,PA9",
+      "SERIAL_BAUD": 250000
+    },
+    "matches_generated_build": false,
+    "generated_expected_version": "v0.14.0+c9559fa-20261224_215947-spad-d399",
+    "generated_expected_requested": "v0.14.0+c9559fa"
+  },
+  "baseline_temperatures_after_attempt": {
+    "extruder_c": 16.93,
+    "heater_bed_c": 16.57,
+    "targets_c": {"extruder": 0, "heater_bed": 0}
+  },
+  "motion_or_heating_commands_sent": false,
+  "bricked": false,
+  "corrective_action": "Rebuild the SD card from the verified candidate zip: STM32F4_UPDATE/Ender3S1Plus_klipper_v0.14.0_10c98222.bin directly at root, exactly one .bin, SHA-256 10C98222...CDA47, no .tmp; retry flash and re-check MCU version. Do not skip flashing on the assumption that the old firmware is the generated build.",
+  "next_gate": "Owner to rebuild card and retry approved manual SD flash; physical acceptance (temps/safety/homing/controlled test print) remains gated until MCU reports the generated v0.14.0 build."
+}

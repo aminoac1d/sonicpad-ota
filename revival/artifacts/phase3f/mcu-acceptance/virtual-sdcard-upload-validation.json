@@ -1,0 +1,207 @@
+{
+  "before_files": [],
+  "cleanup": {
+    "after_files": [],
+    "api": [
+      {
+        "exists_after": true,
+        "response": "{\"error\":{\"code\":404,\"message\":\"Not Found\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/site/moonraker/tornado/web.py\\\", line 1865, in _execute\\n    result = await result  # type: ignore\\n             ^^^^^^^^^^^^\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/moo",
+        "slot": 1,
+        "status": 404,
+        "unlinked_fallback": true
+      },
+      {
+        "exists_after": true,
+        "response": "{\"error\":{\"code\":404,\"message\":\"Not Found\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/site/moonraker/tornado/web.py\\\", line 1865, in _execute\\n    result = await result  # type: ignore\\n             ^^^^^^^^^^^^\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/moo",
+        "slot": 2,
+        "status": 404,
+        "unlinked_fallback": true
+      },
+      {
+        "exists_after": true,
+        "response": "{\"error\":{\"code\":404,\"message\":\"Not Found\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/site/moonraker/tornado/web.py\\\", line 1865, in _execute\\n    result = await result  # type: ignore\\n             ^^^^^^^^^^^^\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/moo",
+        "slot": 3,
+        "status": 404,
+        "unlinked_fallback": true
+      },
+      {
+        "exists_after": true,
+        "response": "{\"error\":{\"code\":404,\"message\":\"Not Found\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/site/moonraker/tornado/web.py\\\", line 1865, in _execute\\n    result = await result  # type: ignore\\n             ^^^^^^^^^^^^\\n\\n  File \\\"/mnt/UDISK/sonicpad/current/moo",
+        "slot": 4,
+        "status": 404,
+        "unlinked_fallback": true
+      }
+    ],
+    "restored_before_state": true,
+    "selection_reset": {
+      "response": "{\"result\":\"ok\"}",
+      "status": 200,
+      "virtual_sdcard": {
+        "file_path": null,
+        "file_position": 0,
+        "file_size": 0,
+        "is_active": false,
+        "progress": 0.0
+      }
+    }
+  },
+  "klipper_access": {
+    "active": false,
+    "file_path_ok": true,
+    "m23_response": "{\"result\":\"ok\"}",
+    "m23_status": 200,
+    "virtual_sdcard": {
+      "file_path": "/mnt/UDISK/.crealityprint/upload/phase3g_path_check_slot1.gcode",
+      "file_position": 0,
+      "file_size": 84,
+      "is_active": false,
+      "progress": 0.0
+    }
+  },
+  "roots": {
+    "7125": {
+      "gcodes": "/mnt/UDISK/.crealityprint/upload",
+      "status": 200
+    },
+    "7126": {
+      "gcodes": "/mnt/UDISK/.crealityprint/upload",
+      "status": 200
+    },
+    "7127": {
+      "gcodes": "/mnt/UDISK/.crealityprint/upload",
+      "status": 200
+    },
+    "7128": {
+      "gcodes": "/mnt/UDISK/.crealityprint/upload",
+      "status": 200
+    }
+  },
+  "schema": "sonicpad-phase3g-virtual-sdcard-upload-validation/1",
+  "upload_dir": "/mnt/UDISK/.crealityprint/upload",
+  "uploads": [
+    {
+      "disk_ok": true,
+      "filename": "phase3g_path_check_slot1.gcode",
+      "lists": {
+        "7125": {
+          "count": 1,
+          "present": true,
+          "status": 200
+        },
+        "7126": {
+          "count": 1,
+          "present": true,
+          "status": 200
+        },
+        "7127": {
+          "count": 1,
+          "present": true,
+          "status": 200
+        },
+        "7128": {
+          "count": 1,
+          "present": true,
+          "status": 200
+        }
+      },
+      "port": 7125,
+      "sha256": "7fdd0c0235044eaa36eea088aec7fe4a22592ccc88d5b7ea1d02d2ebc71f01f5",
+      "slot": 1,
+      "upload_response": "{\"action\":\"create_file\",\"item\":{\"modified\":1798152362.1921995,\"size\":84,\"permissions\":\"rw\",\"path\":\"phase3g_path_check_slot1.gcode\",\"root\":\"gcodes\"},\"print_started\":false,\"print_queued\":false}",
+      "upload_status": 201
+    },
+    {
+      "disk_ok": true,
+      "filename": "phase3g_path_check_slot2.gcode",
+      "lists": {
+        "7125": {
+          "count": 2,
+          "present": true,
+          "status": 200
+        },
+        "7126": {
+          "count": 2,
+          "present": true,
+          "status": 200
+        },
+        "7127": {
+          "count": 2,
+          "present": true,
+          "status": 200
+        },
+        "7128": {
+          "count": 2,
+          "present": true,
+          "status": 200
+        }
+      },
+      "port": 7126,
+      "sha256": "1d5620e4827a439c5bebea1b3cad0344b03639b127e267852c06ad25579280d2",
+      "slot": 2,
+      "upload_response": "{\"action\":\"create_file\",\"item\":{\"modified\":1798152364.360233,\"size\":84,\"permissions\":\"rw\",\"path\":\"phase3g_path_check_slot2.gcode\",\"root\":\"gcodes\"},\"print_started\":false,\"print_queued\":false}",
+      "upload_status": 201
+    },
+    {
+      "disk_ok": true,
+      "filename": "phase3g_path_check_slot3.gcode",
+      "lists": {
+        "7125": {
+          "count": 3,
+          "present": true,
+          "status": 200
+        },
+        "7126": {
+          "count": 3,
+          "present": true,
+          "status": 200
+        },
+        "7127": {
+          "count": 3,
+          "present": true,
+          "status": 200
+        },
+        "7128": {
+          "count": 3,
+          "present": true,
+          "status": 200
+        }
+      },
+      "port": 7127,
+      "sha256": "c78c61f23a4ac896f0a1f25aa0056fbe5eb4b687bc3f132ab2309a37c2a5129f",
+      "slot": 3,
+      "upload_response": "{\"action\":\"create_file\",\"item\":{\"modified\":1798152366.9082727,\"size\":84,\"permissions\":\"rw\",\"path\":\"phase3g_path_check_slot3.gcode\",\"root\":\"gcodes\"},\"print_started\":false,\"print_queued\":false}",
+      "upload_status": 201
+    },
+    {
+      "disk_ok": true,
+      "filename": "phase3g_path_check_slot4.gcode",
+      "lists": {
+        "7125": {
+          "count": 4,
+          "present": true,
+          "status": 200
+        },
+        "7126": {
+          "count": 4,
+          "present": true,
+          "status": 200
+        },
+        "7127": {
+          "count": 4,
+          "present": true,
+          "status": 200
+        },
+        "7128": {
+          "count": 4,
+          "present": true,
+          "status": 200
+        }
+      },
+      "port": 7128,
+      "sha256": "e498b369b24f6108b13ff105be17c75027d9803c691033858190a39e3a3599bb",
+      "slot": 4,
+      "upload_response": "{\"action\":\"create_file\",\"item\":{\"modified\":1798152369.0403059,\"size\":84,\"permissions\":\"rw\",\"path\":\"phase3g_path_check_slot4.gcode\",\"root\":\"gcodes\"},\"print_started\":false,\"print_queued\":false}",
+      "upload_status": 201
+    }
+  ]
+}

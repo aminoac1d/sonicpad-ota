@@ -1,0 +1,48 @@
+{
+  "canonical_upload_path": "/mnt/UDISK/.crealityprint/upload",
+  "created_utc": "2026-12-24T22:41:40Z",
+  "gcode_files_after": [],
+  "gcode_files_before": [],
+  "gcode_files_preserved": true,
+  "gcode_files_symlink": "unchanged",
+  "root": "/",
+  "rows": [
+    {
+      "changed": true,
+      "existed": true,
+      "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "old_sha256": "cfa56d497b9794ee070d386f981d205e384be299e3549cd8d88bc061e89b80d6",
+      "rel": "mnt/UDISK/printer_config/cx_printer.cfg"
+    },
+    {
+      "changed": true,
+      "existed": false,
+      "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "old_sha256": null,
+      "rel": "mnt/UDISK/printer_config2/cx_printer.cfg"
+    },
+    {
+      "changed": true,
+      "existed": false,
+      "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "old_sha256": null,
+      "rel": "mnt/UDISK/printer_config3/cx_printer.cfg"
+    },
+    {
+      "changed": true,
+      "existed": false,
+      "new_sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "old_sha256": null,
+      "rel": "mnt/UDISK/printer_config4/cx_printer.cfg"
+    },
+    {
+      "changed": true,
+      "existed": true,
+      "new_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+      "old_sha256": "4e7e15d2cb9240a2a6b44b5c41070c98694bef8fb7284a578379ffae138c8d59",
+      "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg"
+    }
+  ],
+  "schema": "sonicpad-phase3g-virtual-sdcard-fix/1",
+  "udisk": "/mnt/UDISK"
+}

@@ -1,0 +1,21 @@
+{
+  "backup_root": "/mnt/UDISK/sonicpad/hotfix/virtual-sdcard-hook-20261224T224138Z",
+  "created_utc": "2026-12-24T22:41:38Z",
+  "rows": [
+    {
+      "changed": true,
+      "existed": true,
+      "new_sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e",
+      "old_sha256": "452fe98d887764971c61e02a48e2c5229b66059340c522bdb7e1bddbb6c96683",
+      "rel": "usr/lib/sonicpad/runtime_boot.sh"
+    },
+    {
+      "changed": true,
+      "existed": false,
+      "new_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+      "old_sha256": null,
+      "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py"
+    }
+  ],
+  "schema": "sonicpad-phase3g-virtual-sdcard-hotfix/1"
+}
