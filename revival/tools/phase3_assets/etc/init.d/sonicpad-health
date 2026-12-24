@@ -6,7 +6,7 @@ USE_PROCD=1
 
 start_service() {
     i=0
-    while [ ! -f /mnt/UDISK/sonicpad/state/runtime-ready ] && [ "$i" -lt 60 ]; do
+    while [ ! -f /mnt/UDISK/sonicpad/state/runtime-ready ] && [ "$i" -lt 300 ]; do
         sleep 1
         i=$((i + 1))
     done

@@ -137,10 +137,12 @@ def klipper_matcher(uds):
 
 
 def moonraker_matcher(cfg):
-    target = cfg.encode()
+    target = os.path.normpath(os.fsencode(cfg))
 
     def match(args):
-        return target in args and any(b"moonraker.py" in a for a in args)
+        if not any(b"moonraker.py" in a for a in args):
+            return False
+        return any(a and os.path.normpath(a) == target for a in args)
     return match
 
 

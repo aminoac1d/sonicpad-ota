@@ -31,6 +31,11 @@ KEEP_KLIPPER = (".config", "out/klipper.bin", "out/klipper.elf.hex")
 KEEP_KLIPPER_DIRS = ("config", "docs")
 BUILDER_PATH_PREFIXES = ("/api/feedback/update_klipper_bin",
                          "/settings/printer/bin")
+# First RC4 boot spent ~84 seconds in runtime_boot.sh before publishing
+# runtime-ready.  Keep the service wait comfortably above that value; the
+# old hard-coded 60-second bound let early init scripts return without ever
+# registering a procd instance.
+RUNTIME_WAIT_SECONDS = 300
 BUILDER_LOCATIONS = """        # Firmware generation is on-device only: the Qt browser loads the UI
         # from 127.0.0.1, while LAN clients must not submit arbitrary builds.
         # nginx access checks $remote_addr, not a spoofable X-Forwarded-For.
@@ -152,11 +157,12 @@ def patch_one_init(path, is_moonraker, slot):
     text = path.read_text(encoding="utf-8")
     require("USE_PROCD=1\n" in text, "unexpected init script: " + str(path))
     gate = ("    i=0\n"
-            "    while [ ! -f /mnt/UDISK/sonicpad/state/runtime-ready ] && [ \"$i\" -lt 60 ]; do\n"
+            "    while [ ! -f /mnt/UDISK/sonicpad/state/runtime-ready ] && [ \"$i\" -lt %d ]; do\n"
             "        sleep 1\n"
             "        i=$((i + 1))\n"
             "    done\n"
-            "    [ -f /mnt/UDISK/sonicpad/state/runtime-ready ] || return 1\n")
+            "    [ -f /mnt/UDISK/sonicpad/state/runtime-ready ] || return 1\n"
+            % RUNTIME_WAIT_SECONDS)
     if "state/runtime-ready" not in text:
         require(text.count("start_service() {\n") == 1,
                 "unexpected start_service in " + str(path))
@@ -500,9 +506,11 @@ KEY_FILES = (
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
     manifest = {
-        "schema": ("sonicpad-phase3e-rc3-rootfs/1"
-                   if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
-                   else "sonicpad-phase3d-rc2-rootfs/1"),
+        "schema": ("sonicpad-phase3f-rc5-rootfs/1"
+                   if str(getattr(args, "rootfs_version", "")).endswith("-rc5")
+                   else ("sonicpad-phase3e-rc3-rootfs/1"
+                         if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
+                         else "sonicpad-phase3d-rc2-rootfs/1")),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
