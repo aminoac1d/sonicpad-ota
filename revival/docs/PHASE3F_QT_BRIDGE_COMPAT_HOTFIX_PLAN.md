@@ -83,9 +83,12 @@ config:
   `/usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js` so
   `requestLocalBuild` adds `qt_request:this.qtRequest` to the existing
   `async_complie_klipper` params; the existing `config_text` stays in place;
-- add a wrapper launcher `mcu_builder_service_compat.py` in the overlay and
-  point the overlay `sonicpad-builder` init command at it instead of
-  `-m mcu_builder.service`;
+- add a wrapper launcher `/usr/lib/sonicpad/mcu_builder.service_compat.py`
+  in the overlay and point the overlay `sonicpad-builder` init command at it
+  instead of `-m mcu_builder.service`; keep the exact argv token
+  `mcu_builder.service` in the command line (stripped by the wrapper before
+  argparse) so the health supervisor's builder freshness matcher still sees
+  the active-release process;
 - the wrapper imports the unmodified release builder service and wraps
   `_json_body`: for `async_complie_klipper` requests carrying `qt_request`,
   it runs the adapter, replaces `config_text` with the modern config and
@@ -118,7 +121,7 @@ deployment itself; no MCU/SWU write):
    `/mnt/UDISK/sonicpad/hotfix/qt-bridge-<UTC>/` with original hashes/modes;
 3. install overlays:
    - `/usr/lib/sonicpad/phase3f_qt_bridge_compat.py`
-   - `/usr/lib/sonicpad/mcu_builder_service_compat.py`
+   - `/usr/lib/sonicpad/mcu_builder.service_compat.py`
    - patched `/usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js`
    - patched `/etc/init.d/sonicpad-builder` (wrapper command)
 4. validate hashes/syntax; restart only `sonicpad-builder` and `browser`

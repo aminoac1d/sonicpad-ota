@@ -1,0 +1,36 @@
+{
+  "backup_root": "/mnt/UDISK/sonicpad/hotfix/qt-bridge-20261224T203428Z",
+  "created_utc": "2026-12-24T20:34:28Z",
+  "original_frontend_sha256": "81a1a7157becb3ea98f90ca4b2eff82b736a97f0f632010650fd87b0896a7831",
+  "rows": [
+    {
+      "changed": true,
+      "existed": true,
+      "original_mode": 489,
+      "original_sha256": "81a1a7157becb3ea98f90ca4b2eff82b736a97f0f632010650fd87b0896a7831",
+      "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js"
+    },
+    {
+      "changed": true,
+      "existed": true,
+      "original_mode": 493,
+      "original_sha256": "ff6af2115bb3a2d17e45234bef58c3797a253a632c269154aa1cf96295de8bf3",
+      "rel": "etc/init.d/sonicpad-builder"
+    },
+    {
+      "changed": true,
+      "existed": false,
+      "original_mode": null,
+      "original_sha256": null,
+      "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py"
+    },
+    {
+      "changed": true,
+      "existed": false,
+      "original_mode": null,
+      "original_sha256": null,
+      "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py"
+    }
+  ],
+  "schema": "sonicpad-phase3f-qt-bridge-hotfix/1"
+}

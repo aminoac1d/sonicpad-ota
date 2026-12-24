@@ -1,0 +1,80 @@
+build_id=d691ad66b0d1475983fd828d41c225e1
+source_version=v0.14.0
+source_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310
++ make olddefconfig
+  Creating symbolic link out/board
+Loaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-d691ad66b0d1475983fd828d41c225e1-gba3hxh9/klipper/.config'
+Configuration saved to '/mnt/UDISK/sonicpad/work/workspaces/build-d691ad66b0d1475983fd828d41c225e1-gba3hxh9/klipper/.config'
++ make clean
+  Creating symbolic link out/board
++ make -j4
+  Creating symbolic link out/board
+  Building out/autoconf.h
+  Compiling out/src/command.o
+  Compiling out/src/basecmd.o
+  Compiling out/src/debugcmds.o
+  Compiling out/src/sched.o
+  Compiling out/src/initial_pins.o
+  Compiling out/src/gpiocmds.o
+  Compiling out/src/stepper.o
+  Compiling out/src/endstop.o
+  Compiling out/src/trsync.o
+  Compiling out/src/adccmds.o
+  Compiling out/src/spicmds.o
+  Compiling out/src/i2ccmds.o
+  Compiling out/src/pwmcmds.o
+  Compiling out/src/sdiocmds.o
+  Compiling out/src/buttons.o
+  Compiling out/src/tmcuart.o
+  Compiling out/src/neopixel.o
+src/neopixel.c:35:1: warning: always_inline function might not be inlinable [-Wattributes]
+ nsecs_to_ticks(uint32_t ns)
+ ^~~~~~~~~~~~~~
+  Compiling out/src/pulse_counter.o
+  Compiling out/src/lcd_st7920.o
+  Compiling out/src/lcd_hd44780.o
+  Compiling out/src/spi_software.o
+  Compiling out/src/i2c_software.o
+  Compiling out/src/thermocouple.o
+  Compiling out/src/sensor_adxl345.o
+  Compiling out/src/sensor_lis2dw.o
+  Compiling out/src/sensor_bmi160.o
+  Compiling out/src/sensor_mpu9250.o
+  Compiling out/src/sensor_icm20948.o
+  Compiling out/src/sensor_hx71x.o
+  Compiling out/src/sensor_cs1237.o
+  Compiling out/src/sensor_ads1220.o
+  Compiling out/src/sensor_ads131m0x.o
+  Compiling out/src/sensor_ldc1612.o
+  Compiling out/src/sensor_angle.o
+  Compiling out/src/sensor_bulk.o
+  Compiling out/src/sos_filter.o
+  Compiling out/src/trigger_analog.o
+  Compiling out/src/stm32/watchdog.o
+  Compiling out/src/stm32/clockline.o
+  Compiling out/src/stm32/dfu_reboot.o
+  Compiling out/src/generic/crc16_ccitt.o
+  Compiling out/src/generic/armcm_boot.o
+  Compiling out/src/generic/armcm_irq.o
+  Compiling out/src/generic/armcm_reset.o
+  Compiling out/src/stm32/stm32f4.o
+  Compiling out/src/../lib/stm32f4/system_stm32f4xx.o
+  Compiling out/src/generic/armcm_timer.o
+  Compiling out/src/stm32/gpio.o
+  Compiling out/src/stm32/gpioperiph.o
+  Compiling out/src/stm32/adc.o
+  Compiling out/src/stm32/spi.o
+  Compiling out/src/stm32/i2c.o
+  Compiling out/src/stm32/serial.o
+  Compiling out/src/generic/serial_irq.o
+  Compiling out/src/stm32/hard_pwm.o
+  Compiling out/src/stm32/sdio.o
+  Preprocessing out/src/generic/armcm_link.ld
+  Building out/compile_time_request.o
+Loaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-d691ad66b0d1475983fd828d41c225e1-gba3hxh9/klipper/.config'
+Minimal configuration saved to 'out/defconfig'
+Version: v0.14.0+c9559fa-20261224_215327-spad-d399
+  Linking out/klipper.elf
+scripts/check-gcc.sh: line 7: readelf: not found
+scripts/check-gcc.sh: line 8: readelf: not found
+  Creating bin file out/klipper.bin

@@ -1,0 +1,343 @@
+{
+  "adapter_records": [
+    {
+      "bootloader": "64KiB bootloader",
+      "bootloader_offset": 65536,
+      "bootloader_symbol": "CONFIG_STM32_FLASH_START_10000",
+      "clock": "8 MHz crystal",
+      "clock_hz": "8000000",
+      "clock_symbol": "CONFIG_STM32_CLOCK_REF_8M",
+      "extra_options": false,
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "interface_kind": "serial",
+      "interface_symbol": "CONFIG_STM32_SERIAL_USART1",
+      "legacy_config_sha256": "8da059022a04c6076df562821df8a85344d2974c01b4fc9179638ad4dd11d9b2",
+      "model": "STM32F401",
+      "modern_config_sha256": "341e82cace12e71077dc2131c0aa2e7174cb2bdb8fd7792d80571e38204b5016",
+      "recorded_utc": "2026-12-24T20:52:45Z",
+      "status": "applied"
+    },
+    {
+      "bootloader": "64KiB bootloader",
+      "bootloader_offset": 65536,
+      "bootloader_symbol": "CONFIG_STM32_FLASH_START_10000",
+      "clock": "8 MHz crystal",
+      "clock_hz": "8000000",
+      "clock_symbol": "CONFIG_STM32_CLOCK_REF_8M",
+      "extra_options": false,
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "interface_kind": "serial",
+      "interface_symbol": "CONFIG_STM32_SERIAL_USART1",
+      "legacy_config_sha256": "8da059022a04c6076df562821df8a85344d2974c01b4fc9179638ad4dd11d9b2",
+      "model": "STM32F401",
+      "modern_config_sha256": "341e82cace12e71077dc2131c0aa2e7174cb2bdb8fd7792d80571e38204b5016",
+      "recorded_utc": "2026-12-24T20:59:05Z",
+      "status": "applied"
+    }
+  ],
+  "builder_processes": [
+    {
+      "cmdline": "/mnt/UDISK/sonicpad/current/python/bin/python3.12 /usr/lib/sonicpad/mcu_builder.service_compat.py mcu_builder.service --port 8070",
+      "pid": 4409
+    }
+  ],
+  "builds": [
+    {
+      "build_id": "d691ad66b0d1475983fd828d41c225e1",
+      "build_log": "build_id=d691ad66b0d1475983fd828d41c225e1\nsource_version=v0.14.0\nsource_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310\n+ make olddefconfig\n  Creating symbolic link out/board\nLoaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-d691ad66b0d1475983fd828d41c225e1-gba3hxh9/klipper/.config'\nConfiguration saved to '/mnt/UDISK/sonicpad/work/workspaces/build-d691ad66b0d1475983fd828d41c225e1-gba3hxh9/klipper/.config'\n+ make clean\n  Creating symbolic link out/board\n+ make -j4\n  Creating symbolic link out/board\n  Building out/autoconf.h\n  Compiling out/src/command.o\n  Compiling out/src/basecmd.o\n  Compiling out/src/debugcmds.o\n  Compiling out/src/sched.o\n  Compiling out/src/initial_pins.o\n  Compiling out/src/gpiocmds.o\n  Compiling out/src/stepper.o\n  Compiling out/src/endstop.o\n  Compiling out/src/trsync.o\n  Compiling out/src/adccmds.o\n  Compiling out/src/spicmds.o\n  Compiling out/src/i2ccmds.o\n  Compiling out/src/pwmcmds.o\n  Compiling out/src/sdiocmds.o\n  Compiling out/src/buttons.o\n  Compiling out/src/tmcuart.o\n  Compiling out/src/neopixel.o\nsrc/neopixel.c:35:1: warning: always_inline function might not be inlinable [-Wattributes]\n nsecs_to_ticks(uint32_t ns)\n ^~~~~~~~~~~~~~\n  Compiling out/src/pulse_counter.o\n  Compiling out/src/lcd_st7920.o\n  Compiling out/src/lcd_hd44780.o\n  Compiling out/src/spi_software.o\n  Compiling out/src/i2c_software.o\n  Compiling out/src/thermocouple.o\n  Compiling out/src/sensor_adxl345.o\n  Compiling out/src/sensor_lis2dw.o\n  Compiling out/src/sensor_bmi160.o\n  Compiling out/src/sensor_mpu9250.o\n  Compiling out/src/sensor_icm20948.o\n  Compiling out/src/sensor_hx71x.o\n  Compiling out/src/sensor_cs1237.o\n  Compiling out/src/sensor_ads1220.o\n  Compiling out/src/sensor_ads131m0x.o\n  Compiling out/src/sensor_ldc1612.o\n  Compiling out/src/sensor_angle.o\n  Compiling out/src/sensor_bulk.o\n  Compiling out/src/sos_filter.o\n  Compiling out/src/trigger_analog.o\n  Compiling out/src/stm32/watchdog.o\n  Compiling out/src/stm32/clockline.o\n  Compiling out/src/stm32/dfu_reboot.o\n  Compiling out/src/generic/crc16_ccitt.o\n  Compiling out/src/generic/armcm_boot.o\n  Compiling out/src/generic/armcm_irq.o\n  Compiling out/src/generic/armcm_reset.o\n  Compiling out/src/stm32/stm32f4.o\n  Compiling out/src/../lib/stm32f4/system_stm32f4xx.o\n  Compiling out/src/generic/armcm_timer.o\n  Compiling out/src/stm32/gpio.o\n  Compiling out/src/stm32/gpioperiph.o\n  Compiling out/src/stm32/adc.o\n  Compiling out/src/stm32/spi.o\n  Compiling out/src/stm32/i2c.o\n  Compiling out/src/stm32/serial.o\n  Compiling out/src/generic/serial_irq.o\n  Compiling out/src/stm32/hard_pwm.o\n  Compiling out/src/stm32/sdio.o\n  Preprocessing out/src/generic/armcm_link.ld\n  Building out/compile_time_request.o\nLoaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-d691ad66b0d1475983fd828d41c225e1-gba3hxh9/klipper/.config'\nMinimal configuration saved to 'out/defconfig'\nVersion: v0.14.0+c9559fa-20261224_215327-spad-d399\n  Linking out/klipper.elf\nscripts/check-gcc.sh: line 7: readelf: not found\nscripts/check-gcc.sh: line 8: readelf: not found\n  Creating bin file out/klipper.bin\n",
+      "build_log_sha256": "d24e6b89378e00905e5ae519c6d0f698c9c3128b63a842afcebad3e338d2fcfa",
+      "klipper_bin_bytes": 36444,
+      "klipper_bin_sha256": "64137995084767612be7fad595905e484f1d28b0a8ce27b0ed3afa20e4db6db6",
+      "klipper_elf_bytes": 474120,
+      "klipper_elf_sha256": "fcb260836d2e42fceb208a7f53d43188bc8109847506775dce18cf533ed139cd",
+      "manifest": {
+        "build_id": "d691ad66b0d1475983fd828d41c225e1",
+        "build_log_sha256": "d24e6b89378e00905e5ae519c6d0f698c9c3128b63a842afcebad3e338d2fcfa",
+        "build_versions": "gcc: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437] binutils: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 2.28.0.20170620",
+        "config_sha256": "341e82cace12e71077dc2131c0aa2e7174cb2bdb8fd7792d80571e38204b5016",
+        "created_at": "2026-12-24T20:53:48Z",
+        "effective_config": {
+          "clock_hz": 84000000,
+          "flash_size": 262144,
+          "low_level_options": false,
+          "mcu": "stm32f401xc",
+          "ram_size": 65536,
+          "ram_start": 536870912
+        },
+        "flash_eligibility": {
+          "actual_hardware_validated": false,
+          "crystal_verified": true,
+          "effective_config_valid": true,
+          "known_board_mismatches": [],
+          "known_board_profile_id": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+          "known_board_profile_matched": true,
+          "known_board_profile_name": "Creality Ender-3 S1 Plus (CR-FDM-V24S1-301)",
+          "offline_build_valid": true,
+          "physical_flash_eligible": true,
+          "reason": "structure and verified board-specific profile match; actual hardware validation remains separate",
+          "structural_binary_valid": true
+        },
+        "outputs": {
+          "klipper.bin": {
+            "bytes": 36444,
+            "sha256": "64137995084767612be7fad595905e484f1d28b0a8ce27b0ed3afa20e4db6db6"
+          },
+          "klipper.elf": {
+            "bytes": 474120,
+            "sha256": "fcb260836d2e42fceb208a7f53d43188bc8109847506775dce18cf533ed139cd"
+          }
+        },
+        "schema": "sonicpad-mcu-build/2",
+        "selected": {
+          "bootloader": {
+            "label": "64KiB bootloader",
+            "offset": 65536,
+            "symbol": "CONFIG_STM32_FLASH_START_10000"
+          },
+          "clock": {
+            "label": "8 MHz crystal",
+            "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+          },
+          "interface": {
+            "baud": 250000,
+            "kind": "serial",
+            "label": "Serial (on USART1 PA10/PA9)",
+            "symbol": "CONFIG_STM32_SERIAL_USART1"
+          }
+        },
+        "source": {
+          "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+          "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+          "version": "v0.14.0"
+        },
+        "status": "success",
+        "toolchain": {
+          "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+          "avr_gcc": "avr-gcc (GCC) 5.4.0",
+          "cpp": "arm-none-eabi-cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+          "make": "GNU Make 4.3"
+        },
+        "validation": {
+          "application_addr": "0x8010000",
+          "bootloader_offset": 65536,
+          "entry": "0x8010000",
+          "flash_base": "0x8000000",
+          "flash_limit": 196608,
+          "format": "arm-elf32",
+          "image_bytes": 36444,
+          "machine": "ARM",
+          "text_addr": "0x8010000",
+          "text_size": 36392,
+          "vector_reset": "0x801266d",
+          "vector_sp": "0x20010000"
+        },
+        "version": {
+          "embedded": "v0.14.0+c9559fa-20261224_215327-spad-d399",
+          "requested": "v0.14.0+c9559fa",
+          "verified": true
+        }
+      },
+      "manifest_sha256": "1b89b5e3b6fc1f3a5e2790d28e05bec9021756c194cbcc7cc41e27d23e286931"
+    },
+    {
+      "build_id": "3749a3f208d644a7a1617be94b83cea3",
+      "build_log": "build_id=3749a3f208d644a7a1617be94b83cea3\nsource_version=v0.14.0\nsource_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310\n+ make olddefconfig\n  Creating symbolic link out/board\nLoaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-3749a3f208d644a7a1617be94b83cea3-18pi2147/klipper/.config'\nConfiguration saved to '/mnt/UDISK/sonicpad/work/workspaces/build-3749a3f208d644a7a1617be94b83cea3-18pi2147/klipper/.config'\n+ make clean\n  Creating symbolic link out/board\n+ make -j4\n  Creating symbolic link out/board\n  Building out/autoconf.h\n  Compiling out/src/sched.o\n  Compiling out/src/command.o\n  Compiling out/src/basecmd.o\n  Compiling out/src/debugcmds.o\n  Compiling out/src/initial_pins.o\n  Compiling out/src/gpiocmds.o\n  Compiling out/src/stepper.o\n  Compiling out/src/endstop.o\n  Compiling out/src/trsync.o\n  Compiling out/src/adccmds.o\n  Compiling out/src/spicmds.o\n  Compiling out/src/i2ccmds.o\n  Compiling out/src/pwmcmds.o\n  Compiling out/src/sdiocmds.o\n  Compiling out/src/buttons.o\n  Compiling out/src/tmcuart.o\n  Compiling out/src/neopixel.o\nsrc/neopixel.c:35:1: warning: always_inline function might not be inlinable [-Wattributes]\n nsecs_to_ticks(uint32_t ns)\n ^~~~~~~~~~~~~~\n  Compiling out/src/pulse_counter.o\n  Compiling out/src/lcd_st7920.o\n  Compiling out/src/lcd_hd44780.o\n  Compiling out/src/spi_software.o\n  Compiling out/src/i2c_software.o\n  Compiling out/src/thermocouple.o\n  Compiling out/src/sensor_adxl345.o\n  Compiling out/src/sensor_lis2dw.o\n  Compiling out/src/sensor_bmi160.o\n  Compiling out/src/sensor_mpu9250.o\n  Compiling out/src/sensor_icm20948.o\n  Compiling out/src/sensor_hx71x.o\n  Compiling out/src/sensor_cs1237.o\n  Compiling out/src/sensor_ads1220.o\n  Compiling out/src/sensor_ads131m0x.o\n  Compiling out/src/sensor_ldc1612.o\n  Compiling out/src/sensor_angle.o\n  Compiling out/src/sensor_bulk.o\n  Compiling out/src/sos_filter.o\n  Compiling out/src/trigger_analog.o\n  Compiling out/src/stm32/watchdog.o\n  Compiling out/src/stm32/clockline.o\n  Compiling out/src/stm32/dfu_reboot.o\n  Compiling out/src/generic/crc16_ccitt.o\n  Compiling out/src/generic/armcm_boot.o\n  Compiling out/src/generic/armcm_irq.o\n  Compiling out/src/generic/armcm_reset.o\n  Compiling out/src/stm32/stm32f4.o\n  Compiling out/src/../lib/stm32f4/system_stm32f4xx.o\n  Compiling out/src/generic/armcm_timer.o\n  Compiling out/src/stm32/gpio.o\n  Compiling out/src/stm32/gpioperiph.o\n  Compiling out/src/stm32/adc.o\n  Compiling out/src/stm32/spi.o\n  Compiling out/src/stm32/i2c.o\n  Compiling out/src/stm32/serial.o\n  Compiling out/src/generic/serial_irq.o\n  Compiling out/src/stm32/hard_pwm.o\n  Compiling out/src/stm32/sdio.o\n  Preprocessing out/src/generic/armcm_link.ld\n  Building out/compile_time_request.o\nLoaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-3749a3f208d644a7a1617be94b83cea3-18pi2147/klipper/.config'\nMinimal configuration saved to 'out/defconfig'\nVersion: v0.14.0+c9559fa-20261224_215947-spad-d399\n  Linking out/klipper.elf\nscripts/check-gcc.sh: line 7: readelf: not found\nscripts/check-gcc.sh: line 8: readelf: not found\n  Creating bin file out/klipper.bin\n",
+      "build_log_sha256": "2e2feea2e6de84581d3f439b4219729508ac5ee4c1ba32f811cd1031ecfef625",
+      "klipper_bin_bytes": 36444,
+      "klipper_bin_sha256": "10c982220138a1830107602ff89741afe211ea72648bf2df305fa7e284ecda47",
+      "klipper_elf_bytes": 474120,
+      "klipper_elf_sha256": "e3383261fa51d7a29664f1876c1bc9eed0aa25643f90ffcfe72d9cf99bcc6bd8",
+      "manifest": {
+        "build_id": "3749a3f208d644a7a1617be94b83cea3",
+        "build_log_sha256": "2e2feea2e6de84581d3f439b4219729508ac5ee4c1ba32f811cd1031ecfef625",
+        "build_versions": "gcc: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437] binutils: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 2.28.0.20170620",
+        "config_sha256": "341e82cace12e71077dc2131c0aa2e7174cb2bdb8fd7792d80571e38204b5016",
+        "created_at": "2026-12-24T21:00:07Z",
+        "effective_config": {
+          "clock_hz": 84000000,
+          "flash_size": 262144,
+          "low_level_options": false,
+          "mcu": "stm32f401xc",
+          "ram_size": 65536,
+          "ram_start": 536870912
+        },
+        "flash_eligibility": {
+          "actual_hardware_validated": false,
+          "crystal_verified": true,
+          "effective_config_valid": true,
+          "known_board_mismatches": [],
+          "known_board_profile_id": "ender3_s1_plus_cr_fdm_v24s1_301_stm32f401_64k",
+          "known_board_profile_matched": true,
+          "known_board_profile_name": "Creality Ender-3 S1 Plus (CR-FDM-V24S1-301)",
+          "offline_build_valid": true,
+          "physical_flash_eligible": true,
+          "reason": "structure and verified board-specific profile match; actual hardware validation remains separate",
+          "structural_binary_valid": true
+        },
+        "outputs": {
+          "klipper.bin": {
+            "bytes": 36444,
+            "sha256": "10c982220138a1830107602ff89741afe211ea72648bf2df305fa7e284ecda47"
+          },
+          "klipper.elf": {
+            "bytes": 474120,
+            "sha256": "e3383261fa51d7a29664f1876c1bc9eed0aa25643f90ffcfe72d9cf99bcc6bd8"
+          }
+        },
+        "schema": "sonicpad-mcu-build/2",
+        "selected": {
+          "bootloader": {
+            "label": "64KiB bootloader",
+            "offset": 65536,
+            "symbol": "CONFIG_STM32_FLASH_START_10000"
+          },
+          "clock": {
+            "label": "8 MHz crystal",
+            "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+          },
+          "interface": {
+            "baud": 250000,
+            "kind": "serial",
+            "label": "Serial (on USART1 PA10/PA9)",
+            "symbol": "CONFIG_STM32_SERIAL_USART1"
+          }
+        },
+        "source": {
+          "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+          "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+          "version": "v0.14.0"
+        },
+        "status": "success",
+        "toolchain": {
+          "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+          "avr_gcc": "avr-gcc (GCC) 5.4.0",
+          "cpp": "arm-none-eabi-cpp (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+          "make": "GNU Make 4.3"
+        },
+        "validation": {
+          "application_addr": "0x8010000",
+          "bootloader_offset": 65536,
+          "entry": "0x8010000",
+          "flash_base": "0x8000000",
+          "flash_limit": 196608,
+          "format": "arm-elf32",
+          "image_bytes": 36444,
+          "machine": "ARM",
+          "text_addr": "0x8010000",
+          "text_size": 36392,
+          "vector_reset": "0x801266d",
+          "vector_sp": "0x20010000"
+        },
+        "version": {
+          "embedded": "v0.14.0+c9559fa-20261224_215947-spad-d399",
+          "requested": "v0.14.0+c9559fa",
+          "verified": true
+        }
+      },
+      "manifest_sha256": "e9710d2ec0931ee74a65d700d02686bc84f973320b51cb39c5bc2198fa7d51ed"
+    }
+  ],
+  "collected_at_utc": "2026-12-24T21:06:50Z",
+  "exported": {
+    "bytes": 36444,
+    "matches_build_id": "3749a3f208d644a7a1617be94b83cea3",
+    "matches_manifest": true,
+    "mtime_utc": "2026-12-24T21:00:29Z",
+    "path": "/mnt/exUDISK/klipper.bin",
+    "sha256": "10c982220138a1830107602ff89741afe211ea72648bf2df305fa7e284ecda47"
+  },
+  "health": {
+    "current": "rc4",
+    "failure_streak": 0,
+    "freshness": {
+      "builder": 1,
+      "klipper_slot_1": 1,
+      "moonraker_slot_1": 1,
+      "moonraker_slot_2": 1,
+      "moonraker_slot_3": 1,
+      "moonraker_slot_4": 1,
+      "proxy": 1
+    },
+    "healthy": true,
+    "trial": null,
+    "verify_ok": true
+  },
+  "hotfix": {
+    "backup_root": "/mnt/UDISK/sonicpad/hotfix/qt-bridge-20261224T203428Z",
+    "live_sha256": {
+      "etc/init.d/sonicpad-builder": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+      "usr/lib/sonicpad/mcu_builder.service_compat.py": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+      "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+      "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+    },
+    "manifest": {
+      "backup_root": "/mnt/UDISK/sonicpad/hotfix/qt-bridge-20261224T203428Z",
+      "created_utc": "2026-12-24T20:34:28Z",
+      "original_frontend_sha256": "81a1a7157becb3ea98f90ca4b2eff82b736a97f0f632010650fd87b0896a7831",
+      "rows": [
+        {
+          "changed": true,
+          "existed": true,
+          "original_mode": 489,
+          "original_sha256": "81a1a7157becb3ea98f90ca4b2eff82b736a97f0f632010650fd87b0896a7831",
+          "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js"
+        },
+        {
+          "changed": true,
+          "existed": true,
+          "original_mode": 493,
+          "original_sha256": "ff6af2115bb3a2d17e45234bef58c3797a253a632c269154aa1cf96295de8bf3",
+          "rel": "etc/init.d/sonicpad-builder"
+        },
+        {
+          "changed": true,
+          "existed": false,
+          "original_mode": null,
+          "original_sha256": null,
+          "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py"
+        },
+        {
+          "changed": true,
+          "existed": false,
+          "original_mode": null,
+          "original_sha256": null,
+          "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py"
+        }
+      ],
+      "schema": "sonicpad-phase3f-qt-bridge-hotfix/1"
+    }
+  },
+  "release_text": "rootfs=1.0.6.54.24-rc4\nruntime=rc4\nbase=1.0.6.54.20\n",
+  "root_cmdline": "root=/dev/mmcblk0p8",
+  "schema": "sonicpad-phase3f-qt-bridge-live-validation/1",
+  "slot_hashes": {
+    "bootA_p5": "84eeb658e208ac823ae41c4bdca4468023f6b9a060156e59808bdb0500bd354d",
+    "expected_bootA_p5": "84eeb658e208ac823ae41c4bdca4468023f6b9a060156e59808bdb0500bd354d",
+    "expected_rootfsA_p7": "71341330b45102908ab219228a6e60eced9b21dcba163336f642ecc98af3d9b6",
+    "rootfsA_p7": "71341330b45102908ab219228a6e60eced9b21dcba163336f642ecc98af3d9b6"
+  },
+  "usb_entries": [
+    {
+      "bytes": 4096,
+      "mtime_utc": "2026-12-24T12:39:54Z",
+      "name": "System Volume Information"
+    },
+    {
+      "bytes": 195,
+      "mtime_utc": "2026-12-24T02:45:40Z",
+      "name": "config.ini",
+      "sha256": "cf8cc222fa075760046f2665b6e39fdabae079ee0e836f62f0195fbb973bdd12"
+    },
+    {
+      "bytes": 36444,
+      "mtime_utc": "2026-12-24T21:00:29Z",
+      "name": "klipper.bin",
+      "sha256": "10c982220138a1830107602ff89741afe211ea72648bf2df305fa7e284ecda47"
+    },
+    {
+      "bytes": 502370816,
+      "mtime_utc": "2026-12-24T02:45:32Z",
+      "name": "t800-sonic_lcd-ab_1.0.6.54.24.swu"
+    }
+  ]
+}

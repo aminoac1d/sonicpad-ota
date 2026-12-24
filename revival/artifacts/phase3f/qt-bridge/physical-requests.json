@@ -1,0 +1,69 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "build_id": "82e00d38c2be452d9c12bcf89e6866cb",
+      "failure_log": "build_id=82e00d38c2be452d9c12bcf89e6866cb\nsource_version=v0.14.0\nsource_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310\n+ make olddefconfig\n  Creating symbolic link out/board\nwarning: the value '' is invalid for CLOCK_REF_FREQ (defined at src/stm32/Kconfig:367), which has type int -- assignment ignored\nwarning: the value '' is invalid for CANBUS_FREQUENCY (defined at src/Kconfig:297), which has type int -- assignment ignored\nLoaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-82e00d38c2be452d9c12bcf89e6866cb-9qu44z0e/klipper/.config'\nConfiguration saved to '/mnt/UDISK/sonicpad/work/workspaces/build-82e00d38c2be452d9c12bcf89e6866cb-9qu44z0e/klipper/.config'\n",
+      "failure_log_sha256": "92061fb13511109c14e2a8169bdf1b0fdb39c097516de06d9242379e00bc4ed5",
+      "legacy_response": {
+        "code": 100,
+        "data": "CONFIG_LOW_LEVEL_OPTIONS=y\n#CONFIG_MACH_AVRisnotset\n#CONFIG_MACH_LINUXisnotset\n#CONFIG_MACH_LPC176Xisnotset\n#CONFIG_MACH_PRUisnotset\n#CONFIG_MACH_RP2040isnotset\n#CONFIG_MACH_SAMisnotset\n#CONFIG_MACH_SAMDisnotset\n#CONFIG_MACH_SIMUisnotset\nCONFIG_MACH_STM32=y\nCONFIG_BOARD_DIRECTORY=\"stm32\"\nCONFIG_MCU=\"stm32f401xc\"\nCONFIG_CLOCK_FREQ=84000000\nCONFIG_USBSERIAL=y\nCONFIG_FLASH_START=0x8000000\nCONFIG_FLASH_SIZE=0x40000\nCONFIG_RAM_START=0x20000000\nCONFIG_RAM_SIZE=0x10000\nCONFIG_STACK_SIZE=512\nCONFIG_STM32_SELECT=y\n#CONFIG_MACH_STM32F031isnotset\n#CONFIG_MACH_STM32F042isnotset\n#CONFIG_MACH_STM32F070isnotset\n#CONFIG_MACH_STM32F072isnotset\n#CONFIG_MACH_STM32F103isnotset\n#CONFIG_MACH_STM32F207isnotset\nCONFIG_MACH_STM32F401=y\n#CONFIG_MACH_STM32F405isnotset\n#CONFIG_MACH_STM32F407isnotset\n#CONFIG_MACH_STM32F429isnotset\n#CONFIG_MACH_STM32F446isnotset\n#CONFIG_MACH_STM32H743isnotset\n#CONFIG_MACH_STM32H750isnotset\nCONFIG_MACH_STM32F4=y\nCONFIG_HAVE_STM32_USBOTG=y\nCONFIG_HAVE_STM32_CANBUS=y\n#CONFIG_STM32_FLASH_START_4000isnotset\n#CONFIG_STM32_FLASH_START_10000isnotset\n#CONFIG_STM32_FLASH_START_0000isnotset\n#CONFIG_STM32_CLOCK_REF_12Misnotset\n#CONFIG_STM32_CLOCK_REF_16Misnotset\n#CONFIG_STM32_CLOCK_REF_25Misnotset\n#CONFIG_STM32_CLOCK_REF_8Misnotset\n#CONFIG_STM32_CLOCK_REF_INTERNALisnotset\nCONFIG_CLOCK_REF_FREQ=\nCONFIG_STM32F0_TRIM=16\n#CONFIG_STM32_CANBUS_PA11_PA12isnotset\n#CONFIG_STM32_CANBUS_PB12_PB13isnotset\n#CONFIG_STM32_CANBUS_PB5_PB6isnotset\n#CONFIG_STM32_CANBUS_PB8_PB9isnotset\n#CONFIG_STM32_CANBUS_PD0_PD1isnotset\n#CONFIG_STM32_CANBUS_PI9_PH13isnotset\n#CONFIG_STM32_SERIAL_USART1isnotset\n#CONFIG_STM32_SERIAL_USART1_ALT_PB7_PB6isnotset\n#CONFIG_STM32_SERIAL_USART2isnotset\n#CONFIG_STM32_SERIAL_USART2_ALT_PD6_PD5isnotset\n#CONFIG_STM32_USB_PA11_PA12isnotset\nCONFIG_CANBUS_FREQUENCY=\nCONFIG_USB_VENDOR_ID=0x1d50\nCONFIG_USB_DEVICE_ID=0x614e\n#CONFIG_USB_SERIAL_NUMBER_CHIPIDisnotset\nCONFIG_USB_SERIAL_NUMBER=\"12345\"\n\n#\n#USBids\n#\n#endofUSBids\n\nCONFIG_INITIAL_PINS=\"\"\nCONFIG_HAVE_GPIO=y\nCONFIG_HAVE_GPIO_ADC=y\nCONFIG_HAVE_GPIO_SPI=y\nCONFIG_HAVE_GPIO_I2C=y\nCONFIG_HAVE_GPIO_HARD_PWM=y\nCONFIG_HAVE_GPIO_BITBANGING=y\nCONFIG_HAVE_STRICT_TIMING=y\nCONFIG_HAVE_CHIPID=y\nCONFIG_HAVE_STEPPER_BOTH_EDGE=y\nCONFIG_INLINE_STEPPER_HACK=y",
+        "method": "compileConfig",
+        "timestamp_local": "2026-12-24 19:55:38"
+      },
+      "published_output": false,
+      "request": {
+        "method": "compileConfig",
+        "params": {
+          "Bootloader": "4000",
+          "Clock": "8000000",
+          "GPIO_pins": "",
+          "Interface": "USB_PA11_PA12",
+          "MCU": "STM32F401",
+          "USB_device_ID": "0x614e",
+          "USB_serial_number": "12345",
+          "USB_vendor_ID": "0x1d50",
+          "controller": "STM32",
+          "extraOptions": false,
+          "usbSerialNumberChip": false
+        },
+        "timestamp_local": "2026-12-24 19:55:38"
+      },
+      "request_timestamp_local": "2026-12-24 19:55:38"
+    },
+    {
+      "attempt": 2,
+      "build_id": "4d61b71f72684dea81cfaf9295b20c36",
+      "failure_log": "build_id=4d61b71f72684dea81cfaf9295b20c36\nsource_version=v0.14.0\nsource_commit=c9559fa04ec6b11fb1a9a1610903546319fcf310\n+ make olddefconfig\n  Creating symbolic link out/board\nwarning: the value '' is invalid for CLOCK_REF_FREQ (defined at src/stm32/Kconfig:367), which has type int -- assignment ignored\nwarning: the value '' is invalid for CANBUS_FREQUENCY (defined at src/Kconfig:297), which has type int -- assignment ignored\nLoaded configuration '/mnt/UDISK/sonicpad/work/workspaces/build-4d61b71f72684dea81cfaf9295b20c36-9pr4mhbj/klipper/.config'\nConfiguration saved to '/mnt/UDISK/sonicpad/work/workspaces/build-4d61b71f72684dea81cfaf9295b20c36-9pr4mhbj/klipper/.config'\n",
+      "failure_log_sha256": "3e01d69da1dc57dcc68b0d85bcfb09fd995d3fef25d5bc04a175402e4e0822cc",
+      "legacy_response": {
+        "code": 100,
+        "data": "CONFIG_LOW_LEVEL_OPTIONS=y\n#CONFIG_MACH_AVRisnotset\n#CONFIG_MACH_LINUXisnotset\n#CONFIG_MACH_LPC176Xisnotset\n#CONFIG_MACH_PRUisnotset\n#CONFIG_MACH_RP2040isnotset\n#CONFIG_MACH_SAMisnotset\n#CONFIG_MACH_SAMDisnotset\n#CONFIG_MACH_SIMUisnotset\nCONFIG_MACH_STM32=y\nCONFIG_BOARD_DIRECTORY=\"stm32\"\nCONFIG_MCU=\"stm32f401xc\"\nCONFIG_CLOCK_FREQ=84000000\nCONFIG_FLASH_START=0x8000000\nCONFIG_FLASH_SIZE=0x40000\nCONFIG_RAM_START=0x20000000\nCONFIG_RAM_SIZE=0x10000\nCONFIG_STACK_SIZE=512\nCONFIG_STM32_SELECT=y\n#CONFIG_MACH_STM32F031isnotset\n#CONFIG_MACH_STM32F042isnotset\n#CONFIG_MACH_STM32F070isnotset\n#CONFIG_MACH_STM32F072isnotset\n#CONFIG_MACH_STM32F103isnotset\n#CONFIG_MACH_STM32F207isnotset\nCONFIG_MACH_STM32F401=y\n#CONFIG_MACH_STM32F405isnotset\n#CONFIG_MACH_STM32F407isnotset\n#CONFIG_MACH_STM32F429isnotset\n#CONFIG_MACH_STM32F446isnotset\n#CONFIG_MACH_STM32H743isnotset\n#CONFIG_MACH_STM32H750isnotset\nCONFIG_MACH_STM32F4=y\nCONFIG_HAVE_STM32_USBOTG=y\nCONFIG_HAVE_STM32_CANBUS=y\n#CONFIG_STM32_FLASH_START_4000isnotset\n#CONFIG_STM32_FLASH_START_10000isnotset\n#CONFIG_STM32_FLASH_START_0000isnotset\n#CONFIG_STM32_CLOCK_REF_12Misnotset\n#CONFIG_STM32_CLOCK_REF_16Misnotset\n#CONFIG_STM32_CLOCK_REF_25Misnotset\n#CONFIG_STM32_CLOCK_REF_8Misnotset\n#CONFIG_STM32_CLOCK_REF_INTERNALisnotset\nCONFIG_CLOCK_REF_FREQ=\nCONFIG_STM32F0_TRIM=16\n#CONFIG_STM32_CANBUS_PA11_PA12isnotset\n#CONFIG_STM32_CANBUS_PB12_PB13isnotset\n#CONFIG_STM32_CANBUS_PB5_PB6isnotset\n#CONFIG_STM32_CANBUS_PB8_PB9isnotset\n#CONFIG_STM32_CANBUS_PD0_PD1isnotset\n#CONFIG_STM32_CANBUS_PI9_PH13isnotset\n#CONFIG_STM32_SERIAL_USART1isnotset\n#CONFIG_STM32_SERIAL_USART1_ALT_PB7_PB6isnotset\n#CONFIG_STM32_SERIAL_USART2isnotset\n#CONFIG_STM32_SERIAL_USART2_ALT_PD6_PD5isnotset\n#CONFIG_STM32_USB_PA11_PA12isnotset\nCONFIG_CANBUS_FREQUENCY=\nCONFIG_USB_VENDOR_ID=0x1d50\nCONFIG_USB_DEVICE_ID=0x614e\n#CONFIG_USB_SERIAL_NUMBER_CHIPIDisnotset\nCONFIG_USB_SERIAL_NUMBER=\"12345\"\nCONFIG_INITIAL_PINS=\"\"\nCONFIG_HAVE_GPIO=y\nCONFIG_HAVE_GPIO_ADC=y\nCONFIG_HAVE_GPIO_SPI=y\nCONFIG_HAVE_GPIO_I2C=y\nCONFIG_HAVE_GPIO_HARD_PWM=y\nCONFIG_HAVE_GPIO_BITBANGING=y\nCONFIG_HAVE_STRICT_TIMING=y\nCONFIG_HAVE_CHIPID=y\nCONFIG_HAVE_STEPPER_BOTH_EDGE=y\nCONFIG_INLINE_STEPPER_HACK=y",
+        "method": "compileConfig",
+        "timestamp_local": "2026-12-24 20:37:02"
+      },
+      "published_output": false,
+      "request": {
+        "method": "compileConfig",
+        "params": {
+          "Bootloader": "10000",
+          "Clock": "8000000",
+          "GPIO_pins": "",
+          "Interface": "SERIAL_USART1",
+          "MCU": "STM32F401",
+          "USB_device_ID": "0x614e",
+          "USB_serial_number": "12345",
+          "USB_vendor_ID": "0x1d50",
+          "controller": "STM32",
+          "extraOptions": false,
+          "usbSerialNumberChip": false
+        },
+        "timestamp_local": "2026-12-24 20:37:02"
+      },
+      "request_timestamp_local": "2026-12-24 20:37:02"
+    }
+  ],
+  "captured_from": "physical SonicPad spad-d399, RC4 hotfixed slot B, 2026-12-24",
+  "schema": "sonicpad-phase3f-qt-bridge-physical-capture/1",
+  "source_log": "/mnt/UDISK/printer_logs/qt.log"
+}

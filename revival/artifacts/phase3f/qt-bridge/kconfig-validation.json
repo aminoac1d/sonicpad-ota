@@ -1,0 +1,308 @@
+{
+  "count": 15,
+  "failures": [],
+  "kconfig_archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+  "ok": true,
+  "results": [
+    {
+      "bootloader": "16KiB bootloader (HID Bootloader)",
+      "checks": {
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "USB (on PA11/PA12)",
+      "label": "physical-attempt-1",
+      "mcu": "\"stm32f401xc\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "64KiB bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "physical-attempt-2",
+      "mcu": "\"stm32f401xc\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F103",
+      "mcu": "\"stm32f103xe\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F207",
+      "mcu": "\"stm32f207xx\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F401",
+      "mcu": "\"stm32f401xc\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F405",
+      "mcu": "\"stm32f405xx\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F407",
+      "mcu": "\"stm32f407xx\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F429",
+      "mcu": "\"stm32f429xx\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F446",
+      "mcu": "\"stm32f446xx\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F031",
+      "mcu": "\"stm32f031x6\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F042",
+      "mcu": "\"stm32f042x6\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F070",
+      "mcu": "\"stm32f070xb\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32F072",
+      "mcu": "\"stm32f072xb\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32H743",
+      "mcu": "\"stm32h743xx\"",
+      "ok": true,
+      "warnings": []
+    },
+    {
+      "bootloader": "No bootloader",
+      "checks": {
+        "baud": true,
+        "bootloader_symbol": true,
+        "clock_hz": true,
+        "interface_symbol": true,
+        "mcu": true,
+        "model": true,
+        "model_symbol": true,
+        "no_empty_clock_warning": true,
+        "rc0": true
+      },
+      "clock": "8 MHz crystal",
+      "interface": "Serial (on USART1 PA10/PA9)",
+      "label": "model-STM32H750",
+      "mcu": "\"stm32h750xx\"",
+      "ok": true,
+      "warnings": []
+    }
+  ],
+  "schema": "sonicpad-phase3f-qt-bridge-kconfig-validation/1"
+}
