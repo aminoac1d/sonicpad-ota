@@ -120,10 +120,11 @@ not part of this repository.
 
 ## 6. Status after this continuation
 
-- Implementation and unit tests are in `f5b186d`.
+- Implementation and unit tests are committed and pushed as `f5b186d`.
 - Offline RC6 rootfs, full/minimal SWU, standalone IMG and private checksums
-  were built and validated; see [the RC6 release report](PHASE3H_RC6_RELEASE_REPORT.md)
+  were built and validated; evidence, report and acceptance guide are pushed
+  as `678f3e0`. See [the RC6 release report](PHASE3H_RC6_RELEASE_REPORT.md)
   and [the offline summary](../artifacts/phase3h/rc6-release-summary.json).
-- Remaining work is documentation/commit, followed by the physical gates in the
-  release report. No device or printer was accessed or modified while building
-  RC6.
+- All code/offline-documentation tasks from the recovered plan are complete.
+  The only remaining items are the physical owner gates in the release
+  report. No device or printer was accessed or modified while building RC6.
