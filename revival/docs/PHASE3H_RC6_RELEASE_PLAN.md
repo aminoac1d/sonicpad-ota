@@ -160,8 +160,10 @@ The official recovery
 - each 1024-byte entry at `0x400 + i*0x400` has
   `maintype[8]`, `subtype[16]`, `filename[256]`, stored/original lengths at
   offsets 0x124/0x12c and a 32-bit absolute data offset at 0x134;
-- data chunks are 16-byte aligned; the file is padded with `0xCD` to a
-  4 KiB multiple;
+- each stored payload length is 16-byte aligned with zero padding; the next
+  file starts at the next **1024-byte** boundary, with `0xCD` filling the
+  inter-file gaps; EOF is padded with `0xCD` to a 4 KiB multiple (verified
+  against all 41 entries and all 22 inter-file gaps of the official template);
 - every `V… .fex` entry is the 4-byte little-endian **sum of 32-bit LE words**
   of the preceding payload; verified for all eight V entries;
 - the two `boot.fex` (10,969,088 B), two `rootfs.fex` (446,038,016 B), two
@@ -186,9 +188,10 @@ replace only:
 
 All other segments (sys_config, dtb, sys_partition, boot0, boot-resource,
 sunxi_gpt/mbr, tools, …) stay byte-identical to the official template.
-Offsets/lengths are recomputed sequentially from `0xA800` with 16-byte
-alignment, `total_image_size` updated and EOF padded to 4096 bytes with
-`0xCD` as in the template. Output name:
+Offsets/lengths are recomputed sequentially from `0xA800`: each stored length
+is rounded up to 16 bytes, each following offset is rounded up to 1024 bytes,
+the gaps are filled with `0xCD`, `total_image_size` is updated and EOF is
+padded to 4096 bytes with `0xCD` as in the template. Output name:
 `t800-sonic_lcd_uart0-1.0.6.54.26.img`.
 
 Both A/B slots receive the same RC6 system; the env boots slot A on first

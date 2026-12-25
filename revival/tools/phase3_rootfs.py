@@ -36,6 +36,19 @@ BUILDER_PATH_PREFIXES = ("/api/feedback/update_klipper_bin",
 # old hard-coded 60-second bound let early init scripts return without ever
 # registering a procd instance.
 RUNTIME_WAIT_SECONDS = 300
+OTA_ISOLATION_HOST = "upgrade-pkg-yjy.creality.com"
+OTA_ISOLATION_MARKER = "etc/sonicpad-ota-isolation.json"
+OTA_ALLOWED_METHODS = (
+    "udisk_upgrade_file", "udisk_ignore_upgrade", "udisk_update_faq",
+    "udisk_update_faq_cancel", "udisk_update_faq_complete",
+    "udisk_display_upgrade", "restore_factory", "cancel_upgrade",
+    "clear_upgrade", "get_system_upgrade_progess",
+)
+OTA_THINGSBOARD_MODULES = (
+    "usr/share/klipper-brain/CrealityPrint/printer/master_cxthingsboard.cpython-37.so",
+    "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so",
+    "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so",
+)
 BUILDER_LOCATIONS = """        # Firmware generation is on-device only: the Qt browser loads the UI
         # from 127.0.0.1, while LAN clients must not submit arbitrary builds.
         # nginx access checks $remote_addr, not a spoofable X-Forwarded-For.
@@ -294,6 +307,162 @@ def patch_moonraker_configs(tree):
         path.write_text(text, encoding="utf-8")
 
 
+def enable_ota_isolation(tree):
+    """Apply the RC6 online-OTA isolation policy to a freshly built rootfs tree.
+
+    The vendor init scripts and manual USB SWU path are intentionally left
+    untouched.  The online firmware check/download/install paths are disabled
+    by the local routing proxy, the three ThingsBoard modules that bypass
+    nginx are redirected to that same proxy, and the dedicated update package
+    host is also mapped to a sink address as a secondary layer.
+    """
+    tree = Path(tree)
+    init = tree / "etc/init.d/sonicpad-routing-proxy"
+    require(init.is_file() and not init.is_symlink(),
+            "routing proxy init script missing")
+    init_text = init.read_text(encoding="utf-8")
+    flag = "--ota-isolation"
+    command_tail = " --local-origin http://127.0.0.1 --local-port 80 --dynamic-origin"
+    if init_text.count(flag) == 0:
+        require(init_text.count(command_tail) == 1,
+                "routing proxy command line not in expected form")
+        init_text = init_text.replace(command_tail, command_tail + " " + flag, 1)
+        init.write_text(init_text, encoding="utf-8")
+        init.chmod(0o755)
+        init_status = "patched"
+    elif init_text.count(flag) == 1 and init_text.count(command_tail + " " + flag) == 1:
+        init_status = "already-patched"
+    else:
+        raise ValueError("routing proxy OTA isolation flag is malformed")
+
+    module_results = []
+    old_ports = (b"8004/settings/system_upgrade", b"8003/settings/system_upgrade")
+    new_value = b"8005/settings/system_upgrade"
+    for rel in OTA_THINGSBOARD_MODULES:
+        path = tree / rel
+        require(path.is_file() and not path.is_symlink(),
+                "ThingsBoard module missing: " + rel)
+        before = path.read_bytes()
+        counts = {old.decode("ascii"): before.count(old) for old in old_ports}
+        already = before.count(new_value)
+        old_total = sum(counts.values())
+        if old_total == 3 and already == 0:
+            after = before
+            for old in old_ports:
+                after = after.replace(old, new_value)
+            require(after.count(new_value) == 3 and
+                    sum(after.count(old) for old in old_ports) == 0,
+                    "ThingsBoard OTA redirect assertion failed: " + rel)
+            require(len(after) == len(before),
+                    "ThingsBoard OTA redirect changed module length: " + rel)
+            path.write_bytes(after)
+            status = "patched"
+        elif old_total == 0 and already == 3:
+            after = before
+            status = "already-patched"
+        else:
+            raise ValueError(
+                "unexpected ThingsBoard OTA redirect markers in %s: old=%r new=%d" %
+                (rel, counts, already))
+        module_results.append({
+            "path": rel,
+            "status": status,
+            "replacements": old_total,
+            "old_counts": counts,
+            "redirected_markers": after.count(new_value),
+            "bytes": len(after),
+            "sha256_before": hashlib.sha256(before).hexdigest(),
+            "sha256_after": hashlib.sha256(after).hexdigest(),
+            "same_length": len(before) == len(after),
+        })
+
+    hosts_path = tree / "etc/hosts"
+    hosts_before = hosts_path.read_bytes() if hosts_path.is_file() else b""
+    hosts_text = hosts_before.decode("utf-8")
+    mappings = []
+    for raw_line in hosts_text.splitlines():
+        fields = raw_line.split("#", 1)[0].split()
+        if len(fields) >= 2:
+            mappings.extend((address, name) for name in fields[1:]
+                            if name == OTA_ISOLATION_HOST for address in [fields[0]])
+    if mappings and mappings != [("0.0.0.0", OTA_ISOLATION_HOST)]:
+        raise ValueError("unexpected existing hosts mapping for update package host")
+    if not mappings:
+        if hosts_text and not hosts_text.endswith("\n"):
+            hosts_text += "\n"
+        hosts_text += "0.0.0.0 %s\n" % OTA_ISOLATION_HOST
+        hosts_path.parent.mkdir(parents=True, exist_ok=True)
+        hosts_path.write_text(hosts_text, encoding="utf-8")
+        hosts_status = "patched"
+    else:
+        hosts_status = "already-patched"
+    hosts_after = hosts_path.read_bytes()
+
+    marker = {
+        "schema": "sonicpad-ota-isolation/1",
+        "policy": "disabled-online-creality-firmware-checks-downloads-and-installs",
+        "enabled": True,
+        "primary_enforcement": {
+            "type": "local-routing-proxy",
+            "service_flag": flag,
+            "system_upgrade_path": "/settings/system_upgrade/",
+            "firmware_upgrade_path": "/settings/firmware/upgrade/",
+            "no_update_method": "get_system_upgrade_info",
+            "no_update_response": "success-shaped zero-version payload with empty download URL",
+            "deny_code": "1006",
+        },
+        "manual_usb_and_factory_allowlist": list(OTA_ALLOWED_METHODS),
+        "blocked_online_examples": [
+            "start_system_upgrade", "start_system_install",
+            "download_system_upgrade_file", "get_upgrade_list",
+            "get_firmware_upgrade_info", "download_firmware_upgrade_file",
+        ],
+        "thingsboard_redirected_modules": list(OTA_THINGSBOARD_MODULES),
+        "secondary_hosts_sink": {
+            "host": OTA_ISOLATION_HOST,
+            "address": "0.0.0.0",
+            "role": "defense-in-depth only; the policy does not depend on DNS or /etc/hosts",
+        },
+        "preserved": [
+            "manual offline USB SWU (S99swupdate_autorun, swupdate_cmd*.sh, udisk_upgrade_file)",
+            "vendor factory reset (restore_factory/recovery.sh)",
+            "FEL/PhoenixSuit recovery",
+            "Klipper/Moonraker, BootGuide generate/export and unrelated cloud features",
+        ],
+        "persistence": (
+            "All policy files and the service flag are installed in the read-only "
+            "SquashFS rootfs. Vendor factory reset clears /overlay/* and /mnt/UDISK/* "
+            "only, so the policy returns unchanged after reboot and factory reset."
+        ),
+    }
+    marker_path = tree / OTA_ISOLATION_MARKER
+    marker_path.parent.mkdir(parents=True, exist_ok=True)
+    marker_path.write_text(
+        json.dumps(marker, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    return {
+        "schema": "sonicpad-ota-isolation-build/1",
+        "enabled": True,
+        "init_script": "etc/init.d/sonicpad-routing-proxy",
+        "init_script_flag": flag,
+        "init_script_status": init_status,
+        "modules": module_results,
+        "hosts": {
+            "path": "etc/hosts",
+            "status": hosts_status,
+            "mapping": "0.0.0.0 " + OTA_ISOLATION_HOST,
+            "sha256_before": hashlib.sha256(hosts_before).hexdigest(),
+            "sha256_after": hashlib.sha256(hosts_after).hexdigest(),
+        },
+        "marker": OTA_ISOLATION_MARKER,
+        "marker_sha256": hashlib.sha256(marker_path.read_bytes()).hexdigest(),
+        "allowed_methods": list(OTA_ALLOWED_METHODS),
+        "blocked_paths": ["/settings/system_upgrade/ (non-allowlisted)",
+                          "/settings/firmware/upgrade/"],
+        "service_args_include_flag": True,
+    }
+
+
 def patch_nginx(tree):
     path = tree / "etc/nginx/nginx.conf"
     text = path.read_text(encoding="utf-8")
@@ -499,18 +668,21 @@ KEY_FILES = (
     "etc/init.d/sonicpad-runtime", "etc/init.d/sonicpad-builder",
     "etc/init.d/sonicpad-routing-proxy", "etc/init.d/sonicpad-health",
     "etc/init.d/moonraker_service", "etc/init.d/klipper_service",
-    "etc/nginx/nginx.conf", "etc/sonicpad-release",
+    "etc/nginx/nginx.conf", "etc/sonicpad-release", "etc/hosts",
+    OTA_ISOLATION_MARKER,
     "usr/bin/sonicpad-release",
 )
 
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
     manifest = {
-        "schema": ("sonicpad-phase3f-rc5-rootfs/1"
+        "schema": ("sonicpad-phase3h-rc6-rootfs/1"
+                   if str(getattr(args, "rootfs_version", "")).endswith("-rc6")
+                   else ("sonicpad-phase3f-rc5-rootfs/1"
                    if str(getattr(args, "rootfs_version", "")).endswith("-rc5")
                    else ("sonicpad-phase3e-rc3-rootfs/1"
                          if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
-                         else "sonicpad-phase3d-rc2-rootfs/1")),
+                         else "sonicpad-phase3d-rc2-rootfs/1"))),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
@@ -569,6 +741,8 @@ def main(argv=None):
     ap.add_argument("--manifest", type=Path)
     ap.add_argument("--bootguide-assets", type=Path,
                     help="stage directory produced by phase3f_bootguide_pipeline.py")
+    ap.add_argument("--ota-isolation", action="store_true",
+                    help="enable RC6 online-OTA isolation (manual USB/factory paths preserved)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     archive = args.release_archive.resolve()
@@ -581,11 +755,14 @@ def main(argv=None):
     patch_init_scripts(args.tree)
     patch_moonraker_configs(args.tree)
     patch_nginx(args.tree)
+    ota_result = enable_ota_isolation(args.tree) if args.ota_isolation else None
     add_rc_symlinks(args.tree)
     seed_sha = install_seed(args.tree, archive, args.release_version,
                             args.rootfs_version)
     manifest = build_manifest(args.tree, args, seed_sha, release_sha,
                               args.release_version)
+    if ota_result is not None:
+        manifest["ota_isolation"] = ota_result
     manifest["legacy_mcu_quarantine"] = quarantine_legacy_mcu(args.tree)
     if args.bootguide_assets:
         manifest["bootguide_assets"] = install_bootguide_assets(

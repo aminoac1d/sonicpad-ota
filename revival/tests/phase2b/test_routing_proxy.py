@@ -358,5 +358,169 @@ class BootGuideGuardTests(unittest.TestCase):
         self.assertEqual(r["code"], "0000")
 
 
+class OtaUpstream(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    calls = []
+
+    def log_message(self, *a):
+        pass
+
+    def _handle(self):
+        n = int(self.headers.get("Content-Length", "0") or "0")
+        body = self.rfile.read(n) if n else b""
+        OtaUpstream.calls.append((self.command, self.path, body))
+        out = json.dumps({
+            "code": "0000", "msg": "success",
+            "data": {"upstream": "reached"},
+        }).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(out)
+
+    do_GET = _handle
+    do_POST = _handle
+    do_OPTIONS = _handle
+
+
+class OtaIsolationProxyTests(unittest.TestCase):
+    """RC6 guard: block online update actions, preserve manual USB/factory."""
+
+    @classmethod
+    def setUpClass(cls):
+        OtaUpstream.calls = []
+        cls.up = ThreadingHTTPServer(("127.0.0.1", 0), OtaUpstream)
+        cls.up.daemon_threads = True
+        threading.Thread(target=cls.up.serve_forever, daemon=True).start()
+        cls.proxy = serve("127.0.0.1", 0,
+                          "http://127.0.0.1:%d" % cls.up.server_address[1],
+                          "http://127.0.0.1", 8000, ota_isolation=True)
+        cls.port = cls.proxy.server_address[1]
+        threading.Thread(target=cls.proxy.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.proxy.shutdown()
+        cls.proxy.server_close()
+        cls.up.shutdown()
+        cls.up.server_close()
+
+    def setUp(self):
+        OtaUpstream.calls.clear()
+
+    def get(self, path):
+        return json.load(urllib.request.urlopen(
+            "http://127.0.0.1:%d%s" % (self.port, path), timeout=10))
+
+    def post(self, path, body, content_type="application/json"):
+        if isinstance(body, (dict, list)):
+            data = json.dumps(body).encode()
+        elif isinstance(body, bytes):
+            data = body
+        else:
+            data = body.encode()
+        req = urllib.request.Request(
+            "http://127.0.0.1:%d%s" % (self.port, path), data=data,
+            headers={"Content-Type": content_type})
+        return json.load(urllib.request.urlopen(req, timeout=10))
+
+    def test_get_info_returns_synthetic_no_update_without_upstream(self):
+        r = self.get("/settings/system_upgrade/?method=get_system_upgrade_info")
+        self.assertEqual(r["code"], "0000")
+        self.assertEqual(r["data"]["current_version"], r["data"]["version"])
+        self.assertEqual(r["data"]["current_version"], 0)
+        self.assertEqual(r["data"]["download_url"], "")
+        self.assertFalse(r["data"]["debug_version_upgrade_change_to_the_official_version"])
+        self.assertEqual(OtaUpstream.calls, [])
+
+    def test_json_body_info_is_synthetic_and_does_not_reach_upstream(self):
+        r = self.post("/settings/system_upgrade/",
+                      {"params": {"method": "get_system_upgrade_info"}})
+        self.assertEqual(r["code"], "0000")
+        self.assertEqual(r["data"]["version"], 0)
+        self.assertEqual(OtaUpstream.calls, [])
+
+    def test_online_actions_are_denied_before_upstream(self):
+        for method in ("start_system_upgrade", "start_system_install",
+                       "download_system_upgrade_file", "get_upgrade_list"):
+            r = self.post("/settings/system_upgrade/", {"method": method})
+            self.assertEqual(r["code"], "1006", method)
+            self.assertIn("disabled", r["msg"], method)
+        self.assertEqual(OtaUpstream.calls, [])
+
+    def test_missing_malformed_or_conflicting_methods_fail_closed(self):
+        cases = [
+            ("/settings/system_upgrade/", "", "application/json"),
+            ("/settings/system_upgrade/", b"{not-json", "application/json"),
+            ("/settings/system_upgrade/?method=udisk_upgrade_file",
+             {"method": "start_system_upgrade"}, "application/json"),
+            ("/settings/system_upgrade/?method=get_system_upgrade_info",
+             {"method": "start_system_install"}, "application/json"),
+        ]
+        for path, body, ctype in cases:
+            r = self.post(path, body, ctype)
+            self.assertEqual(r["code"], "1006", (path, body))
+        self.assertEqual(OtaUpstream.calls, [])
+
+    def test_manual_usb_factory_and_cancel_methods_pass_through(self):
+        cases = [
+            ("GET", "/settings/system_upgrade/?method=udisk_upgrade_file", None),
+            ("POST", "/settings/system_upgrade/", {"method": "udisk_ignore_upgrade"}),
+            ("POST", "/settings/system_upgrade/", {"method": "restore_factory"}),
+            ("GET", "/settings/system_upgrade/?method=cancel_upgrade", None),
+            ("POST", "/settings/system_upgrade/", {"method": "clear_upgrade"}),
+            ("POST", "/settings/system_upgrade/", {"method": "get_system_upgrade_progess"}),
+        ]
+        for verb, path, body in cases:
+            r = self.post(path, body) if verb == "POST" else self.get(path)
+            self.assertEqual(r["code"], "0000", path)
+            self.assertEqual(r["data"], {"upstream": "reached"}, path)
+        self.assertEqual(len(OtaUpstream.calls), len(cases))
+        self.assertEqual(OtaUpstream.calls[0][1],
+                         "/settings/system_upgrade/?method=udisk_upgrade_file")
+
+    def test_form_encoded_manual_method_passes_through(self):
+        r = self.post("/settings/system_upgrade/", "method=udisk_upgrade_file",
+                      "application/x-www-form-urlencoded")
+        self.assertEqual(r["code"], "0000")
+        self.assertEqual(r["data"], {"upstream": "reached"})
+        self.assertEqual(len(OtaUpstream.calls), 1)
+
+    def test_firmware_upgrade_endpoint_is_fully_denied(self):
+        for path, body in (
+                ("/settings/firmware/upgrade/?method=get_firmware_upgrade_info", None),
+                ("/settings/firmware/upgrade/", {"method": "get_firmware_upgrade_info"})):
+            r = self.post(path, body) if body else self.get(path)
+            self.assertEqual(r["code"], "1006", path)
+        self.assertEqual(OtaUpstream.calls, [])
+
+    def test_normalized_path_variants_are_still_guarded(self):
+        for path in (
+                "/settings//system_upgrade/?method=start_system_upgrade",
+                "/settings/./system_upgrade/?method=start_system_upgrade",
+                "/settings/system_upgrade//?method=start_system_upgrade",
+                "/%73ettings/system_upgrade/?method=start_system_upgrade"):
+            r = self.get(path)
+            self.assertEqual(r["code"], "1006", path)
+        self.assertEqual(OtaUpstream.calls, [])
+
+    def test_unrelated_settings_and_options_pass_through(self):
+        self.assertEqual(
+            self.get("/settings/machine_info/?method=get_machine_info")["data"],
+            {"upstream": "reached"})
+        req = urllib.request.Request(
+            "http://127.0.0.1:%d/settings/system_upgrade/" % self.port,
+            method="OPTIONS")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+        self.assertEqual(len(OtaUpstream.calls), 2)
+
+    def test_health_reports_ota_isolation_enabled(self):
+        r = self.get("/__sonicpad_health")
+        self.assertTrue(r["ota_isolation"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

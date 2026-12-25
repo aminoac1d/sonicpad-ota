@@ -18,9 +18,10 @@ import hashlib
 import http.client
 import json
 import os
+import posixpath
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 DEFAULT_WORKERS = 8
@@ -28,6 +29,16 @@ DEFAULT_QUEUE = 32
 MAX_REQUEST_BYTES = 16 * 1024 * 1024
 BOOTGUIDE_EXPORT_ROOT = "/mnt/exUDISK"
 BOOTGUIDE_ERROR_CODE = "1005"
+OTA_SYSTEM_UPGRADE_PATH = "/settings/system_upgrade"
+OTA_FIRMWARE_UPGRADE_PATH = "/settings/firmware/upgrade"
+OTA_NO_UPDATE_METHOD = "get_system_upgrade_info"
+OTA_ALLOWED_METHODS = frozenset((
+    "udisk_upgrade_file", "udisk_ignore_upgrade", "udisk_update_faq",
+    "udisk_update_faq_cancel", "udisk_update_faq_complete",
+    "udisk_display_upgrade", "restore_factory", "cancel_upgrade",
+    "clear_upgrade", "get_system_upgrade_progess",
+))
+OTA_BLOCKED_CODE = "1006"
 HOP_HEADERS = frozenset((
     "host", "connection", "proxy-connection", "keep-alive", "transfer-encoding",
     "content-length", "date", "server", "upgrade", "te", "trailer",
@@ -111,7 +122,7 @@ def bootguide_guard_decision(path, query, raw_body, content_type, manifest_path)
         return {"error": "no generated v0.14 BootGuide firmware is available for "
                          "this model/board variant; copy was blocked instead of reporting success"}
     raw_target = target.replace("\\", "/")
-    norm_target = os.path.normpath(raw_target)
+    norm_target = posixpath.normpath(raw_target)
     if ".." in raw_target.split("/") or not (
             norm_target == BOOTGUIDE_EXPORT_ROOT or
             norm_target.startswith(BOOTGUIDE_EXPORT_ROOT + "/")):
@@ -147,7 +158,6 @@ def verify_bootguide_copy(decision, export_local):
 
 
 def _request_method(query, raw_body, content_type):
-    from urllib.parse import parse_qs
     q = (query or "").lstrip("?")
     if q:
         d = parse_qs(q)
@@ -165,13 +175,129 @@ def _request_method(query, raw_body, content_type):
             pass
     if raw_body and "x-www-form-urlencoded" in (content_type or "").lower():
         try:
-            from urllib.parse import parse_qs
             d = parse_qs(raw_body.decode("utf-8"))
             if d.get("method"):
                 return d["method"][0]
         except Exception:
             pass
     return None
+
+
+def _ota_request_methods(query, raw_body, content_type):
+    """Collect every method token the vendor backend could interpret.
+
+    The vendor API accepts the method in the query string or in a JSON/form
+    body (sometimes nested under ``params``).  Collecting all of them prevents
+    a conflicting query/body pair from smuggling an online-update action past
+    the policy check.
+    """
+    methods = set()
+    q = (query or "").lstrip("?")
+    if q:
+        try:
+            for value in parse_qs(q, keep_blank_values=True).get("method", []):
+                if isinstance(value, str) and value:
+                    methods.add(value)
+        except Exception:
+            pass
+    if raw_body:
+        ctype = (content_type or "").lower()
+        if "json" in ctype:
+            try:
+                body = json.loads(raw_body.decode("utf-8"))
+            except Exception:
+                body = None
+            if isinstance(body, dict):
+                for container in (body, body.get("params")):
+                    if isinstance(container, dict):
+                        value = container.get("method")
+                        if isinstance(value, str) and value:
+                            methods.add(value)
+        if "x-www-form-urlencoded" in ctype:
+            try:
+                for value in parse_qs(raw_body.decode("utf-8"),
+                                      keep_blank_values=True).get("method", []):
+                    if isinstance(value, str) and value:
+                        methods.add(value)
+            except Exception:
+                pass
+    return methods
+
+
+def _normalize_ota_path(path):
+    """Normalize path spellings before deciding whether the policy applies."""
+    value = path or ""
+    for _ in range(3):
+        decoded = unquote(value)
+        if decoded == value:
+            break
+        value = decoded
+    value = value.replace("\\", "/")
+    value = "/" + value.lstrip("/")
+    value = posixpath.normpath(value)
+    if value != "/":
+        value = value.rstrip("/")
+    return value
+
+
+def ota_no_update_response():
+    """Benign success-shaped response carrying no update offer."""
+    return {
+        "code": "0000",
+        "msg": "success",
+        "data": {
+            "current_version": 0,
+            "version": 0,
+            "current_version_no": "",
+            "version_no": "",
+            "current_no": "",
+            "download_url": "",
+            "download": "",
+            "debug_version_upgrade_change_to_the_official_version": False,
+            "upgrade_command": False,
+            "is_must_upgrade": 0,
+            "version_explain": [],
+            "version_explain_zh": [],
+            "version_explain_japanese": [],
+        },
+    }
+
+
+def ota_deny_response(reason=None):
+    reason = reason or ("online Creality firmware checks/downloads/installs are "
+                        "disabled by RC6 OTA isolation")
+    return {
+        "code": OTA_BLOCKED_CODE,
+        "msg": reason,
+        "data": {"reason": reason, "policy": "rc6-ota-isolation"},
+    }
+
+
+def ota_guard_decision(path, query, raw_body, content_type):
+    """Return the RC6 OTA policy action, or None for an unrelated request.
+
+    ``synthetic_no_update`` makes the vendor automatic-check UI see a valid
+    "no update" response without contacting the vendor backend.  ``deny``
+    rejects online update actions before they can reach the backend.  Manual
+    USB update, factory reset and their UI helper methods pass through
+    unchanged.
+    """
+    normalized = _normalize_ota_path(path)
+    if normalized == OTA_FIRMWARE_UPGRADE_PATH:
+        return {"action": "deny",
+                "reason": "the online firmware-upgrade API is disabled by RC6 OTA isolation",
+                "methods": sorted(_ota_request_methods(query, raw_body, content_type))}
+    if normalized != OTA_SYSTEM_UPGRADE_PATH:
+        return None
+    methods = _ota_request_methods(query, raw_body, content_type)
+    if methods == {OTA_NO_UPDATE_METHOD}:
+        return {"action": "synthetic_no_update", "methods": sorted(methods)}
+    if methods and methods <= OTA_ALLOWED_METHODS:
+        return None
+    return {"action": "deny",
+            "reason": ("online Creality system-upgrade actions are disabled by RC6 OTA isolation; "
+                       "manual USB update and factory reset remain available"),
+            "methods": sorted(methods)}
 
 
 class RoutingProxyServer(HTTPServer):
@@ -272,6 +398,18 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
             raw = self.rfile.read(length)
         parsed_path = urlsplit(self.path)
         content_type = self.headers.get("Content-Type", "")
+        if (getattr(self.server, "ota_isolation", False) and
+                self.command != "OPTIONS"):
+            ota_decision = ota_guard_decision(parsed_path.path, parsed_path.query,
+                                              raw, content_type)
+            if ota_decision and ota_decision["action"] == "synthetic_no_update":
+                self._send(200, "application/json",
+                           json.dumps(ota_no_update_response()).encode("utf-8"))
+                return
+            if ota_decision and ota_decision["action"] == "deny":
+                self._send(200, "application/json",
+                           json.dumps(ota_deny_response(ota_decision.get("reason"))).encode("utf-8"))
+                return
         guard_decision = bootguide_guard_decision(
             parsed_path.path, parsed_path.query, raw, content_type,
             getattr(self.server, "bootguide_manifest", None))
@@ -388,6 +526,7 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
                 "workers": self.server.max_workers,
                 "queue": self.server.max_queue,
                 "bootguide_guard": bool(getattr(self.server, "bootguide_manifest", None)),
+                "ota_isolation": bool(getattr(self.server, "ota_isolation", False)),
             }).encode("utf-8")
             self._send(200, "application/json", body)
             return
@@ -415,7 +554,7 @@ class RoutingProxyHandler(BaseHTTPRequestHandler):
 def serve(host, port, upstream, local_origin, local_port, verbose=False,
           dynamic_origin=False, max_workers=None, max_queue=None,
           upstream_timeout=30.0, bootguide_manifest=None,
-          bootguide_export_root=None):
+          bootguide_export_root=None, ota_isolation=False):
     server = RoutingProxyServer((host, port), RoutingProxyHandler,
                                 max_workers=max_workers, max_queue=max_queue)
     server.upstream = upstream.rstrip("/")
@@ -432,6 +571,7 @@ def serve(host, port, upstream, local_origin, local_port, verbose=False,
     server.dynamic_origin = bool(dynamic_origin)
     server.bootguide_manifest = bootguide_manifest
     server.bootguide_export_root = bootguide_export_root
+    server.ota_isolation = bool(ota_isolation)
     server.verbose = verbose
     server.daemon_threads = True
     return server
@@ -457,14 +597,18 @@ def main(argv=None):
     ap.add_argument("--bootguide-export-root",
                     default=os.environ.get("MCU_BUILDER_BOOTGUIDE_EXPORT_ROOT") or None,
                     help="local map for /mnt/exUDISK during isolated labs")
+    ap.add_argument("--ota-isolation", action="store_true",
+                    default=os.environ.get("MCU_BUILDER_OTA_ISOLATION", "") == "1",
+                    help="disable Creality online OTA while preserving manual USB update and factory reset")
     args = ap.parse_args(argv)
     server = serve(args.host, args.port, args.upstream, args.local_origin, args.local_port,
                    dynamic_origin=args.dynamic_origin, max_workers=args.workers,
                    bootguide_manifest=args.bootguide_manifest,
-                   bootguide_export_root=args.bootguide_export_root)
-    print("routing proxy on %s:%d -> %s; get_server_url -> %s:%d (dynamic=%s)" %
+                   bootguide_export_root=args.bootguide_export_root,
+                   ota_isolation=args.ota_isolation)
+    print("routing proxy on %s:%d -> %s; get_server_url -> %s:%d (dynamic=%s, ota_isolation=%s)" %
           (args.host, args.port, args.upstream, args.local_origin, args.local_port,
-           args.dynamic_origin), flush=True)
+           args.dynamic_origin, args.ota_isolation), flush=True)
     try:
         server.serve_forever()
     finally:
