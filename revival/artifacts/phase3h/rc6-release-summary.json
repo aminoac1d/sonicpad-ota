@@ -1,0 +1,204 @@
+{
+  "artifacts": {
+    "full": {
+      "config_ini": {
+        "bytes": 195,
+        "sha256": "fcd2b872d0063709de4efba63de6f4af30c5dc2b01d5de2b3af234390e0d5b49"
+      },
+      "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+      "manifest_sha256": "9d58075a1e59ba11d827a99025b8cc4778ca33a799c79bbe52a2fa6e84516da7",
+      "stock_swupdate_check": {
+        "rc": 0,
+        "result": "successfully checked"
+      },
+      "sw_description_sha256": "84daf6eae01f7a199b66c0b35f785a9f604141cbe4687003d4bf4a63f45f62e9",
+      "swu": {
+        "bytes": 502374912,
+        "md5": "21eb25e8f122fa915710e5e2454ff0f3",
+        "name": "t800-sonic_lcd-ab_1.0.6.54.26.swu",
+        "sha256": "5606ed1c5f8e1b4562361e1c8893bd639ec9b17a79c4120754605d7407fecd64"
+      },
+      "uboot_included": true,
+      "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+    },
+    "minimal": {
+      "config_ini": {
+        "bytes": 195,
+        "sha256": "7a75b5c7ccff727643a0ef08ee34aa86c24a02782bc49f9a5ee14da155edfe25"
+      },
+      "manifest_sha256": "07d888608e314bdd42c1c0d3b721f6c115d20992d338e0947551ad229aa1e668",
+      "stock_swupdate_check": {
+        "rc": 0,
+        "result": "successfully checked"
+      },
+      "sw_description_sha256": "669279967afcd75908cb4c2f357cf6173f6bf55ec756db88144b87cc90dfc22f",
+      "swu": {
+        "bytes": 501358592,
+        "md5": "9061b9909d7e065af4f4288586ec6814",
+        "name": "t800-sonic_lcd-ab_1.0.6.54.26.swu",
+        "sha256": "700fd67589b171b117693f926b0ebae32851a143e512717934c214ea6f0418bf"
+      },
+      "uboot_included": false
+    },
+    "phoenix_img": {
+      "bytes": 1010180096,
+      "changes": {
+        "boot.fex": 2,
+        "boot_package.fex": 1,
+        "env.fex": 2,
+        "rootfs.fex": 2
+      },
+      "entries": 41,
+      "env_crc_valid": 2,
+      "immutable_segments_verified": 26,
+      "manifest_sha256": "21e745585a93f9325a4ee09e7d3faf6e879984837a88d0ebc42d38094c23b2f8",
+      "name": "t800-sonic_lcd_uart0-1.0.6.54.26.img",
+      "rootfs_fits_partition": true,
+      "rootfs_headroom_bytes": 46485504,
+      "sha256": "ea61589f67b904e65b45bd930386e10096ba9b7df7913313e9cf60e9b6a2b38f",
+      "v_checksums_valid": 8
+    },
+    "private_sha256sums": {
+      "all_ok": true,
+      "entries": 11
+    },
+    "rc6.sqsh": {
+      "bytes": 490385408,
+      "headroom_bytes": 46485504,
+      "sha256": "9c8ee5c25934fdc38c8a5c347432928710b8854ee9aed89025b091fd107a08a1"
+    },
+    "release-rc6.tar.gz": {
+      "bytes": 103283688,
+      "sha256": "e77ca88733db008c8cb846898dd0c52d442de64d11138119fb34ca471fccacc5"
+    },
+    "rootfs_manifest_sha256": "00f05330cd8fb0d3f3ccd5419a170dc2fe2e438677df0d30da1b8eef99386d25"
+  },
+  "build": {
+    "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+    "image_template": {
+      "bytes": 921485312,
+      "name": "t800-sonic_lcd_uart0-1.0.6.43.51.img",
+      "sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7"
+    },
+    "included": [
+      "RC4 BootGuide generated v0.14 assets (18) and legacy MCU quarantine (32)",
+      "RC4 QT-to-Klipper v0.14 bridge compatibility and builder integration",
+      "RC5 300-second runtime-ready wait gate and normalized health matcher",
+      "RC5 all-slot virtual_sdcard path fix and boot reconciler",
+      "RC6 online-OTA isolation policy",
+      "RC6 standalone Allwinner IMAGEWTY v3 PhoenixSuit recovery IMG"
+    ],
+    "private_artifacts": "<workspace>/artifacts/phase3c/private/rc6",
+    "runtime_pin": {
+      "archive": "artifacts/phase0c3/runtime-bundle-c3.tar.gz",
+      "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
+    },
+    "script": "revival/tools/phase3_build_rc6.py",
+    "work_root": "<wsl>:/root/phase3h-rc6-build"
+  },
+  "content_checks": {
+    "bootguide_generated_asset_files": 18,
+    "health_normalized_matcher_present": true,
+    "init_scripts_with_300s_gate": 11,
+    "legacy_mcu_quarantine_files": 32,
+    "rootfs_diff_vs_rc5_only_expected_ota_and_release_seed_changes": true,
+    "rootfs_release_file": "rootfs=1.0.6.54.26-rc6\nruntime=rc6\nbase=1.0.6.54.20\n"
+  },
+  "created_utc": "2026-12-25T04:30:31Z",
+  "notes": "RC6 was built offline from the pinned RC4/RC5 inputs; the live SonicPad remains unchanged. RC5 was never flashed. RC6 physical installation, post-reboot OTA verification, factory-reset verification and IMG FEL burn remain owner gates.",
+  "offline_validation": {
+    "img_validation": {
+      "changed_counts": {
+        "boot.fex": 2,
+        "boot_package.fex": 1,
+        "env.fex": 2,
+        "rootfs.fex": 2
+      },
+      "entries": 41,
+      "entry_alignment": 1024,
+      "env_crc_valid": 2,
+      "eof_alignment": 4096,
+      "gap_fill": "0xCD",
+      "immutable_segments_verified": 26,
+      "rootfs_bytes": 490385408,
+      "rootfs_fits_partition": true,
+      "rootfs_partition_limit_bytes": 536870912,
+      "v_checksums_valid": 8
+    },
+    "release_scan": {
+      "known_benign_stock_hits": {
+        "deepseek_key_or_host": "stock Django RECORD line; no credential/key pattern",
+        "private_key": "stock cryptography ssh.py PEM format constants; stock Qt/glib/gnutls binaries"
+      },
+      "ok": true,
+      "scanned_files": 21680,
+      "skipped_large": 45,
+      "total_files": 21725,
+      "unresolved_hit_counts": {
+        "build_workspace_path": 0,
+        "deepseek_key_or_host": 0,
+        "dotenv_or_token": 0,
+        "host_user_or_machine": 0,
+        "lab_fixture_serial": 0,
+        "private_key": 0
+      }
+    },
+    "release_scan_file": "revival/artifacts/phase3h/rc6-release-scan.json",
+    "rootfs_validation": "pass",
+    "routing_proxy_tests": {
+      "command": "PYTHONPATH=. python3 -m unittest -v tests.phase2b.test_routing_proxy",
+      "ran": 24,
+      "result": "OK"
+    },
+    "same_rootfs_sha256_in_swu_full_swu_minimal_img": true,
+    "stock_swupdate_check": "successfully checked for both full and minimal SWUs",
+    "tools_unittests": {
+      "command": "PYTHONPATH=. python3 -m unittest discover -s tools -p 'test_*.py' -v",
+      "ran": 134,
+      "result": "OK"
+    },
+    "unrelated_environment_note": "tests/phase2b/test_builder.py was not used as an RC6 gate: its legacy /configs fixture is absent from this WSL checkout (pre-existing).",
+    "validation_file": "revival/artifacts/phase3h/rc6-offline-validation.json"
+  },
+  "ota_isolation": {
+    "allowed_manual_factory_methods": [
+      "udisk_upgrade_file",
+      "udisk_ignore_upgrade",
+      "udisk_update_faq",
+      "udisk_update_faq_cancel",
+      "udisk_update_faq_complete",
+      "udisk_display_upgrade",
+      "restore_factory",
+      "cancel_upgrade",
+      "clear_upgrade",
+      "get_system_upgrade_progess"
+    ],
+    "enabled_by_default_in_rc6": true,
+    "hosts_sink": "0.0.0.0 upgrade-pkg-yjy.creality.com",
+    "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
+    "persistence": "policy, service flag, patched modules and hosts entry are inside the read-only SquashFS rootfs; vendor factory reset only clears /overlay and /mnt/UDISK",
+    "preserved_unchanged_vs_rc5": [
+      "etc/init.d/S99swupdate_autorun",
+      "sbin/swupdate_cmd.sh",
+      "sbin/swupdate_cmd_ab.sh",
+      "usr/share/script/recovery.sh",
+      "usr/share/script/system_upgrade_command.yaml"
+    ],
+    "primary_enforcement": "routing proxy --ota-isolation: synthetic success-shaped no-update response for get_system_upgrade_info; deny all non-allowlisted /settings/system_upgrade/ actions with code 1006; deny /settings/firmware/upgrade/ entirely",
+    "thingsboard_modules_redirected_to_8005": 3,
+    "thingsboard_replacements_each": 3
+  },
+  "physical_validation": {
+    "booted": false,
+    "factory_reset_tested": false,
+    "fel_phoenixsuit_burn": false,
+    "flashed": false,
+    "note": "Separate owner approval required before any physical install/burn/reboot.",
+    "printer_mcu_touched": false
+  },
+  "release_version": "rc6",
+  "rootfs_version": "1.0.6.54.26-rc6",
+  "schema": "sonicpad-phase3h-rc6-summary/1",
+  "scope": "offline consolidated RC6 build; not flashed, booted or physically accepted",
+  "swu_version": "1.0.6.54.26"
+}

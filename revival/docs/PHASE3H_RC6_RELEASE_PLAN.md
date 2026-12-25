@@ -2,7 +2,13 @@
 
 **Date:** 2026-12-25
 **Branch:** `phase2d/native-builder-corrections`
-**Status:** plan only; no device write is authorized by this document
+**Status:** implemented, offline-built and validated on 2026-12-25; **not
+physically flashed**; no device write is authorized by this document
+
+Implementation/build evidence: [RC6 release report](PHASE3H_RC6_RELEASE_REPORT.md) ·
+[RC6 acceptance guide](PHASE3H_RC6_ACCEPTANCE_GUIDE.md) ·
+[offline release summary](../artifacts/phase3h/rc6-release-summary.json) ·
+[recovery checkpoint](PHASE3H_RC6_RECOVERY_CHECKPOINT.md)
 
 ## 0. Recovered starting point
 

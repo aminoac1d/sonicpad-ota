@@ -1,0 +1,229 @@
+{
+  "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+  "bootguide_assets": {
+    "asset_files": 18,
+    "directory_assets": 2,
+    "manifest_path": "/usr/share/klipper-brain/bootguide-manifest.json",
+    "manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+    "models": 50,
+    "status": "installed"
+  },
+  "created_utc": "2026-12-25T04:09:55Z",
+  "files": {
+    "etc/hosts": {
+      "bytes": 147,
+      "sha256": "448aaab2b009ae839c8c5ad230a28512168a7a585d29cc458b60eb502657e763"
+    },
+    "etc/init.d/klipper_service": {
+      "bytes": 2029,
+      "sha256": "d32577ccac3d56024332df9094791b769f665ddd2ffa750e60c72a601f601f89"
+    },
+    "etc/init.d/moonraker_service": {
+      "bytes": 2079,
+      "sha256": "97f440bd2d043c680e8a4b79d443df97e43b170be3b18e60f1eb31c8758e45db"
+    },
+    "etc/init.d/sonicpad-builder": {
+      "bytes": 1666,
+      "sha256": "ff6af2115bb3a2d17e45234bef58c3797a253a632c269154aa1cf96295de8bf3"
+    },
+    "etc/init.d/sonicpad-health": {
+      "bytes": 675,
+      "sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac"
+    },
+    "etc/init.d/sonicpad-routing-proxy": {
+      "bytes": 1064,
+      "sha256": "e3dcc7175ee5476ac9c4502031ce4101ef0930ab6d7fb3e484d33e79902796c2"
+    },
+    "etc/init.d/sonicpad-runtime": {
+      "bytes": 320,
+      "sha256": "7d41df8750f6b794d7f804e7a2e13cbb09bfc69e7eb2fae811971504d39093b3"
+    },
+    "etc/nginx/nginx.conf": {
+      "bytes": 43253,
+      "sha256": "333c1161378da80654e17be5a4fdd4303072018724815448528ca6f945d2d079"
+    },
+    "etc/sonicpad-ota-isolation.json": {
+      "bytes": 2064,
+      "sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529"
+    },
+    "etc/sonicpad-release": {
+      "bytes": 52,
+      "sha256": "2f2071cff7230c22f30a6e3cca1acfbf4cd462db5a46e6267fcb38f14097af55"
+    },
+    "usr/bin/sonicpad-release": {
+      "bytes": 336,
+      "sha256": "05840f61860c0bcd33ad8126731b8a6f077e3aac476e0c53110fff95d0d8f007"
+    },
+    "usr/lib/sonicpad/c3_lifecycle.py": {
+      "bytes": 14131,
+      "sha256": "336c5320829f756bdd8ab6cee271042635313a3c28eee1037f26c8846d965677"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 21534,
+      "sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc"
+    },
+    "usr/lib/sonicpad/legacy_moonraker_migration.py": {
+      "bytes": 16113,
+      "sha256": "579f3394090da70288c90618833baa9dfc093ec579f9a8bf11ae2c548eb75685"
+    },
+    "usr/lib/sonicpad/moonraker_config.py": {
+      "bytes": 5304,
+      "sha256": "4f2c982d4dc44f1506b9235a0bd574a30d5e8519b97ef21eee605b06dc523e1d"
+    },
+    "usr/lib/sonicpad/phase3_release.py": {
+      "bytes": 36184,
+      "sha256": "3643eefdcb15765a40bdc333674485ecdc6fcc7147367812ad7ba743f9b3d4e1"
+    },
+    "usr/lib/sonicpad/phase3_runtime_manager.py": {
+      "bytes": 10239,
+      "sha256": "eb82e3f3e55ce6cf75e141bba754b616e9b36687a20c0ffd3f7eb7b12fde88be"
+    },
+    "usr/lib/sonicpad/printer_state.py": {
+      "bytes": 9575,
+      "sha256": "430bad33405fa16b8246c9b694cd33f8f12368f1abf6c7fc07650e7f33d0c719"
+    },
+    "usr/lib/sonicpad/service_control.py": {
+      "bytes": 13556,
+      "sha256": "e977b359858441d1c88e9f14121014cc8ec6e9fee1b732c3b840996ed88b00c3"
+    }
+  },
+  "legacy_mcu_quarantine": {
+    "asset_count": 32,
+    "manifest_sha256": "c531be159f736961d87c9c578b5a80632c6ebe389ff352e8c9bc59f648f62a46",
+    "path": "<work>/rootfs-rc6/usr/share/klipper-brain/legacy-mcu-quarantine/firmware",
+    "status": "quarantined",
+    "total_bytes": 983354
+  },
+  "new_services": [
+    "sonicpad-runtime",
+    "sonicpad-builder",
+    "sonicpad-routing-proxy",
+    "sonicpad-health"
+  ],
+  "nginx": "port 80 and 8000 /settings -> proxy 8005; builder routes -> 8070 loopback-only (allow 127.0.0.1/::1, deny all; 256k body limit); Host forwarded",
+  "ota_isolation": {
+    "allowed_methods": [
+      "udisk_upgrade_file",
+      "udisk_ignore_upgrade",
+      "udisk_update_faq",
+      "udisk_update_faq_cancel",
+      "udisk_update_faq_complete",
+      "udisk_display_upgrade",
+      "restore_factory",
+      "cancel_upgrade",
+      "clear_upgrade",
+      "get_system_upgrade_progess"
+    ],
+    "blocked_paths": [
+      "/settings/system_upgrade/ (non-allowlisted)",
+      "/settings/firmware/upgrade/"
+    ],
+    "enabled": true,
+    "hosts": {
+      "mapping": "0.0.0.0 upgrade-pkg-yjy.creality.com",
+      "path": "etc/hosts",
+      "sha256_after": "448aaab2b009ae839c8c5ad230a28512168a7a585d29cc458b60eb502657e763",
+      "sha256_before": "c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd",
+      "status": "patched"
+    },
+    "init_script": "etc/init.d/sonicpad-routing-proxy",
+    "init_script_flag": "--ota-isolation",
+    "init_script_status": "patched",
+    "marker": "etc/sonicpad-ota-isolation.json",
+    "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
+    "modules": [
+      {
+        "bytes": 650232,
+        "old_counts": {
+          "8003/settings/system_upgrade": 0,
+          "8004/settings/system_upgrade": 3
+        },
+        "path": "usr/share/klipper-brain/CrealityPrint/printer/master_cxthingsboard.cpython-37.so",
+        "redirected_markers": 3,
+        "replacements": 3,
+        "same_length": true,
+        "sha256_after": "3ca9da0847f3f0c00793bf61c6f3e4a3a95e50ceb3ffabc13bc9ca914096804e",
+        "sha256_before": "799c81edc63045ce8ba5ba7215c2581ec2331a8b3d67cbac1b402b351b910de3",
+        "status": "patched"
+      },
+      {
+        "bytes": 943128,
+        "old_counts": {
+          "8003/settings/system_upgrade": 3,
+          "8004/settings/system_upgrade": 0
+        },
+        "path": "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so",
+        "redirected_markers": 3,
+        "replacements": 3,
+        "same_length": true,
+        "sha256_after": "4e47e9f6996d40c2b21cb60ecd93f2bfb76fbaedeb7d2d0a7648b9cba2378cdd",
+        "sha256_before": "48ecb387e908cc1eecea3606a4a0fe696e8820ff4244d7f68698bddac635f7c9",
+        "status": "patched"
+      },
+      {
+        "bytes": 577920,
+        "old_counts": {
+          "8003/settings/system_upgrade": 3,
+          "8004/settings/system_upgrade": 0
+        },
+        "path": "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so",
+        "redirected_markers": 3,
+        "replacements": 3,
+        "same_length": true,
+        "sha256_after": "2a70a30d75b8ab4f5eec368878d5902c3863874d9fd7ff4c92d9fc70972d5843",
+        "sha256_before": "973111b7c7d5263e97da9bb890c73c689b7b090716edb46ecb35c54919d73059",
+        "status": "patched"
+      }
+    ],
+    "schema": "sonicpad-ota-isolation-build/1",
+    "service_args_include_flag": true
+  },
+  "patched_services": [
+    "moonraker_service",
+    "moonraker_service.2",
+    "moonraker_service.3",
+    "moonraker_service.4",
+    "klipper_service",
+    "klipper_service.2",
+    "klipper_service.3",
+    "klipper_service.4"
+  ],
+  "release_archive_sha256": "e77ca88733db008c8cb846898dd0c52d442de64d11138119fb34ca471fccacc5",
+  "release_version": "rc6",
+  "removed_trees": [
+    "usr/share/klippy-env",
+    "usr/share/moonraker",
+    "usr/share/moonraker-env"
+  ],
+  "schema": "sonicpad-phase3h-rc6-rootfs/1",
+  "security": {
+    "builder_allowed_clients": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "builder_body_limit": "256k",
+    "builder_methods": "unchanged (GET/POST proxied; no limit_except)",
+    "builder_routes": [
+      "/api/feedback/update_klipper_bin",
+      "/settings/printer/bin"
+    ],
+    "builder_routes_loopback_only": true,
+    "runtime_data_dirs_mode": "0755 root-owned (runtime_boot.sh, non-recursive)",
+    "udisk_mountpoint": "stock 1777 left unchanged; data dirs beneath it are tightened"
+  },
+  "seed_archive_sha256": "e77ca88733db008c8cb846898dd0c52d442de64d11138119fb34ca471fccacc5",
+  "squashfs": {
+    "bytes": 490385408,
+    "fits": true,
+    "headroom_bytes": 46485504,
+    "partition_limit_bytes": 536870912,
+    "path": "<work>/rootfs-rc6.sqsh",
+    "sha256": "9c8ee5c25934fdc38c8a5c347432928710b8854ee9aed89025b091fd107a08a1"
+  },
+  "tree": "<work>/rootfs-rc6",
+  "vendor_klipper_compatibility_dirs": [
+    "config",
+    "docs"
+  ],
+  "vendor_klipper_compatibility_files": []
+}
