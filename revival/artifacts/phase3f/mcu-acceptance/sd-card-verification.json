@@ -1,0 +1,46 @@
+{
+  "schema": "sonicpad-phase3g-sd-card-verification/1",
+  "recorded_utc": "2026-12-24T23:40:00Z",
+  "owner_approved_repartition": true,
+  "owner_approved_8gb_mbr": true,
+  "physical_disk": {
+    "index": 2,
+    "model": "SDHC Card",
+    "interface": "USB",
+    "media": "Removable",
+    "raw_bytes": 32218421760
+  },
+  "before_reformat": {
+    "partition_style": "GPT",
+    "partition_offset": 1048576,
+    "partition_size": 32218546176,
+    "drive_letter": "D",
+    "filesystem": "FAT32",
+    "allocation_unit_size": 4096,
+    "root_entries": ["STM32F4_UPDATE", "System Volume Information"],
+    "stm32f4_update_members": ["Ender3S1Plus_klipper_v0.14.0_10c98222.bin"],
+    "firmware_bytes": 36444,
+    "firmware_sha256": "10C982220138A1830107602FF89741AFE211EA72648BF2DF305FA7E284ECDA47",
+    "finding": "Layout/hash/filesystem/allocation were correct, but the disk was GPT-partitioned; Creality STM32F401 SD bootloader expects MBR."
+  },
+  "after_reformat": {
+    "partition_style": "MBR",
+    "partition_number": 1,
+    "partition_type": "FAT32 XINT13",
+    "partition_offset": 1048576,
+    "partition_size": 8589934592,
+    "drive_letter": "D",
+    "filesystem": "FAT32",
+    "allocation_unit_size": 4096,
+    "volume_size": 8568963072,
+    "volume_free": 8568905728,
+    "volume_label": "",
+    "root_entries": ["STM32F4_UPDATE", "System Volume Information"],
+    "stm32f4_update_members": ["F10c98222.bin:36444"],
+    "firmware_bytes": 36444,
+    "firmware_sha256": "10C982220138A1830107602FF89741AFE211EA72648BF2DF305FA7E284ECDA47",
+    "method": "Owner-approved elevated diskpart: clean Disk 2, convert MBR, create 8 GB primary partition, format FAT32 quick unit=4096; PowerShell Expand-Archive short candidate zip; read-only final verification.",
+    "note": "The full ~30 GB FAT32/4096 format was refused by Windows ('cluster size is too small'); an 8 GB primary MBR partition was chosen and verified. Label-setting returned 'label is illegal', so the volume label is blank; this does not affect filesystem read."
+  },
+  "next_action": "Insert the microSD directly into the mainboard microSD slot (under bottom cover) if present, or use the front card reader with adapter, then retry the approved candidate flash. Do not home/heat/print until MCU version matches v0.14.0+c9559fa-20261224_215947-spad-d399."
+}

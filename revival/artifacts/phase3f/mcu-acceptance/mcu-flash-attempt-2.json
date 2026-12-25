@@ -1,0 +1,35 @@
+{
+  "schema": "sonicpad-phase3g-mcu-flash-attempt/2",
+  "attempt": 2,
+  "date_utc": "2026-12-24T23:05:47Z",
+  "owner_reported": "corrected SD flash cycle complete",
+  "host": {
+    "software_version": "v0.14.0+c9559fa",
+    "state": "ready",
+    "klipper_process_id": 11964,
+    "klipper_started_local": "Fri Dec 25 00:00:59 2026",
+    "serial_by_id": "usb_serial_2 -> ../../ttyUSB1",
+    "usb_device": "1a86:7523 QinHeng HL-340 USB-Serial adapter (device 6)"
+  },
+  "mcu_after_attempt": {
+    "mcu_version": "v0.13.0-628-g373f200c",
+    "mcu_build_versions": "gcc: (15:8-2019-q3-1+b1) 8.3.1 20190703 (release) [gcc-8-branch revision 273027] binutils: (2.35.2-2+14+b2) 2.35.2",
+    "mcu_constants": {
+      "MCU": "stm32f401xc",
+      "CLOCK_FREQ": 84000000,
+      "RESERVE_PINS_serial": "PA10,PA9",
+      "SERIAL_BAUD": 250000
+    },
+    "matches_generated_build": false,
+    "generated_expected_version": "v0.14.0+c9559fa-20261224_215947-spad-d399"
+  },
+  "temperatures": {
+    "extruder_c": 18.84,
+    "heater_bed_c": 16.93,
+    "targets_c": {"extruder": 0, "heater_bed": 0}
+  },
+  "motion_or_heating_commands_sent": false,
+  "bricked": false,
+  "result": "The corrected attempt still did not change the running MCU firmware. Klipper freshly loaded the old v0.13.0 MCU image at 00:00:59 after the second flash attempt, so the candidate update was skipped or not read by the bootloader. Physical acceptance is still gated; no homing/heating/test print was performed.",
+  "next_diagnostic": "Re-check card filesystem/allocation/root layout after the second attempt, confirm the actual card slot, and try the short unique filename package F10c98222.bin (SHA-256 unchanged 10c98222...CDA47) on a clean FAT32/4096 card; if still ignored, use the mainboard microSD slot if present."
+}
