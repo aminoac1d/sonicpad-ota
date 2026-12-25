@@ -36,6 +36,8 @@ def main(argv=None):
     ap.add_argument("--rootfs-version", default="1.0.6.54.24-rc4")
     ap.add_argument("--ota-isolation", action="store_true",
                     help="enable RC6 online-OTA isolation in the rootfs")
+    ap.add_argument("--validated-hotfixes", action="store_true",
+                    help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
     ap.add_argument("--recovery-template", type=Path,
                     help="official Allwinner IMAGEWTY v3 template for a standalone PhoenixSuit IMG")
     ap.add_argument("--force", action="store_true")
@@ -69,6 +71,8 @@ def main(argv=None):
     ]
     if args.ota_isolation:
         rootfs_args.append("--ota-isolation")
+    if args.validated_hotfixes:
+        rootfs_args.append("--validated-hotfixes")
     phase3_rootfs.main(rootfs_args)
     swus = {}
     variants = [("full", False)]

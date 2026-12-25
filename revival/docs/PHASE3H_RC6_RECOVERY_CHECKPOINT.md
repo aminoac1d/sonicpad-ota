@@ -118,13 +118,66 @@ not part of this repository.
 - Stop before any physical SWU/IMG install, FEL burn, reboot, factory reset or
   printer MCU action until separately approved.
 
-## 6. Status after this continuation
+## 6. Status after the design/build continuation (superseded)
 
 - Implementation and unit tests are committed and pushed as `f5b186d`.
 - Offline RC6 rootfs, full/minimal SWU, standalone IMG and private checksums
   were built and validated; evidence, report and acceptance guide are pushed
   as `678f3e0`. See [the RC6 release report](PHASE3H_RC6_RELEASE_REPORT.md)
   and [the offline summary](../artifacts/phase3h/rc6-release-summary.json).
-- All code/offline-documentation tasks from the recovered plan are complete.
-  The only remaining items are the physical owner gates in the release
-  report. No device or printer was accessed or modified while building RC6.
+- That build passed the gates it ran, but its report incorrectly claimed the
+  validated RC4/RC5 hotfixes were embedded; the next final content audit
+  found them absent. Those artifacts are now superseded and preserved
+  separately as described below. No device or printer was accessed or
+  modified while building RC6.
+
+## 7. Final audit recovery and audited rebuild
+
+The next main session (`session-b1baca5a…`) received the owner’s final RC6
+release-audit instruction: verify every validated RC4/RC5 hotfix in both
+installation packages, verify OTA isolation/factory-reset persistence, and
+prepare physical acceptance procedures with a GO/NO-GO. Its audit found the
+blocker: the `9c8ee5c2…` RC6 build/RC5 trees lacked the Qt bridge
+adapter/wrapper and builder init command, the patched frontend chunk, and the
+virtual_sdcard reconciler/boot hook/default-template fix. The provider then
+rate-limited that session before implementation; subsequent turns failed on a
+rate limit and a bad model-switch compaction.
+
+This continuation recovered the sanitized audit turn, cross-checked local and
+GitHub state (both at `9b05ff8`), and continued from that exact blocker:
+
+- added `revival/tools/phase3h_rc6_hotfixes.py` to apply the already-validated
+  hotfix patch/verify code during rootfs assembly and reject any drift from
+  the physical-device hashes;
+- wired `--validated-hotfixes` into `phase3_rootfs.py`, `phase3_build_rc4.py`
+  and by default into `phase3_build_rc6.py`;
+- added the final offline package audit `revival/tools/phase3h_rc6_audit.py`
+  and five build-integration tests (`test_phase3h_rc6_hotfixes.py`);
+- preserved the pre-audit bundle at
+  `artifacts/phase3c/private/rc6-preaudit-9c8ee5c2/` and the pre-audit WSL
+  work/verification trees, then rebuilt from the unchanged pinned inputs;
+- regenerated the manifests, sanitized release evidence, final audit,
+  acceptance guide and release report.
+
+The audited rebuild is:
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| `rc6.sqsh` | 490,389,504 | `9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b` |
+| Full SWU | 502,379,008 | `29982927fde801125b201b21dd97c6f78c038cd0d90ba1920fa0f112edd8940a` |
+| Minimal SWU | 501,362,688 | `eb9743ea1fe34ab31ceff858279fca46fab478b6feca99b4efa04b794c797885` |
+| PhoenixSuit IMG | 1,010,188,288 | `d8542c18ec0929a104d9fb5824301aab2e464b90e9430b56afaef65859aa35cd` |
+
+The final audit passed: **139 tools tests + 24 routing-proxy tests OK**,
+stock `swupdate --check` passed for both SWUs, direct CPIO/IMG payload hashes
+confirm the identical audited rootfs in every package, all hotfix files match
+the exact physical-device hashes, OTA isolation/factory-reset persistence
+passes static checks, and the release leakage scan is clean. The verdict is
+**GO for separately-approved physical acceptance only**; no flash, burn,
+reboot, factory reset or printer-MCU action has occurred. See
+[PHASE3H_RC6_FINAL_RELEASE_AUDIT.md](PHASE3H_RC6_FINAL_RELEASE_AUDIT.md) and
+[PHASE3H_RC6_ACCEPTANCE_GUIDE.md](PHASE3H_RC6_ACCEPTANCE_GUIDE.md).
+
+All code/offline-documentation tasks are complete again. The only remaining
+items are the explicit owner-gated physical steps in the final audit and
+acceptance guide.

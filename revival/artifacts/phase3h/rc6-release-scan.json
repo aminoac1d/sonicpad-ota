@@ -7,7 +7,7 @@
     "lab_fixture_serial": 0,
     "private_key": 5
   },
-  "created_utc": "2026-12-25T04:22:23Z",
+  "created_utc": "2026-12-25T10:42:09Z",
   "hit_counts": {
     "build_workspace_path": 0,
     "deepseek_key_or_host": 0,
@@ -69,10 +69,10 @@
     "private_key"
   ],
   "rootfs": "<work>/rootfs-rc6-squashfs-extract",
-  "scanned_files": 21680,
+  "scanned_files": 21683,
   "schema": "sonicpad-phase3d-release-scan/1",
   "skipped_large": 45,
-  "total_files": 21725,
+  "total_files": 21728,
   "unresolved_hit_counts": {
     "build_workspace_path": 0,
     "deepseek_key_or_host": 0,

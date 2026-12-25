@@ -1,9 +1,9 @@
 {
-  "created_utc": "2026-12-25T04:12:48Z",
+  "created_utc": "2026-12-25T10:13:38Z",
   "image": {
-    "bytes": 1010180096,
+    "bytes": 1010188288,
     "path": "<work>/img-rc6/t800-sonic_lcd_uart0-1.0.6.54.26.img",
-    "sha256": "ea61589f67b904e65b45bd930386e10096ba9b7df7913313e9cf60e9b6a2b38f"
+    "sha256": "d8542c18ec0929a104d9fb5824301aab2e464b90e9430b56afaef65859aa35cd"
   },
   "immutable_segments": "All other 26 payload entries are byte-identical to the official recovery template (including sys_config, dtb, boot0, u-boot.fex, partition tables, dlinfo.fex and boot-resource); the 8 V*.fex checksums are recalculated over their matching payloads.",
   "inputs": {
@@ -17,9 +17,9 @@
       "sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
     },
     "rootfs": {
-      "bytes": 490385408,
+      "bytes": 490389504,
       "path": "<work>/rootfs-rc6.sqsh",
-      "sha256": "9c8ee5c25934fdc38c8a5c347432928710b8854ee9aed89025b091fd107a08a1"
+      "sha256": "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b"
     },
     "uboot": {
       "bytes": 1015808,
@@ -58,7 +58,7 @@
     "eof_alignment": 4096,
     "gap_fill": "0xCD",
     "immutable_segments_verified": 26,
-    "rootfs_bytes": 490385408,
+    "rootfs_bytes": 490389504,
     "rootfs_fits_partition": true,
     "rootfs_partition_limit_bytes": 536870912,
     "v_checksums_valid": 8

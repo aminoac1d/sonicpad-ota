@@ -3,20 +3,20 @@
     "full": {
       "config_ini": {
         "bytes": 195,
-        "sha256": "fcd2b872d0063709de4efba63de6f4af30c5dc2b01d5de2b3af234390e0d5b49"
+        "sha256": "c6df8e8f9fb6c6ebdcc9c964771f5e817efeb6f4f3c92b85a309a6a6f19f91b4"
       },
       "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
-      "manifest_sha256": "9d58075a1e59ba11d827a99025b8cc4778ca33a799c79bbe52a2fa6e84516da7",
+      "manifest_sha256": "8173efbc4aae35b566c50ee9aded8fdacda7058440e2878f7f48917952367e88",
       "stock_swupdate_check": {
         "rc": 0,
         "result": "successfully checked"
       },
       "sw_description_sha256": "84daf6eae01f7a199b66c0b35f785a9f604141cbe4687003d4bf4a63f45f62e9",
       "swu": {
-        "bytes": 502374912,
-        "md5": "21eb25e8f122fa915710e5e2454ff0f3",
+        "bytes": 502379008,
+        "md5": "c428452bd5088e762483abfb42cb1383",
         "name": "t800-sonic_lcd-ab_1.0.6.54.26.swu",
-        "sha256": "5606ed1c5f8e1b4562361e1c8893bd639ec9b17a79c4120754605d7407fecd64"
+        "sha256": "29982927fde801125b201b21dd97c6f78c038cd0d90ba1920fa0f112edd8940a"
       },
       "uboot_included": true,
       "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
@@ -24,24 +24,24 @@
     "minimal": {
       "config_ini": {
         "bytes": 195,
-        "sha256": "7a75b5c7ccff727643a0ef08ee34aa86c24a02782bc49f9a5ee14da155edfe25"
+        "sha256": "bfc6ecf495ccac918887cb9a749f918fc5ac14dee01fed279183b4f0bda603fa"
       },
-      "manifest_sha256": "07d888608e314bdd42c1c0d3b721f6c115d20992d338e0947551ad229aa1e668",
+      "manifest_sha256": "b9be8f14f782a92db10d47e47ea5d40d44d08973b6a488cea81bff69ba34a674",
       "stock_swupdate_check": {
         "rc": 0,
         "result": "successfully checked"
       },
       "sw_description_sha256": "669279967afcd75908cb4c2f357cf6173f6bf55ec756db88144b87cc90dfc22f",
       "swu": {
-        "bytes": 501358592,
-        "md5": "9061b9909d7e065af4f4288586ec6814",
+        "bytes": 501362688,
+        "md5": "8fd478de63360c7c785d5fb5a70e88fc",
         "name": "t800-sonic_lcd-ab_1.0.6.54.26.swu",
-        "sha256": "700fd67589b171b117693f926b0ebae32851a143e512717934c214ea6f0418bf"
+        "sha256": "eb9743ea1fe34ab31ceff858279fca46fab478b6feca99b4efa04b794c797885"
       },
       "uboot_included": false
     },
     "phoenix_img": {
-      "bytes": 1010180096,
+      "bytes": 1010188288,
       "changes": {
         "boot.fex": 2,
         "boot_package.fex": 1,
@@ -51,11 +51,11 @@
       "entries": 41,
       "env_crc_valid": 2,
       "immutable_segments_verified": 26,
-      "manifest_sha256": "21e745585a93f9325a4ee09e7d3faf6e879984837a88d0ebc42d38094c23b2f8",
+      "manifest_sha256": "d324561ea9fbbd71d6532e8d427142112ff1c402e335dc2964ae4a681b98c559",
       "name": "t800-sonic_lcd_uart0-1.0.6.54.26.img",
       "rootfs_fits_partition": true,
-      "rootfs_headroom_bytes": 46485504,
-      "sha256": "ea61589f67b904e65b45bd930386e10096ba9b7df7913313e9cf60e9b6a2b38f",
+      "rootfs_headroom_bytes": 46481408,
+      "sha256": "d8542c18ec0929a104d9fb5824301aab2e464b90e9430b56afaef65859aa35cd",
       "v_checksums_valid": 8
     },
     "private_sha256sums": {
@@ -63,18 +63,19 @@
       "entries": 11
     },
     "rc6.sqsh": {
-      "bytes": 490385408,
-      "headroom_bytes": 46485504,
-      "sha256": "9c8ee5c25934fdc38c8a5c347432928710b8854ee9aed89025b091fd107a08a1"
+      "bytes": 490389504,
+      "headroom_bytes": 46481408,
+      "sha256": "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b"
     },
     "release-rc6.tar.gz": {
-      "bytes": 103283688,
-      "sha256": "e77ca88733db008c8cb846898dd0c52d442de64d11138119fb34ca471fccacc5"
+      "bytes": 103283952,
+      "sha256": "1cee16408fbf03cf59db6a6ee1864471aaa4e0003b46ea326997ca6356894cc4"
     },
-    "rootfs_manifest_sha256": "00f05330cd8fb0d3f3ccd5419a170dc2fe2e438677df0d30da1b8eef99386d25"
+    "rootfs_manifest_sha256": "8d5a9e66679a530315f5051757b19cf090830394d7f694bd023423bc4cfed1ad"
   },
   "build": {
     "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+    "hotfix_integration": "phase3_build_rc6.py enables --validated-hotfixes; phase3_rootfs.py calls phase3h_rc6_hotfixes.install() before SquashFS packing and verifies the physical-device hashes.",
     "image_template": {
       "bytes": 921485312,
       "name": "t800-sonic_lcd_uart0-1.0.6.43.51.img",
@@ -82,7 +83,7 @@
     },
     "included": [
       "RC4 BootGuide generated v0.14 assets (18) and legacy MCU quarantine (32)",
-      "RC4 QT-to-Klipper v0.14 bridge compatibility and builder integration",
+      "RC4 physical Qt bridge adapter, builder wrapper, and frontend failure handling",
       "RC5 300-second runtime-ready wait gate and normalized health matcher",
       "RC5 all-slot virtual_sdcard path fix and boot reconciler",
       "RC6 online-OTA isolation policy",
@@ -94,6 +95,19 @@
       "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
     },
     "script": "revival/tools/phase3_build_rc6.py",
+    "superseded_preaudit_build": {
+      "disposition": "superseded by the audited rebuild; do not flash the pre-audit bundle",
+      "old_full_swu_sha256": "5606ed1c5f8e1b4562361e1c8893bd639ec9b17a79c4120754605d7407fecd64",
+      "old_img_sha256": "ea61589f67b904e65b45bd930386e10096ba9b7df7913313e9cf60e9b6a2b38f",
+      "old_minimal_swu_sha256": "700fd67589b171b117693f926b0ebae32851a143e512717934c214ea6f0418bf",
+      "old_rootfs_sha256": "9c8ee5c25934fdc38c8a5c347432928710b8854ee9aed89025b091fd107a08a1",
+      "preserved_at": [
+        "<workspace>/artifacts/phase3c/private/rc6-preaudit-9c8ee5c2",
+        "<wsl>:/root/phase3h-rc6-build-preaudit",
+        "<wsl>:/root/phase3h-rc6-verify-rootfs-preaudit"
+      ],
+      "reason": "the pre-audit RC6 build omitted the Qt bridge adapter/wrapper, frontend failure-handling chunk, virtual_sdcard reconciler/hook and default-template fix even though the prior report claimed they were included"
+    },
     "work_root": "<wsl>:/root/phase3h-rc6-build"
   },
   "content_checks": {
@@ -101,12 +115,14 @@
     "health_normalized_matcher_present": true,
     "init_scripts_with_300s_gate": 11,
     "legacy_mcu_quarantine_files": 32,
-    "rootfs_diff_vs_rc5_only_expected_ota_and_release_seed_changes": true,
-    "rootfs_release_file": "rootfs=1.0.6.54.26-rc6\nruntime=rc6\nbase=1.0.6.54.20\n"
+    "rootfs_diff_vs_rc5_only_expected_changes": true,
+    "rootfs_release_file": "rootfs=1.0.6.54.26-rc6\nruntime=rc6\nbase=1.0.6.54.20\n",
+    "validated_rc4_rc5_hotfixes_ok": true
   },
-  "created_utc": "2026-12-25T04:30:31Z",
-  "notes": "RC6 was built offline from the pinned RC4/RC5 inputs; the live SonicPad remains unchanged. RC5 was never flashed. RC6 physical installation, post-reboot OTA verification, factory-reset verification and IMG FEL burn remain owner gates.",
+  "created_utc": "2026-12-25T22:19:36Z",
+  "notes": "Final audit supersedes the pre-audit RC6 bundle whose report incorrectly claimed all hotfixes were embedded. The audited rebuild embeds and pins the exact physical-device hotfix outputs in all packages. No device, printer, USB, FEL or network target was accessed while building or auditing RC6.",
   "offline_validation": {
+    "final_audit_file": "revival/artifacts/phase3h/rc6-final-release-audit.json",
     "img_validation": {
       "changed_counts": {
         "boot.fex": 2,
@@ -120,7 +136,7 @@
       "eof_alignment": 4096,
       "gap_fill": "0xCD",
       "immutable_segments_verified": 26,
-      "rootfs_bytes": 490385408,
+      "rootfs_bytes": 490389504,
       "rootfs_fits_partition": true,
       "rootfs_partition_limit_bytes": 536870912,
       "v_checksums_valid": 8
@@ -131,9 +147,9 @@
         "private_key": "stock cryptography ssh.py PEM format constants; stock Qt/glib/gnutls binaries"
       },
       "ok": true,
-      "scanned_files": 21680,
+      "scanned_files": 21683,
       "skipped_large": 45,
-      "total_files": 21725,
+      "total_files": 21728,
       "unresolved_hit_counts": {
         "build_workspace_path": 0,
         "deepseek_key_or_host": 0,
@@ -154,7 +170,7 @@
     "stock_swupdate_check": "successfully checked for both full and minimal SWUs",
     "tools_unittests": {
       "command": "PYTHONPATH=. python3 -m unittest discover -s tools -p 'test_*.py' -v",
-      "ran": 134,
+      "ran": 139,
       "result": "OK"
     },
     "unrelated_environment_note": "tests/phase2b/test_builder.py was not used as an RC6 gate: its legacy /configs fixture is absent from this WSL checkout (pre-existing).",
@@ -174,9 +190,25 @@
       "get_system_upgrade_progess"
     ],
     "enabled_by_default_in_rc6": true,
+    "factory_reset_static_check": {
+      "ok": true,
+      "physical_factory_reset_tested": false,
+      "policy_files_embedded_in_rootfs": [
+        "etc/sonicpad-ota-isolation.json",
+        "etc/init.d/sonicpad-routing-proxy",
+        "etc/hosts"
+      ],
+      "policy_location": "read-only SquashFS rootfs (not /overlay or /mnt/UDISK)",
+      "recovery_clears_overlay": true,
+      "recovery_clears_udisk": true,
+      "recovery_defines_overlay": true,
+      "recovery_defines_udisk": true,
+      "recovery_script_sha256": "33bc3160f4713f41e2f8cb35e2ad6af892693516dfec52a02f00bfc7e34c61c8",
+      "scope": "static persistence only; physical reset remains owner-gated"
+    },
     "hosts_sink": "0.0.0.0 upgrade-pkg-yjy.creality.com",
     "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
-    "persistence": "policy, service flag, patched modules and hosts entry are inside the read-only SquashFS rootfs; vendor factory reset only clears /overlay and /mnt/UDISK",
+    "persistence": "policy, service flag, patched modules and hosts entry are inside the read-only SquashFS rootfs; vendor factory reset only clears /overlay/* and /mnt/UDISK/*",
     "preserved_unchanged_vs_rc5": [
       "etc/init.d/S99swupdate_autorun",
       "sbin/swupdate_cmd.sh",
@@ -193,12 +225,174 @@
     "factory_reset_tested": false,
     "fel_phoenixsuit_burn": false,
     "flashed": false,
-    "note": "Separate owner approval required before any physical install/burn/reboot.",
+    "note": "Separate explicit owner approval is required before any physical install, burn, reboot or reset.",
     "printer_mcu_touched": false
   },
   "release_version": "rc6",
+  "remaining_physical_gates": [
+    "Separate explicit owner approval is required for the exact device and package path.",
+    "USB SWU full or minimal-write install, reboot, slot/env, health, UI, BootGuide/bridge and manual USB verification.",
+    "After reboot and factory reset: re-check original UI/health, --ota-isolation flag, no-update response, blocked OTA methods, ThingsBoard redirects, preserved manual USB/factory reset.",
+    "FEL/PhoenixSuit IMG burn on a separately approved device, including recovery from an interrupted install.",
+    "No physical install, burn, reboot, factory reset or printer MCU action was performed by this audit."
+  ],
   "rootfs_version": "1.0.6.54.26-rc6",
-  "schema": "sonicpad-phase3h-rc6-summary/1",
-  "scope": "offline consolidated RC6 build; not flashed, booted or physically accepted",
-  "swu_version": "1.0.6.54.26"
+  "schema": "sonicpad-phase3h-rc6-summary/2",
+  "scope": "offline final RC6 release audit; no flash, boot, FEL burn or physical reset",
+  "swu_version": "1.0.6.54.26",
+  "validated_rc4_rc5_hotfixes": {
+    "bootguide_assets": {
+      "asset_files": 18,
+      "directory_assets": 2,
+      "manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+      "ok": true
+    },
+    "files": {
+      "etc/init.d/sonicpad-builder": {
+        "bytes": 1711,
+        "mode": "0755",
+        "rel": "etc/init.d/sonicpad-builder",
+        "sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+      },
+      "usr/lib/sonicpad/mcu_builder.service_compat.py": {
+        "bytes": 4235,
+        "mode": "0755",
+        "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py",
+        "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+      },
+      "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": {
+        "bytes": 13607,
+        "mode": "0644",
+        "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+        "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+      },
+      "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": {
+        "bytes": 13495,
+        "mode": "0755",
+        "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+        "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+      },
+      "usr/lib/sonicpad/runtime_boot.sh": {
+        "bytes": 6503,
+        "mode": "0755",
+        "rel": "usr/lib/sonicpad/runtime_boot.sh",
+        "sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e"
+      },
+      "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": {
+        "bytes": 101872,
+        "mode": "0751",
+        "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+        "sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+      },
+      "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": {
+        "bytes": 55,
+        "mode": "0751",
+        "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg",
+        "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+      }
+    },
+    "frontend_failure_handling": {
+      "file": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+      "ok": true,
+      "sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+    },
+    "health_normalized_matcher": {
+      "ok": true,
+      "sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc"
+    },
+    "legacy_mcu_quarantine": {
+      "files": 32,
+      "ok": true
+    },
+    "physical_qt_bridge_adapter": {
+      "adapter": {
+        "bytes": 13607,
+        "mode": "0644",
+        "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+        "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+      },
+      "builder_command_keeps_service_token": true,
+      "builder_init": {
+        "bytes": 1711,
+        "mode": "0755",
+        "rel": "etc/init.d/sonicpad-builder",
+        "sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+      },
+      "ok": true,
+      "wrapper": {
+        "bytes": 4235,
+        "mode": "0755",
+        "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py",
+        "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+      }
+    },
+    "release_pin_checks": {
+      "etc/init.d/sonicpad-builder": true,
+      "usr/lib/sonicpad/mcu_builder.service_compat.py": true,
+      "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": true,
+      "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": true,
+      "usr/lib/sonicpad/runtime_boot.sh": true,
+      "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": true,
+      "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": true
+    },
+    "rootfs_diff_vs_rc5": {
+      "added": [
+        "etc/sonicpad-ota-isolation.json",
+        "usr/lib/sonicpad/mcu_builder.service_compat.py",
+        "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+        "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+        "usr/share/sonicpad-runtime/sonicpad-release-rc6.tar.gz",
+        "usr/share/sonicpad-runtime/sonicpad-release-rc6.tar.gz.sha256"
+      ],
+      "changed": [
+        "etc/hosts",
+        "etc/init.d/sonicpad-builder",
+        "etc/init.d/sonicpad-routing-proxy",
+        "etc/sonicpad-release",
+        "usr/lib/sonicpad/runtime_boot.sh",
+        "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+        "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so",
+        "usr/share/klipper-brain/CrealityPrint/printer/master_cxthingsboard.cpython-37.so",
+        "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so",
+        "usr/share/klipper-brain/legacy-mcu-quarantine/manifest.json",
+        "usr/share/klipper-brain/printer_config/config/cx_printer.cfg"
+      ],
+      "ok": true,
+      "removed": [
+        "usr/share/sonicpad-runtime/sonicpad-release-rc5.tar.gz",
+        "usr/share/sonicpad-runtime/sonicpad-release-rc5.tar.gz.sha256"
+      ],
+      "unexpected": []
+    },
+    "startup_wait_gate": {
+      "ok": true,
+      "scripts": 11,
+      "seconds": 300
+    },
+    "status": "verified present in rc6.sqsh and therefore in full SWU, minimal SWU and both IMG rootfs slots",
+    "virtual_sdcard_reconciliation": {
+      "default_template": {
+        "bytes": 55,
+        "mode": "0751",
+        "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg",
+        "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+      },
+      "ok": true,
+      "reconcile_on_boot": true,
+      "reconciler": {
+        "bytes": 13495,
+        "mode": "0755",
+        "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+        "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+      },
+      "runtime_boot": {
+        "bytes": 6503,
+        "mode": "0755",
+        "rel": "usr/lib/sonicpad/runtime_boot.sh",
+        "sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e"
+      },
+      "scope": "all four slots on first boot via runtime_boot.sh"
+    }
+  },
+  "verdict": "GO for separately-approved physical acceptance; not physically validated"
 }

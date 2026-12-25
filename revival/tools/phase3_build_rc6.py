@@ -30,6 +30,8 @@ def main(argv=None):
             args += [flag, value]
     if not any(item == "--ota-isolation" for item in args):
         args.append("--ota-isolation")
+    if not any(item == "--validated-hotfixes" for item in args):
+        args.append("--validated-hotfixes")
     if not any(item == "--recovery-template" or item.startswith("--recovery-template=")
                for item in args):
         print("phase3_build_rc6.py: --recovery-template is required for the RC6 IMG",

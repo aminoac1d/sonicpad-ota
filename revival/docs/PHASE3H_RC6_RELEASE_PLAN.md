@@ -2,11 +2,14 @@
 
 **Date:** 2026-12-25
 **Branch:** `phase2d/native-builder-corrections`
-**Status:** implemented, offline-built and validated on 2026-12-25; **not
-physically flashed**; no device write is authorized by this document
+**Status:** implemented, offline-built, rebuilt after the final package audit
+and validated on 2026-12-25; **GO for separately-approved physical acceptance
+only**. **Not physically flashed**; no device write is authorized by this
+document
 
 Implementation/build evidence: [RC6 release report](PHASE3H_RC6_RELEASE_REPORT.md) ·
 [RC6 acceptance guide](PHASE3H_RC6_ACCEPTANCE_GUIDE.md) ·
+[final release audit and GO/NO-GO](PHASE3H_RC6_FINAL_RELEASE_AUDIT.md) ·
 [offline release summary](../artifacts/phase3h/rc6-release-summary.json) ·
 [recovery checkpoint](PHASE3H_RC6_RECOVERY_CHECKPOINT.md)
 
@@ -41,6 +44,15 @@ binary curl output. The work itself had reached a stable point:
 Everything from RC4/RC5 that was already validated is retained. This phase does
 not restart completed work: it consolidates it into RC6 and adds the two new
 deliverables and OTA isolation.
+
+The first RC6 build was rejected by the final package audit because it omitted
+the physical Qt bridge adapter/wrapper and builder command, the patched
+frontend failure handling, and the virtual_sdcard reconciler/hook/template.
+`phase3h_rc6_hotfixes.py` now embeds those validated hotfix bytes at build
+time, pins the resulting hashes to the physical-device values, and
+`phase3h_rc6_audit.py` verifies them in the extracted rootfs and every
+installation package. See [the final audit](PHASE3H_RC6_FINAL_RELEASE_AUDIT.md);
+the pre-audit artifacts are preserved separately and must not be flashed.
 
 ## 1. Objective and deliverables
 
@@ -188,7 +200,7 @@ replace only:
 |---|---|
 | both `boot.fex` | official 54.20 `kernel` (10,969,088 B, SHA-256 `f2c44754…4b8e`) |
 | `boot_package.fex` | official 54.20 `uboot` (1,015,808 B, SHA-256 `75cafea0…4b8e`, same `sunxi-package` format/size) |
-| both `rootfs.fex` | RC6 `rootfs-rc6.sqsh` (490,381,312 B target; fits the 512 MiB rootfs partitions) |
+| both `rootfs.fex` | audited RC6 `rootfs-rc6.sqsh` (490,389,504 B; fits the 512 MiB rootfs partitions with 46,481,408 B headroom) |
 | both `env.fex` | template env with `swu_version` set to `1.0.6.54.26`; flags byte preserved; CRC32 recomputed |
 | `Vboot.fex`, `Vrootfs.fex`, `Venv.fex` | recomputed V checksums; `Vboot-resource` must still verify unchanged |
 
@@ -212,16 +224,23 @@ against the published IMAGEWTY v3 layout and, if available, the external
 
 ## 5. Validation plan
 
-- **Unit tests**: OTA policy decisions (query and JSON-body methods, synthetic
+- **Unit tests** (139 tools tests + 24 routing-proxy tests in the audited
+  build): OTA policy decisions (query and JSON-body methods, synthetic
   no-update response, allowlist, unmatched paths); routing-proxy integration
   (denied request never reaches upstream, manual/factory pass through);
   IMAGEWTY parser/repacker (round-trip, alignment, V checksums, env CRC,
   immutable segments); rootfs patch tests (counts, idempotence, missing
-  markers fail).
+  markers fail); RC6 hotfix integration/pin tests (exact physical-device
+  hashes, modes, wrapper command, frontend patch, boot hook, template path).
 - **Build**: `phase3_build_rc6.py` produces `rootfs-rc6.sqsh`,
   `release-rc6.tar.gz`, full + optional minimal SWU (`t800-…1.0.6.54.26.swu`,
   matching `config.ini`) and the standalone IMG; stock `swupdate --check`
   must report `successfully checked`.
+- **Final package content audit** (`phase3h_rc6_audit.py`): directly parses
+  both SWU CPIO archives and both IMG `rootfs.fex` slots, confirms every
+  embedded rootfs equals `rc6.sqsh`, and checks every validated RC4/RC5
+  hotfix file, startup gate, health matcher, BootGuide set, OTA rule,
+  preserved manual/recovery file and expected RC5→RC6 difference.
 - **Rootfs assertions**: OTA guard flag in init, three ThingsBoard modules
   patched, `/etc/hosts` sink entry, policy marker, both rootfs copies in IMG
   equal the RC6 SquashFS, kernel/uboot match 54.20, only expected segments
@@ -247,7 +266,8 @@ phase3_build_rc6.py
   --work <new rc6 work dir>
 ```
 
-Inputs are the pinned RC4/RC5 inputs; the work directory must be new. Outputs
+`phase3_build_rc6.py` enables `--ota-isolation` and `--validated-hotfixes`
+by default. Inputs are the pinned RC4/RC5 inputs; the work directory must be new. Outputs
 stay under `--work`; private copies/checksums go outside Git in the existing
 `artifacts/phase3c/private/rc6/` layout and a sanitized release summary is
 committed under `revival/artifacts/`.

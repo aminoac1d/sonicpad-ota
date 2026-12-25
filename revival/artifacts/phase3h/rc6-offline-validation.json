@@ -1,105 +1,91 @@
 {
-  "checks": {
-    "bootguide_assets": {
-      "asset_files": 18,
-      "directory_assets": 2,
-      "manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d"
+  "bootguide_assets": {
+    "asset_files": 18,
+    "directory_assets": 2,
+    "manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+    "ok": true
+  },
+  "created_utc": "2026-12-25T22:19:36Z",
+  "factory_reset_static_persistence_ok": true,
+  "final_audit_file": "revival/artifacts/phase3h/rc6-final-release-audit.json",
+  "health_normalized_matcher": {
+    "ok": true,
+    "sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc"
+  },
+  "manual_usb_and_recovery_unchanged": [
+    "etc/init.d/S99swupdate_autorun",
+    "sbin/swupdate_cmd.sh",
+    "sbin/swupdate_cmd_ab.sh",
+    "usr/share/script/recovery.sh",
+    "usr/share/script/system_upgrade_command.yaml"
+  ],
+  "ok": true,
+  "ota_isolation_ok": true,
+  "packages": {
+    "full_swu": {
+      "bytes": 502379008,
+      "rootfs_payload_sha256": "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b",
+      "sha256": "29982927fde801125b201b21dd97c6f78c038cd0d90ba1920fa0f112edd8940a"
     },
-    "health_normalized_matcher_present": true,
-    "init_gates_300s": {
-      "all_ok": true,
-      "count": 11
-    },
-    "legacy_mcu_quarantine_count": 32,
-    "manual_usb_and_recovery_unchanged": {
-      "etc/init.d/S99swupdate_autorun": {
-        "sha256": "6adb50ef11c147107776a2e9ee9e6394af0a8fd89e7178175295258340dddda9",
-        "unchanged_vs_rc5": true
-      },
-      "sbin/swupdate_cmd.sh": {
-        "sha256": "093eeb75c7f1931e0716395424dbced439ce2d88ddd34623df109d7552c886d4",
-        "unchanged_vs_rc5": true
-      },
-      "sbin/swupdate_cmd_ab.sh": {
-        "sha256": "4f7740bc19f1c1071eaa02fe7cccc2662064b88fafbacd7f432802609f881898",
-        "unchanged_vs_rc5": true
-      },
-      "usr/share/script/recovery.sh": {
-        "sha256": "33bc3160f4713f41e2f8cb35e2ad6af892693516dfec52a02f00bfc7e34c61c8",
-        "unchanged_vs_rc5": true
-      },
-      "usr/share/script/system_upgrade_command.yaml": {
-        "sha256": "58ede8d6df9f5c76bbf4e9a78cdd00c1d5a9220498e734c58814feda03e4b161",
-        "unchanged_vs_rc5": true
-      }
-    },
-    "ota_isolation": {
-      "allowlist_count": 10,
-      "hosts_sink_lines": 1,
-      "init_flag_count": 1,
-      "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
-      "modules": [
-        {
-          "path": "usr/share/klipper-brain/CrealityPrint/printer/master_cxthingsboard.cpython-37.so",
-          "redirects": 3,
-          "same_length": true
-        },
-        {
-          "path": "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so",
-          "redirects": 3,
-          "same_length": true
-        },
-        {
-          "path": "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so",
-          "redirects": 3,
-          "same_length": true
-        }
-      ]
+    "minimal_swu": {
+      "bytes": 501362688,
+      "rootfs_payload_sha256": "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b",
+      "sha256": "eb9743ea1fe34ab31ceff858279fca46fab478b6feca99b4efa04b794c797885"
     },
     "phoenix_img": {
-      "bytes": 1010180096,
-      "changed": {
-        "boot.fex": 2,
-        "boot_package.fex": 1,
-        "env.fex": 2,
-        "rootfs.fex": 2
-      },
-      "entries": 41,
-      "env_crc_valid": 2,
-      "immutable_segments_verified": 26,
-      "rootfs_fits_partition": true,
-      "rootfs_headroom_bytes": 46485504,
-      "sha256": "ea61589f67b904e65b45bd930386e10096ba9b7df7913313e9cf60e9b6a2b38f",
-      "v_checksums_valid": 8
-    },
-    "release_file": true,
-    "same_rootfs_in_swu_and_img": {
-      "bytes": 490385408,
-      "sha256": "9c8ee5c25934fdc38c8a5c347432928710b8854ee9aed89025b091fd107a08a1"
-    },
-    "swu_full_and_minimal": {
-      "full_bytes": 502374912,
-      "full_sha256": "5606ed1c5f8e1b4562361e1c8893bd639ec9b17a79c4120754605d7407fecd64",
-      "minimal_bytes": 501358592,
-      "minimal_sha256": "700fd67589b171b117693f926b0ebae32851a143e512717934c214ea6f0418bf",
-      "stock_check": "both successfully checked"
+      "bytes": 1010188288,
+      "rootfs_slot_sha256": [
+        "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b",
+        "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b"
+      ],
+      "sha256": "d8542c18ec0929a104d9fb5824301aab2e464b90e9430b56afaef65859aa35cd"
     }
   },
-  "created_utc": "2026-12-25T04:21:09Z",
-  "ok": true,
-  "rootfs_diff_vs_rc5": [
-    "etc/hosts",
-    "etc/init.d/sonicpad-routing-proxy",
-    "etc/rc.d/K10sonicpad-routing-proxy",
-    "etc/rc.d/S56sonicpad-routing-proxy",
-    "etc/sonicpad-ota-isolation.json",
-    "etc/sonicpad-release",
-    "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so",
-    "usr/share/klipper-brain/CrealityPrint/printer/master_cxthingsboard.cpython-37.so",
-    "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so",
-    "usr/share/klipper-brain/legacy-mcu-quarantine/manifest.json",
-    "release seed rc5 -> rc6 in usr/share/sonicpad-runtime"
-  ],
-  "schema": "sonicpad-phase3h-rc6-offline-validation/1",
-  "scope": "offline RC6 build validation; no flash, boot, device write or physical burn"
+  "physical_validation": {
+    "booted": false,
+    "factory_reset_tested": false,
+    "fel_phoenixsuit_burn": false,
+    "flashed": false,
+    "note": "Separate explicit owner approval is required before any physical install, burn, reboot or reset.",
+    "printer_mcu_touched": false
+  },
+  "release_scan": {
+    "known_benign_stock_hits": {
+      "deepseek_key_or_host": "stock Django RECORD line; no credential/key pattern",
+      "private_key": "stock cryptography ssh.py PEM format constants; stock Qt/glib/gnutls binaries"
+    },
+    "ok": true,
+    "scanned_files": 21683,
+    "skipped_large": 45,
+    "total_files": 21728,
+    "unresolved_hit_counts": {
+      "build_workspace_path": 0,
+      "deepseek_key_or_host": 0,
+      "dotenv_or_token": 0,
+      "host_user_or_machine": 0,
+      "lab_fixture_serial": 0,
+      "private_key": 0
+    }
+  },
+  "release_scan_file": "revival/artifacts/phase3h/rc6-release-scan.json",
+  "rootfs_bytes": 490389504,
+  "rootfs_sha256": "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b",
+  "routing_proxy_tests": {
+    "ran": 24,
+    "result": "OK"
+  },
+  "same_validated_rootfs_in_full_swu_minimal_swu_and_both_img_slots": "9bdd6e72495671fd3de9ce1270681097ee039a47961d3844b78aeedf108aac0b",
+  "schema": "sonicpad-phase3h-rc6-offline-validation/2",
+  "scope": "offline final RC6 release audit; no flash, boot, FEL burn or physical reset",
+  "startup_wait_gate": {
+    "ok": true,
+    "scripts": 11,
+    "seconds": 300
+  },
+  "tools_unittests": {
+    "ran": 139,
+    "result": "OK"
+  },
+  "validated_rc4_rc5_hotfixes_ok": true,
+  "verdict": "GO for separately-approved physical acceptance; not physically validated"
 }

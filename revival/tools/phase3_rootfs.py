@@ -19,6 +19,8 @@ import sys
 import tempfile
 import time
 
+import phase3h_rc6_hotfixes
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ASSETS = HERE / "phase3_assets"
@@ -671,6 +673,12 @@ KEY_FILES = (
     "etc/nginx/nginx.conf", "etc/sonicpad-release", "etc/hosts",
     OTA_ISOLATION_MARKER,
     "usr/bin/sonicpad-release",
+    "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+    "usr/lib/sonicpad/runtime_boot.sh",
+    "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+    "usr/lib/sonicpad/mcu_builder.service_compat.py",
+    "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+    "usr/share/klipper-brain/printer_config/config/cx_printer.cfg",
 )
 
 
@@ -743,6 +751,8 @@ def main(argv=None):
                     help="stage directory produced by phase3f_bootguide_pipeline.py")
     ap.add_argument("--ota-isolation", action="store_true",
                     help="enable RC6 online-OTA isolation (manual USB/factory paths preserved)")
+    ap.add_argument("--validated-hotfixes", action="store_true",
+                    help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     archive = args.release_archive.resolve()
@@ -759,14 +769,23 @@ def main(argv=None):
     add_rc_symlinks(args.tree)
     seed_sha = install_seed(args.tree, archive, args.release_version,
                             args.rootfs_version)
+    quarantine_result = quarantine_legacy_mcu(args.tree)
+    bootguide_result = None
+    if args.bootguide_assets:
+        bootguide_result = install_bootguide_assets(
+            args.tree, args.bootguide_assets)
+    hotfix_result = None
+    if args.validated_hotfixes:
+        hotfix_result = phase3h_rc6_hotfixes.install(args.tree)
     manifest = build_manifest(args.tree, args, seed_sha, release_sha,
                               args.release_version)
     if ota_result is not None:
         manifest["ota_isolation"] = ota_result
-    manifest["legacy_mcu_quarantine"] = quarantine_legacy_mcu(args.tree)
-    if args.bootguide_assets:
-        manifest["bootguide_assets"] = install_bootguide_assets(
-            args.tree, args.bootguide_assets)
+    manifest["legacy_mcu_quarantine"] = quarantine_result
+    if bootguide_result is not None:
+        manifest["bootguide_assets"] = bootguide_result
+    if hotfix_result is not None:
+        manifest["validated_hotfixes"] = hotfix_result
     manifest["tree"] = str(args.tree)
     if args.squashfs:
         out = args.squashfs.resolve()
