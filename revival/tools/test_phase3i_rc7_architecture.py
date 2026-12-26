@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -54,16 +55,25 @@ class OverlayMigrationRegression(unittest.TestCase):
         self.state = self.base / "state"
         self.upper.mkdir(parents=True)
         # Canonical RC7 lower files for every managed path.
+        self.lower = {}
         for rel in overlay.MANAGED:
             p = self.root / rel
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(("rc7 canonical " + rel + "\n").encode("ascii"))
+            if rel.startswith("etc/init.d/"):
+                data = (b"#!/bin/sh /etc/rc.common\n# rc7 canonical " +
+                        rel.encode("ascii") + b"\n")
+            else:
+                data = ("rc7 canonical " + rel + "\n").encode("ascii")
+            self.lower[rel] = data
+            p.write_bytes(data)
             p.chmod(0o755 if rel.startswith("etc/init.d/") else 0o644)
-        # The actual built RC6 routing-proxy lower adds --ota-isolation.
-        lower_routing = REAL_RC4_ROUTING.read_text("utf-8")
-        tail = " --local-origin http://127.0.0.1 --local-port 80 --dynamic-origin"
-        lower_routing = lower_routing.replace(tail, tail + " --ota-isolation", 1)
+        # The fixed RC7 routing-proxy lower is capability-aware and compatible
+        # with both the RC4 fallback and the RC7 runtime.
+        lower_routing, status = rootfs.patch_routing_proxy_init_text(
+            REAL_RC4_ROUTING.read_text("utf-8"))
+        self.assertEqual(status, "patched")
         self.root.joinpath("etc/init.d/sonicpad-routing-proxy").write_text(lower_routing, "utf-8")
+        self.lower["etc/init.d/sonicpad-routing-proxy"] = lower_routing.encode("utf-8")
         self.info = overlay.write_manifest(self.root, "rc7", "1.0.6.54.27-rc7")
         self.manifest_path = self.root / overlay.MANIFEST_REL
         self.manifest = json.loads(self.manifest_path.read_text("utf-8"))
@@ -76,7 +86,7 @@ class OverlayMigrationRegression(unittest.TestCase):
         # A second real class: guarded shared Klipper init with an older body.
         guarded_name = "etc/init.d/klipper_service"
         old_body = b"#!/bin/sh /etc/rc.common\n# old shared body\n"
-        self.old_guarded = overlay.guard_prefix(guarded_name) + old_body
+        self.old_guarded = overlay.guarded_payload(guarded_name, old_body)
         legacy = self.upper / overlay.LEGACY_DIR_REL / "klipper_service"
         legacy.parent.mkdir(parents=True, exist_ok=True)
         legacy.write_bytes(b"legacy slot A original\n")
@@ -124,7 +134,12 @@ class OverlayMigrationRegression(unittest.TestCase):
         merged = self.root / "etc/init.d/sonicpad-routing-proxy"
         desired = self.manifest["files"]["etc/init.d/sonicpad-routing-proxy"]["desired_sha256"]
         self.assertEqual(sha_file(merged), desired)
-        self.assertEqual(merged.read_text("utf-8").count("--ota-isolation"), 1)
+        routing_text = merged.read_text("utf-8")
+        self.assertEqual(routing_text.count("--ota-isolation"), 2)
+        self.assertIn('OTA_FLAG=""', routing_text)
+        self.assertIn('OTA_FLAG="--ota-isolation"', routing_text)
+        self.assertIn("--dynamic-origin $OTA_FLAG", routing_text)
+        self.assertNotIn("--dynamic-origin --ota-isolation", routing_text)
         self.assertEqual(sha_file(backup / "files/etc/init.d/sonicpad-routing-proxy"), REAL_RC4_ROUTING_SHA)
         saved = json.loads((backup / "manifest.json").read_text("utf-8"))
         self.assertEqual(saved["status"], "committed")
@@ -132,8 +147,11 @@ class OverlayMigrationRegression(unittest.TestCase):
         self.assertEqual(rows["etc/init.d/sonicpad-routing-proxy"]["old_sha256"], REAL_RC4_ROUTING_SHA)
         # Guarded shared script gets the audited body while retaining slot-A dispatch.
         k = (self.root / "etc/init.d/klipper_service").read_bytes()
-        self.assertTrue(k.startswith(overlay.guard_prefix("etc/init.d/klipper_service")))
-        self.assertTrue(k.endswith(b"rc7 canonical etc/init.d/klipper_service\n"))
+        self.assertTrue(k.startswith(b"#!/bin/sh /etc/rc.common\n"))
+        self.assertIn(b"# begin RC4 slot-A compatibility\n", k)
+        self.assertIn(b"exec /usr/lib/sonicpad/legacy-a-init/klipper_service ", k)
+        self.assertNotIn(b"/legacy-a-init/etc/init.d/", k)
+        self.assertTrue(k.endswith(self.lower["etc/init.d/klipper_service"].split(b"\n", 2)[1] + b"\n"))
         self.assertEqual((self.upper / overlay.LEGACY_DIR_REL / "klipper_service").read_bytes(),
                          b"legacy slot A original\n")
         self.assertEqual((self.root / "usr/lib/sonicpad/runtime_boot.sh").read_bytes(),
@@ -199,6 +217,115 @@ class OverlayMigrationRegression(unittest.TestCase):
         ledger = json.loads((self.state / overlay.LEDGER_NAME).read_text("utf-8"))
         self.assertEqual(ledger["status"], "applied")
         self.assertEqual(ledger["backup_dir"], str(new_backup))
+
+    def test_bad_guard_first_upper_is_repaired_to_executable_payload(self):
+        rel = "etc/init.d/klipper_service"
+        lower = self.lower[rel]
+        bad = (b"# begin RC4 slot-A compatibility\n"
+               b"# Overlay is shared by slots A/B; preserve the original legacy slot-A init behavior.\n"
+               b"if [ ! -f /etc/sonicpad-release ]; then\n"
+               b"    exec /usr/lib/sonicpad/legacy-a-init/etc/init.d/klipper_service "
+               b"\"${action:-start}\" \"$@\"\n"
+               b"fi\n# end RC4 slot-A compatibility\n" + lower)
+        self._put_upper(rel, bad)
+        self._add_known(rel, bad)
+        self.manifest_path.write_text(
+            json.dumps(self.manifest, indent=2, sort_keys=True) + "\n", "utf-8")
+        backup = self.base / "repair-bad-guard"
+        result = self._apply(backup_root=str(backup))
+        self.assertEqual(result["status"], "applied")
+        repaired = (self.root / rel).read_bytes()
+        self.assertEqual(sha(repaired), self.manifest["files"][rel]["desired_sha256"])
+        self.assertTrue(repaired.startswith(b"#!/bin/sh /etc/rc.common\n"))
+        self.assertIn(b"exec /usr/lib/sonicpad/legacy-a-init/klipper_service ", repaired)
+        self.assertNotIn(b"/legacy-a-init/etc/init.d/", repaired)
+        self.assertEqual(sha_file(backup / "files" / rel), sha(bad))
+
+    def test_guarded_payloads_are_directly_executable_and_dispatch_legacy(self):
+        with tempfile.TemporaryDirectory(prefix="rc7-direct-exec-") as tmp:
+            base = Path(tmp)
+            legacy_dir = base / "usr/lib/sonicpad/legacy-a-init"
+            legacy_dir.mkdir(parents=True)
+            release_marker = base / "etc/sonicpad-release"
+            release_marker.parent.mkdir(parents=True)
+            for rel in overlay.GUARDED:
+                name = rel.rsplit("/", 1)[-1]
+                lower = (b"#!/bin/sh\necho rc7-body-" + name.encode("ascii") +
+                         b' "$@"\n')
+                guarded = overlay.guarded_payload(
+                    rel, lower, legacy_dir=str(legacy_dir),
+                    release_marker=str(release_marker))
+                script = base / "bin" / name
+                script.parent.mkdir(parents=True, exist_ok=True)
+                script.write_bytes(guarded)
+                script.chmod(0o755)
+                legacy = legacy_dir / name
+                legacy.write_bytes(
+                    b"#!/bin/sh\necho legacy-body-" + name.encode("ascii") +
+                    b' "$@"\n')
+                legacy.chmod(0o755)
+                # With /etc/sonicpad-release present (RC7/new-slot path), the
+                # real kernel executes the generated file using its byte-0 shebang.
+                release_marker.write_text("runtime=rc7\n", "utf-8")
+                r7 = subprocess.run([str(script), "enabled"], capture_output=True,
+                                    text=True, timeout=10)
+                self.assertEqual(r7.returncode, 0, r7.stderr)
+                self.assertEqual(r7.stdout.strip(), "rc7-body-" + name + " enabled")
+                # Without the release marker (legacy slot-A path), the guard
+                # must exec the legacy payload by its correct basename.
+                release_marker.unlink()
+                rlegacy = subprocess.run([str(script), "enabled"],
+                                         capture_output=True, text=True, timeout=10)
+                self.assertEqual(rlegacy.returncode, 0, rlegacy.stderr)
+                self.assertTrue(rlegacy.stdout.strip().startswith(
+                    "legacy-body-" + name + " "))
+                self.assertIn("enabled", rlegacy.stdout)
+                self.assertNotIn("rc7-body", rlegacy.stdout)
+                self.assertFalse(release_marker.exists())
+
+    def test_generated_routing_proxy_init_selects_flag_for_rc7_and_not_rc4(self):
+        with tempfile.TemporaryDirectory(prefix="rc7-routing-exec-") as tmp:
+            base = Path(tmp)
+            current = base / "current"
+            prog = current / "python/bin/python3.12"
+            prog.parent.mkdir(parents=True)
+            prog.write_text("#!/bin/sh\nexit 0\n", "utf-8")
+            prog.chmod(0o755)
+            ready = base / "state/runtime-ready"
+            ready.parent.mkdir(parents=True)
+            ready.write_text("release=releases/rc7\n", "utf-8")
+            text, status = rootfs.patch_routing_proxy_init_text(
+                REAL_RC4_ROUTING.read_text("utf-8"))
+            self.assertEqual(status, "patched")
+            harness = text.replace("#!/bin/sh /etc/rc.common\n", "#!/bin/sh\n", 1)
+            harness = harness.replace("CURRENT=/mnt/UDISK/sonicpad/current",
+                                      "CURRENT=" + str(current))
+            harness = harness.replace("/mnt/UDISK/sonicpad/state/runtime-ready",
+                                      str(ready))
+            harness += (
+                "\nprocd_open_instance() { :; }\n"
+                "procd_set_param() { printf 'PROCD_ARG:%s\\n' \"$@\"; }\n"
+                "procd_close_instance() { :; }\n"
+                "start_service\n")
+            runner = base / "routing-proxy-harness"
+            runner.write_text(harness, "utf-8")
+            runner.chmod(0o755)
+            moddir = current / "builder/mcu_builder"
+            moddir.mkdir(parents=True)
+            module = moddir / "routing_proxy.py"
+            # RC4 fallback module has no --ota-isolation option.
+            module.write_text("ap.add_argument('--port')\n", "utf-8")
+            r4 = subprocess.run([str(runner)], capture_output=True, text=True, timeout=10)
+            self.assertEqual(r4.returncode, 0, r4.stderr)
+            self.assertIn("PROCD_ARG:--dynamic-origin\n", r4.stdout)
+            self.assertNotIn("PROCD_ARG:--ota-isolation\n", r4.stdout)
+            # RC7 module declares the option; the guarded flag must be passed.
+            module.write_text(
+                "ap.add_argument('--ota-isolation', action='store_true')\n", "utf-8")
+            r7 = subprocess.run([str(runner)], capture_output=True, text=True, timeout=10)
+            self.assertEqual(r7.returncode, 0, r7.stderr)
+            self.assertIn("PROCD_ARG:--dynamic-origin\n", r7.stdout)
+            self.assertIn("PROCD_ARG:--ota-isolation\n", r7.stdout)
 
     def test_tampered_manifest_set_is_refused(self):
         self.manifest["files"].pop("etc/init.d/sonicpad-health")

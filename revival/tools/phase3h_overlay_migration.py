@@ -87,30 +87,44 @@ KNOWN_SHADOWS = {
     ],
     "etc/init.d/sonicpad-routing-proxy": [
         "11712d31a0874617add20dae63c15db224c8c6dbf2ef52ddf9e3efd161e5943d",
+        "e3dcc7175ee5476ac9c4502031ce4101ef0930ab6d7fb3e484d33e79902796c2",
+        "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
     ],
     "etc/init.d/klipper_service": [
         "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+        "a3143f58f8d57f90b675b74aa8dbef6107a40bdb1e881a3b896e70ab09428b56",
     ],
     "etc/init.d/klipper_service.2": [
         "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+        "51062e0cd41649cecf4fc7b0781cbd44cb7aebdf484e6cf06f3df78a73ae729c",
     ],
     "etc/init.d/klipper_service.3": [
         "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+        "1050c5bb613b4ec7d5882d8397a8601ff321d188a1e4f950776f1c115439aeaf",
     ],
     "etc/init.d/klipper_service.4": [
         "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+        "a292619116e5edd7e1e77dc3bbeab81f6aac3924dca1680150c631261c1577e6",
     ],
     "etc/init.d/moonraker_service": [
         "9407e810a29abd496025ce78b8500d4d59d4e0c5374e31e9542aa3c3e73097b6",
+        "3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f",
+        "16d5be44920cc09f0e8a28ce6f48493f5ad4e01132a3e3022a91ae3ca62c5e91",
     ],
     "etc/init.d/moonraker_service.2": [
         "5050edf9e9ebf3f112e52a624c47bf5c180f687c675881d9cc13cb633e28b49e",
+        "65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b",
+        "6017e28d26529018e308af6123eb5f9a8a42772f2f78944f21d707f4558baccc",
     ],
     "etc/init.d/moonraker_service.3": [
         "01539ca1358f271f21f4112ea3105668f053a67e6ca8a032b086196e3195142c",
+        "f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412",
+        "1d43c4a3bc5204e59c173384b320aba596e116371b7bf9f6f94bcba2e32d1a24",
     ],
     "etc/init.d/moonraker_service.4": [
         "ae4cc27549aada4b8f7188091520210bee5484b410db7a94d5ca5a8e99ef8602",
+        "63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3",
+        "e954db61a41b32273517b2da2a4f5373253a8989f689374b27a983e98c9e1569",
     ],
     "usr/lib/sonicpad/health_supervisor.py": [
         "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
@@ -207,10 +221,58 @@ def atomic_write(path, data, mode):
             os.unlink(tmp)
 
 
-def guard_prefix(name):
-    # Reuse the exact validated RC4 compatibility guard text.
+def guard_prefix(name, legacy_dir=None, release_marker="/etc/sonicpad-release"):
+    """Return the validated RC4 slot-A guard for one legacy init basename.
+
+    ``name`` must be the legacy script basename (for example
+    ``klipper_service``), never a rootfs-relative path: nested
+    ``legacy-a-init/etc/init.d/...`` targets do not exist on the device.
+    """
     from phase3f_rc4_slot_a_compat import guard_for
-    return guard_for(name).encode("utf-8")
+    return guard_for(name, legacy_dir=(legacy_dir or ("/" + LEGACY_DIR_REL)),
+                     release_marker=release_marker).encode("utf-8")
+
+
+def validate_managed_payload(rel, data, legacy_dir=None,
+                             release_marker="/etc/sonicpad-release"):
+    """Validate a desired managed payload before it can be installed."""
+    require(isinstance(data, bytes) and data, "managed payload empty: " + rel)
+    if rel.startswith("etc/init.d/"):
+        require(data.startswith(b"#!/bin/sh"),
+                "managed init payload must keep shebang at byte zero: " + rel)
+    if rel in GUARDED:
+        name = rel.rsplit("/", 1)[-1]
+        legacy_root = (legacy_dir or ("/" + LEGACY_DIR_REL)).rstrip("/")
+        require(b"exec " + legacy_root.encode("utf-8") + b"/" +
+                name.encode("ascii") +
+                b' "${action:-start}" "$@"' in data,
+                "slot-A legacy exec target missing or wrong basename: " + rel)
+        require(b"/legacy-a-init/etc/init.d/" not in data,
+                "slot-A legacy exec target is incorrectly nested: " + rel)
+    return True
+
+
+def guarded_payload(rel, lower, legacy_dir=None,
+                    release_marker="/etc/sonicpad-release"):
+    """Build an executable guarded init payload with the shebang at byte 0.
+
+    RC7's first generator accidentally prepended the guard before the shebang
+    and passed the rootfs-relative path into the legacy target.  Keep this
+    helper as the single place that inserts the guard after the shebang so
+    the generated file can be executed directly by the kernel/native init.
+    """
+    require(rel in GUARDED, "not a guarded init script: " + rel)
+    require(isinstance(lower, bytes) and lower.startswith(b"#!/bin/sh"),
+            "guarded init lower script lacks shebang: " + rel)
+    newline = lower.find(b"\n")
+    require(newline > 0, "guarded init lower script has no first-line newline: " + rel)
+    name = rel.rsplit("/", 1)[-1]
+    guard = guard_prefix(name, legacy_dir=legacy_dir,
+                         release_marker=release_marker)
+    desired = lower[:newline + 1] + guard + lower[newline + 1:]
+    validate_managed_payload(rel, desired, legacy_dir=legacy_dir,
+                             release_marker=release_marker)
+    return desired
 
 
 def write_manifest(tree, release_version, rootfs_version, runtime_version=None):
@@ -226,7 +288,8 @@ def write_manifest(tree, release_version, rootfs_version, runtime_version=None):
         lower = path.read_bytes()
         mode = stat.S_IMODE(path.stat().st_mode)
         guarded = rel in GUARDED
-        desired = guard_prefix(rel) + lower if guarded else lower
+        desired = guarded_payload(rel, lower) if guarded else lower
+        validate_managed_payload(rel, desired)
         # Only write payload bytes when a guarded variant is required.  Writing
         # identical lower copies is harmless and keeps the layout uniform.
         dest = payload_root / rel
@@ -300,7 +363,11 @@ def verify(root, manifest_path, upper="/overlay/upper"):
             ok = (merged.is_file() and not merged.is_symlink() and
                   merged.stat().st_size == expected_bytes and
                   sha_file(merged) == expected)
+            if ok and rel.startswith("etc/init.d/") and upper_exists:
+                validate_managed_payload(rel, merged.read_bytes())
             reason = None if ok else "effective merged file differs from manifest"
+        except ValueError as exc:
+            ok, reason = False, str(exc)
         except OSError as exc:
             ok, reason = False, str(exc)
         rows.append({"rel": rel, "ok": ok, "upper_present": upper_exists,

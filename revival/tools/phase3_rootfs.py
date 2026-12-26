@@ -52,6 +52,16 @@ OTA_THINGSBOARD_MODULES = (
     "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so",
     "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so",
 )
+ROUTING_PROXY_OTA_FLAG = "--ota-isolation"
+ROUTING_PROXY_COMMAND_TAIL = (
+    " --local-origin http://127.0.0.1 --local-port 80 --dynamic-origin")
+ROUTING_PROXY_OTA_BLOCK = (
+    '    OTA_FLAG=""\n'
+    '    if [ -r "$CURRENT/builder/mcu_builder/routing_proxy.py" ] && \\\n'
+    "       grep -q -- '--ota-isolation' \"$CURRENT/builder/mcu_builder/routing_proxy.py\" 2>/dev/null; then\n"
+    '        OTA_FLAG="--ota-isolation"\n'
+    '    fi\n'
+)
 BUILDER_LOCATIONS = """        # Firmware generation is on-device only: the Qt browser loads the UI
         # from 127.0.0.1, while LAN clients must not submit arbitrary builds.
         # nginx access checks $remote_addr, not a spoofable X-Forwarded-For.
@@ -317,6 +327,42 @@ def patch_moonraker_configs(tree):
         path.write_text(text, encoding="utf-8")
 
 
+def patch_routing_proxy_init_text(init_text):
+    """Make the OTA flag conditional on the active runtime's capability.
+
+    RC7 activation can roll back to the RC4 runtime, whose routing_proxy has
+    no ``--ota-isolation`` option.  The same init script must work for both:
+    pass the flag only when the active module declares it.  Returning a tuple
+    keeps this helper directly testable and idempotent.
+    """
+    flag = ROUTING_PROXY_OTA_FLAG
+    command_tail = ROUTING_PROXY_COMMAND_TAIL
+    block = ROUTING_PROXY_OTA_BLOCK
+    if "OTA_FLAG" in init_text:
+        require(init_text.count(block) == 1 and
+                init_text.count(command_tail + " $OTA_FLAG") == 1 and
+                init_text.startswith("#!/bin/sh"),
+                "routing proxy OTA isolation block is malformed")
+        return init_text, "already-patched"
+    require(init_text.startswith("#!/bin/sh"),
+            "routing proxy init lacks shebang")
+    require(init_text.count("    procd_open_instance\n") == 1,
+            "routing proxy procd_open_instance anchor not found exactly once")
+    old_inline = command_tail + " " + flag
+    if init_text.count(old_inline) == 1:
+        init_text = init_text.replace(
+            old_inline, command_tail + " $OTA_FLAG", 1)
+    elif init_text.count(command_tail) == 1:
+        init_text = init_text.replace(
+            command_tail, command_tail + " $OTA_FLAG", 1)
+    else:
+        raise ValueError("routing proxy command line not in expected form")
+    init_text = init_text.replace(
+        "    procd_open_instance\n",
+        block + "    procd_open_instance\n", 1)
+    return init_text, "patched"
+
+
 def enable_ota_isolation(tree):
     """Apply the RC6 online-OTA isolation policy to a freshly built rootfs tree.
 
@@ -332,18 +378,10 @@ def enable_ota_isolation(tree):
             "routing proxy init script missing")
     init_text = init.read_text(encoding="utf-8")
     flag = "--ota-isolation"
-    command_tail = " --local-origin http://127.0.0.1 --local-port 80 --dynamic-origin"
-    if init_text.count(flag) == 0:
-        require(init_text.count(command_tail) == 1,
-                "routing proxy command line not in expected form")
-        init_text = init_text.replace(command_tail, command_tail + " " + flag, 1)
+    init_text, init_status = patch_routing_proxy_init_text(init_text)
+    if init_status == "patched":
         init.write_text(init_text, encoding="utf-8")
         init.chmod(0o755)
-        init_status = "patched"
-    elif init_text.count(flag) == 1 and init_text.count(command_tail + " " + flag) == 1:
-        init_status = "already-patched"
-    else:
-        raise ValueError("routing proxy OTA isolation flag is malformed")
 
     module_results = []
     old_ports = (b"8004/settings/system_upgrade", b"8003/settings/system_upgrade")
@@ -470,6 +508,8 @@ def enable_ota_isolation(tree):
         "blocked_paths": ["/settings/system_upgrade/ (non-allowlisted)",
                           "/settings/firmware/upgrade/"],
         "service_args_include_flag": True,
+        "service_flag_conditional_on_runtime_capability": True,
+        "fallback_without_flag": True,
     }
 
 

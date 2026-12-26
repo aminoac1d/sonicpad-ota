@@ -1,0 +1,257 @@
+{
+  "backup": {
+    "archive_bytes": 58487,
+    "archive_sha256": "daab02400ca2731f409cb3a926c8c15950565668756a649ca8fefa8c32ec1fc3",
+    "backup_file_records": 51,
+    "backup_manifest_sha256": "ef1fe1f4c31785f3fd9aaaffed4746f76801ca991441c33ee692bbe43e88e0b7",
+    "contents": [
+      "all overlay upper init scripts and runtime_boot.sh",
+      "overlay-managed current manifest and payloads",
+      "overlay-migration ledger and log",
+      "runtime-ready marker",
+      "health/runtime_boot/service_control state",
+      "activation/rejection/restart-pending markers",
+      "existing overlay-backups tree"
+    ],
+    "id": "pre-rc7-recovery-20261226T0240Z",
+    "local_copy_verified": true
+  },
+  "baseline_commit": "deda4ec06cd5f51b82fa40f3749d296088a5280a",
+  "created_utc": "2026-12-26T06:14:19Z",
+  "device": "spad-d399",
+  "final_resources": {
+    "collected_utc": "2026-12-26T05:59:22Z",
+    "extruder_c": 16.69,
+    "extruder_target_c": 0.0,
+    "heater_bed_c": 15.6,
+    "heater_bed_target_c": 0.0,
+    "load": "0.66 1.12 0.91",
+    "mem_available_kb": 1405220,
+    "mem_free_kb": 31620,
+    "mem_total_kb": 2030720,
+    "root_overlay_used_bytes_text": "32.1M of 282.5M (12%)",
+    "swap_kb": 0,
+    "thermal_zone_c": {
+      "cpu": 43.443,
+      "ddr": 44.113,
+      "gpu": 43.376
+    },
+    "tmp_used": "10.1M of 991.6M (1%)",
+    "udisk_used": "937.3M of 5.7G (16%)",
+    "uptime_seconds": 13310.61
+  },
+  "idle_gate": {
+    "active_print": false,
+    "busy_slots": [],
+    "safe_to_restart": true,
+    "unknown_slots": [],
+    "updater_process": false
+  },
+  "live_services": {
+    "builder": {
+      "pid": 8101,
+      "port": 8070,
+      "source_commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310"
+    },
+    "klipper": {
+      "path": "/mnt/UDISK/sonicpad/releases/rc7/klipper",
+      "process_id": 16991,
+      "software_version": "v0.14.0+c9559fa",
+      "state": "ready"
+    },
+    "mcu": {
+      "mcu_version": "v0.14.0+c9559fa-20261224_215947-spad-d399",
+      "note": "serial endpoint was absent after reboot; user powered/reconnected printer MCU; Klipper connected without MCU flashing",
+      "serial_device": "/dev/serial/by-id/usb_serial_2 -> ../../ttyUSB0"
+    },
+    "moonraker": {
+      "failed_components": [],
+      "instances_ready": 4,
+      "ports": [
+        7125,
+        7126,
+        7127,
+        7128
+      ],
+      "version": "v0.11.0+985c1d0",
+      "warnings": []
+    },
+    "original_ui": {
+      "django_pid": 1894,
+      "nginx": "1.17.7",
+      "port80": "200 fluidd 2808 bytes",
+      "port8000": "200 fluidd-pad-new 18215 bytes",
+      "qt_browser_pids": [
+        1627
+      ]
+    },
+    "ota_probe": {
+      "behavioral_post_probes": "deferred",
+      "code": "0000",
+      "current_version": 0,
+      "download_url_empty": true,
+      "http_status": 200,
+      "url": "http://127.0.0.1:8005/settings/system_upgrade/?method=get_system_upgrade_info",
+      "version": 0
+    },
+    "routing_proxy": {
+      "cmdline_has_ota_isolation": true,
+      "health_ota_isolation": true,
+      "health_status": "ok",
+      "listen": "127.0.0.1:8005",
+      "pid": 8111
+    }
+  },
+  "monitor": {
+    "all_samples": {
+      "current": "releases/rc7",
+      "failure_streak": 0,
+      "freshness_all_one": true,
+      "health_trial_result": "committed",
+      "healthy": true,
+      "klipper_state": "ready",
+      "mcu_version_expected": true,
+      "moonraker_instances": 4,
+      "ota_isolation": true,
+      "previous": "releases/rc4",
+      "print_state": "standby",
+      "proxy_health": true,
+      "rejected": false,
+      "restart_pending": false,
+      "trial": false,
+      "verify_ok": true
+    },
+    "end_utc": "2026-12-26T05:57:14Z",
+    "health_sample_count_first_last": [
+      264,
+      407
+    ],
+    "interval_seconds": "30 (plus request time)",
+    "pids_stable": {
+      "builder": [
+        8101
+      ],
+      "health_supervisor": [
+        8276
+      ],
+      "klippy": [
+        16991
+      ],
+      "moonraker": [
+        8061,
+        8077,
+        8091,
+        16970
+      ],
+      "routing_proxy": [
+        8111
+      ]
+    },
+    "post_edit_check_utc": "2026-12-26T06:14:19Z",
+    "post_edit_health": "healthy, current rc7, sample_count 612, trial_result committed, Klipper ready, MCU expected",
+    "samples": 23,
+    "start_utc": "2026-12-26T05:45:22Z",
+    "uptime_span_seconds": 711.7
+  },
+  "moonraker_tls": {
+    "all_four_process_env_verified": true,
+    "bundle_bytes": 223646,
+    "bundle_sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+    "cert_failure_counts_total": [
+      96,
+      84,
+      84,
+      84
+    ],
+    "certificate_count": 113,
+    "device_https_check": "urllib.request.urlopen(https://api.github.com/) with SSL_CERT_FILE=pinned bundle -> HTTP 200",
+    "last_cert_failure_timestamps": [
+      "2026-12-26 02:27:30,985",
+      "2026-12-26 02:27:30,357",
+      "2026-12-26 02:27:30,477",
+      "2026-12-26 02:27:31,400"
+    ],
+    "new_cert_failures_after_recovery": 0,
+    "requests_ca_bundle": "/mnt/UDISK/sonicpad/current/site/moonraker/certifi/cacert.pem",
+    "ssl_cert_file": "/mnt/UDISK/sonicpad/current/site/moonraker/certifi/cacert.pem",
+    "verification_disabled": false
+  },
+  "overlay_recovery": {
+    "already_current_files": 9,
+    "applied_utc": "2026-12-26T03:04:31Z",
+    "changed_files": 9,
+    "corrected_hashes": {
+      "etc/init.d/klipper_service": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+      "etc/init.d/klipper_service.2": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+      "etc/init.d/klipper_service.3": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+      "etc/init.d/klipper_service.4": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+      "etc/init.d/moonraker_service": "16d5be44920cc09f0e8a28ce6f48493f5ad4e01132a3e3022a91ae3ca62c5e91",
+      "etc/init.d/moonraker_service.2": "6017e28d26529018e308af6123eb5f9a8a42772f2f78944f21d707f4558baccc",
+      "etc/init.d/moonraker_service.3": "1d43c4a3bc5204e59c173384b320aba596e116371b7bf9f6f94bcba2e32d1a24",
+      "etc/init.d/moonraker_service.4": "e954db61a41b32273517b2da2a4f5373253a8989f689374b27a983e98c9e1569",
+      "etc/init.d/sonicpad-routing-proxy": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c"
+    },
+    "ledger_status": "applied",
+    "ledger_verification_ok": true,
+    "new_manifest_sha256": "fd7c22d7dd74aaca2004e6fa8a31e616176005dc6ce70392aef355faeb15280a",
+    "old_manifest_sha256": "482e5b7838a5b6d9760190788dad8966a6429c59c84cb32c3f1646ed9db4523d",
+    "recovery_backup_dir": "overlay-backups/1.0.6.54.27-rc7-20261226T030430Z-7819",
+    "verified_executable": [
+      "all 8 guarded init scripts first line #!/bin/sh /etc/rc.common",
+      "native /etc/init.d/<name> enabled returned 0 for all 8 plus routing proxy",
+      "routing proxy direct start under rc4 succeeded without --ota-isolation and returned /__sonicpad_health 200"
+    ]
+  },
+  "preservation": {
+    "gcode_files": [
+      "Clothespin_PLA_20m17s.gcode (672692 B)",
+      "phase3g_firstlayer_10c98222.gcode (595 B)"
+    ],
+    "gcode_untouched": true,
+    "moonraker_configs_unchanged": true,
+    "no_factory_reset": true,
+    "no_full_firmware_flash": true,
+    "no_gcode_commands": true,
+    "no_heating": true,
+    "no_mcu_flash": true,
+    "no_motion": true,
+    "no_partition_writes": true,
+    "printer_config_hashes_unchanged": {
+      "cx_printer.cfg_slots_1_4": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78",
+      "moonraker.conf_slot1": "9b2be46a14e83d749ec5d7bba45dd40808f1cb366cca4ca7127218c2885c381c",
+      "printer.cfg": "4f658a5845ed5db842772c883c16ca25270c5c71959ae09ab010c18197d7ebd9"
+    }
+  },
+  "rc8_built": false,
+  "root_causes_confirmed": {
+    "guarded_payload_generation": [
+      "guard block was placed before #!/bin/sh /etc/rc.common (ENOEXEC)",
+      "legacy-A exec target incorrectly nested as legacy-a-init/etc/init.d/<name> instead of legacy-a-init/<name>"
+    ],
+    "routing_proxy_compat": [
+      "migrated init passed unconditional --ota-isolation while runtime rollback selected rc4 module with zero OTA-isolation markers; procd crash loop"
+    ],
+    "trial_timeout_operational_note": "an intermediate recovery attempt activated rc7 but health was started after the 60-second trial window, so it rolled back; final recovery started health in the same SSH script immediately after activation and committed in 15 s"
+  },
+  "runtime_activation": {
+    "activated_rc7_utc": "2026-12-26T05:22:55Z",
+    "commit_seconds": 15,
+    "current": "releases/rc7",
+    "health_started_utc": "2026-12-26T05:23:07Z",
+    "previous": "releases/rc4",
+    "rejected_marker_present": false,
+    "restart_pending_present": false,
+    "rollback_performed_in_final_attempt": false,
+    "runtime_ready": {
+      "release": "releases/rc7",
+      "seed_version": "rc7",
+      "updated_utc": "2026-12-26T05:25:14Z"
+    },
+    "trial_committed_utc": "2026-12-26T05:23:33Z",
+    "trial_present": false,
+    "trial_result": "committed"
+  },
+  "schema": "sonicpad-phase3i-rc7-physical-recovery/1",
+  "scope": "authorized live RC7 recovery after physical acceptance failure; no MCU flashing, heating, motion, factory reset, partition write or full firmware flashing",
+  "source_fix_not_in_original_artifacts": true
+}

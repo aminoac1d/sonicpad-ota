@@ -68,9 +68,14 @@ def audit_rootfs(root, work, rm):
                 sha(payload) == rec["desired_sha256"] and
                 payload.stat().st_size == rec["desired_bytes"],
                 "managed payload/canonical mismatch: " + rel)
-        if rel in overlay.GUARDED:
-            require(payload.read_bytes().startswith(overlay.guard_prefix(rel)),
-                    "slot-A compatibility guard missing from payload: " + rel)
+        lower_bytes = lower.read_bytes()
+        payload_bytes = payload.read_bytes()
+        if rel.startswith("etc/init.d/"):
+            require(lower_bytes.startswith(b"#!/bin/sh"),
+                    "managed lower init lacks shebang at byte zero: " + rel)
+            overlay.validate_managed_payload(rel, payload_bytes)
+        elif rel in overlay.GUARDED:
+            overlay.validate_managed_payload(rel, payload_bytes)
         managed_rows[rel] = {"canonical_sha256": rec["canonical_sha256"],
                              "desired_sha256": rec["desired_sha256"],
                              "guarded_slot_a": rec["guarded_slot_a"]}
@@ -79,9 +84,14 @@ def audit_rootfs(root, work, rm):
         "managed_files": len(managed_rows), "files": managed_rows,
     }
     routing = (root / "etc/init.d/sonicpad-routing-proxy").read_text("utf-8")
-    require(routing.count("--ota-isolation") == 1 and
-            "--dynamic-origin --ota-isolation" in routing,
-            "RC7 lower routing proxy lacks OTA isolation")
+    require(routing.startswith("#!/bin/sh /etc/rc.common\n") and
+            routing.count("--ota-isolation") == 2 and
+            'OTA_FLAG=""' in routing and
+            'OTA_FLAG="--ota-isolation"' in routing and
+            "grep -q -- '--ota-isolation'" in routing and
+            "--dynamic-origin $OTA_FLAG" in routing and
+            "--dynamic-origin --ota-isolation" not in routing,
+            "RC7 lower routing proxy lacks conditional/fallback-compatible OTA isolation")
     require(overlay.KNOWN_SHADOWS["etc/init.d/sonicpad-routing-proxy"].count(
         "11712d31a0874617add20dae63c15db224c8c6dbf2ef52ddf9e3efd161e5943d") == 1,
         "real RC4 overlay routing-proxy hash is not a recognized shadow")

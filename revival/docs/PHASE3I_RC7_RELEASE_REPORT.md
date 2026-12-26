@@ -7,6 +7,19 @@
 separately-approved physical validation only**. No device was modified, flashed,
 rebooted or reset.
 
+> **Post-physical-validation addendum (2026-12-26):** the original RC7
+> artifacts built at `deda4ec` **failed physical acceptance**. The overlay
+> migration generated eight guarded init scripts with the guard placed before
+> the shebang (and an incorrectly nested legacy exec target), causing
+> `Exec format error`; the runtime trial rolled back to rc4, whose
+> routing_proxy module also rejected the new unconditional `--ota-isolation`
+> flag. Under explicit owner authorization the live device was recovered in
+> place and reached a healthy RC7 state, and the source generators and
+> regression tests were corrected in the follow-up commit. The original RC7
+> images were not rebuilt and remain historical defective artifacts.
+> See [PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md](PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md)
+> and `rc7-physical-recovery-summary.json` for details.
+
 ## 1. RC6 physical audit findings that RC7 fixes
 
 The read-only physical audit of `spad-d399` (192.168.178.70) during RC6 printing is

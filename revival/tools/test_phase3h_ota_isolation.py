@@ -32,6 +32,7 @@ def make_tree(root):
     init.write_text(
         "#!/bin/sh /etc/rc.common\n"
         "start_service() {\n"
+        "    procd_open_instance\n"
         "    procd_set_param command $PROG -m mcu_builder.routing_proxy "
         "--port 8005 --upstream http://127.0.0.1:8004 "
         "--local-origin http://127.0.0.1 --local-port 80 --dynamic-origin\n"
@@ -78,10 +79,16 @@ class OtaBuildPolicyTests(unittest.TestCase):
             result = rootfs.enable_ota_isolation(tree)
             self.assertEqual(result["schema"], "sonicpad-ota-isolation-build/1")
             self.assertTrue(result["service_args_include_flag"])
+            self.assertTrue(result["service_flag_conditional_on_runtime_capability"])
+            self.assertTrue(result["fallback_without_flag"])
             self.assertEqual(result["init_script_status"], "patched")
             text = (tree / "etc/init.d/sonicpad-routing-proxy").read_text("utf-8")
-            self.assertEqual(text.count("--ota-isolation"), 1)
-            self.assertIn("--dynamic-origin --ota-isolation\n", text)
+            self.assertEqual(text.count("--ota-isolation"), 2)
+            self.assertIn('OTA_FLAG=""', text)
+            self.assertIn('OTA_FLAG="--ota-isolation"', text)
+            self.assertIn("--dynamic-origin $OTA_FLAG\n", text)
+            self.assertNotIn("--dynamic-origin --ota-isolation\n", text)
+            self.assertIn("grep -q -- '--ota-isolation'", text)
 
             for row in result["modules"]:
                 path = tree / row["path"]

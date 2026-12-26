@@ -1,0 +1,41 @@
+{
+  "commands": [
+    "PYTHONPATH=. python3 -m unittest discover -s revival/tools -p 'test_*.py' -v",
+    "PYTHONPATH=. python3 -m unittest -v tests.phase2b.test_routing_proxy"
+  ],
+  "created_utc": "2026-12-26T06:20:00Z",
+  "environment": "WSL2 Ubuntu, Python 3.14.4, offline temporary fixtures",
+  "live_native_validation_not_substituted_by_mocks": {
+    "backed_by_physical_recovery": "all 8 /etc/init.d scripts passed native enabled check (rc=0), routing-proxy direct start under RC4 fallback returned health 200 without flag, and service_control restarted all services successfully under RC7"
+  },
+  "new_or_extended_tests": [
+    "guarded payloads keep #!/bin/sh at byte zero and use legacy-a-init/<basename>",
+    "all 8 generated guarded init payloads are directly executed via kernel shebang; marker present runs RC7 body, marker absent execs legacy payload",
+    "previous guard-first broken overlay payload is transactionally repaired and backed up",
+    "old RC4/RC7 stale overlay routing proxy is updated to conditional OTA init and backed up/rolled back",
+    "generated routing-proxy init selects --ota-isolation for RC7 module and omits it for RC4 fallback module in an actual shell execution harness",
+    "OTA isolation builder test updated for the capability-conditional routing-proxy flag",
+    "existing 8-mode runtime boot activation/rejection/rollback tests remain passing",
+    "existing 24 routing-proxy tests pass unchanged; runtime routing_proxy module untouched"
+  ],
+  "rc8_built": false,
+  "results": {
+    "routing_proxy": {
+      "errors": 0,
+      "failures": 0,
+      "ok": true,
+      "ran": 24,
+      "seconds": 3.999,
+      "skipped": 0
+    },
+    "tools": {
+      "errors": 0,
+      "failures": 0,
+      "ok": true,
+      "ran": 153,
+      "seconds": 26.377,
+      "skipped": 0
+    }
+  },
+  "schema": "sonicpad-phase3i-rc7-recovery-test-summary/1"
+}

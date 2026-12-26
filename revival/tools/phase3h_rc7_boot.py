@@ -156,6 +156,21 @@ def verify(tree, strict_old_hash=True):
                     sha_file(payload) == rec["desired_sha256"]):
                 manifest_ok = False
                 break
+            try:
+                lower_bytes = lower.read_bytes()
+                if rel.startswith("etc/init.d/"):
+                    require(lower_bytes.startswith(b"#!/bin/sh"),
+                            "lower init lacks shebang: " + rel)
+                desired = payload.read_bytes()
+                overlay.validate_managed_payload(rel, desired)
+                if rel in overlay.GUARDED:
+                    built = overlay.guarded_payload(rel, lower_bytes)
+                    if built != desired:
+                        manifest_ok = False
+                        break
+            except ValueError:
+                manifest_ok = False
+                break
     rows["managed_manifest"] = {"rel": overlay.MANIFEST_REL, "ok": manifest_ok}
     ok = ok and manifest_ok
     return {"ok": ok, "files": rows}
