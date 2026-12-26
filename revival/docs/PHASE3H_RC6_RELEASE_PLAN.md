@@ -1,5 +1,11 @@
 # Phase 3H — RC6 consolidated release plan (USB SWU, PhoenixSuit IMG, OTA isolation)
 
+> **RC7 erratum:** the stock A/B updater overwrites the inactive slot. From
+> RC4 on slot B, both full and minimal RC6 SWUs overwrite slot A and boot it;
+> minimal-write preserves U-Boot only. The IMG overwrites both slots. RC6
+> statements promising legacy slot-A preservation across a B→A update were
+> incorrect. See [PHASE3I_RC7_RELEASE_REPORT.md](PHASE3I_RC7_RELEASE_REPORT.md).
+
 **Date:** 2026-12-25
 **Branch:** `phase2d/native-builder-corrections`
 **Status:** implemented, offline-built, rebuilt after the final package audit

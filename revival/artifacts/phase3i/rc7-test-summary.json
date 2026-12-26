@@ -1,0 +1,49 @@
+{
+  "commands": [
+    "PYTHONPATH=. python3 -m unittest discover -s revival/tools -p 'test_*.py' -v",
+    "PYTHONPATH=. python3 -m unittest -v tests.phase2b.test_routing_proxy"
+  ],
+  "created_utc": "2026-12-26T01:13:19Z",
+  "environment": "WSL2 Ubuntu, Python 3.14.4, offline temporary fixtures",
+  "hardware_modified": false,
+  "new_module_tests": {
+    "covers": [
+      "actual RC4 overlay routing-proxy hash migration",
+      "guarded shared init slot-A preservation",
+      "old overlay runtime_boot replacement",
+      "user printer config/gcode untouched",
+      "verified backup/rollback/idempotent no-op",
+      "unknown hash fail closed",
+      "interrupted transaction recovery",
+      "manifest tamper refusal",
+      "boot activation valid rc4 to rc7",
+      "failed trial rejection no boot loop and explicit retry",
+      "explicit rollback no auto-reactivation",
+      "RC7 init ordering and runtime_boot active verification",
+      "four Moonraker TLS env fixes without disabling verification",
+      "SWU slot-effects truth table"
+    ],
+    "file": "revival/tools/test_phase3i_rc7_architecture.py",
+    "ok": true,
+    "tests": 11
+  },
+  "results": {
+    "routing_proxy": {
+      "errors": 0,
+      "failures": 0,
+      "ok": true,
+      "ran": 24,
+      "seconds": 3.995,
+      "skipped": 0
+    },
+    "tools": {
+      "errors": 0,
+      "failures": 0,
+      "ok": true,
+      "ran": 150,
+      "seconds": 29.96,
+      "skipped": 0
+    }
+  },
+  "schema": "sonicpad-phase3i-rc7-test-summary/1"
+}

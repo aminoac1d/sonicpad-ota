@@ -165,6 +165,7 @@ LEGACY_TRACKED = (
 # for rollback but cannot be silently downgraded for any other version name.
 FULL_MANIFEST_SCHEMA = "sonicpad-phase3e-full/1"
 RESERVED_MANIFEST = ".phase3.json"
+REJECTED_MARKER = ".phase3-activation-rejected"
 LEGACY_VERSION = re.compile(r"rc[12](?:-[A-Za-z0-9._-]+)?\Z")
 HEX_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -733,6 +734,9 @@ def activate_release(root, version, allow_device=False):
             "manifest_sha256": anchor,
         })
         (root / ".phase3-pending").unlink()
+        rejected = root / REJECTED_MARKER
+        if rejected.is_file() and not rejected.is_symlink():
+            rejected.unlink()
         sync_dir(root)
         return version
 
@@ -751,6 +755,10 @@ def commit_trial(root, allow_device=False):
             require(manifest_sha256(path) == expected,
                     "release manifest changed since trial")
         trial.unlink()
+        rejected = root / REJECTED_MARKER
+        if rejected.is_file() and not rejected.is_symlink() and \
+                (rejected_activation(root) or {}).get("release") == current:
+            rejected.unlink()
         sync_dir(root)
         return True
 
@@ -772,12 +780,41 @@ def raw_link_value(root, key):
     return name
 
 
+def rejected_activation(root):
+    """Return the last failed boot-activation record, if any."""
+    path = Path(root) / REJECTED_MARKER
+    if not path.is_file() or path.is_symlink():
+        return None
+    try:
+        data = json.loads(path.read_text())
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _mark_rejected(root, release, manifest_sha, fallback, reason):
+    """Persist a failed trial so boot activation cannot loop on every boot."""
+    if release is None:
+        return
+    write_json(Path(root) / REJECTED_MARKER, {
+        "schema": "sonicpad-runtime-activation-rejected/1",
+        "release": release,
+        "manifest_sha256": manifest_sha,
+        "fallback": fallback,
+        "reason": reason,
+        "rejected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    })
+
+
 def _rollback_trial_locked(root):
     trial = root / ".phase3-trial"
     require(trial.is_file() and not trial.is_symlink(), "no pending trial")
     data = json.loads(trial.read_text())
     require(raw_link_value(root, "current") == data.get("current"),
             "active release changed since trial")
+    failed_release = data.get("current")
+    failed_manifest = data.get("manifest_sha256")
+    fallback = data.get("old_current")
     write_json(root / ".phase3-pending", {
         "current": data.get("old_current"),
         "previous": data.get("old_previous"),
@@ -785,6 +822,8 @@ def _rollback_trial_locked(root):
     restore(root, root / ".phase3-pending")
     trial.unlink()
     sync_dir(root)
+    _mark_rejected(root, failed_release, failed_manifest, fallback,
+                   data.get("last_error") or "runtime trial rolled back")
     return data.get("old_current")
 
 
@@ -811,16 +850,20 @@ def rollback(root, allow_device=False):
             current_valid = False
         if current_valid:
             write_json(root / ".phase3-pending", {"current": current, "previous": previous})
+            failed_manifest = manifest_sha256(root / "releases" / current)
         else:
             # The active release is damaged; restore the known-good previous
             # pointer and leave no previous pointer to broken code.
             write_json(root / ".phase3-pending", {"current": previous, "previous": None})
             write_json(root / ".phase3-rollback-broken", {"release": current})
+            failed_manifest = None
         point(root, "current", previous, checked=True)
         point(root, "previous", current if current_valid else None,
               checked=current_valid)
         (root / ".phase3-pending").unlink()
         sync_dir(root)
+        _mark_rejected(root, current, failed_manifest, previous,
+                       "explicit rollback to previous release")
         return previous
 
 

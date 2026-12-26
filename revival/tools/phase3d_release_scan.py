@@ -9,7 +9,7 @@ import sys
 import time
 
 PATTERNS = {
-    "build_workspace_path": re.compile(rb"/mnt/h/Ai projects|/root/phase3[cdef]-|phase3d-lab|phase3c-lab|phase3f-rc4-build|phase3f-build"),
+ "build_workspace_path": re.compile(rb"/mnt/h/Ai projects|/root/phase3[cdefghij]-|phase3d-lab|phase3c-lab|phase3f-rc4-build|phase3f-build"),
     "host_user_or_machine": re.compile(rb"Revision-PC|C:\\\\Users\\\\Revi|/home/Revi", re.I),
     "lab_fixture_serial": re.compile(rb"UI-LAB-RC2-0001|fixture-instance-"),
     "private_key": re.compile(rb"BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY"),

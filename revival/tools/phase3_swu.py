@@ -25,6 +25,59 @@ AWUBOOT_ENTRY = re.compile(
     r'\s*(?:/\*.*?\*/)?', re.S)
 
 
+def slot_effects(desc_text, version):
+    """Derive machine-checked slot targets from the generated descriptor.
+
+    The stock updater writes the inactive slot and switches to it; there is
+    no automatic boot fallback.  Making that vendor behavior explicit in every
+    manifest prevents acceptance docs from promising preservation that the
+    descriptor cannot provide.
+    """
+    out = {"schema": "sonicpad-swu-slot-effects/1",
+           "source": "generated sw-description branches and bootenv values",
+           "automatic_boot_fallback": False,
+           "legacy_slot_a_preserved_from_bootB": False,
+           "from_boot": {}}
+    for source, branch, target in (("A", "now_A_next_B", "B"),
+                                    ("B", "now_B_next_A", "A")):
+        rx = re.compile(r"\b" + branch + r"\s*=\s*\{(.*?)\n\s{8}\};", re.S)
+        m = rx.search(desc_text)
+        require(m is not None, "missing SWU branch " + branch)
+        body = m.group(1)
+        devices = re.findall(
+            r'filename\s*=\s*"([^"]+)"[^}]*?device\s*=\s*"([^"]+)"', body, re.S)
+        boot_dev = [d for n, d in devices if n == "kernel"]
+        root_dev = [d for n, d in devices if n == "rootfs"]
+        require(boot_dev == ["/dev/by-name/boot" + target] and
+                root_dev == ["/dev/by-name/rootfs" + target],
+                "unexpected slot targets in " + branch)
+        env = dict(re.findall(
+            r'name\s*=\s*"([^"]+)"\s*;\s*value\s*=\s*"([^"]*)"', body))
+        require(env.get("boot_partition") == "boot" + target and
+                env.get("root_partition") == "rootfs" + target and
+                env.get("systemAB_next") == target and
+                env.get("swu_version") == version and
+                env.get("swu_next") == "reboot" and env.get("swu_mode") == "",
+                "unexpected bootenv in " + branch)
+        out["from_boot"][source] = {
+            "branch": branch,
+            "target_slot": target,
+            "untouched_slot": source,
+            "writes_boot": boot_dev[0],
+            "writes_rootfs": root_dev[0],
+            "writes_uboot": 'filename = "uboot"' in body or 'filename="uboot"' in body,
+            "boot_partition_after": env["boot_partition"],
+            "root_partition_after": env["root_partition"],
+            "systemAB_next_after": env["systemAB_next"],
+            "active_root_after": "mmcblk0p7" if target == "A" else "mmcblk0p8",
+            "previous_project_release_slot": source,
+            "note": ("overwrites slot A; prior slot-A contents are not recoverable "
+                     "by an automatic fallback" if target == "A" else
+                     "overwrites slot B with the new release; slot A retains the prior release"),
+        }
+    return out
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -117,7 +170,9 @@ def main(argv=None):
                 "expected two awuboot image entries in official descriptor")
         desc_text = AWUBOOT_ENTRY.sub("", desc_text)
         require("awuboot" not in desc_text, "awuboot entry still present")
-    if version.endswith(".26"):
+    if version.endswith(".27"):
+        label, schema = "RC7", "sonicpad-phase3i-swu/1"
+    elif version.endswith(".26"):
         label, schema = "RC6", "sonicpad-phase3h-swu/1"
     elif version.endswith(".25"):
         label, schema = "RC5", "sonicpad-phase3f-swu/1"
@@ -217,6 +272,7 @@ def main(argv=None):
                   {"included": True, "sha256": digest(uboot),
                    "bytes": uboot.stat().st_size}),
         "bootloader_write": not preserved_bootloader,
+        "slot_effects": slot_effects(desc_text, version),
         "sw_description": {"sha256": desc_hash},
         "stock_swupdate_check": stock_result,
     }

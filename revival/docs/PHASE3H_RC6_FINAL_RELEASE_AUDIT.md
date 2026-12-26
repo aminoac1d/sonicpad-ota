@@ -1,5 +1,11 @@
 # Phase 3H — RC6 final release audit and GO/NO-GO
 
+> **RC7 erratum:** this is an offline RC6 artifact audit, not physical
+> acceptance. The subsequent read-only physical audit failed on runtime
+> activation, overlay shadowing and OTA enforcement. Slot-A preservation from
+> bootB was also incorrect for the stock A/B updater. RC6 is superseded by
+> [PHASE3I_RC7_RELEASE_REPORT.md](PHASE3I_RC7_RELEASE_REPORT.md).
+
 **Date:** 2026-12-25 (Europe/Berlin)
 **Branch:** `phase2d/native-builder-corrections`
 **Verdict:** **GO for separately-approved physical acceptance only** —

@@ -38,6 +38,8 @@ def main(argv=None):
                     help="enable RC6 online-OTA isolation in the rootfs")
     ap.add_argument("--validated-hotfixes", action="store_true",
                     help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
+    ap.add_argument("--rc7-architecture", action="store_true",
+                    help="install RC7 transactional activation and version-aware overlay migration")
     ap.add_argument("--recovery-template", type=Path,
                     help="official Allwinner IMAGEWTY v3 template for a standalone PhoenixSuit IMG")
     ap.add_argument("--force", action="store_true")
@@ -73,6 +75,8 @@ def main(argv=None):
         rootfs_args.append("--ota-isolation")
     if args.validated_hotfixes:
         rootfs_args.append("--validated-hotfixes")
+    if args.rc7_architecture:
+        rootfs_args.append("--rc7-architecture")
     phase3_rootfs.main(rootfs_args)
     swus = {}
     variants = [("full", False)]

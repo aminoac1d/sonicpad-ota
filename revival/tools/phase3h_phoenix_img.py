@@ -151,6 +151,10 @@ def rewrite_env(data, version):
     require(re.fullmatch(r"[0-9A-Za-z._-]+", version), "invalid version label")
     items, pairs = _read_env(data)
     require(b"swu_version" in pairs, "U-Boot env has no swu_version")
+    require(pairs.get(b"boot_partition") == b"bootA" and
+            pairs.get(b"root_partition") == b"rootfsA" and
+            (b"mmc_root" not in pairs or pairs.get(b"mmc_root") == b"/dev/mmcblk0p7"),
+            "template bootenv does not select slot A/rootfsA")
     require(data.count(b"swu_version=") == 1,
             "U-Boot env must contain exactly one swu_version")
     new_items = []
@@ -519,6 +523,10 @@ def verify_release_image(out_path, template_info, kernel, uboot, rootfs,
             _, pairs = _read_env(f.read(env_entry.original))
         require(pairs.get(b"swu_version") == version.encode("ascii"),
                 "output env version does not match target")
+        require(pairs.get(b"boot_partition") == b"bootA" and
+                pairs.get(b"root_partition") == b"rootfsA" and
+                (b"mmc_root" not in pairs or pairs.get(b"mmc_root") == b"/dev/mmcblk0p7"),
+                "output env no longer boots slot A/rootfsA")
     layout["changed_counts"] = seen
     layout["immutable_segments_verified"] = unchanged
     layout["rootfs_bytes"] = rootfs.stat().st_size
@@ -561,7 +569,8 @@ def build_image(template_path, kernel_path, uboot_path, rootfs_path, out_path,
         out_path, template_info, kernel_path, uboot_path, rootfs_path, new_env,
         version)
     manifest = {
-        "schema": "sonicpad-phase3h-phoenix-img/1",
+        "schema": ("sonicpad-phase3i-phoenix-img/1" if version.endswith(".27")
+                   else "sonicpad-phase3h-phoenix-img/1"),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "version": version,
         "scope": "offline standalone PhoenixSuit/IMAGEWTY v3 recovery image; not physically flashed",
@@ -588,6 +597,20 @@ def build_image(template_path, kernel_path, uboot_path, rootfs_path, out_path,
         "replaced": ["both boot.fex", "both rootfs.fex", "boot_package.fex",
                      "both env.fex", "both Vboot.fex", "both Vrootfs.fex",
                      "both Venv.fex"],
+        "slot_effects": {
+            "schema": "sonicpad-phoenix-img-slot-effects/1",
+            "boots_slot": "A",
+            "active_root_after": "mmcblk0p7",
+            "overwrites_slots": ["A", "B"],
+            "overwrites": ["both boot.fex", "both rootfs.fex", "boot_package.fex",
+                           "both env.fex"],
+            "preserves_previous_project_release_slot": False,
+            "rollback_slot": None,
+            "automatic_boot_fallback": False,
+            "note": ("standalone factory/recovery image; overwrites both slots and "
+                     "boots slot A. It is not a rollback-preserving update and "
+                     "does not retain legacy V1.11.04."),
+        },
         "immutable_segments": (
             "All other 26 payload entries are byte-identical to the official "
             "recovery template (including sys_config, dtb, boot0, u-boot.fex, "

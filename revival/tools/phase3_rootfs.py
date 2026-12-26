@@ -20,6 +20,7 @@ import tempfile
 import time
 
 import phase3h_rc6_hotfixes
+import phase3h_rc7_boot
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -196,7 +197,14 @@ def patch_one_init(path, is_moonraker, slot):
         new_env = ("procd_set_param env HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin "
                    "PYTHONPATH=$CURRENT/site/guard:$CURRENT/site/moonraker:$CURRENT/moonraker "
                    "LD_LIBRARY_PATH=$CURRENT/lib:/lib:/usr/lib "
-                   "PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1")
+                   "PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 "
+                   # The stock 2020 system CA store does not trust the
+                   # Let's Encrypt issuer used by GitHub.  Python's default
+                   # TLS context honours SSL_CERT_FILE; point it at the
+                   # modern Mozilla bundle pinned inside the release runtime.
+                   # Certificate and hostname verification stay fully enabled.
+                   "SSL_CERT_FILE=$CURRENT/site/moonraker/certifi/cacert.pem "
+                   "REQUESTS_CA_BUNDLE=$CURRENT/site/moonraker/certifi/cacert.pem")
         old_script = "/usr/share/moonraker/moonraker/moonraker.py"
         new_script = "$CURRENT/moonraker/moonraker/moonraker.py"
     else:
@@ -675,6 +683,8 @@ KEY_FILES = (
     "usr/bin/sonicpad-release",
     "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
     "usr/lib/sonicpad/runtime_boot.sh",
+    "usr/lib/sonicpad/phase3h_overlay_migration.py",
+    "usr/lib/sonicpad/overlay-managed/current/manifest.json",
     "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
     "usr/lib/sonicpad/mcu_builder.service_compat.py",
     "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
@@ -684,13 +694,15 @@ KEY_FILES = (
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
     manifest = {
-        "schema": ("sonicpad-phase3h-rc6-rootfs/1"
+        "schema": ("sonicpad-phase3i-rc7-rootfs/1"
+                   if str(getattr(args, "rootfs_version", "")).endswith("-rc7")
+                   else ("sonicpad-phase3h-rc6-rootfs/1"
                    if str(getattr(args, "rootfs_version", "")).endswith("-rc6")
                    else ("sonicpad-phase3f-rc5-rootfs/1"
                    if str(getattr(args, "rootfs_version", "")).endswith("-rc5")
                    else ("sonicpad-phase3e-rc3-rootfs/1"
                          if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
-                         else "sonicpad-phase3d-rc2-rootfs/1"))),
+                         else "sonicpad-phase3d-rc2-rootfs/1")))),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
@@ -753,6 +765,8 @@ def main(argv=None):
                     help="enable RC6 online-OTA isolation (manual USB/factory paths preserved)")
     ap.add_argument("--validated-hotfixes", action="store_true",
                     help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
+    ap.add_argument("--rc7-architecture", action="store_true",
+                    help="install RC7 transactional boot activation and versioned overlay migration")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     archive = args.release_archive.resolve()
@@ -777,6 +791,14 @@ def main(argv=None):
     hotfix_result = None
     if args.validated_hotfixes:
         hotfix_result = phase3h_rc6_hotfixes.install(args.tree)
+    rc7_result = None
+    if args.rc7_architecture:
+        require(args.validated_hotfixes,
+                "--rc7-architecture requires --validated-hotfixes")
+        require(args.release_version == "rc7" and args.rootfs_version.endswith("-rc7"),
+                "--rc7-architecture requires rc7 release/rootfs labels")
+        rc7_result = phase3h_rc7_boot.install(
+            args.tree, args.release_version, args.rootfs_version)
     manifest = build_manifest(args.tree, args, seed_sha, release_sha,
                               args.release_version)
     if ota_result is not None:
@@ -786,6 +808,8 @@ def main(argv=None):
         manifest["bootguide_assets"] = bootguide_result
     if hotfix_result is not None:
         manifest["validated_hotfixes"] = hotfix_result
+    if rc7_result is not None:
+        manifest["rc7_architecture"] = rc7_result
     manifest["tree"] = str(args.tree)
     if args.squashfs:
         out = args.squashfs.resolve()

@@ -1,0 +1,81 @@
+{
+  "base": "official Creality 1.0.6.54.20 sw-description + kernel/uboot + Revival rootfs",
+  "bootloader_write": true,
+  "config_ini": {
+    "bytes": 195,
+    "metadata": {
+      "file": "t800-sonic_lcd-ab_1.0.6.54.27.swu",
+      "hash": "20a921e327f87161c4e205e00e934494",
+      "type": "whole_machine",
+      "version": 20261226010334
+    },
+    "path": "<work>/swu-rc7/config.ini",
+    "sha256": "c2a40b18ddf61d38964e96c830577e4951fa74967bf7679dac930b651e1898d6"
+  },
+  "created_utc": "2026-12-26T01:03:46Z",
+  "kernel": {
+    "bytes": 10969088,
+    "sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
+  },
+  "rootfs": {
+    "bytes": 490405888,
+    "path": "<work>/rootfs-rc7.sqsh",
+    "sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+  },
+  "schema": "sonicpad-phase3i-swu/1",
+  "slot_effects": {
+    "automatic_boot_fallback": false,
+    "from_boot": {
+      "A": {
+        "active_root_after": "mmcblk0p8",
+        "boot_partition_after": "bootB",
+        "branch": "now_A_next_B",
+        "note": "overwrites slot B with the new release; slot A retains the prior release",
+        "previous_project_release_slot": "A",
+        "root_partition_after": "rootfsB",
+        "systemAB_next_after": "B",
+        "target_slot": "B",
+        "untouched_slot": "A",
+        "writes_boot": "/dev/by-name/bootB",
+        "writes_rootfs": "/dev/by-name/rootfsB",
+        "writes_uboot": true
+      },
+      "B": {
+        "active_root_after": "mmcblk0p7",
+        "boot_partition_after": "bootA",
+        "branch": "now_B_next_A",
+        "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+        "previous_project_release_slot": "B",
+        "root_partition_after": "rootfsA",
+        "systemAB_next_after": "A",
+        "target_slot": "A",
+        "untouched_slot": "B",
+        "writes_boot": "/dev/by-name/bootA",
+        "writes_rootfs": "/dev/by-name/rootfsA",
+        "writes_uboot": true
+      }
+    },
+    "legacy_slot_a_preserved_from_bootB": false,
+    "schema": "sonicpad-swu-slot-effects/1",
+    "source": "generated sw-description branches and bootenv values"
+  },
+  "stock_swupdate_check": {
+    "rc": 0,
+    "tail": "Swupdate v2019.11.0\n\nLicensed under GPLv2. See source distribution for detailed copyright notices.\n\nRegistered handlers:\n\tdummy\n\tawuboot\n\tawboot0\n\tuboot\n\tbootloader\n\traw\n\trawfile\n\trawcopy\n\trdiff_image\n\trdiff_file\n\tshellscript\n\tpreinstall\n\tpostinstall\n[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:\n\tfilename sw-description\n\tsize 3672\n\tchecksum 0x30680 VERIFIED\n[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.27\n[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC7 firmware update (base 1.0.6.54.20)\n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_version = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_mode = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_software = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_param = \n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename uboot\n\tsize 1015808\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename kernel\n\tsize 10969088\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename rootfs\n\tsize 490405888\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 171\n\tnot required\nsuccessfully checked '/tmp/phase3c-swu-check/t800-sonic_lcd-ab_1.0.6.54.27.swu'\n"
+  },
+  "sw_description": {
+    "sha256": "c59369a37804cc616cbfec25f8f23fa3f15826805e2270d73032c73d3d406958"
+  },
+  "swu": {
+    "bytes": 502395392,
+    "md5": "20a921e327f87161c4e205e00e934494",
+    "path": "<work>/swu-rc7/t800-sonic_lcd-ab_1.0.6.54.27.swu",
+    "sha256": "8e191c101201de3d9336fdecc70233fae50328907572643ffb97db662395963b"
+  },
+  "uboot": {
+    "bytes": 1015808,
+    "included": true,
+    "sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "version": "1.0.6.54.27"
+}

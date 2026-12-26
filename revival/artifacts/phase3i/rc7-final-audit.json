@@ -1,0 +1,471 @@
+{
+  "artifacts": {
+    "full_swu": {
+      "bytes": 502395392,
+      "entry_names": [
+        "sw-description",
+        "uboot",
+        "kernel",
+        "rootfs",
+        "cpio_item_md5",
+        "TRAILER!!!"
+      ],
+      "path": "<work>/swu-rc7/t800-sonic_lcd-ab_1.0.6.54.27.swu",
+      "rootfs_sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666",
+      "schema": "sonicpad-phase3i-swu/1",
+      "sha256": "8e191c101201de3d9336fdecc70233fae50328907572643ffb97db662395963b",
+      "slot_effects": {
+        "automatic_boot_fallback": false,
+        "from_boot": {
+          "A": {
+            "active_root_after": "mmcblk0p8",
+            "boot_partition_after": "bootB",
+            "branch": "now_A_next_B",
+            "note": "overwrites slot B with the new release; slot A retains the prior release",
+            "previous_project_release_slot": "A",
+            "root_partition_after": "rootfsB",
+            "systemAB_next_after": "B",
+            "target_slot": "B",
+            "untouched_slot": "A",
+            "writes_boot": "/dev/by-name/bootB",
+            "writes_rootfs": "/dev/by-name/rootfsB",
+            "writes_uboot": true
+          },
+          "B": {
+            "active_root_after": "mmcblk0p7",
+            "boot_partition_after": "bootA",
+            "branch": "now_B_next_A",
+            "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+            "previous_project_release_slot": "B",
+            "root_partition_after": "rootfsA",
+            "systemAB_next_after": "A",
+            "target_slot": "A",
+            "untouched_slot": "B",
+            "writes_boot": "/dev/by-name/bootA",
+            "writes_rootfs": "/dev/by-name/rootfsA",
+            "writes_uboot": true
+          }
+        },
+        "legacy_slot_a_preserved_from_bootB": false,
+        "schema": "sonicpad-swu-slot-effects/1",
+        "source": "generated sw-description branches and bootenv values"
+      },
+      "stock_swupdate_check": {
+        "rc": 0,
+        "tail": "Swupdate v2019.11.0\n\nLicensed under GPLv2. See source distribution for detailed copyright notices.\n\nRegistered handlers:\n\tdummy\n\tawuboot\n\tawboot0\n\tuboot\n\tbootloader\n\traw\n\trawfile\n\trawcopy\n\trdiff_image\n\trdiff_file\n\tshellscript\n\tpreinstall\n\tpostinstall\n[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:\n\tfilename sw-description\n\tsize 3672\n\tchecksum 0x30680 VERIFIED\n[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.27\n[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC7 firmware update (base 1.0.6.54.20)\n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_version = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_mode = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_software = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_param = \n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename uboot\n\tsize 1015808\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename kernel\n\tsize 10969088\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename rootfs\n\tsize 490405888\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 171\n\tnot required\nsuccessfully checked '/tmp/phase3c-swu-check/t800-sonic_lcd-ab_1.0.6.54.27.swu'\n"
+      },
+      "version": "1.0.6.54.27"
+    },
+    "minimal_swu": {
+      "bytes": 501379072,
+      "entry_names": [
+        "sw-description",
+        "kernel",
+        "rootfs",
+        "cpio_item_md5",
+        "TRAILER!!!"
+      ],
+      "path": "<work>/swu-rc7-minimal/t800-sonic_lcd-ab_1.0.6.54.27.swu",
+      "rootfs_sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666",
+      "schema": "sonicpad-phase3i-swu-minimal/1",
+      "sha256": "cf47a1013187820a7190a76025f3fe6dd49b41d9b285266433fcfbf217e7212f",
+      "slot_effects": {
+        "automatic_boot_fallback": false,
+        "from_boot": {
+          "A": {
+            "active_root_after": "mmcblk0p8",
+            "boot_partition_after": "bootB",
+            "branch": "now_A_next_B",
+            "note": "overwrites slot B with the new release; slot A retains the prior release",
+            "previous_project_release_slot": "A",
+            "root_partition_after": "rootfsB",
+            "systemAB_next_after": "B",
+            "target_slot": "B",
+            "untouched_slot": "A",
+            "writes_boot": "/dev/by-name/bootB",
+            "writes_rootfs": "/dev/by-name/rootfsB",
+            "writes_uboot": false
+          },
+          "B": {
+            "active_root_after": "mmcblk0p7",
+            "boot_partition_after": "bootA",
+            "branch": "now_B_next_A",
+            "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+            "previous_project_release_slot": "B",
+            "root_partition_after": "rootfsA",
+            "systemAB_next_after": "A",
+            "target_slot": "A",
+            "untouched_slot": "B",
+            "writes_boot": "/dev/by-name/bootA",
+            "writes_rootfs": "/dev/by-name/rootfsA",
+            "writes_uboot": false
+          }
+        },
+        "legacy_slot_a_preserved_from_bootB": false,
+        "schema": "sonicpad-swu-slot-effects/1",
+        "source": "generated sw-description branches and bootenv values"
+      },
+      "stock_swupdate_check": {
+        "rc": 0,
+        "tail": "Swupdate v2019.11.0\n\nLicensed under GPLv2. See source distribution for detailed copyright notices.\n\nRegistered handlers:\n\tdummy\n\tawuboot\n\tawboot0\n\tuboot\n\tbootloader\n\traw\n\trawfile\n\trawcopy\n\trdiff_image\n\trdiff_file\n\tshellscript\n\tpreinstall\n\tpostinstall\n[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:\n\tfilename sw-description\n\tsize 3226\n\tchecksum 0x2b407 VERIFIED\n[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.27\n[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC7 minimal-write update; no U-Boot write (base 1.0.6.54.20)\n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_version = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_mode = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_software = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_param = \n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename kernel\n\tsize 10969088\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename rootfs\n\tsize 490405888\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 131\n\tnot required\nsuccessfully checked '/tmp/phase3c-swu-check/t800-sonic_lcd-ab_1.0.6.54.27.swu'\n"
+      },
+      "version": "1.0.6.54.27"
+    },
+    "phoenix_img": {
+      "bytes": 1010221056,
+      "embedded_env_targets": [
+        {
+          "boot_partition": "bootA",
+          "mmc_root": "/dev/mmcblk0p7",
+          "root_partition": "rootfsA"
+        },
+        {
+          "boot_partition": "bootA",
+          "mmc_root": "/dev/mmcblk0p7",
+          "root_partition": "rootfsA"
+        }
+      ],
+      "entries": 41,
+      "env_crc_valid": 2,
+      "env_versions": [
+        "1.0.6.54.27",
+        "1.0.6.54.27"
+      ],
+      "immutable_segments_verified": 26,
+      "path": "<work>/img-rc7/t800-sonic_lcd_uart0-1.0.6.54.27.img",
+      "rootfs_fits_partition": true,
+      "rootfs_headroom_bytes": 46465024,
+      "rootfs_slots": [
+        {
+          "bytes": 490405888,
+          "offset": 29407232,
+          "same_as_validated_rootfs": true,
+          "sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+        },
+        {
+          "bytes": 490405888,
+          "offset": 519814144,
+          "same_as_validated_rootfs": true,
+          "sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+        }
+      ],
+      "schema": "sonicpad-phase3i-phoenix-img/1",
+      "sha256": "8e85f62d53b9f09dfd9471ae34fa4b7a354403b2da6e2ee6b52edbce98d3b56e",
+      "slot_effects": {
+        "active_root_after": "mmcblk0p7",
+        "automatic_boot_fallback": false,
+        "boots_slot": "A",
+        "note": "standalone factory/recovery image; overwrites both slots and boots slot A. It is not a rollback-preserving update and does not retain legacy V1.11.04.",
+        "overwrites": [
+          "both boot.fex",
+          "both rootfs.fex",
+          "boot_package.fex",
+          "both env.fex"
+        ],
+        "overwrites_slots": [
+          "A",
+          "B"
+        ],
+        "preserves_previous_project_release_slot": false,
+        "rollback_slot": null,
+        "schema": "sonicpad-phoenix-img-slot-effects/1"
+      },
+      "v_checksums_valid": 8
+    },
+    "squashfs": {
+      "bytes": 490405888,
+      "headroom_bytes": 46465024,
+      "partition_limit_bytes": 536870912,
+      "path": "<work>/rootfs-rc7.sqsh",
+      "sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+    }
+  },
+  "created_utc": "2026-12-26T01:07:40Z",
+  "ok": true,
+  "rootfs": {
+    "checks": {
+      "bootguide_assets": {
+        "asset_files": 18,
+        "directory_assets": 2,
+        "manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+        "ok": true
+      },
+      "health_normalized_matcher": {
+        "ok": true,
+        "sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc"
+      },
+      "legacy_mcu_quarantine": {
+        "files": 32,
+        "ok": true,
+        "total_bytes": 983354
+      },
+      "managed_overlay_manifest": {
+        "files": {
+          "etc/init.d/klipper_service": {
+            "canonical_sha256": "d32577ccac3d56024332df9094791b769f665ddd2ffa750e60c72a601f601f89",
+            "desired_sha256": "a3143f58f8d57f90b675b74aa8dbef6107a40bdb1e881a3b896e70ab09428b56",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/klipper_service.2": {
+            "canonical_sha256": "dd891ed599962f3362d8d996167ebecd47c813807f52b50d1617b34fa303697f",
+            "desired_sha256": "51062e0cd41649cecf4fc7b0781cbd44cb7aebdf484e6cf06f3df78a73ae729c",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/klipper_service.3": {
+            "canonical_sha256": "b54097274c61f5f9989caf30d04320db0e58d7f51e1fe13c6a93cffe00e56f55",
+            "desired_sha256": "1050c5bb613b4ec7d5882d8397a8601ff321d188a1e4f950776f1c115439aeaf",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/klipper_service.4": {
+            "canonical_sha256": "cd77771d7c25168017f46e00e3666af5f8f0bb9245a60f244c55fef201ac3167",
+            "desired_sha256": "a292619116e5edd7e1e77dc3bbeab81f6aac3924dca1680150c631261c1577e6",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/moonraker_service": {
+            "canonical_sha256": "7a1495cbd49c8e2b52ee120659382aa71e513d447fd461a7079987a4edcfc6ca",
+            "desired_sha256": "3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/moonraker_service.2": {
+            "canonical_sha256": "8b496b2b1d85b1eaf52fe33cb70d736fe7bd0713013eb06a6b4426c2140f1303",
+            "desired_sha256": "65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/moonraker_service.3": {
+            "canonical_sha256": "2199d17ea9000e846d90ff3ff6ec39916bff83c5123584e4c1edd794a5ee250d",
+            "desired_sha256": "f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/moonraker_service.4": {
+            "canonical_sha256": "da6e54f24c4f0f3d4944dc5a66a91fcd3a518549b5c4842ec70f38a0c144181a",
+            "desired_sha256": "63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3",
+            "guarded_slot_a": true
+          },
+          "etc/init.d/sonicpad-builder": {
+            "canonical_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+            "desired_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+            "guarded_slot_a": false
+          },
+          "etc/init.d/sonicpad-health": {
+            "canonical_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+            "desired_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+            "guarded_slot_a": false
+          },
+          "etc/init.d/sonicpad-routing-proxy": {
+            "canonical_sha256": "e3dcc7175ee5476ac9c4502031ce4101ef0930ab6d7fb3e484d33e79902796c2",
+            "desired_sha256": "e3dcc7175ee5476ac9c4502031ce4101ef0930ab6d7fb3e484d33e79902796c2",
+            "guarded_slot_a": false
+          },
+          "usr/lib/sonicpad/health_supervisor.py": {
+            "canonical_sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
+            "desired_sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
+            "guarded_slot_a": false
+          },
+          "usr/lib/sonicpad/mcu_builder.service_compat.py": {
+            "canonical_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+            "desired_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+            "guarded_slot_a": false
+          },
+          "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": {
+            "canonical_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+            "desired_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+            "guarded_slot_a": false
+          },
+          "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": {
+            "canonical_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+            "desired_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+            "guarded_slot_a": false
+          },
+          "usr/lib/sonicpad/runtime_boot.sh": {
+            "canonical_sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df",
+            "desired_sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df",
+            "guarded_slot_a": false
+          },
+          "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": {
+            "canonical_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+            "desired_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+            "guarded_slot_a": false
+          },
+          "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": {
+            "canonical_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+            "desired_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+            "guarded_slot_a": false
+          }
+        },
+        "managed_files": 18,
+        "manifest_sha256": "482e5b7838a5b6d9760190788dad8966a6429c59c84cb32c3f1646ed9db4523d",
+        "ok": true
+      },
+      "moonraker_tls": {
+        "bundle_bytes": 223646,
+        "bundle_certificate_count": 113,
+        "bundle_path_in_release": "site/moonraker/certifi/cacert.pem",
+        "bundle_sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+        "ok": true,
+        "slots": {
+          "moonraker_service": {
+            "REQUESTS_CA_BUNDLE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "SSL_CERT_FILE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "verification_disabled": false
+          },
+          "moonraker_service.2": {
+            "REQUESTS_CA_BUNDLE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "SSL_CERT_FILE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "verification_disabled": false
+          },
+          "moonraker_service.3": {
+            "REQUESTS_CA_BUNDLE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "SSL_CERT_FILE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "verification_disabled": false
+          },
+          "moonraker_service.4": {
+            "REQUESTS_CA_BUNDLE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "SSL_CERT_FILE": "$CURRENT/site/moonraker/certifi/cacert.pem",
+            "verification_disabled": false
+          }
+        },
+        "stock_problem": "old 2023 system CA store lacks current public roots"
+      },
+      "ota_isolation": {
+        "allowlist_count": 10,
+        "enabled": true,
+        "hosts_sink_lines": 1,
+        "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
+        "modules": {
+          "usr/share/klipper-brain/CrealityPrint/printer/cxthingsboard.cpython-37.so": {
+            "legacy_port_markers": 0,
+            "redirects_8005": 3,
+            "sha256": "2a70a30d75b8ab4f5eec368878d5902c3863874d9fd7ff4c92d9fc70972d5843"
+          },
+          "usr/share/klipper-brain/CrealityPrint/printer/master_cxthingsboard.cpython-37.so": {
+            "legacy_port_markers": 0,
+            "redirects_8005": 3,
+            "sha256": "3ca9da0847f3f0c00793bf61c6f3e4a3a95e50ceb3ffabc13bc9ca914096804e"
+          },
+          "usr/share/klipper-brain/CrealityPrint/printer/multi_cxthingsboard.cpython-37.so": {
+            "legacy_port_markers": 0,
+            "redirects_8005": 3,
+            "sha256": "4e47e9f6996d40c2b21cb60ecd93f2bfb76fbaedeb7d2d0a7648b9cba2378cdd"
+          }
+        },
+        "ok": true,
+        "schema": "sonicpad-ota-isolation/1"
+      },
+      "ota_isolation_lower_routing_flag": true,
+      "rc7_boot_architecture": {
+        "files": {
+          "etc/init.d/sonicpad-runtime": {
+            "bytes": 987,
+            "mode": "0755",
+            "ok": true,
+            "rel": "etc/init.d/sonicpad-runtime",
+            "sha256": "6f2ca354b27e62eae50265cd91a7b5117995bab64977d24ac117559fdb8cf272"
+          },
+          "managed_manifest": {
+            "ok": true,
+            "rel": "usr/lib/sonicpad/overlay-managed/current/manifest.json"
+          },
+          "usr/lib/sonicpad/phase3h_overlay_migration.py": {
+            "bytes": 24715,
+            "mode": "0755",
+            "ok": true,
+            "rel": "usr/lib/sonicpad/phase3h_overlay_migration.py",
+            "sha256": "504b7242f7bbf85912bc8e1a1ce2570d18fea26700ac2d033bae4272d9344b8f"
+          },
+          "usr/lib/sonicpad/runtime_boot.sh": {
+            "bytes": 7658,
+            "mode": "0755",
+            "ok": true,
+            "rel": "usr/lib/sonicpad/runtime_boot.sh",
+            "sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df"
+          }
+        },
+        "ok": true
+      },
+      "release_marker": true,
+      "startup_wait_gate": {
+        "ok": true,
+        "seconds": 300,
+        "services": {
+          "klipper_service": true,
+          "klipper_service.2": true,
+          "klipper_service.3": true,
+          "klipper_service.4": true,
+          "moonraker_service": true,
+          "moonraker_service.2": true,
+          "moonraker_service.3": true,
+          "moonraker_service.4": true,
+          "sonicpad-builder": true,
+          "sonicpad-health": true,
+          "sonicpad-routing-proxy": true
+        }
+      },
+      "user_data_boundary": {
+        "managed_files": 18,
+        "ok": true,
+        "preserved_outside_migration": [
+          "/mnt/UDISK/printer_config*",
+          "/mnt/UDISK/.sonicpad_moonraker",
+          "/mnt/UDISK/.crealityprint/upload",
+          "/mnt/UDISK/printer_logs*"
+        ]
+      },
+      "validated_payloads": {
+        "files": {
+          "etc/init.d/sonicpad-builder": {
+            "ok": true,
+            "sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+          },
+          "usr/lib/sonicpad/mcu_builder.service_compat.py": {
+            "ok": true,
+            "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+          },
+          "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": {
+            "ok": true,
+            "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+          },
+          "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": {
+            "ok": true,
+            "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+          },
+          "usr/lib/sonicpad/runtime_boot.sh": {
+            "ok": true,
+            "rc6_previous_sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e",
+            "sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df"
+          },
+          "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": {
+            "ok": true,
+            "sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+          },
+          "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": {
+            "ok": true,
+            "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+          }
+        },
+        "mcu_v014_source_pin_unchanged": true,
+        "ok": true,
+        "qt_bridge_sha_preserved": true
+      }
+    },
+    "marker": [
+      "rootfs=1.0.6.54.27-rc7",
+      "runtime=rc7",
+      "base=1.0.6.54.20"
+    ],
+    "ok": true,
+    "path": "<rootfs-extract>"
+  },
+  "schema": "sonicpad-phase3i-rc7-final-audit/1",
+  "scope": "offline RC7 release audit; no device write, flash, reboot, FEL burn or reset",
+  "slot_policy": {
+    "from_bootA": "overwrites slot B and boots rootfsB/mmcblk0p8; slot A retains previous release",
+    "from_bootB": "overwrites slot A and boots rootfsA/mmcblk0p7; slot B retains previous release",
+    "full_vs_minimal": "full writes official U-Boot; minimal omits U-Boot only, not the slot switch",
+    "legacy_slot_a_from_bootB": "not preserved by stock USB SWU",
+    "phoenix_img": "overwrites both slots and boots A; factory/recovery only, no slot rollback",
+    "rollback_contract": "one previous project runtime release via current/previous on shared UDISK plus the untouched alternate slot; not legacy V1.11.04",
+    "stock_updater": "writes inactive slot and switches; no automatic boot fallback"
+  },
+  "verdict": "OFFLINE GO for separately-approved physical validation only. RC7 fixes active runtime/overlay/OTA and TLS at the build level; physical install is not authorized by this audit.",
+  "version": "1.0.6.54.27"
+}

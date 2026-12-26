@@ -1,5 +1,11 @@
 # Phase 3H — RC6 consolidated release report
 
+> **RC7 erratum:** the physical read-only audit found RC6 booted on slot A
+> with runtime `current -> releases/rc4`, stale overlay init scripts and OTA
+> enforcement inactive. The A/B updater behavior recorded here as preserving
+> slot A was misstated. RC6 is historical evidence and is superseded by
+> [PHASE3I_RC7_RELEASE_REPORT.md](PHASE3I_RC7_RELEASE_REPORT.md).
+
 **Date:** 2026-12-25  
 **Branch:** `phase2d/native-builder-corrections`  
 **Status:** offline build and final release audit complete; **GO for

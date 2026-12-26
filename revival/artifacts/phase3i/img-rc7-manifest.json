@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-12-26T01:05:26Z",
+  "image": {
+    "bytes": 1010221056,
+    "path": "<work>/img-rc7/t800-sonic_lcd_uart0-1.0.6.54.27.img",
+    "sha256": "8e85f62d53b9f09dfd9471ae34fa4b7a354403b2da6e2ee6b52edbce98d3b56e"
+  },
+  "immutable_segments": "All other 26 payload entries are byte-identical to the official recovery template (including sys_config, dtb, boot0, u-boot.fex, partition tables, dlinfo.fex and boot-resource); the 8 V*.fex checksums are recalculated over their matching payloads.",
+  "inputs": {
+    "env": {
+      "sha256": "d166901ae9a785b62c7fa72c06f995c6385911c6c8d629031b5c292f33d1dcec",
+      "swu_version": "1.0.6.54.27"
+    },
+    "kernel": {
+      "bytes": 10969088,
+      "path": "<workspace>/artifacts/firmware/extract-1.0.6.54.20/swu/kernel",
+      "sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
+    },
+    "rootfs": {
+      "bytes": 490405888,
+      "path": "<work>/rootfs-rc7.sqsh",
+      "sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+    },
+    "uboot": {
+      "bytes": 1015808,
+      "path": "<workspace>/artifacts/firmware/extract-1.0.6.54.20/swu/uboot",
+      "sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+    }
+  },
+  "replaced": [
+    "both boot.fex",
+    "both rootfs.fex",
+    "boot_package.fex",
+    "both env.fex",
+    "both Vboot.fex",
+    "both Vrootfs.fex",
+    "both Venv.fex"
+  ],
+  "schema": "sonicpad-phase3i-phoenix-img/1",
+  "scope": "offline standalone PhoenixSuit/IMAGEWTY v3 recovery image; not physically flashed",
+  "slot_effects": {
+    "active_root_after": "mmcblk0p7",
+    "automatic_boot_fallback": false,
+    "boots_slot": "A",
+    "note": "standalone factory/recovery image; overwrites both slots and boots slot A. It is not a rollback-preserving update and does not retain legacy V1.11.04.",
+    "overwrites": [
+      "both boot.fex",
+      "both rootfs.fex",
+      "boot_package.fex",
+      "both env.fex"
+    ],
+    "overwrites_slots": [
+      "A",
+      "B"
+    ],
+    "preserves_previous_project_release_slot": false,
+    "rollback_slot": null,
+    "schema": "sonicpad-phoenix-img-slot-effects/1"
+  },
+  "template": {
+    "bytes": 921485312,
+    "entry_count": 41,
+    "header_version": "0x300",
+    "path": "<private>/phase1/official/t800-sonic_lcd_uart0-1.0.6.43.51.img",
+    "sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7"
+  },
+  "validation": {
+    "changed_counts": {
+      "boot.fex": 2,
+      "boot_package.fex": 1,
+      "env.fex": 2,
+      "rootfs.fex": 2
+    },
+    "entries": 41,
+    "entry_alignment": 1024,
+    "env_crc_valid": 2,
+    "eof_alignment": 4096,
+    "gap_fill": "0xCD",
+    "immutable_segments_verified": 26,
+    "rootfs_bytes": 490405888,
+    "rootfs_fits_partition": true,
+    "rootfs_partition_limit_bytes": 536870912,
+    "v_checksums_valid": 8
+  },
+  "version": "1.0.6.54.27"
+}

@@ -1,5 +1,20 @@
 # Phase 3H — RC6 installation and physical acceptance guide
 
+> **RC7 erratum — do not use the slot-preservation or OTA acceptance claims
+> below as written.** The stock A/B updater writes the inactive slot. A USB SWU
+> started from RC4 on slot B therefore overwrites **slot A** and boots
+> `rootfsA`; the "minimal-write" variant omits only the U-Boot write. It does
+> not preserve slot A. The physical read-only RC6 audit on 2026-12-26 observed
+> exactly this (`bootA`/`rootfsA`, slot B retaining RC4). RC7 adds transactional
+> runtime activation and version-aware overlay migration and records slot
+> effects as machine-checked manifest metadata. See
+> [PHASE3I_RC7_RELEASE_REPORT.md](PHASE3I_RC7_RELEASE_REPORT.md).
+>
+> The RC6 audit also found persistent `/overlay/upper` copies shadowed RC6
+> lower init scripts, leaving `current -> releases/rc4` and the OTA routing
+> proxy unguarded. Those are RC6 findings, not a valid acceptance state. RC7
+> corrects the architecture; RC6 evidence remains historical.
+
 **Date:** 2026-12-25  
 **Status:** offline final audit **PASS — GO for separately-approved physical
 acceptance only**; not physically validated. **No physical installation,

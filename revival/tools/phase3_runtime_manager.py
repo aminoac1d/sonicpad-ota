@@ -95,6 +95,64 @@ def seed(root, archive, version, expected_sha256=None):
     return root
 
 
+def boot_activate(root, version, require_device_path=True):
+    """Select this rootfs's seed before services start; never restart here.
+
+    The existing anchored trial journal remains the transaction: services
+    start from the candidate, the vendor-Python health supervisor commits
+    after consecutive healthy samples, or restores the old pointers and
+    records the candidate as rejected.  A rejected manifest is not retried on
+    every boot; an explicit ``activate`` (or a different manifest) retries it.
+    """
+    if require_device_path:
+        root = device_root(root)
+    else:
+        root = Path(root).resolve()
+    rel.recover(root, allow_device=require_device_path)
+    path = rel.verify(root, version)
+    anchor = rel.manifest_sha256(path)
+    current = rel.raw_link_value(root, "current")
+    if current == version:
+        return {
+            "ok": True,
+            "action": "already-active",
+            "active": version,
+            "previous": rel.raw_link_value(root, "previous"),
+            "trial": (root / ".phase3-trial").is_file(),
+            "manifest_sha256": anchor,
+        }
+    rejected = rel.rejected_activation(root) or {}
+    if (rejected.get("release") == version and
+            rejected.get("manifest_sha256") == anchor):
+        rel.require(current is not None, "rejected candidate has no fallback release")
+        rel.verify(root, current)
+        return {
+            "ok": True,
+            "action": "stayed-on-rejected-fallback",
+            "active": current,
+            "requested": version,
+            "rejected_reason": rejected.get("reason"),
+            "rejected_utc": rejected.get("rejected_utc"),
+            "manifest_sha256": anchor,
+        }
+    if os.path.lexists(root / ".phase3-trial"):
+        trial = json.loads((root / ".phase3-trial").read_text())
+        raise ValueError("another runtime trial is pending: %s" %
+                         trial.get("current"))
+    if os.path.lexists(root / ".phase3-pending"):
+        raise ValueError("unresolved release journal remains after recovery")
+    rel.activate_release(root, version, allow_device=require_device_path)
+    return {
+        "ok": True,
+        "action": "activated-trial",
+        "active": version,
+        "previous": current,
+        "trial": True,
+        "manifest_sha256": anchor,
+        "root": str(root),
+    }
+
+
 def printer_safety():
     """Inspect all four configured/enabled printer instances."""
     return ps.inspect_all()
@@ -124,6 +182,10 @@ def main(argv=None):
     p.add_argument("--sha256")
     p.add_argument("--version")
 
+    p = sub.add_parser("boot-activate")
+    p.add_argument("--root", required=True)
+    p.add_argument("--version", required=True)
+
     for name in ("verify", "activate", "commit", "rollback", "status", "recover"):
         p = sub.add_parser(name)
         p.add_argument("--root", required=True)
@@ -149,6 +211,9 @@ def main(argv=None):
             path = rel.install_archive(root, args.archive, args.sha256, args.version,
                                        allow_device=True)
             print(json.dumps({"ok": True, "installed": str(path)}, sort_keys=True))
+        elif args.command == "boot-activate":
+            result = boot_activate(root, args.version)
+            print(json.dumps(result, sort_keys=True))
         elif args.command == "verify":
             path = rel.verify(root, args.version)
             print(json.dumps({"ok": True, "release": str(path)}, sort_keys=True))

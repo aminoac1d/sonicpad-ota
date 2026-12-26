@@ -1,0 +1,144 @@
+{
+  "artifacts": {
+    "full_swu": {
+      "bytes": 502395392,
+      "config_ini_sha256": "c2a40b18ddf61d38964e96c830577e4951fa74967bf7679dac930b651e1898d6",
+      "md5": "20a921e327f87161c4e205e00e934494",
+      "private_path": "full/t800-sonic_lcd-ab_1.0.6.54.27.swu",
+      "sha256": "8e191c101201de3d9336fdecc70233fae50328907572643ffb97db662395963b",
+      "uboot_write": true
+    },
+    "minimal_swu": {
+      "bytes": 501379072,
+      "config_ini_sha256": "7451e1ec9db2cd5db06c3890f2e2930ae02165b2fdbe373a20d3f846c0c3c220",
+      "md5": "6981a2eccbce3b367326da28d1854096",
+      "private_path": "minimal/t800-sonic_lcd-ab_1.0.6.54.27.swu",
+      "sha256": "cf47a1013187820a7190a76025f3fe6dd49b41d9b285266433fcfbf217e7212f",
+      "uboot_write": false
+    },
+    "phoenix_img": {
+      "bytes": 1010221056,
+      "private_path": "img/t800-sonic_lcd_uart0-1.0.6.54.27.img",
+      "sha256": "8e85f62d53b9f09dfd9471ae34fa4b7a354403b2da6e2ee6b52edbce98d3b56e"
+    },
+    "release_seed": {
+      "bytes": 103284218,
+      "private_path": "rootfs/release-rc7.tar.gz",
+      "sha256": "f2d2e65f3d04b2f20c7045c9adb1494ed6f7c617401e871ef12c6ef793d8e660"
+    },
+    "squashfs": {
+      "bytes": 490405888,
+      "headroom_bytes": 46465024,
+      "private_path": "rootfs/rc7.sqsh",
+      "sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+    }
+  },
+  "build": {
+    "baseline_commit": "62bc0cfe52d5e78e935c66e3d99b359a308a480a",
+    "bootguide_manifest_sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d",
+    "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+    "recovery_template_sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7",
+    "runtime_bundle_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+    "source_revision": "working tree RC7 changes",
+    "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "content_checks": {
+    "bootguide": {
+      "assets": 18,
+      "directory_assets": 2
+    },
+    "legacy_quarantine_files": 32,
+    "moonraker_tls": {
+      "bundle_bytes": 223646,
+      "bundle_sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+      "certificate_count": 113,
+      "external_openssl_check": "stock rootfs bundle github.io -> error20; pinned certifi bundle -> Verification OK",
+      "requests_ca_bundle": "$CURRENT/site/moonraker/certifi/cacert.pem",
+      "ssl_cert_file": "$CURRENT/site/moonraker/certifi/cacert.pem",
+      "verification_disabled": false
+    },
+    "ota_isolation": {
+      "allowlist_count": 10,
+      "enabled": true,
+      "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
+      "routing_proxy_flag_on_lower_and_desired_overlay": true,
+      "thingsboard_redirects_per_module": 3
+    },
+    "rc7_architecture": {
+      "guarded_slot_a_files": [
+        "etc/init.d/klipper_service",
+        "etc/init.d/klipper_service.2",
+        "etc/init.d/klipper_service.3",
+        "etc/init.d/klipper_service.4",
+        "etc/init.d/moonraker_service",
+        "etc/init.d/moonraker_service.2",
+        "etc/init.d/moonraker_service.3",
+        "etc/init.d/moonraker_service.4"
+      ],
+      "init_sha256": "6f2ca354b27e62eae50265cd91a7b5117995bab64977d24ac117559fdb8cf272",
+      "managed_files": 18,
+      "overlay_manifest_sha256": "482e5b7838a5b6d9760190788dad8966a6429c59c84cb32c3f1646ed9db4523d",
+      "overlay_migrator_sha256": "504b7242f7bbf85912bc8e1a1ce2570d18fea26700ac2d033bae4272d9344b8f",
+      "runtime_boot_previous_sha256": "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e",
+      "runtime_boot_sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df"
+    },
+    "rootfs_schema": "sonicpad-phase3i-rc7-rootfs/1",
+    "slot_policy": {
+      "from_bootA": "overwrites slot B and boots rootfsB/mmcblk0p8; slot A retains previous release",
+      "from_bootB": "overwrites slot A and boots rootfsA/mmcblk0p7; slot B retains previous release",
+      "full_vs_minimal": "full writes official U-Boot; minimal omits U-Boot only, not the slot switch",
+      "legacy_slot_a_from_bootB": "not preserved by stock USB SWU",
+      "phoenix_img": "overwrites both slots and boots A; factory/recovery only, no slot rollback",
+      "rollback_contract": "one previous project runtime release via current/previous on shared UDISK plus the untouched alternate slot; not legacy V1.11.04",
+      "stock_updater": "writes inactive slot and switches; no automatic boot fallback"
+    },
+    "validated_qt_bridge_and_virtual_sdcard_hotfixes_preserved": true
+  },
+  "created_utc": "2026-12-26T01:12:10Z",
+  "offline_validation": {
+    "benign_stock_hit_counts": {
+      "build_workspace_path": 0,
+      "deepseek_key_or_host": 0,
+      "dotenv_or_token": 0,
+      "host_user_or_machine": 0,
+      "lab_fixture_serial": 0,
+      "private_key": 5
+    },
+    "final_audit_ok": true,
+    "final_audit_schema": "sonicpad-phase3i-rc7-final-audit/1",
+    "release_scan_ok": true,
+    "scanned_files": 21703,
+    "skipped_large": 45,
+    "tests": {
+      "routing_proxy_run": 24,
+      "tools_ok": true,
+      "tools_run": 150
+    },
+    "total_files": 21748,
+    "unresolved_hit_counts": {
+      "build_workspace_path": 0,
+      "deepseek_key_or_host": 0,
+      "dotenv_or_token": 0,
+      "host_user_or_machine": 0,
+      "lab_fixture_serial": 0,
+      "private_key": 0
+    }
+  },
+  "physical_validation": {
+    "live_device_modified": false,
+    "status": "pending explicit owner approval; no flash/reboot/reset performed"
+  },
+  "release_version": "rc7",
+  "remaining_physical_gates": [
+    "explicit owner approval for exact RC7 SWU or IMG path and target device",
+    "pre-install backup and health/update-free verification",
+    "slot-transition acknowledgement: from bootA the USB SWU overwrites slot B; IMG overwrites both slots",
+    "post-install active runtime==rc7, overlay migration backup/ledger, OTA flag in live proxy, no TLS certificate errors",
+    "rollback rehearsal only under separately approved test plan"
+  ],
+  "rootfs_version": "1.0.6.54.27-rc7",
+  "schema": "sonicpad-phase3i-rc7-release-summary/1",
+  "scope": "offline RC7 build and evidence; no device write, flash, reboot or reset",
+  "swu_version": "1.0.6.54.27",
+  "verdict": "OFFLINE GO for separately-approved physical validation only; live device unchanged"
+}
