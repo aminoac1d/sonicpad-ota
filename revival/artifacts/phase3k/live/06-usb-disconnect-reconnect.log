@@ -1,0 +1,11 @@
+{"fluidd_machine": [[1, 1], [2, 0]], "label": "before_disconnect", "printer1": {"http": 200, "message": ["Printer is ready"], "state": "ready"}, "printer1_stat": "1", "printer2": {"http": 200, "message": ["mcu 'mcu': Unable to connect"], "state": "error"}, "printer2_stat": "0", "serial": ["usb_serial_1"], "usb_device_present": true, "vendor_multi": [[1, 1], [2, 0]]}
+unbinding 1-1.3
+{"fluidd_machine": [[1, 0], [2, 0]], "label": "after_disconnect", "printer1": {"http": 200, "message": ["Printer is ready"], "state": "ready"}, "printer1_stat": "0", "printer2": {"http": 200, "message": ["mcu 'mcu': Unable to connect"], "state": "error"}, "printer2_stat": "0", "serial": [], "usb_device_present": true, "vendor_multi": [[1, 0], [2, 0]]}
+binding 1-1.3
+{"fluidd_machine": [[1, 0], [2, 0]], "label": "after_reconnect_before_restart", "printer1": {"http": 200, "message": ["Lost communication with MCU 'mcu'"], "state": "shutdown"}, "printer1_stat": "0", "printer2": {"http": 200, "message": ["mcu 'mcu': Unable to connect"], "state": "error"}, "printer2_stat": "0", "serial": ["usb_serial_1"], "usb_device_present": true, "vendor_multi": [[1, 0], [2, 0]]}
+auto_ready_after_reconnect False
+original_restart_endpoint 200 {"code": "0000", "msg": "success", "data": null}
+ready_after_original_restart True
+{"fluidd_machine": [[1, 1], [2, 0]], "label": "final_after_reconnect", "printer1": {"http": 200, "message": ["Printer is ready"], "state": "ready"}, "printer1_stat": "1", "printer2": {"http": 200, "message": ["mcu 'mcu': Unable to connect"], "state": "error"}, "printer2_stat": "0", "serial": ["usb_serial_1"], "usb_device_present": true, "vendor_multi": [[1, 1], [2, 0]]}
+disconnected_state_observed False
+final_ready True

@@ -1,0 +1,28 @@
+{
+  "rc6-v2-tests-tools.log": {
+    "runs": [
+      [
+        "193",
+        "48.305"
+      ]
+    ],
+    "ok": true,
+    "failed": [],
+    "verdict": [
+      "OK (skipped=1)"
+    ]
+  },
+  "rc6-v2-tests-routing-proxy.log": {
+    "runs": [
+      [
+        "24",
+        "4.045"
+      ]
+    ],
+    "ok": true,
+    "failed": [],
+    "verdict": [
+      "OK"
+    ]
+  }
+}

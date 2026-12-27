@@ -1,0 +1,19 @@
+{
+  "page_status": 200,
+  "title": "Creality sonic pad | Dashboard",
+  "error_state_before_menu": false,
+  "current_printer_state_text": "IDLE",
+  "menu_text": [],
+  "shows_usb1": true,
+  "shows_usb2": true,
+  "usb2_has_idle_label": false,
+  "usb1_has_idle_label": true,
+  "menu_snippet": "Creality sonic pad\nHost\nPrinters\nDEVICES MANAGE\nUSB1 Ender-3 S1 Plus\nhttp://192.168.178.70:7125\nIdle\nSWITCH\nUSB2 Ender-3 S1 Plus\nhttp://192.168.178.70:7126\nSWITCH\nAdd printer\nLayout\nAdjust dashboard layout\nHome\nConsole\nGcode Preview\nFile List\nHistory\nTune\nConfiguration\nSystem\nSettings\nCreality sonic pad\nIDLE\nRE-PRINT\n\tName\tStatus\tPrint duration\n\tUchwyt_odkurzacz_PLA_3h21m.gcode\t\n\t3m 27s\n\tClothespin_PLA_39m33s.gcode\t\n\t4m 56s\n\tClothespin_PLA_20m17s.gcode\t\n\t23m 26s\nTool\nMOTORS OFF\nTOOLS\nALL\nX\nY\n0.1\n1\n10\n25\n50\n100\n​\nX [ 0.00 ]\n​\nY [ 0.00 ]\n​\nZ [ 0.00 ]\n​\nExtrude Length\nmm\nRETRACT\n​\nExtrude Speed\nmm/s\nEXTRUDE\n0.005\n0.01\n0.025\n0.05\nZ Offset 0.000mm\n~ 191.4 mm @ 12 mm³/s, 168 mm/s\nSpeed\n​\n%\nFlow\n​\n%\nPressure Advance\n​\ns\nSmooth Time\n​\ns\nMacros\nUncategorized \n9\nCANCEL_PRINT\nG29\nGET_TIMELAPSE_SETUP\nHYPERLAPSE\nPAUSE\nRESUME\nTEST_STREAM_DELAY\nTIMELAPSE_RENDER\nTIMELAPSE_TAKE_FRAME\nFans & Outputs\nPart Fan\n​\n%\nMy Nozzle Fan\nOff\nPrinter Limits\nVelocity\n​\nmm/s\nSquare Corner Velocity\n​\nmm/s\nAcceleration\n​\nmm/s²\nAccel to Decel\n​\nmm/s²\nThermals\nCHART OFF\nPRESETS\n\tName\tPower\tChange\tActual\t\tTarget\n\n\tExtruder\toff\t+0.0°C/s\t17.1°C\t/\t\n​\n°C\n\n\n\tHeater Bed\toff\t+0.0°C/s\t16.0°C\t/\t\n​\n°C\nTemperature°C\n0\n20\n19:27\n19:28\n19:29\n19:30\n19:31\n19:32\n19:33\n19:34\n19:35\n19:36\nConsole\n​\nSEND\nFile List\n‎/\n​\n\tName\n\tLast printed\n\tModified\n\tSize\n\n\n\tUchwyt_odkurzacz_PLA_3h21m.gcode\t--\t2026-12-26 07:45\t8.3 MB\n\n\tClothespin_PLA_39m33s.gcode\t2026-12-26 07:32\t2026-12-26 07:32\t1.1 MB\n\n\tClothespin_PLA_20m17s.gcode\t--\t2026-12-26 00:2",
+  "machine_responses": [
+    {
+      "url": "http://192.168.178.70/machine/multi_machine",
+      "status": 200,
+      "body": "{\"result\":{\"multi_printer_info\":[{\"printer_id\":1,\"machine_name\":\"Ender-3 S1 Plus\",\"total_print_time\":45,\"touch_status\":true,\"machine_type\":\"Ender-3 S1 Plus\",\"ip\":\"192.168.178.70\",\"moonraker_port\":7125,\"fluidd_port\":80,\"mainsail_port\":8819,\"printer_image_path\":\"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png\",\"status\":1,\"is_img_touch\":false,\"status_reason\":\"Klipper ready, print_stats=standby\"},{\"printer_id\":2,\"machine_name\":\"Ender-3 S1 Plus\",\"total_print_time\":0,\"touch_status\":true,\"machine_type\":\"Ender-3 S1 Plus\",\"ip\":\"192.168.178.70\",\"moonraker_port\":7126,\"fluidd_port\":8012,\"mainsail_port\":8819,\"printer_image_path\":\"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png\",\"status\":0,\"is_img_touch\":false,\"status_reason\":\"USB serial link is absent: /dev/serial/by-id/usb_serial_2\"}]}}"
+    }
+  ]
+}

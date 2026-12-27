@@ -1,0 +1,108 @@
+=== uptime/time/release ===
+2026-12-27T14:32:15Z
+202.38 398.07
+/mnt/UDISK/sonicpad/releases/rc7
+=== runtime_boot.log tail ===
+        "errors": [],
+        "ok": true,
+        "warnings": []
+      }
+    },
+    "2": {
+      "backup_dir": null,
+      "blocked": false,
+      "changed": [],
+      "compatibility": "ready",
+      "errors": [],
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations_applied": [],
+      "ok": true,
+      "preserved": [],
+      "preset": "printer-Ender3s1plus-401.cfg",
+      "schema": "sonicpad-bootguide-slot-result/1",
+      "slot_dir": "/mnt/UDISK/printer_config2",
+      "validation": {
+        "engine": "klipper-v0.14+c9559fa",
+        "errors": [],
+        "ok": true,
+        "warnings": []
+      }
+    },
+    "3": {
+      "ok": true,
+      "reason": "slot not configured",
+      "skipped": true,
+      "slot_dir": "/mnt/UDISK/printer_config3"
+    },
+    "4": {
+      "ok": true,
+      "reason": "slot not configured",
+      "skipped": true,
+      "slot_dir": "/mnt/UDISK/printer_config4"
+    }
+  },
+  "updated_utc": "2026-12-27T14:30:32Z"
+}
+sonicpad-runtime: runtime release ready: releases/rc7
+=== overlay ledger summary ===
+{'status': 'applied', 'manifest_sha256': '9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798', 'changed': 0, 'rootfs_version': '1.0.6.54.27-rc7', 'runtime_version': 'rc7', 'started_utc': '2026-12-27T13:28:35Z', 'completed_utc': '2026-12-27T13:28:36Z'}
+=== processes/listeners ===
+ 2149 root      366m S<   /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/klipper/klippy/klippy.py /m
+ 2186 root     20268 S    /usr/bin/python3.7 -B /usr/lib/sonicpad/phase3k_multiprinter.py --udisk /mnt/UDISK daemon --interval 0.8
+ 2195 root      222m S<   /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/klipper/klippy/klippy.py /m
+ 2217 root      537m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 -m mcu_builder.routing_proxy --port 8005 --upstream htt
+ 2292 root      359m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/moonraker/moonraker/moonrak
+ 2297 root      359m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/moonraker/moonraker/moonrak
+ 2304 root      431m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/moonraker/moonraker/moonrak
+ 2311 root      358m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/moonraker/moonraker/moonrak
+ 2337 root     1148m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3418 root      569m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3512 root     1019m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+=== registry/status/default ===
+/mnt/UDISK/.crealityprint/default_printer.yaml=1|...|
+/mnt/UDISK/.crealityprint/printer_1.yaml=name: Ender-3 S1 Plus|total_print_time: 0|
+/mnt/UDISK/.crealityprint/printer_2.yaml=name: Ender-3 S1 Plus|total_print_time: 0|
+/mnt/UDISK/.crealityprint/printer_3.yaml={}|
+/mnt/UDISK/.crealityprint/printer_4.yaml={}|
+/mnt/UDISK/.crealityprint/printer1_stat=1
+/mnt/UDISK/.crealityprint/printer2_stat=0
+=== serial/usb ===
+lrwxrwxrwx    1 root     root            13 Dec 27 15:28 usb_serial_1 -> ../../ttyUSB0
+=== APIs ===
+{"config_file": "/mnt/UDISK//printer_config/printer.cfg", "connected": true, "klippy_state": "ready", "message": ["Printer is ready"], "port": 7125, "printer_state": "ready"}
+{"config_file": "/mnt/UDISK//printer_config2/printer.cfg", "connected": true, "klippy_state": "error", "message": ["mcu 'mcu': Unable to connect"], "port": 7126, "printer_state": "error"}
+{"connected": false, "klippy_state": "disconnected", "port": 7127}
+{"connected": false, "klippy_state": "disconnected", "port": 7128}
+http://127.0.0.1:8004 /settings/multimachine/?method=get_multi_printer_info 200 [(1, 1), (2, 0)]
+http://127.0.0.1:8004 /settings/multimachine/?method=get_current_printer 200 {'printer_id': 1, 'status': 1, 'name': 'Ender-3 S1 Plus', 'machine_type': 'Ender-3 S1 Plus'}
+http://127.0.0.1 /machine/multi_machine 200 [(1, 1, 7125), (2, 0, 7126)]
+http://127.0.0.1:7125 /machine/multi_machine 200 [(1, 1, 7125), (2, 0, 7126)]
+http://127.0.0.1:7126 /machine/multi_machine 200 [(1, 1, 7125), (2, 0, 7126)]
+http://127.0.0.1:7128 /machine/get_machine_info 200 {'printer_type': 'Ender-3 S1 Plus'}
+=== health ===
+{'healthy': False, 'current': 'rc7', 'last_sample_utc': '2026-12-27T14:32:15Z', 'sample_count': 36, 'failure_streak': 36, 'trial': None}
+errors ["slot 2: Klipper not ready: mcu 'mcu': Unable to connect"]
+=== compat/status logs ===
+2026-12-27T14:29:03Z pid=2297 sitecustomize installed guard=True
+2026-12-27T14:29:04Z pid=2311 sitecustomize installed guard=True
+2026-12-27T14:29:04Z pid=2292 sitecustomize installed guard=True
+2026-12-27T14:29:04Z pid=2304 sitecustomize installed guard=True
+2026-12-27T14:29:24Z pid=2311 machine compat loaded ok=True
+2026-12-27T14:29:24Z pid=2297 machine compat loaded ok=True
+2026-12-27T14:29:24Z pid=2292 machine compat loaded ok=True
+2026-12-27T14:29:25Z pid=2304 machine compat loaded ok=True
+{"changes": [{"reason": "boot initialization", "slot": 1, "status": 0}, {"reason": "boot initialization", "slot": 2, "status": 0}], "utc": "2026-12-27T13:28:38Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T13:28:38Z"}
+{"changes": [{"reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_1", "slot": 1, "status": 0}], "utc": "2026-12-27T13:34:12Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T13:34:53Z"}
+{"changes": [{"reason": "printer.cfg is missing", "slot": 3, "status": 0}], "utc": "2026-12-27T14:01:29Z"}
+{"changes": [{"removed": true, "slot": 3, "status": null}], "utc": "2026-12-27T14:09:10Z"}
+{"changes": [{"reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_3", "slot": 3, "status": 0}], "utc": "2026-12-27T14:12:49Z"}
+{"changes": [{"removed": true, "slot": 3, "status": null}], "utc": "2026-12-27T14:23:42Z"}
+{"changes": [{"reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_4", "slot": 4, "status": 0}], "utc": "2026-12-27T14:25:20Z"}
+{"changes": [{"reason": "Moonraker port 7125 is not serving this slot's config (None)", "slot": 1, "status": 0}], "utc": "2026-12-27T14:28:45Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T14:29:28Z"}

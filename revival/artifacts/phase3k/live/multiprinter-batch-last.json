@@ -1,0 +1,38 @@
+{
+  "request": {
+    "file_path": "/nonexistent-multiprinter-guard-test.gcode",
+    "printer_ids": [
+      3
+    ]
+  },
+  "result": {
+    "bad_printers": [
+      {
+        "port": 7127,
+        "printer_id": 3,
+        "reason": "not registered",
+        "status": 0
+      }
+    ],
+    "file_path": "/nonexistent-multiprinter-guard-test.gcode",
+    "ok": false,
+    "reason": "Batch Printing blocked: USB3/printer 3: not registered",
+    "targets": [
+      {
+        "blocked_reason": "not registered",
+        "machine_name": null,
+        "ok": false,
+        "port": 7127,
+        "printer_id": 3,
+        "reason": "not registered",
+        "registered": false,
+        "serial": null,
+        "status": 0,
+        "tty": null
+      }
+    ]
+  },
+  "schema": "sonicpad-multiprinter-guard/1",
+  "updated_utc": "2026-12-27T13:32:29Z",
+  "vendor_called": false
+}

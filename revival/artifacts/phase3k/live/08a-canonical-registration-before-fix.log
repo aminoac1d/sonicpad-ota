@@ -1,0 +1,71 @@
+scratch_backup /mnt/UDISK/sonicpad/bootguide-backups/scratch-slot3-registration-20261227T141246Z
+{"default_printer.yaml": "1\n...", "label": "before", "printer3_stat": null, "printer_3.yaml": "{}", "slot1": {"files": {".moonraker.conf.bkp": 852, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 1697, "moonraker.conf.pre-rc2.bak": 1578, "printer-20261226_000741.cfg": 6204, "printer-20261226_001555.cfg": 6467, "printer.cfg": 6204, "printer.cfg.bak": 6172, "printer.cfg.pre-serial-20261224T221008Z.bak": 6204, "timelapse.cfg": 21947}, "printer_cfg_bytes": 6204, "printer_cfg_sha": "30d5643ba62abb67a7db59b2340fd386b40252347dda494854ffb2b9a930e182"}, "slot2": {"files": {".moonraker.conf.bkp": 559, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 919, "moonraker_bak.conf": 919, "printer.cfg": 6204, "printer.cfg.bak": 6172, "timelapse.cfg": 21947}, "printer_cfg_bytes": 6204, "printer_cfg_sha": "707ea2ed5df1e9097889fc71b185b85058976ce1737952393c4a72d2544c5ec1"}, "slot3": {"files": {".moonraker.conf.bkp": 559, "cx_printer.cfg": 56, "moonraker.conf": 919, "moonraker_bak.conf": 919, "printer.cfg": 0}, "printer_cfg_bytes": 0, "printer_cfg_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+set_current_printer 3 -> 200 {"code": "0000", "msg": "success", "data": null}
+{"default_printer.yaml": "3\n...", "label": "after_set_current_3", "printer3_stat": null, "printer_3.yaml": "{}", "slot1": {"files": {".moonraker.conf.bkp": 852, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 1697, "moonraker.conf.pre-rc2.bak": 1578, "printer-20261226_000741.cfg": 6204, "printer-20261226_001555.cfg": 6467, "printer.cfg": 6204, "printer.cfg.bak": 6172, "printer.cfg.pre-serial-20261224T221008Z.bak": 6204, "timelapse.cfg": 21947}, "printer_cfg_bytes": 6204, "printer_cfg_sha": "30d5643ba62abb67a7db59b2340fd386b40252347dda494854ffb2b9a930e182"}, "slot2": {"files": {".moonraker.conf.bkp": 559, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 919, "moonraker_bak.conf": 919, "printer.cfg": 6204, "printer.cfg.bak": 6172, "timelapse.cfg": 21947}, "printer_cfg_bytes": 6204, "printer_cfg_sha": "707ea2ed5df1e9097889fc71b185b85058976ce1737952393c4a72d2544c5ec1"}, "slot3": {"files": {".moonraker.conf.bkp": 559, "cx_printer.cfg": 56, "moonraker.conf": 919, "moonraker_bak.conf": 919, "printer.cfg": 0}, "printer_cfg_bytes": 0, "printer_cfg_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+canonical copy_file -> 200 {"code": "0000", "msg": "success", "data": null}
+{"default_printer.yaml": "3\n...", "label": "after_canonical_copy", "printer3_stat": "0", "printer_3.yaml": "name: Ender-3 S1 Plus\ntotal_print_time: 0", "slot1": {"files": {".moonraker.conf.bkp": 852, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 1697, "moonraker.conf.pre-rc2.bak": 1578, "printer-20261226_000741.cfg": 6204, "printer-20261226_001555.cfg": 6467, "printer.cfg": 6204, "printer.cfg.bak": 6172, "printer.cfg.pre-serial-20261224T221008Z.bak": 6204, "timelapse.cfg": 21947}, "printer_cfg_bytes": 6204, "printer_cfg_sha": "30d5643ba62abb67a7db59b2340fd386b40252347dda494854ffb2b9a930e182"}, "slot2": {"files": {".moonraker.conf.bkp": 559, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 919, "moonraker_bak.conf": 919, "printer.cfg": 6204, "printer.cfg.bak": 6172, "timelapse.cfg": 21947}, "printer_cfg_bytes": 6204, "printer_cfg_sha": "707ea2ed5df1e9097889fc71b185b85058976ce1737952393c4a72d2544c5ec1"}, "slot3": {"files": {".moonraker.conf.bkp": 559, "cx_gmcro.cfg": 101, "cx_printer.cfg": 55, "moonraker.conf": 919, "moonraker_bak.conf": 919, "printer.cfg": 6172, "printer.cfg.bak": 6172}, "printer_cfg_bytes": 6172, "printer_cfg_sha": "5cbad10102c9ca1d5f0f398c555c758105855923c3e775433132ff075d69049d"}}
+STATE bootguide-middleware-last.json {
+  "request": {
+    "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1plus-401.cfg",
+    "slot": 1,
+    "slot_dir": "/mnt/UDISK/printer_config",
+    "target_path": "/mnt/UDISK/printer_config/printer.cfg"
+  },
+  "result": {
+    "backup_dir": null,
+    "blocked": false,
+    "changed": [],
+    "compatibility": "ready",
+    "errors": [],
+    "helpers": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "migrations_applied": [],
+    "ok": true,
+    "preserved": [],
+    "preset": "printer-Ender3s1plus-401.cfg",
+    "schema": "sonicpad-bootguide-slot-result/1",
+    "slot_dir": "/mnt/UDISK/printer_config",
+    "validation": {
+      "engine": "klipper-v0.14+c9559fa",
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "updated_utc": "2026-12-27T14:12:50Z",
+  "vendor_called": true
+}
+
+STATE bootguide-slot-printer_config.json {
+  "result": {
+    "backup_dir": null,
+    "blocked": false,
+    "changed": [],
+    "compatibility": "ready",
+    "errors": [],
+    "helpers": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "migrations_applied": [],
+    "ok": true,
+    "preserved": [],
+    "preset": "printer-Ender3s1plus-401.cfg",
+    "schema": "sonicpad-bootguide-slot-result/1",
+    "slot_dir": "/mnt/UDISK/printer_config",
+    "validation": {
+      "engine": "klipper-v0.14+c9559fa",
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "updated_utc": "2026-12-27T14:12:50Z"
+}
+
+multi 200 {"code": "0000", "msg": "success", "data": [{"printer_id": 1, "machine_name": "Ender-3 S1 Plus", "total_print_time": 45, "touch_status": true, "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png", "status": 1, "is_img_touch": false}, {"printer_id": 2, "machine_name": "Ender-3 S1 Plus", "total_print_time": 0, "touch_status": true, "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png", "status": 0, "is_img_touch": false}, {"printer_id": 3, "machine_name": "Ender-3 S1 Plus", "total_print_time": 0, "touch_status": true, "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7127, "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png", "status": 0, "is_img_touch": false}]}
+fluidd_machine 200 {"result":{"multi_printer_info":[{"printer_id":1,"machine_name":"Ender-3 S1 Plus","total_print_time":45,"touch_status":true,"machine_type":"Ender-3 S1 Plus","ip":"192.168.178.70","moonraker_port":7125,"fluidd_port":80,"mainsail_port":8819,"printer_image_path":"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png","status":1,"is_img_touch":false,"status_reason":"Klipper ready, print_stats=standby"},{"printer_id":2,"machine_name":"Ender-3 S1 Plus","total_print_time":0,"touch_status":true,"machine_type":"Ender-3 S1 Plus","ip":"192.168.178.70","moonraker_port":7126,"fluidd_port":8012,"mainsail_port":8819,"printer_image_path":"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png","status":0,"is_img_touch":false,"status_reason":"USB serial link is absent: /dev/serial/by-id/usb_serial_2"},{"printer_id":3,"machine_name":"Ender-3 S1 Plus","total_print_time":0,"touch_status":true,"machine_type":"Ender-3 S1 Plus","ip":"192.168.178.70","moonraker_port":7127,"fluidd_port":8013,"mainsail_port":8819,"printer_image_path":"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png","status":0,"is_img_touch":false,"status_reason":"USB serial link is absent: /dev/serial/by-id/usb_serial_3"}]}}

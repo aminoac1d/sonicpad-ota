@@ -1,0 +1,126 @@
+{
+  "backup_root": "/mnt/UDISK/sonicpad/recovery-backups/multiprinter-hotfix-20261227b",
+  "created_utc": "2026-12-27T13:28:35Z",
+  "finished_utc": "2026-12-27T13:28:36Z",
+  "overlay_refresh": true,
+  "overlay_result": {
+    "apply": {
+      "changed": 0,
+      "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+      "ok": true,
+      "rootfs_version": "1.0.6.54.27-rc7",
+      "runtime_version": "rc7",
+      "status": "verified-no-changes"
+    },
+    "changed": [
+      {
+        "new_desired": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+        "old_desired": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+        "rel": "etc/init.d/klipper_service"
+      },
+      {
+        "new_desired": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+        "old_desired": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+        "rel": "etc/init.d/klipper_service.2"
+      },
+      {
+        "new_desired": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+        "old_desired": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+        "rel": "etc/init.d/klipper_service.3"
+      },
+      {
+        "new_desired": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+        "old_desired": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+        "rel": "etc/init.d/klipper_service.4"
+      },
+      {
+        "new_desired": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+        "old_desired": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+        "rel": "etc/init.d/moonraker_service"
+      },
+      {
+        "new_desired": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+        "old_desired": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+        "rel": "etc/init.d/moonraker_service.2"
+      },
+      {
+        "new_desired": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+        "old_desired": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+        "rel": "etc/init.d/moonraker_service.3"
+      },
+      {
+        "new_desired": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+        "old_desired": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+        "rel": "etc/init.d/moonraker_service.4"
+      },
+      {
+        "new_desired": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "old_desired": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "rel": "etc/init.d/sonicpad-builder"
+      },
+      {
+        "new_desired": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "old_desired": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "rel": "etc/init.d/sonicpad-health"
+      },
+      {
+        "new_desired": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+        "old_desired": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+        "rel": "etc/init.d/sonicpad-routing-proxy"
+      },
+      {
+        "new_desired": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+        "old_desired": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+        "rel": "usr/lib/sonicpad/health_supervisor.py"
+      },
+      {
+        "new_desired": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "old_desired": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py"
+      },
+      {
+        "new_desired": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+        "old_desired": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+        "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py"
+      },
+      {
+        "new_desired": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "old_desired": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py"
+      },
+      {
+        "new_desired": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+        "old_desired": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+        "rel": "usr/lib/sonicpad/runtime_boot.sh"
+      },
+      {
+        "new_desired": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "old_desired": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js"
+      },
+      {
+        "new_desired": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "old_desired": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg"
+      }
+    ],
+    "new_manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+    "old_manifest_sha256": "f8411e3adffd4ea0517edeec15a382b8cae36d7a8ab88ee12d3225648c3957a2"
+  },
+  "rc_d": {
+    "bytes": null,
+    "kind": "symlink",
+    "target": "../init.d/sonicpad-multiprinter"
+  },
+  "rows": [
+    {
+      "existed": true,
+      "mode": "0644",
+      "new_sha256": "6594ac9a6b67fdf8f8e626fcc14583e5a30312e8fefaa785ee65dc1fed69cdc0",
+      "old_sha256": "080c730c6daf7aa5ac1e86f9da7db93158e4a2147e92761569652f4c0c4e43b2",
+      "rel": "usr/lib/sonicpad/phase3k_multiprinter.py"
+    }
+  ],
+  "schema": "sonicpad-phase3k-multiprinter-hotfix/1",
+  "status": "applied"
+}

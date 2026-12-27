@@ -1,0 +1,16 @@
+before {"print_batch_dict.yaml": "{}", "print_batch_ids.yaml": "{}", "print_cancel_batch_detail.yaml": "{}", "print_current_task_detail.yaml": "{}", "print_finish_batch_detail.yaml": "{}", "print_task_queue.yaml": null, "print_tasks_queue.yaml": "[]", "print_tasks_queue_detail.yaml": "{}", "printer1_stat": "1", "printer2_stat": "0", "slot1_print_stats": {"filename": "", "print_duration": 0.0, "state": "standby", "total_duration": 0.0}}
+offline_slot2 http://127.0.0.1 http 200 code 4331 reason Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2 blocked [{"port": 7126, "printer_id": 2, "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2", "status": 0}]
+  guard_state vendor_called= False ok= False reason= Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2
+offline_slot2 http://127.0.0.1:8004 http 200 code 4331 reason Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2 blocked [{"port": 7126, "printer_id": 2, "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2", "status": 0}]
+  guard_state vendor_called= False ok= False reason= Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2
+mixed_slots_1_2 http://127.0.0.1 http 200 code 4331 reason Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2 blocked [{"port": 7126, "printer_id": 2, "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2", "status": 0}]
+  guard_state vendor_called= False ok= False reason= Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2
+mixed_slots_1_2 http://127.0.0.1:8004 http 200 code 4331 reason Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2 blocked [{"port": 7126, "printer_id": 2, "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2", "status": 0}]
+  guard_state vendor_called= False ok= False reason= Batch Printing blocked: USB2/printer 2: USB serial link is absent: /dev/serial/by-id/usb_serial_2
+unregistered_slot3 http://127.0.0.1 http 200 code 4331 reason Batch Printing blocked: USB3/printer 3: not registered blocked [{"port": 7127, "printer_id": 3, "reason": "not registered", "status": 0}]
+  guard_state vendor_called= False ok= False reason= Batch Printing blocked: USB3/printer 3: not registered
+unregistered_slot3 http://127.0.0.1:8004 http 200 code 4331 reason Batch Printing blocked: USB3/printer 3: not registered blocked [{"port": 7127, "printer_id": 3, "reason": "not registered", "status": 0}]
+  guard_state vendor_called= False ok= False reason= Batch Printing blocked: USB3/printer 3: not registered
+after {"print_batch_dict.yaml": "{}", "print_batch_ids.yaml": "{}", "print_cancel_batch_detail.yaml": "{}", "print_current_task_detail.yaml": "{}", "print_finish_batch_detail.yaml": "{}", "print_task_queue.yaml": null, "print_tasks_queue.yaml": "[]", "print_tasks_queue_detail.yaml": "{}", "printer1_stat": "1", "printer2_stat": "0", "slot1_print_stats": {"filename": "", "print_duration": 0.0, "state": "standby", "total_duration": 0.0}}
+batch_state_and_print_stats_unchanged True
+batch_idle_candidates [1]

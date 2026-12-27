@@ -532,6 +532,92 @@ class ReconcileTests(unittest.TestCase):
         state = json.loads((mw_udisk / "sonicpad/state/bootguide-middleware-last.json").read_text("utf-8"))
         self.assertTrue(state["result"]["vendor_rollback"])
 
+    def test_canonical_registration_validates_vendor_redirect_slot_and_rolls_back_registry(self):
+        """Original BootGuide always posts canonical printer_config/printer.cfg.
+
+        With current printer id N selected, vendor copy_file redirects the write
+        to printer_configN and creates printer_N.yaml. The middleware must
+        validate that actual slot, not slot 1, and restore registry sidecars on
+        failure.
+        """
+        class FakeResponse(object):
+            def __init__(self, payload):
+                self.payload = payload
+                self.content = json.dumps(payload).encode("utf-8")
+        class FakeRequest(object):
+            method = "POST"
+            path = "/files/"
+        class FakeJsonResponse(object):
+            def __init__(self, payload):
+                self.payload = payload
+        fake_http = types.ModuleType("django.http")
+        fake_http.JsonResponse = FakeJsonResponse
+        fake_http.HttpResponse = FakeJsonResponse
+        fake_django = types.ModuleType("django")
+        fake_django.http = fake_http
+        for fail in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                udisk = Path(tmp) / "mnt/UDISK"
+                creality = udisk / ".crealityprint"
+                creality.mkdir(parents=True)
+                (creality / "default_printer.yaml").write_text("3\n...\n", "utf-8")
+                (creality / "printer_3.yaml").write_text("{}\n", "utf-8")
+                for slot in (1, 3):
+                    d = udisk / ("printer_config" if slot == 1 else "printer_config3")
+                    d.mkdir(parents=True)
+                    (d / "printer.cfg").write_text("ORIGINAL SLOT %d\n" % slot, "utf-8")
+                (udisk / "printer_config3" / "moonraker.conf").write_text("USER MOONRAKER\n", "utf-8")
+                original_slot1 = (udisk / "printer_config/printer.cfg").read_bytes()
+                original_slot3 = (udisk / "printer_config3/printer.cfg").read_bytes()
+                req = FakeRequest()
+                req.body = json.dumps({"method": "copy_file", "params": {
+                    "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1plus-401.cfg",
+                    "target_path": str(udisk / "printer_config/printer.cfg")}}).encode("utf-8")
+                def vendor_redirect(r):
+                    # Vendor redirects the canonical target to current printer 3
+                    # and creates the native registry sidecar.
+                    d = udisk / "printer_config3"
+                    (d / "printer.cfg").write_bytes(b"VENDOR SLOT 3 CONFIG\n")
+                    (d / "cx_printer.cfg").write_bytes(b"VENDOR HELPER\n")
+                    (creality / "printer_3.yaml").write_text(
+                        "name: Ender-3 S1 Plus\ntotal_print_time: 0\n", "utf-8")
+                    return FakeResponse({"code": "0000", "msg": "success"})
+                with mock.patch.dict(sys.modules, {"django": fake_django, "django.http": fake_http}):
+                    mw = compat.SonicPadBootGuideConfigMiddleware.__new__(
+                        compat.SonicPadBootGuideConfigMiddleware)
+                    mw.root, mw.udisk, mw.stock_dir = "/", str(udisk), str(self.stock)
+                    mw.manifest = self.manifest
+                    mw.get_response = vendor_redirect
+                    rec = mock.Mock(return_value=(
+                        {"ok": False, "errors": ["slot 3 validation failed"]} if fail
+                        else {"ok": True, "errors": []}))
+                    with mock.patch.object(compat, "reconcile_slot", rec):
+                        resp = mw(req)
+                rec.assert_called_once()
+                self.assertEqual(rec.call_args[0][0], udisk / "printer_config3")
+                self.assertEqual((udisk / "printer_config/printer.cfg").read_bytes(),
+                                 original_slot1)
+                state = json.loads((udisk / "sonicpad/state/bootguide-middleware-last.json").read_text("utf-8"))
+                self.assertEqual(state["request"]["slot"], 3)
+                self.assertEqual(state["request"]["requested_slot"], 1)
+                self.assertEqual(state["request"]["changed_slots"], [3])
+                if fail:
+                    self.assertIsInstance(resp, FakeJsonResponse)
+                    self.assertEqual(resp.payload["code"], "4331")
+                    self.assertTrue(state["result"]["vendor_rollback"])
+                    # Both the slot files and the registration sidecar rolled back.
+                    self.assertEqual((udisk / "printer_config3/printer.cfg").read_bytes(),
+                                     original_slot3)
+                    self.assertFalse((udisk / "printer_config3/cx_printer.cfg").exists())
+                    self.assertEqual((creality / "printer_3.yaml").read_text("utf-8"), "{}\n")
+                else:
+                    self.assertIsInstance(resp, FakeResponse)
+                    self.assertEqual(resp.payload["code"], "0000")
+                    self.assertEqual((udisk / "printer_config3/printer.cfg").read_bytes(),
+                                     b"VENDOR SLOT 3 CONFIG\n")
+                    self.assertEqual((creality / "printer_3.yaml").read_text("utf-8").splitlines()[0],
+                                     "name: Ender-3 S1 Plus")
+
 
 class HealthMonitoringTests(unittest.TestCase):
     @classmethod

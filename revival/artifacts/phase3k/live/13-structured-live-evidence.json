@@ -1,0 +1,558 @@
+{
+  "backups": {
+    "bootguide-middleware-fix-20261227/phase3j_bootguide_compat.py": {
+      "bytes": 38061,
+      "sha256": "f8a901740040de8d8e02c0ea82e76ce5e7266f914442f5823df556044f668a5e"
+    },
+    "multiprinter-hotfix-20261227/manifest.json": {
+      "bytes": 7940,
+      "sha256": "8a497df4579c23685710b41cd939fb5ffba24f58391bb4366e1e5c38b529164e"
+    },
+    "multiprinter-hotfix-20261227b/manifest.json": {
+      "bytes": 5730,
+      "sha256": "62330dc029680a959583b93a897d05ed5fa9b81930f8ecbc841c24532c9cf1d8"
+    },
+    "pre-multiprinter-fix-20261227T131444Z/manifest.json": {
+      "bytes": 140198,
+      "sha256": "92f0dd05d23a320bbc4bbd6fcf4281cfec9b9fb02107b618bee0ca41ab80fa9b"
+    }
+  },
+  "collected_utc": "2026-12-27T18:48:04Z",
+  "hostname": "spad-d399",
+  "installed_files": {
+    "etc/init.d/moonraker_service": {
+      "bytes": 2508,
+      "exists": true,
+      "sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e"
+    },
+    "etc/init.d/moonraker_service.2": {
+      "bytes": 2513,
+      "exists": true,
+      "sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8"
+    },
+    "etc/init.d/moonraker_service.3": {
+      "bytes": 2513,
+      "exists": true,
+      "sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923"
+    },
+    "etc/init.d/moonraker_service.4": {
+      "bytes": 2513,
+      "exists": true,
+      "sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279"
+    },
+    "etc/init.d/sonicpad-multiprinter": {
+      "bytes": 993,
+      "exists": true,
+      "sha256": "3ac86f1f33a95b7a48649e1aad0d5f5d89bc5b190867b37dc1755e1a50c8f144"
+    },
+    "usr/lib/sonicpad/bootguide-compat-manifest.json": {
+      "bytes": 112574,
+      "exists": true,
+      "sha256": "e5c30fe7b64debf527c59108817f04262dc5756c03eb738caa85ef2bbca61239"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 22644,
+      "exists": true,
+      "sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb"
+    },
+    "usr/lib/sonicpad/moonraker_compat/phase3k_moonraker_compat.py": {
+      "bytes": 13853,
+      "exists": true,
+      "sha256": "39e34e8f746cc11ebb2059476f620cb02f10a914f116fcd02fbcd3edf367b051"
+    },
+    "usr/lib/sonicpad/moonraker_compat/printer_list.py": {
+      "bytes": 18692,
+      "exists": true,
+      "sha256": "6493da5fe0adc998beb48ce17877349ac4e5b75f4d374edede24feb852c85cb8"
+    },
+    "usr/lib/sonicpad/moonraker_compat/sitecustomize.py": {
+      "bytes": 3138,
+      "exists": true,
+      "sha256": "123304d83f1f2425ea9526119eb4137d8d28b56d4d1b0fa1391904a7ebef1c87"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/manifest.json": {
+      "bytes": 10399,
+      "exists": true,
+      "sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798"
+    },
+    "usr/lib/sonicpad/phase3j_bootguide_compat.py": {
+      "bytes": 43705,
+      "exists": true,
+      "sha256": "56535ccf3728d3041ed78e8e81dd96f6303dcd880872f015753eda0fe4ffdb83"
+    },
+    "usr/lib/sonicpad/phase3j_klipper_config_check.py": {
+      "bytes": 2817,
+      "exists": true,
+      "sha256": "88c4920268c46dcf02541aafe00cf5b586404a3db55c546700a59a922e8a1498"
+    },
+    "usr/lib/sonicpad/phase3k_multiprinter.py": {
+      "bytes": 24796,
+      "exists": true,
+      "sha256": "6594ac9a6b67fdf8f8e626fcc14583e5a30312e8fefaa785ee65dc1fed69cdc0"
+    },
+    "usr/lib/sonicpad/printer_state.py": {
+      "bytes": 10667,
+      "exists": true,
+      "sha256": "14cce0fd0133db11058fdb7b94ce2dd294759851be27125d4bb4d8ad5c7aea4c"
+    },
+    "usr/lib/sonicpad/runtime_boot.sh": {
+      "bytes": 8062,
+      "exists": true,
+      "sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636"
+    },
+    "usr/share/klipper-brain/CrealityPrint/manage.py": {
+      "bytes": 1460,
+      "exists": true,
+      "sha256": "75d66c209a4282e611529840935035df4f9c548c287035f373e7d6037d00c365"
+    },
+    "usr/share/klipper-brain/bootguide-manifest.json": {
+      "bytes": 107343,
+      "exists": true,
+      "sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3"
+    }
+  },
+  "logs": {
+    "bootguide-middleware-last.json": {
+      "request": {
+        "canonical_target": true,
+        "changed_registry_slots": [
+          4
+        ],
+        "changed_slots": [
+          4
+        ],
+        "default_printer_before": 4,
+        "origin_file": "/tmp/sonicpad-invalid-registration-rollback-test.cfg",
+        "requested_slot": 1,
+        "slot": 4,
+        "slot_dir": "/mnt/UDISK/printer_config4",
+        "target_path": "/mnt/UDISK/printer_config/printer.cfg"
+      },
+      "result": {
+        "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T142519Z-printer_config4-20782",
+        "blocked": false,
+        "changed": [],
+        "compatibility": "custom",
+        "errors": [
+          "Klipper v0.14 validation failed: Option 'max_velocity' in section 'printer' must be specified"
+        ],
+        "helpers": [
+          "cx_gmcro.cfg",
+          "cx_printer.cfg",
+          "timelapse.cfg"
+        ],
+        "migrations_applied": [],
+        "ok": false,
+        "preserved": [],
+        "preset": null,
+        "schema": "sonicpad-bootguide-slot-result/1",
+        "slot_dir": "/mnt/UDISK/printer_config4",
+        "validation": {
+          "engine": "klipper-v0.14+c9559fa",
+          "error_type": "Error",
+          "errors": [
+            "Option 'max_velocity' in section 'printer' must be specified"
+          ],
+          "ok": false,
+          "warnings": []
+        },
+        "vendor_rollback": true
+      },
+      "updated_utc": "2026-12-27T14:25:21Z",
+      "vendor_called": true
+    },
+    "health.json": {
+      "current": "rc7",
+      "errors": [
+        "slot 2: Klipper not ready: mcu 'mcu': Unable to connect"
+      ],
+      "failure_streak": 3105,
+      "healthy": false,
+      "klipper_errors": [
+        "slot 2: Klipper not ready: mcu 'mcu': Unable to connect"
+      ],
+      "last_error": "slot 2: Klipper not ready: mcu 'mcu': Unable to connect",
+      "last_sample_utc": "2026-12-27T18:48:00Z",
+      "sample_count": 3105,
+      "trial": null,
+      "trial_result": null
+    },
+    "moonraker-compat.log": "2026-12-27T13:25:36Z pid=26558 sitecustomize installed guard=True\n2026-12-27T13:25:37Z pid=26592 sitecustomize installed guard=True\n2026-12-27T13:25:39Z pid=26620 sitecustomize installed guard=True\n2026-12-27T13:25:40Z pid=26657 sitecustomize installed guard=True\n2026-12-27T13:25:46Z pid=26558 machine compat loaded ok=True\n2026-12-27T13:25:49Z pid=26592 machine compat loaded ok=True\n2026-12-27T13:25:50Z pid=26620 machine compat loaded ok=True\n2026-12-27T13:25:52Z pid=26657 machine compat loaded ok=True\n2026-12-27T13:34:46Z pid=31228 sitecustomize installed guard=True\n2026-12-27T13:34:51Z pid=31228 machine compat loaded ok=True\n2026-12-27T14:09:12Z pid=15393 sitecustomize installed guard=True\n2026-12-27T14:09:17Z pid=15393 machine compat loaded ok=True\n2026-12-27T14:23:43Z pid=22486 sitecustomize installed guard=True\n2026-12-27T14:23:49Z pid=22486 machine compat loaded ok=True\n2026-12-27T14:29:03Z pid=2297 sitecustomize installed guard=True\n2026-12-27T14:29:04Z pid=2311 sitecustomize installed guard=True\n2026-12-27T14:29:04Z pid=2292 sitecustomize installed guard=True\n2026-12-27T14:29:04Z pid=2304 sitecustomize installed guard=True\n2026-12-27T14:29:24Z pid=2311 machine compat loaded ok=True\n2026-12-27T14:29:24Z pid=2297 machine compat loaded ok=True\n2026-12-27T14:29:24Z pid=2292 machine compat loaded ok=True\n2026-12-27T14:29:25Z pid=2304 machine compat loaded ok=True\n2026-12-27T16:58:26Z pid=9394 sitecustomize installed guard=True\n2026-12-27T16:58:32Z pid=9394 machine compat loaded ok=True\n",
+    "multiprinter-batch-last.json": {
+      "request": {
+        "file_path": "/nonexistent-multiprinter-guard-test.gcode",
+        "printer_ids": [
+          3
+        ]
+      },
+      "result": {
+        "bad_printers": [
+          {
+            "port": 7127,
+            "printer_id": 3,
+            "reason": "not registered",
+            "status": 0
+          }
+        ],
+        "file_path": "/nonexistent-multiprinter-guard-test.gcode",
+        "ok": false,
+        "reason": "Batch Printing blocked: USB3/printer 3: not registered",
+        "targets": [
+          {
+            "blocked_reason": "not registered",
+            "machine_name": null,
+            "ok": false,
+            "port": 7127,
+            "printer_id": 3,
+            "reason": "not registered",
+            "registered": false,
+            "serial": null,
+            "status": 0,
+            "tty": null
+          }
+        ]
+      },
+      "schema": "sonicpad-multiprinter-guard/1",
+      "updated_utc": "2026-12-27T13:32:29Z",
+      "vendor_called": false
+    },
+    "multiprinter-status.json": {
+      "slots": {
+        "1": {
+          "meaning": "idle",
+          "reason": "Klipper ready, print_stats=standby",
+          "registered": true,
+          "status": 1
+        },
+        "2": {
+          "meaning": "disconnected",
+          "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2",
+          "registered": true,
+          "status": 0
+        },
+        "3": {
+          "meaning": null,
+          "reason": null,
+          "registered": false,
+          "status": 0
+        },
+        "4": {
+          "meaning": null,
+          "reason": null,
+          "registered": false,
+          "status": 0
+        }
+      },
+      "updated_utc": "2026-12-27T18:48:06Z"
+    },
+    "multiprinter-status.log": "{\"changes\": [{\"reason\": \"boot initialization\", \"slot\": 1, \"status\": 0}, {\"reason\": \"boot initialization\", \"slot\": 2, \"status\": 0}], \"utc\": \"2026-12-27T13:28:38Z\"}\n{\"changes\": [{\"reason\": \"Klipper ready, print_stats=standby\", \"slot\": 1, \"status\": 1}], \"utc\": \"2026-12-27T13:28:38Z\"}\n{\"changes\": [{\"reason\": \"USB serial link is absent: /dev/serial/by-id/usb_serial_1\", \"slot\": 1, \"status\": 0}], \"utc\": \"2026-12-27T13:34:12Z\"}\n{\"changes\": [{\"reason\": \"Klipper ready, print_stats=standby\", \"slot\": 1, \"status\": 1}], \"utc\": \"2026-12-27T13:34:53Z\"}\n{\"changes\": [{\"reason\": \"printer.cfg is missing\", \"slot\": 3, \"status\": 0}], \"utc\": \"2026-12-27T14:01:29Z\"}\n{\"changes\": [{\"removed\": true, \"slot\": 3, \"status\": null}], \"utc\": \"2026-12-27T14:09:10Z\"}\n{\"changes\": [{\"reason\": \"USB serial link is absent: /dev/serial/by-id/usb_serial_3\", \"slot\": 3, \"status\": 0}], \"utc\": \"2026-12-27T14:12:49Z\"}\n{\"changes\": [{\"removed\": true, \"slot\": 3, \"status\": null}], \"utc\": \"2026-12-27T14:23:42Z\"}\n{\"changes\": [{\"reason\": \"USB serial link is absent: /dev/serial/by-id/usb_serial_4\", \"slot\": 4, \"status\": 0}], \"utc\": \"2026-12-27T14:25:20Z\"}\n{\"changes\": [{\"reason\": \"Moonraker port 7125 is not serving this slot's config (None)\", \"slot\": 1, \"status\": 0}], \"utc\": \"2026-12-27T14:28:45Z\"}\n{\"changes\": [{\"reason\": \"Klipper ready, print_stats=standby\", \"slot\": 1, \"status\": 1}], \"utc\": \"2026-12-27T14:29:28Z\"}\n{\"changes\": [{\"reason\": \"Klipper state='shutdown' ['Shutdown due to webhooks request']\", \"slot\": 1, \"status\": 0}], \"utc\": \"2026-12-27T16:57:07Z\"}\n{\"changes\": [{\"reason\": \"Klipper ready, print_stats=standby\", \"slot\": 1, \"status\": 1}], \"utc\": \"2026-12-27T16:58:33Z\"}\n",
+    "overlay-migration.json": {
+      "changed": 0,
+      "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+      "rootfs_version": "1.0.6.54.27-rc7",
+      "runtime_version": "rc7",
+      "status": "applied"
+    }
+  },
+  "rc_d": {
+    "S54sonicpad-multiprinter": {
+      "symlink": true,
+      "target": "../init.d/sonicpad-multiprinter"
+    }
+  },
+  "registry": {
+    "default_printer.yaml": "1\n...\n",
+    "printer1_stat": "1",
+    "printer2_stat": "0",
+    "printer3_stat": null,
+    "printer4_stat": null,
+    "printer_1.yaml": "name: Ender-3 S1 Plus\ntotal_print_time: 0\n",
+    "printer_2.yaml": "name: Ender-3 S1 Plus\ntotal_print_time: 0\n",
+    "printer_3.yaml": "{}\n",
+    "printer_4.yaml": "{}\n"
+  },
+  "schema": "sonicpad-multiprinter-live-evidence/1",
+  "serial_links": {
+    "usb_serial_1": "/dev/ttyUSB0"
+  },
+  "slots": {
+    "1": {
+      "config_file": "/mnt/UDISK//printer_config/printer.cfg",
+      "klippy_connected": true,
+      "klippy_state": "ready",
+      "port": 7125,
+      "printer_info_http": 200,
+      "process_id": 9415,
+      "server_info_http": 200,
+      "software_version": "v0.14.0+c9559fa",
+      "state": "ready",
+      "state_message_first_line": [
+        "Printer is ready"
+      ],
+      "websocket_count": 2
+    },
+    "2": {
+      "config_file": "/mnt/UDISK//printer_config2/printer.cfg",
+      "klippy_connected": true,
+      "klippy_state": "error",
+      "port": 7126,
+      "printer_info_http": 200,
+      "process_id": 2195,
+      "server_info_http": 200,
+      "software_version": "v0.14.0+c9559fa",
+      "state": "error",
+      "state_message_first_line": [
+        "mcu 'mcu': Unable to connect"
+      ],
+      "websocket_count": 0
+    },
+    "3": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected",
+      "port": 7127,
+      "printer_info_http": 404,
+      "server_info_http": 200,
+      "websocket_count": 0
+    },
+    "4": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected",
+      "port": 7128,
+      "printer_info_http": 404,
+      "server_info_http": 200,
+      "websocket_count": 0
+    }
+  },
+  "surfaces": {
+    "fluidd_machine_multi_machine": {
+      "http": 200,
+      "response": {
+        "result": {
+          "multi_printer_info": [
+            {
+              "fluidd_port": 80,
+              "ip": "192.168.178.70",
+              "is_img_touch": false,
+              "machine_name": "Ender-3 S1 Plus",
+              "machine_type": "Ender-3 S1 Plus",
+              "mainsail_port": 8819,
+              "moonraker_port": 7125,
+              "printer_id": 1,
+              "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+              "status": 1,
+              "status_reason": "Klipper ready, print_stats=standby",
+              "total_print_time": 45,
+              "touch_status": true
+            },
+            {
+              "fluidd_port": 8012,
+              "ip": "192.168.178.70",
+              "is_img_touch": false,
+              "machine_name": "Ender-3 S1 Plus",
+              "machine_type": "Ender-3 S1 Plus",
+              "mainsail_port": 8819,
+              "moonraker_port": 7126,
+              "printer_id": 2,
+              "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+              "status": 0,
+              "status_reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2",
+              "total_print_time": 0,
+              "touch_status": true
+            }
+          ]
+        }
+      }
+    },
+    "port_7125_multi_machine": {
+      "http": 200,
+      "response": {
+        "result": {
+          "multi_printer_info": [
+            {
+              "fluidd_port": 80,
+              "ip": "192.168.178.70",
+              "is_img_touch": false,
+              "machine_name": "Ender-3 S1 Plus",
+              "machine_type": "Ender-3 S1 Plus",
+              "mainsail_port": 8819,
+              "moonraker_port": 7125,
+              "printer_id": 1,
+              "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+              "status": 1,
+              "status_reason": "Klipper ready, print_stats=standby",
+              "total_print_time": 45,
+              "touch_status": true
+            },
+            {
+              "fluidd_port": 8012,
+              "ip": "192.168.178.70",
+              "is_img_touch": false,
+              "machine_name": "Ender-3 S1 Plus",
+              "machine_type": "Ender-3 S1 Plus",
+              "mainsail_port": 8819,
+              "moonraker_port": 7126,
+              "printer_id": 2,
+              "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+              "status": 0,
+              "status_reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2",
+              "total_print_time": 0,
+              "touch_status": true
+            }
+          ]
+        }
+      }
+    },
+    "port_7126_multi_machine": {
+      "http": 200,
+      "response": {
+        "result": {
+          "multi_printer_info": [
+            {
+              "fluidd_port": 80,
+              "ip": "192.168.178.70",
+              "is_img_touch": false,
+              "machine_name": "Ender-3 S1 Plus",
+              "machine_type": "Ender-3 S1 Plus",
+              "mainsail_port": 8819,
+              "moonraker_port": 7125,
+              "printer_id": 1,
+              "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+              "status": 1,
+              "status_reason": "Klipper ready, print_stats=standby",
+              "total_print_time": 45,
+              "touch_status": true
+            },
+            {
+              "fluidd_port": 8012,
+              "ip": "192.168.178.70",
+              "is_img_touch": false,
+              "machine_name": "Ender-3 S1 Plus",
+              "machine_type": "Ender-3 S1 Plus",
+              "mainsail_port": 8819,
+              "moonraker_port": 7126,
+              "printer_id": 2,
+              "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+              "status": 0,
+              "status_reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2",
+              "total_print_time": 0,
+              "touch_status": true
+            }
+          ]
+        }
+      }
+    },
+    "port_7128_get_machine_info": {
+      "http": 200,
+      "response": {
+        "local_size": null,
+        "machine_name": null,
+        "machine_version": null,
+        "printer_type": null
+      }
+    },
+    "vendor_add_ids": {
+      "http": 200,
+      "response": {
+        "code": "0000",
+        "data": [
+          {
+            "moonraker_port": 7127,
+            "printer_id": 3,
+            "serial": "/dev/serial/by-id/usb_serial_3"
+          },
+          {
+            "moonraker_port": 7128,
+            "printer_id": 4,
+            "serial": "/dev/serial/by-id/usb_serial_4"
+          }
+        ],
+        "msg": "success"
+      }
+    },
+    "vendor_current_printer": {
+      "http": 200,
+      "response": {
+        "code": "0000",
+        "data": {
+          "machine_type": "Ender-3 S1 Plus",
+          "moonraker_port": 7125,
+          "name": "Ender-3 S1 Plus",
+          "printer_id": 1,
+          "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+          "status": 1,
+          "total_print_time": 0
+        },
+        "msg": "success"
+      }
+    },
+    "vendor_multi_printer_info": {
+      "http": 200,
+      "response": {
+        "code": "0000",
+        "data": [
+          {
+            "is_img_touch": false,
+            "machine_name": "Ender-3 S1 Plus",
+            "machine_type": "Ender-3 S1 Plus",
+            "moonraker_port": 7125,
+            "printer_id": 1,
+            "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+            "status": 1,
+            "total_print_time": 45,
+            "touch_status": true
+          },
+          {
+            "is_img_touch": false,
+            "machine_name": "Ender-3 S1 Plus",
+            "machine_type": "Ender-3 S1 Plus",
+            "moonraker_port": 7126,
+            "printer_id": 2,
+            "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+            "status": 0,
+            "total_print_time": 0,
+            "touch_status": true
+          }
+        ],
+        "msg": "success"
+      }
+    }
+  },
+  "usb": [
+    {
+      "device": "usb3",
+      "pid": "0002",
+      "product": "SW USB2.0 'Enhanced' Host Controller (EHCI) Driver",
+      "vid": "1d6b"
+    },
+    {
+      "device": "usb1",
+      "pid": "0002",
+      "product": "SW USB2.0 'Enhanced' Host Controller (EHCI) Driver",
+      "vid": "1d6b"
+    },
+    {
+      "device": "1-1.3",
+      "pid": "7523",
+      "product": "USB Serial",
+      "vid": "1a86"
+    },
+    {
+      "device": "1-1",
+      "pid": "0610",
+      "product": "USB2.0 Hub",
+      "vid": "05e3"
+    },
+    {
+      "device": "usb4",
+      "pid": "0001",
+      "product": "SW USB2.0 'Open' Host Controller (OHCI) Driver",
+      "vid": "1d6b"
+    },
+    {
+      "device": "usb2",
+      "pid": "0001",
+      "product": "SW USB2.0 'Open' Host Controller (OHCI) Driver",
+      "vid": "1d6b"
+    }
+  ]
+}

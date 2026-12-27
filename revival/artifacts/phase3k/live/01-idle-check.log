@@ -1,0 +1,37 @@
+2026-12-27T13:11:29Z
+=== printer_state summary ===
+{"busy_slots": [], "configured_slots": [1, 2], "failed_slots": [], "safe_to_restart": true, "unknown_slots": [], "unused_slots": [3, 4]}
+slot 1 configured True state idle klipper_state ready print_state standby print_stats_present True error None
+slot 2 configured True state idle klipper_state error print_state standby print_stats_present True error None
+slot 3 configured False state unused klipper_state None print_state None print_stats_present False error print_stats: HTTP 404 on /printer/objects/query?print_stats
+slot 4 configured False state unused klipper_state None print_state None print_stats_present False error print_stats: HTTP 404 on /printer/objects/query?print_stats
+=== direct slot probes ===
+{"config_file": "/mnt/UDISK//printer_config/printer.cfg", "klippy_connected": true, "klippy_state": "ready", "port": 7125, "print_stats": {"filename": "", "print_duration": 0.0, "state": "standby", "total_duration": 0.0}, "printer_state": "ready", "state_message": "Printer is ready", "websocket_count": 3}
+{"config_file": "/mnt/UDISK//printer_config2/printer.cfg", "klippy_connected": true, "klippy_state": "error", "port": 7126, "printer_state": "error", "state_message": "mcu 'mcu': Unable to connect\nOnce the underlying issue is corrected, use the\n\"FIRMWARE_RESTART\" command to reset the firmware, reload the\nconfig, and restart the host software.\nErr", "websocket_count": 0}
+{"klippy_connected": false, "klippy_state": "disconnected", "port": 7127, "websocket_count": 0}
+{"klippy_connected": false, "klippy_state": "disconnected", "port": 7128, "websocket_count": 0}
+=== registry and status files ===
+-rw-r-----    1 root     root             6 Dec 27 12:34 /mnt/UDISK/.crealityprint/default_printer.yaml
+-rw-r-----    1 root     root             1 Dec 27 12:26 /mnt/UDISK/.crealityprint/printer1_stat
+-rw-r-----    1 root     root             1 Dec 27 12:23 /mnt/UDISK/.crealityprint/printer2_stat
+-rw-r-----    1 root     root            42 Dec 27 12:25 /mnt/UDISK/.crealityprint/printer_1.yaml
+-rw-r-----    1 root     root            42 Dec 27 12:23 /mnt/UDISK/.crealityprint/printer_2.yaml
+-rw-r-----    1 root     root             3 Jan  1  2020 /mnt/UDISK/.crealityprint/printer_3.yaml
+-rw-r-----    1 root     root             3 Jan  1  2020 /mnt/UDISK/.crealityprint/printer_4.yaml
+/mnt/UDISK/.crealityprint/printer1_stat=1
+/mnt/UDISK/.crealityprint/printer2_stat=1
+=== current health ===
+{'healthy': False, 'sample_count': 1226, 'last_sample_utc': '2026-12-27T13:11:28Z', 'trial': None, 'failure_streak': 1226}
+errors ["slot 2: Klipper not ready: mcu 'mcu': Unable to connect"]
+=== serial/USB ===
+lrwxrwxrwx    1 root     root            13 Jan  1  2020 usb_serial_1 -> ../../ttyUSB0
+ls: /dev/ttyACM*: No such file or directory
+crw-------    1 root     root      188,   0 Dec 27 14:11 /dev/ttyUSB0
+=== idle markers ===
+no-trial
+no-restart-pending
+=== upload gcode checksum manifest ===
+c1245adca569945eb43be66b74fb2a2b55d3c7812f7757b2a2b84379c335e981  /mnt/UDISK/.crealityprint/upload/phase3g_firstlayer_10c98222.gcode
+da6c82a631bfe42e7a3a6ab3dbe80b1cea4d73daae2916b0f48e120395b50af1  /mnt/UDISK/.crealityprint/upload/Uchwyt_odkurzacz_PLA_3h21m.gcode
+dfea2cc78eae79e5b82e18c00484e6ec789595a2112902f886306c8bb177e995  /mnt/UDISK/.crealityprint/upload/Clothespin_PLA_39m33s.gcode
+fb91d810f9868186e8067efb6fb607ede1af4e53814e7f2b3557c7e8d5c3e73a  /mnt/UDISK/.crealityprint/upload/Clothespin_PLA_20m17s.gcode

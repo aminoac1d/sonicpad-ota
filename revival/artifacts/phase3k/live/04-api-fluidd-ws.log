@@ -1,0 +1,25 @@
+=== get_multi_printer_info via direct 8004 and routed :80 ===
+http://127.0.0.1:8004 200 [{'printer_id': 1, 'status': 1, 'machine_name': 'Ender-3 S1 Plus', 'moonraker_port': 7125}, {'printer_id': 2, 'status': 0, 'machine_name': 'Ender-3 S1 Plus', 'moonraker_port': 7126}]
+http://127.0.0.1 200 [{'printer_id': 1, 'status': 1, 'machine_name': 'Ender-3 S1 Plus', 'moonraker_port': 7125}, {'printer_id': 2, 'status': 0, 'machine_name': 'Ender-3 S1 Plus', 'moonraker_port': 7126}]
+=== current printer switching through routed :80 ===
+before 1 default_file '1\n...\n'
+switch_to 2 http 200 body {"code": "0000", "msg": "success", "data": null} current (2, 0) default_file '2\n...'
+switch_to 1 http 200 body {"code": "0000", "msg": "success", "data": null} current (1, 1) default_file '1\n...'
+=== Fluidd /machine/multi_machine through original nginx ports ===
+80 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+8000 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+8012 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+8013 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+8014 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+7125 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+7126 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+7127 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+7128 200 {"items": [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}], "rows": 2}
+=== WebSocket JSON-RPC identity per Moonraker port ===
+7125 {"printer.info": {"config_file": "/mnt/UDISK//printer_config/printer.cfg", "process_id": 1928, "software_version": "v0.14.0+c9559fa", "state": "ready", "state_message": "Printer is ready"}, "server.info": {"instance_ids": null, "instance_name": null, "klippy_connected": true, "klippy_state": "ready", "server_version": null}}
+7126 {"printer.info": {"config_file": "/mnt/UDISK//printer_config2/printer.cfg", "process_id": 5550, "software_version": "v0.14.0+c9559fa", "state": "error", "state_message": "mcu 'mcu': Unable to connect\nOnce the underlying issue is corrected, use the\n\"FIRMWARE_RESTART\" command to reset the firmware, reload the\nconfig, and restart the host software.\nError configuring printer\n"}, "server.info": {"instance_ids": null, "instance_name": null, "klippy_connected": true, "klippy_state": "error", "server_version": null}}
+7127 {"printer.info": {"error": {"code": -32601, "message": "Method not found"}}, "server.info": {"instance_ids": null, "instance_name": null, "klippy_connected": false, "klippy_state": "disconnected", "server_version": null}}
+7128 {"printer.info": {"error": {"code": -32601, "message": "Method not found"}}, "server.info": {"instance_ids": null, "instance_name": null, "klippy_connected": false, "klippy_state": "disconnected", "server_version": null}}
+=== status files after switching ===
+printer1_stat '1'
+printer2_stat '0'

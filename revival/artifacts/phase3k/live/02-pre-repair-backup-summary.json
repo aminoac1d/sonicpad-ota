@@ -1,0 +1,18 @@
+{
+  "archive": "/mnt/UDISK/sonicpad/recovery-backups/pre-multiprinter-fix-20261227T131444Z.tar.gz",
+  "archive_bytes": 30362099,
+  "archive_sha256": "a29b4abbcf9c947aa26cc829346aa82ff14365db7d8b408c8a4081564cd1aab0",
+  "backup_dir": "/mnt/UDISK/sonicpad/recovery-backups/pre-multiprinter-fix-20261227T131444Z",
+  "file_records": 697,
+  "manifest_sha256": "92f0dd05d23a320bbc4bbd6fcf4281cfec9b9fb02107b618bee0ca41ab80fa9b",
+  "ok": true,
+  "skipped": [
+    "/overlay/upper/etc/uci-defaults/10_migrate-shadow",
+    "/overlay/upper/etc/uci-defaults/10-fstab",
+    "/overlay/upper/etc/uci-defaults/11_migrate-sysctl",
+    "/overlay/upper/etc/uci-defaults/20_migrate-feeds",
+    "/overlay/upper/etc/uci-defaults/12_network-generate-ula",
+    "/overlay/upper/etc/wifi/sockets/wlan0",
+    "/overlay/upper/root/printer_data/comms/moonraker.sock"
+  ]
+}

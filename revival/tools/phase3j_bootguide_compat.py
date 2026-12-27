@@ -773,6 +773,131 @@ def restore_slot_files(slot_dir, snapshot):
         atomic_write(slot_dir / rel, rec["data"], rec.get("mode"))
 
 
+REGISTRY_SNAPSHOT_NAMES = (
+    "printer_1.yaml", "printer_2.yaml", "printer_3.yaml", "printer_4.yaml",
+    "default_printer.yaml",
+    "printer1_stat", "printer2_stat", "printer3_stat", "printer4_stat",
+    "printer1_totaltime", "printer2_totaltime", "printer3_totaltime",
+    "printer4_totaltime",
+)
+
+
+def snapshot_registry_files(udisk=DEFAULT_UDISK):
+    base = Path(udisk) / ".crealityprint"
+    return {name: (_read_optional(base / name)) for name in REGISTRY_SNAPSHOT_NAMES}
+
+
+def restore_registry_files(udisk, snapshot):
+    base = Path(udisk) / ".crealityprint"
+    base.mkdir(parents=True, exist_ok=True)
+    for name, data in snapshot.items():
+        p = base / name
+        if data is None:
+            try:
+                if p.exists():
+                    p.unlink()
+            except OSError:
+                pass
+        else:
+            atomic_write(p, data, 0o640)
+
+
+def snapshot_all_slots(udisk=DEFAULT_UDISK):
+    return {slot: snapshot_slot_files(slot_dir_for(slot, udisk))
+            for slot in (1, 2, 3, 4)}
+
+
+def master_snapshot(udisk=DEFAULT_UDISK):
+    """Snapshot all four slot configs and native registry files.
+
+    BootGuide's original model list always sends the canonical
+    /mnt/UDISK/printer_config/printer.cfg target.  The vendor copy_file handler
+    redirects that write to the currently selected printer id
+    (default_printer.yaml), and creates printer_N.yaml/status sidecars.  A
+    transaction therefore has to cover every slot plus the registry, not only
+    the literal target path directory.
+    """
+    return {
+        "slots": snapshot_all_slots(udisk),
+        "registry": snapshot_registry_files(udisk),
+        "slot_dirs_existed": {slot: slot_dir_for(slot, udisk).is_dir()
+                              for slot in (1, 2, 3, 4)},
+    }
+
+
+def restore_master_snapshot(udisk, snapshot):
+    for slot in (1, 2, 3, 4):
+        slot_dir = slot_dir_for(slot, udisk)
+        restore_slot_files(slot_dir, snapshot["slots"].get(slot, {}))
+        if not snapshot.get("slot_dirs_existed", {}).get(slot, True):
+            try:
+                if slot_dir.is_dir() and not any(slot_dir.iterdir()):
+                    slot_dir.rmdir()
+            except OSError:
+                pass
+    restore_registry_files(udisk, snapshot.get("registry", {}))
+
+
+def _default_printer_from_snapshot(snapshot):
+    data = (snapshot.get("registry") or {}).get("default_printer.yaml")
+    if not data:
+        return None
+    try:
+        for line in data.decode("utf-8", "replace").splitlines():
+            m = re.search(r"(\d+)", line)
+            if m and 1 <= int(m.group(1)) <= 4:
+                return int(m.group(1))
+    except Exception:
+        pass
+    return None
+
+
+def changed_slots(before, udisk=DEFAULT_UDISK):
+    out = []
+    for slot in (1, 2, 3, 4):
+        if snapshot_slot_files(slot_dir_for(slot, udisk)) != before["slots"].get(slot, {}):
+            out.append(slot)
+    return out
+
+
+def changed_registry_slots(before, udisk=DEFAULT_UDISK):
+    current = snapshot_registry_files(udisk)
+    out = []
+    for slot in (1, 2, 3, 4):
+        name = "printer_%d.yaml" % slot
+        if current.get(name) != (before.get("registry") or {}).get(name):
+            out.append(slot)
+    return out
+
+
+def resolve_actual_slot(info, before, udisk=DEFAULT_UDISK, default_before=None):
+    """Resolve which slot the vendor actually wrote/registered.
+
+    Canonical model-list target + selected default printer N is the normal
+    original UI registration path; explicit printer_configN paths are also
+    supported.  Detection compares actual file changes so a vendor redirect
+    is never validated against the wrong (usually already healthy) slot.
+    """
+    if default_before is None:
+        default_before = _default_printer_from_snapshot(before)
+    dirs = changed_slots(before, udisk)
+    regs = changed_registry_slots(before, udisk)
+    canonical = bool(info.get("canonical_target"))
+    target_slot = int(info.get("slot") or 1)
+    if canonical and default_before in (1, 2, 3, 4):
+        if default_before in dirs or default_before in regs:
+            return default_before, dirs, regs, default_before
+    if target_slot in dirs or target_slot in regs:
+        return target_slot, dirs, regs, default_before
+    if len(dirs) == 1:
+        return dirs[0], dirs, regs, default_before
+    if len(regs) == 1:
+        return regs[0], dirs, regs, default_before
+    if canonical and default_before in (1, 2, 3, 4):
+        return default_before, dirs, regs, default_before
+    return target_slot, dirs, regs, default_before
+
+
 class SonicPadBootGuideConfigMiddleware(object):
     """Post-copy hook for the original BootGuide ``/files/ copy_file`` call.
 
@@ -835,8 +960,11 @@ class SonicPadBootGuideConfigMiddleware(object):
             slot, slot_dir = slot_dir_from_target(target, self.udisk)
             if slot is None:
                 return None
+            canonical = os.path.realpath(target) == os.path.realpath(
+                str(Path(self.udisk) / "printer_config" / "printer.cfg"))
             return {
                 "slot": slot, "slot_dir": str(slot_dir),
+                "canonical_target": canonical,
                 "origin_file": params.get("origin_file"),
                 "target_path": target,
             }
@@ -865,12 +993,15 @@ class SonicPadBootGuideConfigMiddleware(object):
                           "errors": [reason]}
                 self._record_middleware_state(info, result, {"vendor_called": False})
                 return self._error_response(reason, result)
-        # Snapshot the complete slot before the vendor implementation writes.
-        # If vendor copy or subsequent validation fails, restore it exactly.
-        slot_dir = Path(info["slot_dir"])
-        snapshot = snapshot_slot_files(slot_dir)
+        # Snapshot every slot AND the native registry before the vendor
+        # implementation writes. Original model registration sends the
+        # canonical printer_config/printer.cfg target and the vendor redirects
+        # it to the currently selected printer id, creating printer_N.yaml and
+        # status sidecars outside the target directory. A failure/validation
+        # rollback must restore all of that.
+        snapshot = master_snapshot(self.udisk)
+        default_before = _default_printer_from_snapshot(snapshot)
         vendor_called = False
-        vendor_ok = False
         try:
             vendor_called = True
             response = self.get_response(request)
@@ -878,36 +1009,48 @@ class SonicPadBootGuideConfigMiddleware(object):
             payload = json.loads(body)
         except Exception:
             try:
-                restore_slot_files(slot_dir, snapshot)
+                restore_master_snapshot(self.udisk, snapshot)
             except Exception:
                 pass
-            return self._error_response("BootGuide copy response could not be parsed; slot restored")
+            return self._error_response("BootGuide copy response could not be parsed; slot and registry restored")
         if not isinstance(payload, dict) or str(payload.get("code")) != "0000":
             # Vendor view reported failure after possibly writing partial
-            # files; restore the exact pre-request slot state.
+            # files; restore the exact pre-request slot and registry state.
             try:
-                restore_slot_files(slot_dir, snapshot)
+                restore_master_snapshot(self.udisk, snapshot)
             except Exception:
                 pass
             info_out = dict(info, vendor_called=vendor_called)
             self._record_middleware_state(info_out, {"ok": False, "vendor_code": payload.get("code")},
                                           {"vendor_called": vendor_called, "vendor_rollback": True})
             return response
+        actual_slot, dirs_changed, regs_changed, default_before = resolve_actual_slot(
+            info, snapshot, self.udisk, default_before)
+        slot_dir = slot_dir_for(actual_slot, self.udisk)
+        info_exec = dict(info)
+        info_exec.update({
+            "requested_slot": info["slot"], "slot": actual_slot,
+            "slot_dir": str(slot_dir),
+            "canonical_target": bool(info.get("canonical_target")),
+            "default_printer_before": default_before,
+            "changed_slots": dirs_changed,
+            "changed_registry_slots": regs_changed,
+        })
         try:
             result = reconcile_slot(
-                Path(info["slot_dir"]), origin_file=info["origin_file"],
+                slot_dir, origin_file=info["origin_file"],
                 manifest=self.manifest, root=self.root, udisk=self.udisk,
                 stock_dir=self.stock_dir)
         except Exception as exc:
             result = {"ok": False, "errors": ["%s: %s" % (type(exc).__name__, exc)]}
         if result.get("ok"):
-            self._record_middleware_state(info, result, {"vendor_called": True})
+            self._record_middleware_state(info_exec, result, {"vendor_called": True})
             return response
         # Validation/transaction failure: reconcile_slot already rolled back
         # its own helper/migration changes; now restore the vendor's overwrite
-        # of the slot (and any helper the vendor created) to pre-request state.
+        # of all slots and registry sidecars to pre-request state.
         try:
-            restore_slot_files(slot_dir, snapshot)
+            restore_master_snapshot(self.udisk, snapshot)
             result = dict(result)
             result["vendor_rollback"] = True
         except Exception as exc:
@@ -915,7 +1058,7 @@ class SonicPadBootGuideConfigMiddleware(object):
             result["errors"] = list(result.get("errors") or []) + [
                 "vendor rollback failed: %s: %s" % (type(exc).__name__, exc)]
         reason = "; ".join(result.get("errors") or ["printer configuration compatibility check failed"])
-        self._record_middleware_state(info, result, {"vendor_called": True})
+        self._record_middleware_state(info_exec, result, {"vendor_called": True})
         return self._error_response(reason, result)
 
 

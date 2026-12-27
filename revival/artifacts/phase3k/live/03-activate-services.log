@@ -1,0 +1,35 @@
+=== start multiprinter status service ===
+status files after daemon start:
+/mnt/UDISK/.crealityprint/printer1_stat=1
+/mnt/UDISK/.crealityprint/printer2_stat=1
+=== restart Moonraker services to load native endpoint compat ===
+-- moonraker_service --
+cat: can't open '/mnt/UDISK/.crealityprint/moonraker_conf_record1.txt': No such file or directory
+-- moonraker_service.2 --
+-- moonraker_service.3 --
+-- moonraker_service.4 --
+moonraker_ports_ready=1 rounds=2
+=== native machine endpoints ===
+7125 /machine/multi_machine 200 [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}]
+7125 /machine/get_machine_info 200 ['chip_type', 'complie_time', 'local_size', 'mac_addr', 'mac_addr_wifi', 'machine_name', 'machine_size', 'machine_version', 'printer_image_path', 'printer_name', 'printer_type', 'serial_number', 'shapre_calibrate_type', 'up_right_now_time_str', 'use_time']
+7126 /machine/multi_machine 200 [{"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "machine_type": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 0}]
+7126 /machine/get_machine_info 200 ['chip_type', 'complie_time', 'local_size', 'mac_addr', 'mac_addr_wifi', 'machine_name', 'machine_size', 'machine_version', 'printer_image_path', 'printer_name', 'printer_type', 'serial_number', 'shapre_calibrate_type', 'up_right_now_time_str', 'use_time']
+=== compat load log ===
+2026-12-27T13:25:36Z pid=26558 sitecustomize installed guard=True
+2026-12-27T13:25:37Z pid=26592 sitecustomize installed guard=True
+2026-12-27T13:25:39Z pid=26620 sitecustomize installed guard=True
+2026-12-27T13:25:40Z pid=26657 sitecustomize installed guard=True
+2026-12-27T13:25:46Z pid=26558 machine compat loaded ok=True
+2026-12-27T13:25:49Z pid=26592 machine compat loaded ok=True
+2026-12-27T13:25:50Z pid=26620 machine compat loaded ok=True
+2026-12-27T13:25:52Z pid=26657 machine compat loaded ok=True
+=== restart Django for safety middleware ===
+django_wait_rounds=3 http=200
+26930 root      3296 S    {cxgunicorn} /bin/sh /etc/rc.common /etc/init.d/cxgunicorn restart
+26956 root      278m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+=== vendor multi list after activation ===
+http://127.0.0.1:8004 0000 [{"machine_name": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 1}]
+http://127.0.0.1 0000 [{"machine_name": "Ender-3 S1 Plus", "moonraker_port": 7125, "printer_id": 1, "status": 1}, {"machine_name": "Ender-3 S1 Plus", "moonraker_port": 7126, "printer_id": 2, "status": 1}]
+=== status files final ===
+/mnt/UDISK/.crealityprint/printer1_stat=1
+/mnt/UDISK/.crealityprint/printer2_stat=1

@@ -1,0 +1,49 @@
+{
+  "request": {
+    "canonical_target": true,
+    "changed_registry_slots": [
+      4
+    ],
+    "changed_slots": [
+      4
+    ],
+    "default_printer_before": 4,
+    "origin_file": "/tmp/sonicpad-invalid-registration-rollback-test.cfg",
+    "requested_slot": 1,
+    "slot": 4,
+    "slot_dir": "/mnt/UDISK/printer_config4",
+    "target_path": "/mnt/UDISK/printer_config/printer.cfg"
+  },
+  "result": {
+    "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T142519Z-printer_config4-20782",
+    "blocked": false,
+    "changed": [],
+    "compatibility": "custom",
+    "errors": [
+      "Klipper v0.14 validation failed: Option 'max_velocity' in section 'printer' must be specified"
+    ],
+    "helpers": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "migrations_applied": [],
+    "ok": false,
+    "preserved": [],
+    "preset": null,
+    "schema": "sonicpad-bootguide-slot-result/1",
+    "slot_dir": "/mnt/UDISK/printer_config4",
+    "validation": {
+      "engine": "klipper-v0.14+c9559fa",
+      "error_type": "Error",
+      "errors": [
+        "Option 'max_velocity' in section 'printer' must be specified"
+      ],
+      "ok": false,
+      "warnings": []
+    },
+    "vendor_rollback": true
+  },
+  "updated_utc": "2026-12-27T14:25:21Z",
+  "vendor_called": true
+}

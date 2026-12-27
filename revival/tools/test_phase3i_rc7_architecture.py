@@ -430,7 +430,15 @@ class RuntimeBootActivationTests(unittest.TestCase):
                     shutil.copy2(src, dest)
                 else:
                     dest.parent.mkdir(parents=True, exist_ok=True)
-                    dest.write_text("#!/bin/sh\n# fixture %s\n" % rel, "utf-8")
+                    if rel.startswith("etc/init.d/moonraker_service"):
+                        # Realistic lower fixture: the multiprinter build step
+                        # patches the existing PYTHONPATH line in this script.
+                        dest.write_text(
+                            "#!/bin/sh\n# fixture %s\n"
+                            "PYTHONPATH=$CURRENT/site/guard:$CURRENT/site/moonraker:$CURRENT/moonraker\n"
+                            % rel, "utf-8")
+                    else:
+                        dest.write_text("#!/bin/sh\n# fixture %s\n" % rel, "utf-8")
                     dest.chmod(0o755)
             result = rc7_boot.install(root, "rc7", "1.0.6.54.27-rc7")
             self.assertEqual(result["schema"], "sonicpad-phase3i-rc7-boot/1")

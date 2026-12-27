@@ -18,6 +18,7 @@ import stat
 
 import phase3h_overlay_migration as overlay
 import phase3j_bootguide_hotfix as bootguide_hotfix
+import phase3k_multiprinter_hotfix as multiprinter_hotfix
 
 INIT_REL = "etc/init.d/sonicpad-runtime"
 BOOT_REL = "usr/lib/sonicpad/runtime_boot.sh"
@@ -201,6 +202,12 @@ def install(tree, release_version, rootfs_version):
     migrator = tree / MIGRATOR_REL
     migrator.write_bytes(MIGRATOR_SOURCE.read_bytes())
     migrator.chmod(0o755)
+    # Native Creality multi-printer compatibility: stable status files, native
+    # Moonraker discovery endpoints and the batch safety guard.  This must run
+    # BEFORE write_manifest so the patched Moonraker init scripts become the
+    # desired overlay payload and the live ledger stays verifiable after reboot.
+    multiprinter_info = multiprinter_hotfix.install_rootfs(tree)
+    require(multiprinter_info.get("ok"), "RC7 multi-printer compatibility verification failed")
     overlay_info = overlay.write_manifest(tree, release_version, rootfs_version)
     check = verify(tree)
     require(check["ok"], "RC7 boot architecture verification failed")
@@ -214,5 +221,6 @@ def install(tree, release_version, rootfs_version):
         "overlay_migrator": {"rel": MIGRATOR_REL, "bytes": migrator.stat().st_size,
                              "sha256": sha_file(migrator), "mode": "0755"},
         "overlay_manifest": overlay_info,
+        "multiprinter_compat": multiprinter_info,
         "verify": check,
     }

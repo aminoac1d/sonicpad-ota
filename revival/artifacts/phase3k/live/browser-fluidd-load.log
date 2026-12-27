@@ -1,0 +1,183 @@
+{"url":"http://192.168.178.70/","status":200,"title":"Creality sonic pad | Dashboard"}
+BODY_TEXT_START
+Home
+Console
+Gcode Preview
+File List
+History
+Tune
+Configuration
+System
+Settings
+Creality sonic pad
+IDLE
+RE-PRINT
+	Name	Status	Print duration
+	Uchwyt_odkurzacz_PLA_3h21m.gcode	
+	3m 27s
+	Clothespin_PLA_39m33s.gcode	
+	4m 56s
+	Clothespin_PLA_20m17s.gcode	
+	23m 26s
+Tool
+MOTORS OFF
+TOOLS
+ALL
+X
+Y
+0.1
+1
+10
+25
+50
+100
+​
+X [ 0.00 ]
+​
+Y [ 0.00 ]
+​
+Z [ 0.00 ]
+​
+Extrude Length
+mm
+RETRACT
+​
+Extrude Speed
+mm/s
+EXTRUDE
+0.005
+0.01
+0.025
+0.05
+Z Offset 0.000mm
+~ 191.4 mm @ 12 mm³/s, 168 mm/s
+Speed
+​
+%
+Flow
+​
+%
+Pressure Advance
+​
+s
+Smooth Time
+​
+s
+Macros
+Uncategorized 
+9
+CANCEL_PRINT
+G29
+GET_TIMELAPSE_SETUP
+HYPERLAPSE
+PAUSE
+RESUME
+TEST_STREAM_DELAY
+TIMELAPSE_RENDER
+TIMELAPSE_TAKE_FRAME
+Fans & Outputs
+Part Fan
+​
+%
+My Nozzle Fan
+Off
+Printer Limits
+Velocity
+​
+mm/s
+Square Corner Velocity
+​
+mm/s
+Acceleration
+​
+mm/s²
+Accel to Decel
+​
+mm/s²
+Thermals
+CHART OFF
+PRESETS
+	Name	Power	Change	Actual		Target
+
+	Extruder	off	+0.0°C/s	16.3°C	/	
+​
+°C
+
+
+	Heater Bed	off	+0.0°C/s	15.3°C	/	
+​
+°C
+Temperature°C
+0
+20
+15:30
+15:31
+15:32
+15:33
+15:34
+15:35
+15:36
+15:37
+15:38
+15:39
+Console
+​
+SEND
+File List
+‎/
+​
+	Name
+	Last printed
+	Modified
+	Size
+
+
+	Uchwyt_odkurzacz_PLA_3h21m.gcode	--	2026-12-26 07:45	8.3 MB
+
+	Clothespin_PLA_39m33s.gcode	2026-12-26 07:32	2026-12-26 07:32	1.1 MB
+
+	Clothespin_PLA_20m17s.gcode	--	2026-12-26 00:25	656.9 kB
+
+	phase3g_firstlayer_10c98222.gcode	2026-12-25 23:51	2026-12-25 01:18	0.6 kB
+Job Queue
+RESUME
+	Name	Time Added
+No files found
+Gcode Preview
+LOAD CURRENT FILE
+Layer
+​
+Progress
+​
+Layers
+0
+Current Layer Height
+0
+CLEAR FILE
+Bed Mesh
+No mesh loaded
+© 2026 fluidd: v1.24.0-954c3ba4
+BODY_TEXT_END
+RESPONSES [
+  {
+    "url": "http://192.168.178.70/server/info?date=1798382351008",
+    "status": 200,
+    "body": "{\"result\":{\"klippy_connected\":true,\"klippy_state\":\"ready\",\"components\":[\"secrets\",\"template\",\"klippy_connection\",\"jsonrpc\",\"internal_transport\",\"application\",\"websockets\",\"database\",\"dbus_manager\",\"file_manager\",\"authorization\",\"klippy_apis\",\"shell_command\",\"machine\",\"data_store\",\"proc_stats\",\"job_state\",\"job_queue\",\"history\",\"http_client\",\"announcements\",\"webcam\",\"extensions\",\"octoprint_compat\",\"update_manager\"],\"failed_components\":[],\"registered_directories\":[\"config\",\"logs\",\"gcodes\",\"config_examples\",\"docs\"],\"warnings\":[],\"websocket_count\":2,\"moonraker_version\":\"v0.11.0+985c1d0\",\"missing_klippy_requirements\":[],\"api_version\":[1,5,0],\"api_version_string\":\"1.5.0\"}}"
+  },
+  {
+    "url": "http://192.168.178.70:7125/server/info?date=1798382351008",
+    "status": 200,
+    "body": "{\"result\":{\"klippy_connected\":true,\"klippy_state\":\"ready\",\"components\":[\"secrets\",\"template\",\"klippy_connection\",\"jsonrpc\",\"internal_transport\",\"application\",\"websockets\",\"database\",\"dbus_manager\",\"file_manager\",\"authorization\",\"klippy_apis\",\"shell_command\",\"machine\",\"data_store\",\"proc_stats\",\"job_state\",\"job_queue\",\"history\",\"http_client\",\"announcements\",\"webcam\",\"extensions\",\"octoprint_compat\",\"update_manager\"],\"failed_components\":[],\"registered_directories\":[\"config\",\"logs\",\"gcodes\",\"config_examples\",\"docs\"],\"warnings\":[],\"websocket_count\":2,\"moonraker_version\":\"v0.11.0+985c1d0\",\"missing_klippy_requirements\":[],\"api_version\":[1,5,0],\"api_version_string\":\"1.5.0\"}}"
+  },
+  {
+    "url": "http://192.168.178.70/machine/multi_machine",
+    "status": 200,
+    "body": "{\"result\":{\"multi_printer_info\":[{\"printer_id\":1,\"machine_name\":\"Ender-3 S1 Plus\",\"total_print_time\":45,\"touch_status\":true,\"machine_type\":\"Ender-3 S1 Plus\",\"ip\":\"192.168.178.70\",\"moonraker_port\":7125,\"fluidd_port\":80,\"mainsail_port\":8819,\"printer_image_path\":\"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png\",\"status\":1,\"is_img_touch\":false,\"status_reason\":\"Klipper ready, print_stats=standby\"},{\"printer_id\":2,\"machine_name\":\"Ender-3 S1 Plus\",\"total_print_time\":0,\"touch_status\":true,\"machine_type\":\"Ender-3 S1 Plus\",\"ip\":\"192.168.178.70\",\"moonraker_port\":7126,\"fluidd_port\":8012,\"mainsail_port\":8819,\"printer_image_path\":\"http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png\",\"status\":0,\"is_img_touch\":false,\"status_reason\":\"USB serial link is absent: /dev/serial/by-id/usb_serial_2\"}]}}"
+  }
+]
+CONSOLE [
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Namespace webcams not found)"
+  }
+]

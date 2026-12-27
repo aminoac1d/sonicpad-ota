@@ -1,0 +1,33 @@
+
+=== before_delete ===
+default_printer.yaml '3\n...\n'
+printer_1.yaml 'name: Ender-3 S1 Plus\ntotal_print_time: 0\n'
+printer_2.yaml 'name: Ender-3 S1 Plus\ntotal_print_time: 0\n'
+printer_3.yaml 'name: Ender-3 S1 Plus\ntotal_print_time: 0\n'
+printer_4.yaml '{}\n'
+printer1_stat '1'
+printer2_stat '0'
+printer3_stat '0'
+slot3 files: ['.moonraker.conf.bkp', 'cx_gmcro.cfg', 'cx_printer.cfg', 'moonraker.conf', 'moonraker_bak.conf', 'printer.cfg', 'printer.cfg.bak', 'timelapse.cfg']
+multi 0000 [(1, 1), (2, 0), (3, 0)]
+current 0000 {'printer_id': 3, 'name': 'Ender-3 S1 Plus', 'status': 0}
+add_ids 0000 [{'printer_id': 4, 'serial': '/dev/serial/by-id/usb_serial_4', 'moonraker_port': 7128}]
+fluidd [(1, 1), (2, 0), (3, 0)]
+
+delete_printer_id 3 -> 200 {"code": "0000", "msg": "success", "data": null}
+
+=== after_delete ===
+default_printer.yaml '1\n...\n'
+printer_1.yaml 'name: Ender-3 S1 Plus\ntotal_print_time: 0\n'
+printer_2.yaml 'name: Ender-3 S1 Plus\ntotal_print_time: 0\n'
+printer_3.yaml '{}\n'
+printer_4.yaml '{}\n'
+printer1_stat '1'
+printer2_stat '0'
+printer3_stat MISSING
+slot3 files: ['.moonraker.conf.bkp', 'cx_gmcro.cfg', 'cx_printer.cfg', 'moonraker.conf', 'moonraker_bak.conf', 'printer.cfg', 'printer.cfg.bak', 'timelapse.cfg']
+multi 0000 [(1, 1), (2, 0)]
+current 0000 {'printer_id': 1, 'name': 'Ender-3 S1 Plus', 'status': 1}
+add_ids 0000 [{'printer_id': 3, 'serial': '/dev/serial/by-id/usb_serial_3', 'moonraker_port': 7127}, {'printer_id': 4, 'serial': '/dev/serial/by-id/usb_serial_4', 'moonraker_port': 7128}]
+fluidd [(1, 1), (2, 0)]
+current_after_delete 1

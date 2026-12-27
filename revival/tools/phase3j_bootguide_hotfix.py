@@ -57,10 +57,14 @@ try:
     import django
     django.setup()
     from django.conf import settings
-    _mw_name = "phase3j_bootguide_compat.SonicPadBootGuideConfigMiddleware"
     _mw = list(getattr(settings, "MIDDLEWARE", []))
-    if _mw_name not in _mw:
-        settings.MIDDLEWARE = _mw + [_mw_name]
+    for _mw_name in (
+        "phase3j_bootguide_compat.SonicPadBootGuideConfigMiddleware",
+        "phase3k_multiprinter.SonicPadMultiPrinterSafetyMiddleware",
+    ):
+        if _mw_name not in _mw:
+            _mw.append(_mw_name)
+    settings.MIDDLEWARE = _mw
 except Exception:
     # Preserve the original Django command behavior even if the optional
     # compatibility hook cannot initialize; the concurrency/config validator

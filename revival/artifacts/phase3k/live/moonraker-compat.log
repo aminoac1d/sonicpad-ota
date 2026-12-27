@@ -1,0 +1,24 @@
+2026-12-27T13:25:36Z pid=26558 sitecustomize installed guard=True
+2026-12-27T13:25:37Z pid=26592 sitecustomize installed guard=True
+2026-12-27T13:25:39Z pid=26620 sitecustomize installed guard=True
+2026-12-27T13:25:40Z pid=26657 sitecustomize installed guard=True
+2026-12-27T13:25:46Z pid=26558 machine compat loaded ok=True
+2026-12-27T13:25:49Z pid=26592 machine compat loaded ok=True
+2026-12-27T13:25:50Z pid=26620 machine compat loaded ok=True
+2026-12-27T13:25:52Z pid=26657 machine compat loaded ok=True
+2026-12-27T13:34:46Z pid=31228 sitecustomize installed guard=True
+2026-12-27T13:34:51Z pid=31228 machine compat loaded ok=True
+2026-12-27T14:09:12Z pid=15393 sitecustomize installed guard=True
+2026-12-27T14:09:17Z pid=15393 machine compat loaded ok=True
+2026-12-27T14:23:43Z pid=22486 sitecustomize installed guard=True
+2026-12-27T14:23:49Z pid=22486 machine compat loaded ok=True
+2026-12-27T14:29:03Z pid=2297 sitecustomize installed guard=True
+2026-12-27T14:29:04Z pid=2311 sitecustomize installed guard=True
+2026-12-27T14:29:04Z pid=2292 sitecustomize installed guard=True
+2026-12-27T14:29:04Z pid=2304 sitecustomize installed guard=True
+2026-12-27T14:29:24Z pid=2311 machine compat loaded ok=True
+2026-12-27T14:29:24Z pid=2297 machine compat loaded ok=True
+2026-12-27T14:29:24Z pid=2292 machine compat loaded ok=True
+2026-12-27T14:29:25Z pid=2304 machine compat loaded ok=True
+2026-12-27T16:58:26Z pid=9394 sitecustomize installed guard=True
+2026-12-27T16:58:32Z pid=9394 machine compat loaded ok=True

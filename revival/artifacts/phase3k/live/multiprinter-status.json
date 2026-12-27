@@ -1,0 +1,88 @@
+{
+  "schema": "sonicpad-multiprinter/1",
+  "slots": {
+    "1": {
+      "changed": false,
+      "identity": {
+        "config_exists": true,
+        "config_model": "Ender-3 S1 Plus",
+        "config_serial": "/dev/serial/by-id/usb_serial_1",
+        "expected_serial": "/dev/serial/by-id/usb_serial_1",
+        "link_exists": true,
+        "ok": true,
+        "reason": null,
+        "registered": true,
+        "serial_matches": true,
+        "slot": 1,
+        "tty": "/dev/ttyUSB0"
+      },
+      "meaning": "idle",
+      "port": 7125,
+      "probe": {
+        "config_file": "/mnt/UDISK//printer_config/printer.cfg",
+        "error": null,
+        "klipper_state": "ready",
+        "klipper_state_message": "Printer is ready",
+        "klippy_connected": true,
+        "klippy_state": "ready",
+        "port": 7125,
+        "print_state": "standby",
+        "reachable": true,
+        "slot": 1,
+        "software_version": "v0.14.0+c9559fa"
+      },
+      "reason": "Klipper ready, print_stats=standby",
+      "registered": true,
+      "slot": 1,
+      "status": 1
+    },
+    "2": {
+      "changed": false,
+      "identity": {
+        "config_exists": true,
+        "config_model": "Ender-3 S1 Plus",
+        "config_serial": "/dev/serial/by-id/usb_serial_2",
+        "expected_serial": "/dev/serial/by-id/usb_serial_2",
+        "link_exists": false,
+        "ok": false,
+        "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2",
+        "registered": true,
+        "serial_matches": true,
+        "slot": 2,
+        "tty": null
+      },
+      "meaning": "disconnected",
+      "port": 7126,
+      "probe": {
+        "config_file": "/mnt/UDISK//printer_config2/printer.cfg",
+        "error": null,
+        "klipper_state": "error",
+        "klipper_state_message": "mcu 'mcu': Unable to connect\nOnce the underlying issue is corrected, use the\n\"FIRMWARE_RESTART\" command to reset the firmware, reload the\nconfig, and restart the host software.\nError configuring printer\n",
+        "klippy_connected": true,
+        "klippy_state": "error",
+        "port": 7126,
+        "print_state": null,
+        "reachable": true,
+        "slot": 2,
+        "software_version": "v0.14.0+c9559fa"
+      },
+      "reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2",
+      "registered": true,
+      "slot": 2,
+      "status": 0
+    },
+    "3": {
+      "registered": false,
+      "removed_stale_file": false,
+      "slot": 3,
+      "status": 0
+    },
+    "4": {
+      "registered": false,
+      "removed_stale_file": false,
+      "slot": 4,
+      "status": 0
+    }
+  },
+  "updated_utc": "2026-12-27T18:50:26Z"
+}

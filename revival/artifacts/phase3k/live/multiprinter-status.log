@@ -1,0 +1,13 @@
+{"changes": [{"reason": "boot initialization", "slot": 1, "status": 0}, {"reason": "boot initialization", "slot": 2, "status": 0}], "utc": "2026-12-27T13:28:38Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T13:28:38Z"}
+{"changes": [{"reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_1", "slot": 1, "status": 0}], "utc": "2026-12-27T13:34:12Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T13:34:53Z"}
+{"changes": [{"reason": "printer.cfg is missing", "slot": 3, "status": 0}], "utc": "2026-12-27T14:01:29Z"}
+{"changes": [{"removed": true, "slot": 3, "status": null}], "utc": "2026-12-27T14:09:10Z"}
+{"changes": [{"reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_3", "slot": 3, "status": 0}], "utc": "2026-12-27T14:12:49Z"}
+{"changes": [{"removed": true, "slot": 3, "status": null}], "utc": "2026-12-27T14:23:42Z"}
+{"changes": [{"reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_4", "slot": 4, "status": 0}], "utc": "2026-12-27T14:25:20Z"}
+{"changes": [{"reason": "Moonraker port 7125 is not serving this slot's config (None)", "slot": 1, "status": 0}], "utc": "2026-12-27T14:28:45Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T14:29:28Z"}
+{"changes": [{"reason": "Klipper state='shutdown' ['Shutdown due to webhooks request']", "slot": 1, "status": 0}], "utc": "2026-12-27T16:57:07Z"}
+{"changes": [{"reason": "Klipper ready, print_stats=standby", "slot": 1, "status": 1}], "utc": "2026-12-27T16:58:33Z"}
