@@ -72,6 +72,17 @@ STM32_MODELS = {
     "STM32H750": ("CONFIG_MACH_STM32H750", "stm32h750xx", 0x20000, 0x20000000, 0x20000, 480000000),
 }
 
+# Klipper's src/stm32/Kconfig declares FLASH_SIZE=0x10000 for the STM32F103
+# family as the linker application-region length (the linker script places
+# the region at CONFIG_FLASH_APPLICATION_ADDRESS with LENGTH=CONFIG_FLASH_SIZE).
+# Upstream Klipper has explicitly supported the 64KiB bootloader offset on
+# STM32F103 since commit 91a27ef (2016).  STM32F103xE high-density parts have
+# 512KiB physical flash.  Keep both facts separate so validation can model
+# the real hardware/linker geometry without allowing an over-large image.
+PHYSICAL_FLASH_SIZES = {
+    "STM32F103": 0x80000,
+}
+
 
 def _stm32_profile(model, verification=None):
     sym, mcu, flash, ram_start, ram_size, clock = STM32_MODELS[model]
@@ -84,6 +95,8 @@ def _stm32_profile(model, verification=None):
         "model_symbol": sym,
         "flash_base": 0x08000000,
         "flash_size": flash,
+        "app_flash_size": flash,
+        "physical_flash_size": PHYSICAL_FLASH_SIZES.get(model, flash),
         "ram_start": ram_start,
         "ram_size": ram_size,
         "clock_hz": clock,

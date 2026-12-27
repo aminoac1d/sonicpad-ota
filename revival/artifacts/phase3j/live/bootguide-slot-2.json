@@ -1,0 +1,31 @@
+{
+  "result": {
+    "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T105534Z-printer_config2-24804",
+    "blocked": false,
+    "changed": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "compatibility": "ready",
+    "errors": [],
+    "helpers": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "migrations_applied": [],
+    "ok": true,
+    "preserved": [],
+    "preset": "printer-Ender3s1plus-401.cfg",
+    "schema": "sonicpad-bootguide-slot-result/1",
+    "slot_dir": "/mnt/UDISK/printer_config2",
+    "validation": {
+      "engine": "klipper-v0.14+c9559fa",
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "updated_utc": "2026-12-27T10:55:36Z"
+}

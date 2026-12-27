@@ -210,7 +210,7 @@ def audit_rootfs(root, work, rm):
             require(p.stat().st_size == frec["bytes"] and sha(p) == frec["sha256"],
                     "BootGuide directory hash mismatch")
         dirs_ok += 1
-    require(asset_ok == 18 and dirs_ok == 2, "BootGuide asset counts mismatch")
+    require(asset_ok == 20 and dirs_ok == 2, "BootGuide asset counts mismatch")
     checks["bootguide_assets"] = {"ok": True, "asset_files": asset_ok, "directory_assets": dirs_ok,
                                   "manifest_sha256": sha(root / "usr/share/klipper-brain/bootguide-manifest.json")}
     qroot = root / "usr/share/klipper-brain/legacy-mcu-quarantine"

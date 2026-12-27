@@ -108,6 +108,9 @@ def probe_moonraker(port, timeout=2.0):
         "moonraker_version": None,
         "klippy_connected": None,
         "klippy_state": None,
+        "klipper_state": None,
+        "klipper_state_message": None,
+        "klipper_error": False,
         "print_state": None,
         "print_stats_present": False,
         "error": None,
@@ -123,6 +126,21 @@ def probe_moonraker(port, timeout=2.0):
     except Exception as e:
         out["error"] = "server_info: %s" % e
         return out
+    # Klipper's own state carries config/shutdown errors (for example a
+    # missing [include] or MCU prompt) that Moonraker's klippy_state alone may
+    # not expose early enough.  This is read-only; /printer/info returns the
+    # exact same state_message shown by the UI.
+    try:
+        info = http_json(port, "/printer/info", timeout)
+        result = info.get("result") or {}
+        out["klipper_state"] = result.get("state")
+        out["klipper_state_message"] = result.get("state_message")
+    except Exception:
+        # Older test doubles and older Moonraker builds may not expose
+        # /printer/info; fall back to the /server/info klippy_state below.
+        pass
+    effective_state = out.get("klipper_state") or out.get("klippy_state")
+    out["klipper_error"] = effective_state == "error" or out.get("klippy_state") == "error"
     try:
         stats = http_json(port, "/printer/objects/query?print_stats", timeout)
         ps = (stats.get("result") or {}).get("status", {}).get("print_stats")
@@ -172,6 +190,8 @@ def inspect_slot(slot, userdata=None, stock=None, rootfs="/",
     out = dict(info)
     out.update({
         "probe": probe,
+        "klipper_state": probe.get("klipper_state") or probe.get("klippy_state"),
+        "klipper_error": bool(probe.get("klipper_error")),
         "klipper_processes": kcount,
         "uds_exists": uexists,
         "moonraker_reachable": probe["reachable"],

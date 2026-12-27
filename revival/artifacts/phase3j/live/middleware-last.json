@@ -1,0 +1,18 @@
+{
+  "request": {
+    "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender-3V3SE.cfg",
+    "slot": 3,
+    "slot_dir": "/mnt/UDISK/printer_config3",
+    "target_path": "/mnt/UDISK/printer_config3/printer.cfg"
+  },
+  "result": {
+    "blocked": true,
+    "compatibility": "unsupported",
+    "errors": [
+      "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation."
+    ],
+    "ok": false
+  },
+  "updated_utc": "2026-12-27T11:00:12Z",
+  "vendor_called": false
+}

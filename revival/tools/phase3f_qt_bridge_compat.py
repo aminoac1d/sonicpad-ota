@@ -125,8 +125,9 @@ def _resolve_bootloader(req, profile):
     label, suffix, offset, symbol = sorted(choices, key=lambda x: x[0])[0]
     if symbol not in [v["symbol"] for v in profile["bootloaders"].values()]:
         raise QtBridgeCompatError("bootloader %s is not in profile %s" % (symbol, profile["key"]))
-    if offset >= profile["flash_size"]:
-        raise QtBridgeCompatError("bootloader offset exceeds profile flash size")
+    physical = profile.get("physical_flash_size", profile["flash_size"])
+    if offset >= physical:
+        raise QtBridgeCompatError("bootloader offset exceeds physical flash size")
     return {"label": label, "symbol": symbol, "offset": offset}
 
 

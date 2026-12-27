@@ -182,6 +182,26 @@ def check_services(root, not_before_uptime=None):
     details["busy_slots"] = safety.get("busy_slots")
     details["unknown_slots"] = safety.get("unknown_slots")
     details["failed_slots"] = safety.get("failed_slots")
+    # A configured printer whose Klipper instance is halted/error must never
+    # be reported as healthy.  Process freshness and port checks alone cannot
+    # see a config load error (e.g. a missing [include]); inspect the actual
+    # Klipper state returned by Moonraker and fail closed until it is ready.
+    klipper_errors = []
+    for s in safety["slots"]:
+        if not (s.get("configured") and s.get("service_enabled")):
+            continue
+        probe = s.get("probe") or {}
+        kstate = probe.get("klipper_state") or probe.get("klippy_state")
+        connected = probe.get("klippy_connected")
+        if kstate == "ready" and connected is True:
+            continue
+        message = probe.get("klipper_state_message") or ""
+        detail = next((line.strip() for line in message.splitlines() if line.strip()), "")
+        if not detail:
+            detail = "klippy_state=%r klippy_connected=%r" % (kstate, connected)
+        klipper_errors.append("slot %d: Klipper not ready: %s" % (s["slot"], detail))
+    details["klipper_errors"] = klipper_errors
+    details["errors"].extend(klipper_errors)
     details["moonraker"] = bool(verify.get("ok"))
     details["builder"] = bool(verify.get("builder"))
     details["proxy"] = bool(verify.get("proxy"))
@@ -205,8 +225,8 @@ def check_services(root, not_before_uptime=None):
         if count <= 0:
             details["errors"].append("no fresh active-release process for %s" % key)
     details["errors"].extend(verify.get("errors") or [])
-    healthy = bool(verify.get("ok") and not any("fresh active-release" in e
-                                                for e in details["errors"]))
+    healthy = bool(verify.get("ok") and not klipper_errors and
+                   not any("fresh active-release" in e for e in details["errors"]))
     return healthy, details
 
 

@@ -1,0 +1,350 @@
+{
+  "after_migrations": {
+    "printer-CrM4-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3-Laser.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1-103_laser_print.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender5plus-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Flsun-Q5-407.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Flsun-SR-407.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "klipper_version": "v0.14.0+c9559fa",
+  "method": "Real Klipper v0.14.0+c9559fa Printer._read_config() in offline WSL harness with full stock helper closure and synchronous aio_executor; no MCU connection/heating/motion. after_migrations entries validate temporary copies with proposed schema migrations.",
+  "original": {
+    "printer--Cr30-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer--Cr6max-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer--Cr6se-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10-AVR1284p.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10Smart-CR-FDM-v2.5.S1-401-64Kib.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10Smart-CRC-2405V1.2-103-28Kib.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10Smartpro-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10Smartpro-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10s4-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10s5-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10sprov2-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10v2-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr10v3-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr200B-v2.4.S4.101-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr200B-v4.2.5-v4.2.10-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr30-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Cr6se-V4.5.2-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-CrM4-401.cfg": {
+      "error": "Option 'static_value' is not valid in section 'output_pin power'",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Ender-3V3KE.cfg": {
+      "error": "Section 'prtouch_v2' is not a valid config section",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Ender-3V3SE.cfg": {
+      "error": "Section 'prtouch_v2' is not a valid config section",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Ender2pro-460.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3-Laser.cfg": {
+      "error": "Option 'maximum_mcu_duration' is not valid in section 'output_pin tool'",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Ender3S1-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3V2-CRtouch-V4.2.2-V4.3.1.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3V2-CRtouch-V4.2.7.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3V2-Neo-CRtouch-V4.2.2.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3V2-V4.2.7.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3max-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3maxNeo-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3pro-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3pro-AVR1284p.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3pro-CRtouch-V4.2.7.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3pro-V4.2.7.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1-103_laser_print.cfg": {
+      "error": "Option 'maximum_mcu_duration' is not valid in section 'output_pin tool'",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Ender3s1-401-changce.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1plus-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1pro-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3s1pro-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender3v2-V4.2.2-V4.3.1.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender5plus-AVR2560.cfg": {
+      "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Ender5pro-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender5pro-CRtouch-103-V4.2.7.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender5pro-CRtouch-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender5s1-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender5s1-new-401.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender6-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Ender7-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Flsun-Q5-407.cfg": {
+      "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Flsun-SR-407.cfg": {
+      "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+      "ok": false,
+      "warnings": []
+    },
+    "printer-Prusamini-407.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Prusamini.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-Prusamk3s-AVR2560.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-SermoonD1-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-ender3Neo-CRtouch-V4.2.2.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-ender3pro-AVR1284p.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer-ender3pro-CRtouch-103.cfg": {
+      "error": null,
+      "ok": true,
+      "warnings": []
+    },
+    "printer_test.cfg": {
+      "error": "Option 'z_offset' in section 'bltouch' must be specified",
+      "ok": false,
+      "warnings": []
+    },
+    "printer_user.cfg": {
+      "error": "Option 'control' in section 'heater_bed' must be specified",
+      "ok": false,
+      "warnings": []
+    }
+  },
+  "schema": "sonicpad-bootguide-stock-validation/1",
+  "validated_utc": "2026-12-27T08:44:00Z"
+}

@@ -51,7 +51,7 @@ class BootGuideArtifacts(unittest.TestCase):
                          "c9559fa04ec6b11fb1a9a1610903546319fcf310")
 
     def test_generated_asset_references_exist_and_are_not_quarantine_paths(self):
-        self.assertEqual(len(self.assets), 18)
+        self.assertEqual(len(self.assets), 20)
         self.assertEqual(len(self.directories), 2)
         for path, rec in self.assets.items():
             self.assertTrue(path.startswith(
@@ -92,7 +92,7 @@ class BootGuideArtifacts(unittest.TestCase):
     def test_unknown_or_ambiguous_targets_fail_closed(self):
         blocked = {m["catalog_id"] for m in self.manifest["models"]
                    if m["overall_status"].startswith("blocked_")}
-        self.assertEqual(blocked, {20, 32, 35})
+        self.assertEqual(blocked, {20})
         for model in self.manifest["models"]:
             if not model["overall_status"].startswith("blocked_"):
                 continue
@@ -100,7 +100,15 @@ class BootGuideArtifacts(unittest.TestCase):
             self.assertNotEqual(model["serial_firmware"]["status"], "generated")
             self.assertNotEqual(model["direct_flash"]["status"], "generated")
             self.assertTrue(model["conditions"])
-        self.assertIn("f103_64k_usart1", self.manifest["blocked_builds"])
+        # Upstream Klipper supports STM32F103 64KiB bootloader; rows 32/35 are
+        # generated from the shared PA0-high build once the builder models
+        # application-region vs physical flash geometry correctly.
+        self.assertNotIn("f103_64k_usart1", self.manifest["blocked_builds"])
+        for mid in ("bg-32", "bg-35"):
+            m = next(x for x in self.manifest["models"] if x["id"] == mid)
+            self.assertEqual(m["card_firmware"]["status"], "generated")
+            self.assertEqual(m["card_firmware"]["build"], "f103_64k_usart1_pa0")
+            self.assertEqual(m["serial_firmware"]["status"], "generated")
 
 
 class RootfsBootGuideInstall(unittest.TestCase):

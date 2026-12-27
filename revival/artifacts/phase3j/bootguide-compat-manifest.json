@@ -1,0 +1,3871 @@
+{
+  "blocked_models": {
+    "20": {
+      "builder_status": "blocked_unsupported",
+      "compatibility": "unsupported",
+      "reasons": [
+        "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation.",
+        "GD32F303RET6 has no pinned Klipper v0.14 target/profile and no proven v0.14 build; legacy vendor binary remains quarantined only."
+      ]
+    }
+  },
+  "builder_manifest_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+  "catalog_models": {
+    "1": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional",
+      "builder_supported": true,
+      "catalog_id": 1,
+      "chip_model": "HC32F460KETA",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 1,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender2pro-460.cfg",
+      "preset": "printer-Ender2pro-460.cfg",
+      "printer_model": "Ender-2 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "2": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 2,
+      "chip_model": "STM32F401(V24S1_301)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 2,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-401.cfg",
+      "preset": "printer-Ender3s1-401.cfg",
+      "printer_model": "Ender-3 S1",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "3": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 3,
+      "chip_model": "STM32F103(V24S1_301)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 3,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1-103.cfg",
+      "preset": "printer-Ender3s1-103.cfg",
+      "printer_model": "Ender-3 S1",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "4": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 4,
+      "chip_model": "STM32F401(V24S1_301)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 4,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1pro-401.cfg",
+      "preset": "printer-Ender3s1pro-401.cfg",
+      "printer_model": "Ender-3 S1 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "5": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 5,
+      "chip_model": "STM32F103(V24S1_301)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 5,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1pro-103.cfg",
+      "preset": "printer-Ender3s1pro-103.cfg",
+      "printer_model": "Ender-3 S1 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "6": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 6,
+      "chip_model": "STM32F103",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 6,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-CRtouch-V4.2.2-V4.3.1.cfg",
+      "preset": "printer-Ender3V2-CRtouch-V4.2.2-V4.3.1.cfg",
+      "printer_model": "Ender-3 V2 ABL",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "7": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 7,
+      "chip_model": "STM32F103",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 7,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3v2-V4.2.2-V4.3.1.cfg",
+      "preset": "printer-Ender3v2-V4.2.2-V4.3.1.cfg",
+      "printer_model": "Ender-3 V2",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "8": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 8,
+      "chip_model": "STM32F103",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 8,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-CRtouch-V4.2.7.cfg",
+      "preset": "printer-Ender3V2-CRtouch-V4.2.7.cfg",
+      "printer_model": "Ender-3 V2 ABL",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "9": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 9,
+      "chip_model": "STM32F103",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 9,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-V4.2.7.cfg",
+      "preset": "printer-Ender3V2-V4.2.7.cfg",
+      "printer_model": "Ender-3 V2",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "10": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 10,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 10,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3V2-Neo-CRtouch-V4.2.2.cfg",
+      "preset": "printer-Ender3V2-Neo-CRtouch-V4.2.2.cfg",
+      "printer_model": "Ender-3 V2 Neo",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "11": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 11,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 11,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3max-103.cfg",
+      "preset": "printer-Ender3max-103.cfg",
+      "printer_model": "Ender-3 Max",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "12": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 12,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 12,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3maxNeo-103.cfg",
+      "preset": "printer-Ender3maxNeo-103.cfg",
+      "printer_model": "Ender-3 Max Neo",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "13": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 13,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 13,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-ender3Neo-CRtouch-V4.2.2.cfg",
+      "preset": "printer-ender3Neo-CRtouch-V4.2.2.cfg",
+      "printer_model": "Ender-3 Neo",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "14": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 14,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 14,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-103.cfg",
+      "preset": "printer-Ender3pro-103.cfg",
+      "printer_model": "Ender-3 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "15": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 15,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 15,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-ender3pro-CRtouch-103.cfg",
+      "preset": "printer-ender3pro-CRtouch-103.cfg",
+      "printer_model": "Ender-3 Pro ABL",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "16": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 16,
+      "chip_model": "STM32F103(V4.2.7)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 16,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-V4.2.7.cfg",
+      "preset": "printer-Ender3pro-V4.2.7.cfg",
+      "printer_model": "Ender-3 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "17": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 17,
+      "chip_model": "STM32F103(V4.2.7)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 17,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-CRtouch-V4.2.7.cfg",
+      "preset": "printer-Ender3pro-CRtouch-V4.2.7.cfg",
+      "printer_model": "Ender-3 Pro ABL",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "18": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 18,
+      "chip_model": "atmega1284p",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "timelapse.cfg"
+      ],
+      "id": 18,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3pro-AVR1284p.cfg",
+      "preset": "printer-Ender3pro-AVR1284p.cfg",
+      "printer_model": "Ender-3 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "19": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 19,
+      "chip_model": "STM32F401(V2.4)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 19,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1plus-401.cfg",
+      "preset": "printer-Ender3s1plus-401.cfg",
+      "printer_model": "Ender-3 S1 Plus",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "20": {
+      "builder_override": null,
+      "builder_status": "blocked_unsupported",
+      "builder_supported": false,
+      "catalog_id": 20,
+      "chip_model": "GD32F303RET6",
+      "compatibility": "unsupported",
+      "config_compatibility": "unsupported",
+      "group": "Ender",
+      "helpers": [
+        "cx_printer.cfg"
+      ],
+      "id": 20,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender-3V3SE.cfg",
+      "preset": "printer-Ender-3V3SE.cfg",
+      "printer_model": "Ender-3 V3 SE",
+      "reasons": [
+        "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation.",
+        "GD32F303RET6 has no pinned Klipper v0.14 target/profile and no proven v0.14 build; legacy vendor binary remains quarantined only."
+      ],
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Section 'prtouch_v2' is not a valid config section",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "21": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional",
+      "builder_supported": true,
+      "catalog_id": 21,
+      "chip_model": "STM32F401(CR4NS200141C13)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 21,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5s1-401.cfg",
+      "preset": "printer-Ender5s1-401.cfg",
+      "printer_model": "Ender-5 S1",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "22": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional",
+      "builder_supported": true,
+      "catalog_id": 22,
+      "chip_model": "STM32F401(CR4NS200141C13)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 22,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5s1-new-401.cfg",
+      "preset": "printer-Ender5s1-new-401.cfg",
+      "printer_model": "Ender-5 S1",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "23": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 23,
+      "chip_model": "atmega2560",
+      "compatibility": "migrated",
+      "config_compatibility": "migrated",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 23,
+      "migrations": [
+        "max_accel_to_decel"
+      ],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5plus-AVR2560.cfg",
+      "preset": "printer-Ender5plus-AVR2560.cfg",
+      "printer_model": "Ender-5 Plus",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "24": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 24,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 24,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5pro-103.cfg",
+      "preset": "printer-Ender5pro-103.cfg",
+      "printer_model": "Ender-5 Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "25": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 25,
+      "chip_model": "STM32F103(V4.2.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 25,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender5pro-CRtouch-103.cfg",
+      "preset": "printer-Ender5pro-CRtouch-103.cfg",
+      "printer_model": "Ender-5 Pro ABL",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "26": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 26,
+      "chip_model": "STM32F103(V4.3.1)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 26,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender6-103.cfg",
+      "preset": "printer-Ender6-103.cfg",
+      "printer_model": "Ender-6",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "27": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 27,
+      "chip_model": "STM32F103(V24S1_101_A)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Ender",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 27,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender7-103.cfg",
+      "preset": "printer-Ender7-103.cfg",
+      "printer_model": "Ender-7",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "28": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 28,
+      "chip_model": "STM32F103(V4.5.3/V1.1.0.3)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 28,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer--Cr6se-103.cfg",
+      "preset": "printer--Cr6se-103.cfg",
+      "printer_model": "CR-6 SE",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "29": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 29,
+      "chip_model": "STM32F103(V4.5.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 29,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr6se-V4.5.2-103.cfg",
+      "preset": "printer-Cr6se-V4.5.2-103.cfg",
+      "printer_model": "CR-6 SE",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "30": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 30,
+      "chip_model": "STM32F103(V4.5.3)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 30,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer--Cr6max-103.cfg",
+      "preset": "printer--Cr6max-103.cfg",
+      "printer_model": "CR-6 Max",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "31": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 31,
+      "chip_model": "STM32F103(V1.2)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 31,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CRC-2405V1.2-103-28Kib.cfg",
+      "preset": "printer-Cr10Smart-CRC-2405V1.2-103-28Kib.cfg",
+      "printer_model": "CR-10 Smart",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "32": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional",
+      "builder_supported": true,
+      "catalog_id": 32,
+      "chip_model": "STM32F103(V2.5.S1_100)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 32,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg",
+      "preset": "printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg",
+      "printer_model": "CR-10 Smart",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "33": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 33,
+      "chip_model": "STM32F401(V2.5.S1_100)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 33,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-401-64Kib.cfg",
+      "preset": "printer-Cr10Smart-CR-FDM-v2.5.S1-401-64Kib.cfg",
+      "printer_model": "CR-10 Smart",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "34": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 34,
+      "chip_model": "STM32F401(V2.5.S1_100)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 34,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-401.cfg",
+      "preset": "printer-Cr10Smartpro-401.cfg",
+      "printer_model": "CR-10 Smart Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "35": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional",
+      "builder_supported": true,
+      "catalog_id": 35,
+      "chip_model": "STM32F103(V2.5.S1_100)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 35,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-103.cfg",
+      "preset": "printer-Cr10Smartpro-103.cfg",
+      "printer_model": "CR-10 Smart Pro",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "36": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 36,
+      "chip_model": "atmega2560",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 36,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10sprov2-AVR2560.cfg",
+      "preset": "printer-Cr10sprov2-AVR2560.cfg",
+      "printer_model": "CR-10S Pro V2",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "37": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 37,
+      "chip_model": "atmega2560",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 37,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10v2-AVR2560.cfg",
+      "preset": "printer-Cr10v2-AVR2560.cfg",
+      "printer_model": "CR-10 V2",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "38": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 38,
+      "chip_model": "atmega2560",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 38,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10v3-AVR2560.cfg",
+      "preset": "printer-Cr10v3-AVR2560.cfg",
+      "printer_model": "CR-10 V3",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "39": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 39,
+      "chip_model": "atmega1284p",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 39,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10-AVR1284p.cfg",
+      "preset": "printer-Cr10-AVR1284p.cfg",
+      "printer_model": "CR-10",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "40": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 40,
+      "chip_model": "atmega2560",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 40,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10s4-AVR2560.cfg",
+      "preset": "printer-Cr10s4-AVR2560.cfg",
+      "printer_model": "CR-10 S4",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "41": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 41,
+      "chip_model": "atmega2560",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 41,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10s5-AVR2560.cfg",
+      "preset": "printer-Cr10s5-AVR2560.cfg",
+      "printer_model": "CR-10 S5",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "42": {
+      "builder_override": null,
+      "builder_status": "restored_offline_usb_only",
+      "builder_supported": true,
+      "catalog_id": 42,
+      "chip_model": "STM32F103(V4.2.10)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 42,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr30-103.cfg",
+      "preset": "printer-Cr30-103.cfg",
+      "printer_model": "CR-30 PrintMill",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "43": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 43,
+      "chip_model": "STM32F103(V2.4.S4.101)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 43,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr200B-v2.4.S4.101-103.cfg",
+      "preset": "printer-Cr200B-v2.4.S4.101-103.cfg",
+      "printer_model": "CR-200B",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "44": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 44,
+      "chip_model": "STM32F103(V4.2.5/V4.2.10)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 44,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr200B-v4.2.5-v4.2.10-103.cfg",
+      "preset": "printer-Cr200B-v4.2.5-v4.2.10-103.cfg",
+      "printer_model": "CR-200B",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "45": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 45,
+      "chip_model": "STM32F401",
+      "compatibility": "migrated",
+      "config_compatibility": "migrated",
+      "group": "CR",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 45,
+      "migrations": [
+        "output_pin_static_value"
+      ],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-CrM4-401.cfg",
+      "preset": "printer-CrM4-401.cfg",
+      "printer_model": "CR-M4",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'static_value' is not valid in section 'output_pin power'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "46": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional",
+      "builder_supported": true,
+      "catalog_id": 46,
+      "chip_model": "stm32F103/STM32F407",
+      "compatibility": "migrated",
+      "config_compatibility": "migrated",
+      "group": "Flsun",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 46,
+      "migrations": [
+        "max_accel_to_decel",
+        "flsun_save_config_alias"
+      ],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Flsun-Q5-407.cfg",
+      "preset": "printer-Flsun-Q5-407.cfg",
+      "printer_model": "Flsun Q5",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "47": {
+      "builder_override": null,
+      "builder_status": "restored_offline_conditional_mks_only",
+      "builder_supported": true,
+      "catalog_id": 47,
+      "chip_model": "STM32F407",
+      "compatibility": "migrated",
+      "config_compatibility": "migrated",
+      "group": "Flsun",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 47,
+      "migrations": [
+        "max_accel_to_decel",
+        "flsun_save_config_alias"
+      ],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Flsun-SR-407.cfg",
+      "preset": "printer-Flsun-SR-407.cfg",
+      "printer_model": "Flsun SR",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "48": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 48,
+      "chip_model": "STM32F407",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Prusa",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 48,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Prusamini-407.cfg",
+      "preset": "printer-Prusamini-407.cfg",
+      "printer_model": "Prusa mini",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "49": {
+      "builder_override": null,
+      "builder_status": "restored_offline_direct_flash",
+      "builder_supported": true,
+      "catalog_id": 49,
+      "chip_model": "atmega2560",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Prusa",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 49,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Prusamk3s-AVR2560.cfg",
+      "preset": "printer-Prusamk3s-AVR2560.cfg",
+      "printer_model": "Prusa MK3S",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "50": {
+      "builder_override": null,
+      "builder_status": "restored_offline",
+      "builder_supported": true,
+      "catalog_id": 50,
+      "chip_model": "STM32F103(V4.3.1)",
+      "compatibility": "ready",
+      "config_compatibility": "ready",
+      "group": "Sermoon",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "id": 50,
+      "migrations": [],
+      "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-SermoonD1-103.cfg",
+      "preset": "printer-SermoonD1-103.cfg",
+      "printer_model": "Sermoon D1",
+      "reasons": [],
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    }
+  },
+  "catalog_source_sha256": "bb12ec5b7f0d4398b260d7d83b5a79d8bb11b58f229513bafe82eafef5fcab3d",
+  "catalog_status_counts": {
+    "migrated": 4,
+    "ready": 45,
+    "unsupported": 1
+  },
+  "generated_utc": "2026-12-27T10:10:18Z",
+  "helpers": {
+    "cx_gmcro.cfg": {
+      "bytes": 101,
+      "sha256": "1cf6e5e0fd391108ccce13cef2198bab7f6ead56a092b96b4531d7419c280430"
+    },
+    "cx_printer.cfg": {
+      "bytes": 55,
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    },
+    "timelapse.cfg": {
+      "bytes": 21947,
+      "sha256": "932de2926d29b21c681b8892d3d12e16c96de05cdc476dcf2afd8618dba00873"
+    }
+  },
+  "klipper_version": "v0.14.0+c9559fa",
+  "known_legacy_helper_sha256": {
+    "cx_printer.cfg": [
+      "fd68c8cded824b1b3bd365f3e639134706ec98b944b08397db355a37bc3b3726",
+      "4e7e15d2cb9240a2a6b44b5c41070c98694bef8fb7284a578379ffae138c8d59",
+      "cfa56d497b9794ee070d386f981d205e384be299e3549cd8d88bc061e89b80d6",
+      "c2a2c4d78a0a76356cdef42769fd822e56a97f976f1e86248e8323ee7be8f730",
+      "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78"
+    ],
+    "timelapse.cfg": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  },
+  "preset_status_counts": {
+    "compatible_non_catalog": 7,
+    "disabled_pending_safety": 2,
+    "excluded_test_fixture": 1,
+    "excluded_user_placeholder": 1,
+    "migrated": 4,
+    "ready": 45,
+    "unsupported": 2
+  },
+  "preset_validation_source_sha256": "e01f6a567a6c1e99b74c29672d6b8203301bd5493277e252d2f20492b1f2427d",
+  "presets": {
+    "printer--Cr30-103.cfg": {
+      "adapted_bytes": 6572,
+      "adapted_sha256": "c5393800b6c930eabecc540513259918fe881f5f0939ba754939ff625b9055db",
+      "bytes": 6572,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "5755ffa5abd4354eb0a9fefc6387e341a9dd2796611c1f847ae7544bebbdd869",
+      "fingerprint_stock": "5755ffa5abd4354eb0a9fefc6387e341a9dd2796611c1f847ae7544bebbdd869",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "c5393800b6c930eabecc540513259918fe881f5f0939ba754939ff625b9055db",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer--Cr6max-103.cfg": {
+      "adapted_bytes": 5723,
+      "adapted_sha256": "3d1b324b5940ff8d08522b5357df0d004acd24ecba990066fadcb4c735076e12",
+      "bytes": 5723,
+      "catalog_ids": [
+        30
+      ],
+      "catalog_models": [
+        "CR-6 Max"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "b82f97858503c45c9f53484079afcc0949d03517f5f2f6e530c9e9d32571e66f",
+      "fingerprint_stock": "b82f97858503c45c9f53484079afcc0949d03517f5f2f6e530c9e9d32571e66f",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "3d1b324b5940ff8d08522b5357df0d004acd24ecba990066fadcb4c735076e12",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer--Cr6se-103.cfg": {
+      "adapted_bytes": 5723,
+      "adapted_sha256": "c5af77c1fb8724ed3a7e6bd81b0cd1c25e188c38bdce9cc985e1bbd08ae24c2c",
+      "bytes": 5723,
+      "catalog_ids": [
+        28
+      ],
+      "catalog_models": [
+        "CR-6 SE"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "859c4f2529effbb2115a91fc3ded36cfd5835f28153e619a0a8df2b50674f5b8",
+      "fingerprint_stock": "859c4f2529effbb2115a91fc3ded36cfd5835f28153e619a0a8df2b50674f5b8",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "c5af77c1fb8724ed3a7e6bd81b0cd1c25e188c38bdce9cc985e1bbd08ae24c2c",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10-103.cfg": {
+      "adapted_bytes": 6218,
+      "adapted_sha256": "31a1c813a4bf3491ea443ae812864b38c92489708b8e60f14a48ce8028e0dbb0",
+      "bytes": 6218,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "3331825f2662f93ae4723fc67215f0c002fa3b9a290e7db62ec69602f58f910c",
+      "fingerprint_stock": "3331825f2662f93ae4723fc67215f0c002fa3b9a290e7db62ec69602f58f910c",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "31a1c813a4bf3491ea443ae812864b38c92489708b8e60f14a48ce8028e0dbb0",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10-AVR1284p.cfg": {
+      "adapted_bytes": 4643,
+      "adapted_sha256": "56ed5ec7095ccd66da73f1711107264f1351c070770ca5aa96be234303542d77",
+      "bytes": 4643,
+      "catalog_ids": [
+        39
+      ],
+      "catalog_models": [
+        "CR-10"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "cc90f579ae3cf84c01b3da5857ede25ea1e1cfb714f120f42554cd636b23c93a",
+      "fingerprint_stock": "cc90f579ae3cf84c01b3da5857ede25ea1e1cfb714f120f42554cd636b23c93a",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "56ed5ec7095ccd66da73f1711107264f1351c070770ca5aa96be234303542d77",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg": {
+      "adapted_bytes": 5972,
+      "adapted_sha256": "d37f2c188a43435f91d76ffd19fe9bffab5ccc795b519557f8267220e3c3dad9",
+      "bytes": 5972,
+      "catalog_ids": [
+        32
+      ],
+      "catalog_models": [
+        "CR-10 Smart"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "31954f46167ab9cf15dcdb0c1105a80770394cfa4272e91437f8ef34ddcc9c63",
+      "fingerprint_stock": "31954f46167ab9cf15dcdb0c1105a80770394cfa4272e91437f8ef34ddcc9c63",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "d37f2c188a43435f91d76ffd19fe9bffab5ccc795b519557f8267220e3c3dad9",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10Smart-CR-FDM-v2.5.S1-401-64Kib.cfg": {
+      "adapted_bytes": 5974,
+      "adapted_sha256": "6fb9be9963add8b9c1a71599ab8932ebe3548fa8919e77798e99c37265bf22c2",
+      "bytes": 5974,
+      "catalog_ids": [
+        33
+      ],
+      "catalog_models": [
+        "CR-10 Smart"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "31954f46167ab9cf15dcdb0c1105a80770394cfa4272e91437f8ef34ddcc9c63",
+      "fingerprint_stock": "31954f46167ab9cf15dcdb0c1105a80770394cfa4272e91437f8ef34ddcc9c63",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "6fb9be9963add8b9c1a71599ab8932ebe3548fa8919e77798e99c37265bf22c2",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10Smart-CRC-2405V1.2-103-28Kib.cfg": {
+      "adapted_bytes": 6173,
+      "adapted_sha256": "5d4e9441c28c116131af763177bb6c472c9c52e4f10075714fe1076aa206eb3d",
+      "bytes": 6173,
+      "catalog_ids": [
+        31
+      ],
+      "catalog_models": [
+        "CR-10 Smart"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "d09768827c129826561c9b2dddfdf1a845e1cdc2e4b975b0e2ab7fadb93e1ad1",
+      "fingerprint_stock": "d09768827c129826561c9b2dddfdf1a845e1cdc2e4b975b0e2ab7fadb93e1ad1",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "5d4e9441c28c116131af763177bb6c472c9c52e4f10075714fe1076aa206eb3d",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10Smartpro-103.cfg": {
+      "adapted_bytes": 5563,
+      "adapted_sha256": "6cf24eef6e1126587f9e07cc579d09a4f0331c8e460e78ae102de2760715e1b2",
+      "bytes": 5563,
+      "catalog_ids": [
+        35
+      ],
+      "catalog_models": [
+        "CR-10 Smart Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "616f60fcdb9043e1243dbb743d379418126c9900d64510b5f4c4f88c597d25b6",
+      "fingerprint_stock": "616f60fcdb9043e1243dbb743d379418126c9900d64510b5f4c4f88c597d25b6",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "6cf24eef6e1126587f9e07cc579d09a4f0331c8e460e78ae102de2760715e1b2",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10Smartpro-401.cfg": {
+      "adapted_bytes": 5715,
+      "adapted_sha256": "8cca02e9673b90bc823c953f7e753b447e9c3be51ea42aa608b09d6a211c58f6",
+      "bytes": 5715,
+      "catalog_ids": [
+        34
+      ],
+      "catalog_models": [
+        "CR-10 Smart Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "616f60fcdb9043e1243dbb743d379418126c9900d64510b5f4c4f88c597d25b6",
+      "fingerprint_stock": "616f60fcdb9043e1243dbb743d379418126c9900d64510b5f4c4f88c597d25b6",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "8cca02e9673b90bc823c953f7e753b447e9c3be51ea42aa608b09d6a211c58f6",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10s4-AVR2560.cfg": {
+      "adapted_bytes": 4266,
+      "adapted_sha256": "3aa358522e68d4c4ca807de1440a7857523cd9edb56b956cf65beed9bf14aea3",
+      "bytes": 4266,
+      "catalog_ids": [
+        40
+      ],
+      "catalog_models": [
+        "CR-10 S4"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "5f9c465e3b8488393267493481dace27c5b31615f36534ce4307c7dbe782fd0e",
+      "fingerprint_stock": "5f9c465e3b8488393267493481dace27c5b31615f36534ce4307c7dbe782fd0e",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "3aa358522e68d4c4ca807de1440a7857523cd9edb56b956cf65beed9bf14aea3",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10s5-AVR2560.cfg": {
+      "adapted_bytes": 4275,
+      "adapted_sha256": "f961b4480aaeb4bd8395d95dc82dd4b8c3ffc00220405548a20eee5dd494e981",
+      "bytes": 4275,
+      "catalog_ids": [
+        41
+      ],
+      "catalog_models": [
+        "CR-10 S5"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "4274f70f880e3294b43fa669788d6f1ef1f52d1112936adf9ee97077626d59e2",
+      "fingerprint_stock": "4274f70f880e3294b43fa669788d6f1ef1f52d1112936adf9ee97077626d59e2",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "f961b4480aaeb4bd8395d95dc82dd4b8c3ffc00220405548a20eee5dd494e981",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10sprov2-AVR2560.cfg": {
+      "adapted_bytes": 5169,
+      "adapted_sha256": "ab6ce2cf521f5ce3f20f361aa4cf2746ac18fae4dd3b01fdac2383a40cb5b60e",
+      "bytes": 5169,
+      "catalog_ids": [
+        36
+      ],
+      "catalog_models": [
+        "CR-10S Pro V2"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "beabe5c6a672094b8f41c4207c5a7587677e3a8834cba02039aaf2d6306117b0",
+      "fingerprint_stock": "beabe5c6a672094b8f41c4207c5a7587677e3a8834cba02039aaf2d6306117b0",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "ab6ce2cf521f5ce3f20f361aa4cf2746ac18fae4dd3b01fdac2383a40cb5b60e",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10v2-AVR2560.cfg": {
+      "adapted_bytes": 4879,
+      "adapted_sha256": "b72817819939d7f40ee7e9f844a0beb4b1df830b69dbe6675a425ab107f1970d",
+      "bytes": 4879,
+      "catalog_ids": [
+        37
+      ],
+      "catalog_models": [
+        "CR-10 V2"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "af6c206619373007fa5caff60f3f272222e1794b68243d9d33e378efb84646be",
+      "fingerprint_stock": "af6c206619373007fa5caff60f3f272222e1794b68243d9d33e378efb84646be",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "b72817819939d7f40ee7e9f844a0beb4b1df830b69dbe6675a425ab107f1970d",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr10v3-AVR2560.cfg": {
+      "adapted_bytes": 4886,
+      "adapted_sha256": "c9eb21ac311e01b465a5966fc2202dea2df5ebdd944c4ff246a09866d9962773",
+      "bytes": 4886,
+      "catalog_ids": [
+        38
+      ],
+      "catalog_models": [
+        "CR-10 V3"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "2a494f915c50c36e709b98aa23214f23e5dfb8dfc70296a6e112f38d8876f481",
+      "fingerprint_stock": "2a494f915c50c36e709b98aa23214f23e5dfb8dfc70296a6e112f38d8876f481",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "c9eb21ac311e01b465a5966fc2202dea2df5ebdd944c4ff246a09866d9962773",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr200B-v2.4.S4.101-103.cfg": {
+      "adapted_bytes": 5462,
+      "adapted_sha256": "1a5d26b18b00f438f6dcd04a6eaf7c7ae50a6c1752b7f8f7369486c3f5d4b604",
+      "bytes": 5462,
+      "catalog_ids": [
+        43
+      ],
+      "catalog_models": [
+        "CR-200B"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "d48ec6004cbc905c1ce305285aa52aef6b09ec6513fc613004c1c5fc78f943b7",
+      "fingerprint_stock": "d48ec6004cbc905c1ce305285aa52aef6b09ec6513fc613004c1c5fc78f943b7",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "1a5d26b18b00f438f6dcd04a6eaf7c7ae50a6c1752b7f8f7369486c3f5d4b604",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr200B-v4.2.5-v4.2.10-103.cfg": {
+      "adapted_bytes": 5465,
+      "adapted_sha256": "d5c582b9df268c97363f1431404c30235dfbfdcc8057d897611d8a8feb9dce4b",
+      "bytes": 5465,
+      "catalog_ids": [
+        44
+      ],
+      "catalog_models": [
+        "CR-200B"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "831455beec0e86980ca637abf3733e076f7a0ac97f791e9e0023aabb4979e6e5",
+      "fingerprint_stock": "831455beec0e86980ca637abf3733e076f7a0ac97f791e9e0023aabb4979e6e5",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "d5c582b9df268c97363f1431404c30235dfbfdcc8057d897611d8a8feb9dce4b",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr30-103.cfg": {
+      "adapted_bytes": 6162,
+      "adapted_sha256": "1964bf05ad58aa38c2a5497a7693ec71d40c7109404c54d5f707acd8783ff195",
+      "bytes": 6162,
+      "catalog_ids": [
+        42
+      ],
+      "catalog_models": [
+        "CR-30 PrintMill"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "1de2781b69ab6f8419aa5c564d3d600f58f904b621c7c046dd8eae74b2b13299",
+      "fingerprint_stock": "1de2781b69ab6f8419aa5c564d3d600f58f904b621c7c046dd8eae74b2b13299",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "1964bf05ad58aa38c2a5497a7693ec71d40c7109404c54d5f707acd8783ff195",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Cr6se-V4.5.2-103.cfg": {
+      "adapted_bytes": 5548,
+      "adapted_sha256": "7ef9bc1ae3bcb0402a3847f7831ea71ce0894322b491d6df1f818e22a929ba75",
+      "bytes": 5548,
+      "catalog_ids": [
+        29
+      ],
+      "catalog_models": [
+        "CR-6 SE"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "4542022a3192c608be613c7c4c8c7234fb898f3bbbfce204adda60471b2d70a2",
+      "fingerprint_stock": "4542022a3192c608be613c7c4c8c7234fb898f3bbbfce204adda60471b2d70a2",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "7ef9bc1ae3bcb0402a3847f7831ea71ce0894322b491d6df1f818e22a929ba75",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-CrM4-401.cfg": {
+      "adapted_bytes": 5552,
+      "adapted_sha256": "981c93acee2eaa616a015b3cbc3e9874ab834a48348ed0248b8fcdd9a9e7c846",
+      "bytes": 5541,
+      "catalog_ids": [
+        45
+      ],
+      "catalog_models": [
+        "CR-M4"
+      ],
+      "compatibility": "migrated",
+      "fingerprint_adapted": "4c629d08ff56e853162f4bc9b1374b0ff8f7f4d77eda357d1b646039afb794d8",
+      "fingerprint_stock": "ae831de315ded9b2752a6fa0837253def7d718b5528be953140de8c7be68e5f7",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [
+        {
+          "kind": "output_pin_static_value",
+          "params": {
+            "section": "output_pin power",
+            "shutdown_value": "1",
+            "value": "1"
+          },
+          "reason": "Klipper v0.14 removed [output_pin] static_value; preserve startup value 1 and make shutdown state explicit."
+        }
+      ],
+      "migrations_applied": [
+        "output_pin_static_value"
+      ],
+      "reasons": [],
+      "sha256": "677ed4c8f8dc9aa1d436390530605df7ada0da2ea61aff5cda0cce8a4b807831",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'static_value' is not valid in section 'output_pin power'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender-3V3KE.cfg": {
+      "adapted_bytes": 4572,
+      "adapted_sha256": "9f0505138b455f1221ad3baa1602beadc54a6369d769330331381fca97456fef",
+      "bytes": 4572,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "unsupported",
+      "fingerprint_adapted": "359d014b50debd158b6028825ab05e738d1a1497f2a6d0b3a684e15bc6d1e0e2",
+      "fingerprint_stock": "359d014b50debd158b6028825ab05e738d1a1497f2a6d0b3a684e15bc6d1e0e2",
+      "helpers": [],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [
+        "Non-catalog partial preset: vendor-only prtouch_v2/z_compensate sections, removed max_accel_to_decel and vendor calibration commands; lacks include closure, virtual_sdcard and most macros. Not usable."
+      ],
+      "sha256": "9f0505138b455f1221ad3baa1602beadc54a6369d769330331381fca97456fef",
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Section 'prtouch_v2' is not a valid config section",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender-3V3SE.cfg": {
+      "adapted_bytes": 14133,
+      "adapted_sha256": "4f5f6487262fe231002884aef0b443d5c33185e39a4ec4e37757a92f9bfeca95",
+      "bytes": 14133,
+      "catalog_ids": [
+        20
+      ],
+      "catalog_models": [
+        "Ender-3 V3 SE"
+      ],
+      "compatibility": "unsupported",
+      "fingerprint_adapted": "988a335d30e4a54a53d522212d8a39d1637d35fc44456ee7cfc2f924eb67374a",
+      "fingerprint_stock": "988a335d30e4a54a53d522212d8a39d1637d35fc44456ee7cfc2f924eb67374a",
+      "helpers": [
+        "cx_printer.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [
+        "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation."
+      ],
+      "sha256": "4f5f6487262fe231002884aef0b443d5c33185e39a4ec4e37757a92f9bfeca95",
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Section 'prtouch_v2' is not a valid config section",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender2pro-460.cfg": {
+      "adapted_bytes": 5957,
+      "adapted_sha256": "8d461a92f59f30b65110eb1473b4a610b8b148ce3832649b055cab74f04bd97d",
+      "bytes": 5957,
+      "catalog_ids": [
+        1
+      ],
+      "catalog_models": [
+        "Ender-2 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "fc8a0e69124c4ae708b1308160ce41af9f1cd8d4678159bd6affd4ea015d0bba",
+      "fingerprint_stock": "fc8a0e69124c4ae708b1308160ce41af9f1cd8d4678159bd6affd4ea015d0bba",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "8d461a92f59f30b65110eb1473b4a610b8b148ce3832649b055cab74f04bd97d",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3-Laser.cfg": {
+      "adapted_bytes": 2968,
+      "adapted_sha256": "3fa4ea6368f6e12e84b3ef1b3ebd70fd8f8bd6e799cf4758959e4d0d1a071cb5",
+      "bytes": 2968,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "disabled_pending_safety",
+      "fingerprint_adapted": "07a0b82e7c5531320727b4f41d60ddbaf1c5386d1f28c4f385d3d52e9be362af",
+      "fingerprint_stock": "07a0b82e7c5531320727b4f41d60ddbaf1c5386d1f28c4f385d3d52e9be362af",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [
+        "Non-catalog laser profile uses removed output_pin maximum_mcu_duration=5 and high_throughput. Candidate [pwm_tool] migration caps duration at 3.0s; disabled pending dedicated laser safety validation."
+      ],
+      "sha256": "3fa4ea6368f6e12e84b3ef1b3ebd70fd8f8bd6e799cf4758959e4d0d1a071cb5",
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Option 'maximum_mcu_duration' is not valid in section 'output_pin tool'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3S1-401.cfg": {
+      "adapted_bytes": 5859,
+      "adapted_sha256": "de272dd9c6c099f0bb33be6bd902f24c46b6c9c752a8b00c23cf66d5dc819317",
+      "bytes": 5859,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "05e0cc6071521982c914f573de49f227fa1aaf8cb904d7ba676262d287d2eb13",
+      "fingerprint_stock": "05e0cc6071521982c914f573de49f227fa1aaf8cb904d7ba676262d287d2eb13",
+      "helpers": [
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "de272dd9c6c099f0bb33be6bd902f24c46b6c9c752a8b00c23cf66d5dc819317",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3V2-CRtouch-V4.2.2-V4.3.1.cfg": {
+      "adapted_bytes": 10871,
+      "adapted_sha256": "3d438df55d0f8d90805396ed16138c1e7bb0beb34ee160f06c2e50830663243f",
+      "bytes": 10871,
+      "catalog_ids": [
+        6
+      ],
+      "catalog_models": [
+        "Ender-3 V2 ABL"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "72616407eb71cc943894593329e8a6c2c460025bd8fff5b342c120a0e74e8b28",
+      "fingerprint_stock": "72616407eb71cc943894593329e8a6c2c460025bd8fff5b342c120a0e74e8b28",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "3d438df55d0f8d90805396ed16138c1e7bb0beb34ee160f06c2e50830663243f",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3V2-CRtouch-V4.2.7.cfg": {
+      "adapted_bytes": 8640,
+      "adapted_sha256": "1d55659d3cc6cf5eb89a2c1adcc709d7741546ee77654a6a261f4d4854d3a70d",
+      "bytes": 8640,
+      "catalog_ids": [
+        8
+      ],
+      "catalog_models": [
+        "Ender-3 V2 ABL"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "a272a7bcea1df1a82435bb60302271e46f3435da8e490cb63f651ba8df7796f6",
+      "fingerprint_stock": "a272a7bcea1df1a82435bb60302271e46f3435da8e490cb63f651ba8df7796f6",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "1d55659d3cc6cf5eb89a2c1adcc709d7741546ee77654a6a261f4d4854d3a70d",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3V2-Neo-CRtouch-V4.2.2.cfg": {
+      "adapted_bytes": 10789,
+      "adapted_sha256": "501fb07555904460932eace1c516a2724c352a3c48823a83a8e1edac95d33c62",
+      "bytes": 10789,
+      "catalog_ids": [
+        10
+      ],
+      "catalog_models": [
+        "Ender-3 V2 Neo"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "1173890b66a0d95f89820e058fcdcdf9724d835126d2edae7ee547544a39aa99",
+      "fingerprint_stock": "1173890b66a0d95f89820e058fcdcdf9724d835126d2edae7ee547544a39aa99",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "501fb07555904460932eace1c516a2724c352a3c48823a83a8e1edac95d33c62",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3V2-V4.2.7.cfg": {
+      "adapted_bytes": 8339,
+      "adapted_sha256": "2908e88205e328e008d2dfba02807bcbb321fbf53ed73adeee71340dbb29db71",
+      "bytes": 8339,
+      "catalog_ids": [
+        9
+      ],
+      "catalog_models": [
+        "Ender-3 V2"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "cbbe359ab94ed7301e7135adc4d9560b9ff3b50f7d854ebd5215092e964482d8",
+      "fingerprint_stock": "cbbe359ab94ed7301e7135adc4d9560b9ff3b50f7d854ebd5215092e964482d8",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "2908e88205e328e008d2dfba02807bcbb321fbf53ed73adeee71340dbb29db71",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3max-103.cfg": {
+      "adapted_bytes": 6543,
+      "adapted_sha256": "b42ba598150578de23d4b9cea66f3423bee298d860d41643985b2c7783efdd43",
+      "bytes": 6543,
+      "catalog_ids": [
+        11
+      ],
+      "catalog_models": [
+        "Ender-3 Max"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "5b549423169bb62412d9a4b3b93e0012465c31265081979fa424c92dc3b44600",
+      "fingerprint_stock": "5b549423169bb62412d9a4b3b93e0012465c31265081979fa424c92dc3b44600",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "b42ba598150578de23d4b9cea66f3423bee298d860d41643985b2c7783efdd43",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3maxNeo-103.cfg": {
+      "adapted_bytes": 6045,
+      "adapted_sha256": "8b0808a23078619d9fe9fb7974bcf9cf014cc0700da5fda85662d4d8c86d507f",
+      "bytes": 6045,
+      "catalog_ids": [
+        12
+      ],
+      "catalog_models": [
+        "Ender-3 Max Neo"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "c75edd828b310da2121a74c9472dac21f446a28e990618c9175d786243886e6a",
+      "fingerprint_stock": "c75edd828b310da2121a74c9472dac21f446a28e990618c9175d786243886e6a",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "8b0808a23078619d9fe9fb7974bcf9cf014cc0700da5fda85662d4d8c86d507f",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3pro-103.cfg": {
+      "adapted_bytes": 5486,
+      "adapted_sha256": "64f95e8467f85581e16ffa18ea89de78e9f92e8721176ebcd50d8f12726b4af9",
+      "bytes": 5486,
+      "catalog_ids": [
+        14
+      ],
+      "catalog_models": [
+        "Ender-3 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "94176506cbabdbf9c64fd400f03e0ee21cd5ee82a9674d120c311236b511994a",
+      "fingerprint_stock": "94176506cbabdbf9c64fd400f03e0ee21cd5ee82a9674d120c311236b511994a",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "64f95e8467f85581e16ffa18ea89de78e9f92e8721176ebcd50d8f12726b4af9",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3pro-AVR1284p.cfg": {
+      "adapted_bytes": 5182,
+      "adapted_sha256": "57b47e22abc5e10a4a452d355ed77b2f13b7fbcebf77aa707e7e4a683071c493",
+      "bytes": 5182,
+      "catalog_ids": [
+        18
+      ],
+      "catalog_models": [
+        "Ender-3 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "9d8290b53aa02620038ea50c37817554c53a269750e68b175b6f9e3c6f385714",
+      "fingerprint_stock": "9d8290b53aa02620038ea50c37817554c53a269750e68b175b6f9e3c6f385714",
+      "helpers": [
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "57b47e22abc5e10a4a452d355ed77b2f13b7fbcebf77aa707e7e4a683071c493",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3pro-CRtouch-V4.2.7.cfg": {
+      "adapted_bytes": 8224,
+      "adapted_sha256": "e774e4fd96fb74e716225238674e215313f40a8e964aeddc4539f0326371c351",
+      "bytes": 8224,
+      "catalog_ids": [
+        17
+      ],
+      "catalog_models": [
+        "Ender-3 Pro ABL"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "afe551a134a53c0875f6aef2bf9507ffd5a91cc2b68d9049d9a35b2877d5ff75",
+      "fingerprint_stock": "afe551a134a53c0875f6aef2bf9507ffd5a91cc2b68d9049d9a35b2877d5ff75",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "e774e4fd96fb74e716225238674e215313f40a8e964aeddc4539f0326371c351",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3pro-V4.2.7.cfg": {
+      "adapted_bytes": 8019,
+      "adapted_sha256": "18918d2dca35f60d488f9716bd7c4c08aa91e16231e81352689d62630fbcd674",
+      "bytes": 8019,
+      "catalog_ids": [
+        16
+      ],
+      "catalog_models": [
+        "Ender-3 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "18db372a64707dfc1c8b67b90096c593eeb506ff112b5f31907cc02c560543ab",
+      "fingerprint_stock": "18db372a64707dfc1c8b67b90096c593eeb506ff112b5f31907cc02c560543ab",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "18918d2dca35f60d488f9716bd7c4c08aa91e16231e81352689d62630fbcd674",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1-103.cfg": {
+      "adapted_bytes": 6063,
+      "adapted_sha256": "a21c239bb7294f8f446e3945c0d7e190c9638fffd1bd6125e10d308d42660fdb",
+      "bytes": 6063,
+      "catalog_ids": [
+        3
+      ],
+      "catalog_models": [
+        "Ender-3 S1"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "c4619e50eabbf4963ec78f0c3f03680f58e712b8092e31e158c96d13f289bdd3",
+      "fingerprint_stock": "c4619e50eabbf4963ec78f0c3f03680f58e712b8092e31e158c96d13f289bdd3",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "a21c239bb7294f8f446e3945c0d7e190c9638fffd1bd6125e10d308d42660fdb",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1-103_laser_print.cfg": {
+      "adapted_bytes": 2278,
+      "adapted_sha256": "2ce5b8fd96629b2e43119b61801ef9b2871e0538e114461f13e3e951bc514e8f",
+      "bytes": 2278,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "disabled_pending_safety",
+      "fingerprint_adapted": "e154889270b53bcd1ac5c758a1d6c2182de55f77c04c8532c21eb6d70e638060",
+      "fingerprint_stock": "e154889270b53bcd1ac5c758a1d6c2182de55f77c04c8532c21eb6d70e638060",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [
+        "Non-catalog laser profile uses removed output_pin maximum_mcu_duration=5 and high_throughput. Candidate [pwm_tool] migration caps duration at 3.0s; disabled pending dedicated laser safety validation."
+      ],
+      "sha256": "2ce5b8fd96629b2e43119b61801ef9b2871e0538e114461f13e3e951bc514e8f",
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Option 'maximum_mcu_duration' is not valid in section 'output_pin tool'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1-401-changce.cfg": {
+      "adapted_bytes": 5766,
+      "adapted_sha256": "735e781296240ff7bf279a424ce1cd943b3c54bb1170a1f5f099629b11fe8255",
+      "bytes": 5766,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "172a49a3125fba7a812f504bf5ca205be9bf1127a9a1f4c65f1ccefd62d5b35d",
+      "fingerprint_stock": "172a49a3125fba7a812f504bf5ca205be9bf1127a9a1f4c65f1ccefd62d5b35d",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "735e781296240ff7bf279a424ce1cd943b3c54bb1170a1f5f099629b11fe8255",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1-401.cfg": {
+      "adapted_bytes": 5786,
+      "adapted_sha256": "8550093a74d897497ee0f931911d50a6098eeb98f3dbd909c5d23ab873490960",
+      "bytes": 5786,
+      "catalog_ids": [
+        2
+      ],
+      "catalog_models": [
+        "Ender-3 S1"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "3a36c55abc7f4400122708347b73aee58c8e068d4e6108574bd1ea28ddbf3908",
+      "fingerprint_stock": "3a36c55abc7f4400122708347b73aee58c8e068d4e6108574bd1ea28ddbf3908",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "8550093a74d897497ee0f931911d50a6098eeb98f3dbd909c5d23ab873490960",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1plus-401.cfg": {
+      "adapted_bytes": 6440,
+      "adapted_sha256": "15b03c3582af9d5e1cb93d34f21f7b50203cc25206be2516723999b8f0c645f7",
+      "bytes": 6440,
+      "catalog_ids": [
+        19
+      ],
+      "catalog_models": [
+        "Ender-3 S1 Plus"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "12001969617cf3334f1f526d014197e11554e4ce509590925e28afddc41a2ef1",
+      "fingerprint_stock": "12001969617cf3334f1f526d014197e11554e4ce509590925e28afddc41a2ef1",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "15b03c3582af9d5e1cb93d34f21f7b50203cc25206be2516723999b8f0c645f7",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1pro-103.cfg": {
+      "adapted_bytes": 6059,
+      "adapted_sha256": "7504dae774ebead15e9495beecc559b44a2945bc2d3480dfdcac817440136a1d",
+      "bytes": 6059,
+      "catalog_ids": [
+        5
+      ],
+      "catalog_models": [
+        "Ender-3 S1 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "c4619e50eabbf4963ec78f0c3f03680f58e712b8092e31e158c96d13f289bdd3",
+      "fingerprint_stock": "c4619e50eabbf4963ec78f0c3f03680f58e712b8092e31e158c96d13f289bdd3",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "7504dae774ebead15e9495beecc559b44a2945bc2d3480dfdcac817440136a1d",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3s1pro-401.cfg": {
+      "adapted_bytes": 6059,
+      "adapted_sha256": "e8ad5652046d8af63d5731bdbf9c47e2d319488a7876583039941d575055bd4a",
+      "bytes": 6059,
+      "catalog_ids": [
+        4
+      ],
+      "catalog_models": [
+        "Ender-3 S1 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "c4619e50eabbf4963ec78f0c3f03680f58e712b8092e31e158c96d13f289bdd3",
+      "fingerprint_stock": "c4619e50eabbf4963ec78f0c3f03680f58e712b8092e31e158c96d13f289bdd3",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "e8ad5652046d8af63d5731bdbf9c47e2d319488a7876583039941d575055bd4a",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender3v2-V4.2.2-V4.3.1.cfg": {
+      "adapted_bytes": 10659,
+      "adapted_sha256": "74e945baea2452c9a7dc2778521c7958f4ae7af19df449c3c9b31c7c40479a0d",
+      "bytes": 10659,
+      "catalog_ids": [
+        7
+      ],
+      "catalog_models": [
+        "Ender-3 V2"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "79f45e4ae1db2bcc7b7c1acc1379ac4059a92287781018c834c3d15b51d90142",
+      "fingerprint_stock": "79f45e4ae1db2bcc7b7c1acc1379ac4059a92287781018c834c3d15b51d90142",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "74e945baea2452c9a7dc2778521c7958f4ae7af19df449c3c9b31c7c40479a0d",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender5plus-AVR2560.cfg": {
+      "adapted_bytes": 4776,
+      "adapted_sha256": "90070b1256028703ffb00df66c9c4ecc0da41a9ba20d8d44c2c071d228bc056a",
+      "bytes": 4775,
+      "catalog_ids": [
+        23
+      ],
+      "catalog_models": [
+        "Ender-5 Plus"
+      ],
+      "compatibility": "migrated",
+      "fingerprint_adapted": "004d34dde972efccf6be92e4aefe556b57a9e533b7aec0f3cab651672bcd0191",
+      "fingerprint_stock": "ccdf348049ef597ae3362167be883cde3e51dd42e8fd73ea75ca98884589964e",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [
+        {
+          "kind": "max_accel_to_decel",
+          "params": {
+            "minimum_cruise_ratio": "0.0"
+          },
+          "reason": "max_accel_to_decel removed; minimum_cruise_ratio = 1 - 7000/7000 = 0.0."
+        }
+      ],
+      "migrations_applied": [
+        "max_accel_to_decel"
+      ],
+      "reasons": [],
+      "sha256": "3e16567e3efab7ba4dbc62168e5065f2f10a49d75ab80495169cbcf89d8af5a6",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender5pro-103.cfg": {
+      "adapted_bytes": 5119,
+      "adapted_sha256": "7fd3163dea0fdc14f7cdf354b8741930d5d71ffcf81106e4d505cf9423fc0097",
+      "bytes": 5119,
+      "catalog_ids": [
+        24
+      ],
+      "catalog_models": [
+        "Ender-5 Pro"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "91124e79be5f2c17b37256fcaeb7812411af1fc4e5ea2fd002a48fd223afea17",
+      "fingerprint_stock": "91124e79be5f2c17b37256fcaeb7812411af1fc4e5ea2fd002a48fd223afea17",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "7fd3163dea0fdc14f7cdf354b8741930d5d71ffcf81106e4d505cf9423fc0097",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender5pro-CRtouch-103-V4.2.7.cfg": {
+      "adapted_bytes": 5521,
+      "adapted_sha256": "864f930fe2d3f5ab289c3d011e52d894a982ab0e80f1dfc86ed29e42e7e48c42",
+      "bytes": 5521,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "8c9f3da50fc15b8c8cfeef7e40492e640535adfe87d37b04a0ad309003b20acd",
+      "fingerprint_stock": "8c9f3da50fc15b8c8cfeef7e40492e640535adfe87d37b04a0ad309003b20acd",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "864f930fe2d3f5ab289c3d011e52d894a982ab0e80f1dfc86ed29e42e7e48c42",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender5pro-CRtouch-103.cfg": {
+      "adapted_bytes": 5516,
+      "adapted_sha256": "7320644ef1ed198e78cedfc5e1c9c94a2135527e3d38aaa2016d56a2064c89e3",
+      "bytes": 5516,
+      "catalog_ids": [
+        25
+      ],
+      "catalog_models": [
+        "Ender-5 Pro ABL"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "e436d656bd06bcbf9e9353b976114270fc68bfbb5f3bf24880fedf86e620bf13",
+      "fingerprint_stock": "e436d656bd06bcbf9e9353b976114270fc68bfbb5f3bf24880fedf86e620bf13",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "7320644ef1ed198e78cedfc5e1c9c94a2135527e3d38aaa2016d56a2064c89e3",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender5s1-401.cfg": {
+      "adapted_bytes": 5999,
+      "adapted_sha256": "771f9cdcee971cb6b06738c90b6db863b8f9d3a9e6d441dc9507a02521497e60",
+      "bytes": 5999,
+      "catalog_ids": [
+        21
+      ],
+      "catalog_models": [
+        "Ender-5 S1"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "b4aa2f9526e5cea0ccf3082a6a5267de1d9d3f259d1db1ee72ea42b0742fc001",
+      "fingerprint_stock": "b4aa2f9526e5cea0ccf3082a6a5267de1d9d3f259d1db1ee72ea42b0742fc001",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "771f9cdcee971cb6b06738c90b6db863b8f9d3a9e6d441dc9507a02521497e60",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender5s1-new-401.cfg": {
+      "adapted_bytes": 5737,
+      "adapted_sha256": "4cdfe6f6d8cc58672752e6c4a578723031926475d34bbcabc25a7c281cabe45a",
+      "bytes": 5737,
+      "catalog_ids": [
+        22
+      ],
+      "catalog_models": [
+        "Ender-5 S1"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "68491d3d08871bc17acce3b8ed57f92652776ac66326a97f1e5ec6f2bafd4003",
+      "fingerprint_stock": "68491d3d08871bc17acce3b8ed57f92652776ac66326a97f1e5ec6f2bafd4003",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "4cdfe6f6d8cc58672752e6c4a578723031926475d34bbcabc25a7c281cabe45a",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender6-103.cfg": {
+      "adapted_bytes": 6035,
+      "adapted_sha256": "45b58a92be1986b824b3544e8cdf4f8f1c2352bd86eeffc548de0c355cd3f870",
+      "bytes": 6035,
+      "catalog_ids": [
+        26
+      ],
+      "catalog_models": [
+        "Ender-6"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "6099d844897464c896d161c213a7377749d3b2302b41292ce2ac7cb010f83a76",
+      "fingerprint_stock": "6099d844897464c896d161c213a7377749d3b2302b41292ce2ac7cb010f83a76",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "45b58a92be1986b824b3544e8cdf4f8f1c2352bd86eeffc548de0c355cd3f870",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Ender7-103.cfg": {
+      "adapted_bytes": 4789,
+      "adapted_sha256": "476d6fd060a7dc2e7f7582c71ba396f14e0140ee69f88c30a52b9dd5f543a30f",
+      "bytes": 4789,
+      "catalog_ids": [
+        27
+      ],
+      "catalog_models": [
+        "Ender-7"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "db7ffa5621c31f264dc20eee0ef632be492a492cd133cd6ca20cd00cd183479a",
+      "fingerprint_stock": "db7ffa5621c31f264dc20eee0ef632be492a492cd133cd6ca20cd00cd183479a",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "476d6fd060a7dc2e7f7582c71ba396f14e0140ee69f88c30a52b9dd5f543a30f",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Flsun-Q5-407.cfg": {
+      "adapted_bytes": 7161,
+      "adapted_sha256": "74a4671b1be060ca4c3ebeba2b131b2fccd977b672a2dd28d8d8fa38b29ffbb8",
+      "bytes": 7153,
+      "catalog_ids": [
+        46
+      ],
+      "catalog_models": [
+        "Flsun Q5"
+      ],
+      "compatibility": "migrated",
+      "fingerprint_adapted": "3b16eecca8e2dbe1eebf2da6e32554737f9d242810ab90ed97f581c772e5ec0d",
+      "fingerprint_stock": "a6e2f100bf3369449eb3e948032ff8db9fb9c597892d8606c81ec0421e796fcb",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [
+        {
+          "kind": "max_accel_to_decel",
+          "params": {
+            "minimum_cruise_ratio": "0.3333333333333333"
+          },
+          "reason": "max_accel_to_decel removed; minimum_cruise_ratio = 1 - 2000/3000."
+        },
+        {
+          "kind": "flsun_save_config_alias",
+          "params": {},
+          "reason": "Vendor-only CX_SAVE_CONFIG is not present in pinned v0.14; its save-config calibration hook maps to standard SAVE_CONFIG."
+        }
+      ],
+      "migrations_applied": [
+        "max_accel_to_decel",
+        "flsun_save_config_alias"
+      ],
+      "reasons": [],
+      "sha256": "5bafbfda2c3cc28fe2a71e98453748c1a5a76f0235c6a21a84606899f1cca510",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Flsun-SR-407.cfg": {
+      "adapted_bytes": 9091,
+      "adapted_sha256": "472e36c13110b6cea63743762008368e6866528ebef013316dc9036286b8cd0a",
+      "bytes": 9098,
+      "catalog_ids": [
+        47
+      ],
+      "catalog_models": [
+        "Flsun SR"
+      ],
+      "compatibility": "migrated",
+      "fingerprint_adapted": "61794cf582b69f0a5a7c546e5afdaaa3be0babe332428b7aae80554af7da2032",
+      "fingerprint_stock": "f26b598f6144bb077d3788ee3bcdf9ecb52dead8d40774c3f2c868495866a8a9",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [
+        {
+          "kind": "max_accel_to_decel",
+          "params": {
+            "minimum_cruise_ratio": "0.5"
+          },
+          "reason": "max_accel_to_decel removed; minimum_cruise_ratio = 1 - 2000/4000."
+        },
+        {
+          "kind": "flsun_save_config_alias",
+          "params": {},
+          "reason": "Vendor-only CX_SAVE_CONFIG is not present in pinned v0.14; its save-config calibration hook maps to standard SAVE_CONFIG."
+        }
+      ],
+      "migrations_applied": [
+        "max_accel_to_decel",
+        "flsun_save_config_alias"
+      ],
+      "reasons": [],
+      "sha256": "32c1343e81bbf4db421991f54317780b21fb9d2f95b2402ad1809ced5edba7fb",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": "Option 'max_accel_to_decel' is not valid in section 'printer'",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Prusamini-407.cfg": {
+      "adapted_bytes": 6592,
+      "adapted_sha256": "b452d2e932469af6991ee341fa2965335b4b471f98b33fb611fcb5cc0f25093f",
+      "bytes": 6592,
+      "catalog_ids": [
+        48
+      ],
+      "catalog_models": [
+        "Prusa mini"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "4dfcf23b225a8661e03a59df941c1cc438a8c73d8f507964e977e75bf1ca70bc",
+      "fingerprint_stock": "4dfcf23b225a8661e03a59df941c1cc438a8c73d8f507964e977e75bf1ca70bc",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "b452d2e932469af6991ee341fa2965335b4b471f98b33fb611fcb5cc0f25093f",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Prusamini.cfg": {
+      "adapted_bytes": 5360,
+      "adapted_sha256": "9736a514fc4f0ecb07c51abb1f3f43c2380cb7c0d4a19da44c4cdec96ffbcf6c",
+      "bytes": 5360,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "8da34afb3c9475a3e864cb42dd91658becb7bb831aa0b1af540b93619904450e",
+      "fingerprint_stock": "8da34afb3c9475a3e864cb42dd91658becb7bb831aa0b1af540b93619904450e",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "9736a514fc4f0ecb07c51abb1f3f43c2380cb7c0d4a19da44c4cdec96ffbcf6c",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-Prusamk3s-AVR2560.cfg": {
+      "adapted_bytes": 6861,
+      "adapted_sha256": "dcdb314bd9fe9993388b4f27e984c64e664332acdef769f61ea55bc2ce6ff72f",
+      "bytes": 6861,
+      "catalog_ids": [
+        49
+      ],
+      "catalog_models": [
+        "Prusa MK3S"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "2286256b1c81c8e65385bd4f2febf6f6d815cf8cdc3c41e99e063bac0e69d3b5",
+      "fingerprint_stock": "2286256b1c81c8e65385bd4f2febf6f6d815cf8cdc3c41e99e063bac0e69d3b5",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "dcdb314bd9fe9993388b4f27e984c64e664332acdef769f61ea55bc2ce6ff72f",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-SermoonD1-103.cfg": {
+      "adapted_bytes": 5382,
+      "adapted_sha256": "fc186faff92e73a6ebbf29916c51081394118c35b9f85a5adbecb6aa1983ec54",
+      "bytes": 5382,
+      "catalog_ids": [
+        50
+      ],
+      "catalog_models": [
+        "Sermoon D1"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "d675a0f80bb48f136fe882a08e4727de16ea4ead53bf03fa237d546be8383687",
+      "fingerprint_stock": "d675a0f80bb48f136fe882a08e4727de16ea4ead53bf03fa237d546be8383687",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "fc186faff92e73a6ebbf29916c51081394118c35b9f85a5adbecb6aa1983ec54",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-ender3Neo-CRtouch-V4.2.2.cfg": {
+      "adapted_bytes": 6122,
+      "adapted_sha256": "7d3a7c30b650d13f3c9e1796eb0f0de77b96cbc218f7e05efc80ec6d0819d61c",
+      "bytes": 6122,
+      "catalog_ids": [
+        13
+      ],
+      "catalog_models": [
+        "Ender-3 Neo"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "fa7e353fb2607e73c71bd4e544b9a09479dad792cbc7f81a1ff0332b3f5a4c9e",
+      "fingerprint_stock": "fa7e353fb2607e73c71bd4e544b9a09479dad792cbc7f81a1ff0332b3f5a4c9e",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "7d3a7c30b650d13f3c9e1796eb0f0de77b96cbc218f7e05efc80ec6d0819d61c",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-ender3pro-AVR1284p.cfg": {
+      "adapted_bytes": 5202,
+      "adapted_sha256": "20b7a12e4c045252ba28b1ed17c1e5245121a725573834467cb53cb9a582d04e",
+      "bytes": 5202,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "compatible_non_catalog",
+      "fingerprint_adapted": "212cbcbdbc32fb6c00ec22a06a358711b543bdd5188561671536b3201f75566c",
+      "fingerprint_stock": "212cbcbdbc32fb6c00ec22a06a358711b543bdd5188561671536b3201f75566c",
+      "helpers": [
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "20b7a12e4c045252ba28b1ed17c1e5245121a725573834467cb53cb9a582d04e",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer-ender3pro-CRtouch-103.cfg": {
+      "adapted_bytes": 6080,
+      "adapted_sha256": "8ffe85a23e7b4fb6aa2148586fd948355026b05a61b32c5daa0805bb8e79c7c2",
+      "bytes": 6080,
+      "catalog_ids": [
+        15
+      ],
+      "catalog_models": [
+        "Ender-3 Pro ABL"
+      ],
+      "compatibility": "ready",
+      "fingerprint_adapted": "a0b62ee35079e89c29e15aab9197eb0f753a0e49a79858dfbbeed3d91834fd15",
+      "fingerprint_stock": "a0b62ee35079e89c29e15aab9197eb0f753a0e49a79858dfbbeed3d91834fd15",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [],
+      "sha256": "8ffe85a23e7b4fb6aa2148586fd948355026b05a61b32c5daa0805bb8e79c7c2",
+      "validation": {
+        "adapted": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        },
+        "original": {
+          "error": null,
+          "ok": true,
+          "warnings": []
+        }
+      }
+    },
+    "printer_test.cfg": {
+      "adapted_bytes": 6617,
+      "adapted_sha256": "2c225abec0cc326c26240208d8c3d038dee27d50e52993bd46be5623c54665e4",
+      "bytes": 6617,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "excluded_test_fixture",
+      "fingerprint_adapted": "a78504671602f6dcde36495f92bff7f6e9c90cc7a97bc41c0836de29238cd998",
+      "fingerprint_stock": "a78504671602f6dcde36495f92bff7f6e9c90cc7a97bc41c0836de29238cd998",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [
+        "Test fixture missing required bltouch z_offset; not a printer model."
+      ],
+      "sha256": "2c225abec0cc326c26240208d8c3d038dee27d50e52993bd46be5623c54665e4",
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Option 'z_offset' in section 'bltouch' must be specified",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    },
+    "printer_user.cfg": {
+      "adapted_bytes": 6461,
+      "adapted_sha256": "22e28be9b29d4cfbefa27a6cf4b8b1b3e8ed840aeb73a6351e5f3d95098a5f67",
+      "bytes": 6461,
+      "catalog_ids": [],
+      "catalog_models": [],
+      "compatibility": "excluded_user_placeholder",
+      "fingerprint_adapted": "82d580676b7eef0235bdb521e8cc5d83245b54d75f7ca4cc6f95c11ed0f51a7f",
+      "fingerprint_stock": "82d580676b7eef0235bdb521e8cc5d83245b54d75f7ca4cc6f95c11ed0f51a7f",
+      "helpers": [
+        "cx_gmcro.cfg",
+        "cx_printer.cfg",
+        "timelapse.cfg"
+      ],
+      "migrations": [],
+      "migrations_applied": [],
+      "reasons": [
+        "User placeholder missing required heater_bed control/PID; not a printer model."
+      ],
+      "sha256": "22e28be9b29d4cfbefa27a6cf4b8b1b3e8ed840aeb73a6351e5f3d95098a5f67",
+      "validation": {
+        "adapted": null,
+        "original": {
+          "error": "Option 'control' in section 'heater_bed' must be specified",
+          "ok": false,
+          "warnings": []
+        }
+      }
+    }
+  },
+  "schema": "sonicpad-bootguide-compat/1",
+  "stock_config_dir": "/usr/share/klipper-brain/printer_config/config",
+  "total_catalog_models": 50,
+  "total_presets": 62
+}

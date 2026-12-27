@@ -35,19 +35,15 @@ VENDOR_ROOT = Path("/root/phase3e-build/final-extract")
 VENDOR_ARM_BIN = VENDOR_ROOT / "usr/share/gcc-arm-none-eabi/bin"
 VENDOR_AVR_BIN = VENDOR_ROOT / "usr/share/avr-gcc/bin"
 
-# F103 64KiB-bootloader profiles are intentionally not built. Pinned Klipper
-# v0.14.0 src/stm32/Kconfig declares FLASH_SIZE=0x10000 for MACH_STM32F103
-# (non-x6), so a 64KiB bootloader leaves zero bytes for the application. The
-# stock CR-10 Smart/Pro configs request that combination, but no valid v0.14
-# image can be produced without changing the pinned source. Block explicitly
-# rather than shipping a stale legacy binary.
-BLOCKED_TARGETS = {
-    "f103_64k_usart1": (
-        "Pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000; "
-        "a 64KiB bootloader leaves 0 application bytes. CR-10 Smart/Pro F103 "
-        "64KiB rows are blocked pending an upstream-supported flash geometry."
-    ),
-}
+# Upstream Klipper v0.14.0 supports the STM32F103 64KiB bootloader: Kconfig
+# STM32_FLASH_START_10000 is enabled for MACH_STM32F1 (which includes
+# MACH_STM32F103), and src/generic/armcm_link.lds.S uses FLASH_SIZE=0x10000 as
+# the application-region LENGTH at 0x8010000.  Earlier builder code mistook
+# FLASH_SIZE for total physical flash (limit=FLASH_SIZE-offset => 0) and wrongly
+# blocked the two stock CR-10 Smart/Pro F103 rows.  The builder now models the
+# 64KiB application region and the 512KiB physical STM32F103xE capacity
+# separately; f103_64k_usart1_pa0 is built and offline-validated.
+BLOCKED_TARGETS = {}
 
 TARGETS = {
     "f103_28k_usart1_gd32safe": {
@@ -64,6 +60,21 @@ CONFIG_STM32_SERIAL_USART1=y
 CONFIG_SERIAL_BAUD=250000
 """,
         "evidence": "Stock configs: STM32F103, 28KiB bootloader, USART1 PA10/PA9. Ender-3 Neo/Pro V4.2.2 configs also warn 2022 boards may carry GD32F103, so this shared build disables SWD at startup (no affected config uses PA13/PA14) and covers both documented chips.",
+    },
+    "f103_64k_usart1_pa0": {
+        "profile": "STM32F103",
+        "config": """CONFIG_LOW_LEVEL_OPTIONS=y
+CONFIG_MACH_STM32=y
+CONFIG_MACH_STM32F103=y
+CONFIG_BOARD_DIRECTORY="stm32"
+CONFIG_MCU="stm32f103xe"
+CONFIG_STM32_FLASH_START_10000=y
+CONFIG_STM32_CLOCK_REF_8M=y
+CONFIG_STM32_SERIAL_USART1=y
+CONFIG_SERIAL_BAUD=250000
+CONFIG_INITIAL_PINS="PA0"
+""",
+        "evidence": "Upstream Klipper v0.14 supports STM32F103 64KiB bootloader (commit 91a27ef; Kconfig STM32_FLASH_START_10000 + MACH_STM32F1); stock CR-10 Smart/Pro CR-FDM-v2.5.S1 configs explicitly request STM32F103, 64KiB bootloader, USART1, 250000; Pro requires PA0 high. Klipper's generic linker gives a 64KiB application region at 0x8010000; the 34,784-byte image fits; physical STM32F103xE flash is 512KiB. Offline build only; physical host/MCU validation not run.",
     },
     "f401_64k_usart1": {
         "profile": "STM32F401",
@@ -216,6 +227,10 @@ OUTPUTS = {
         ("klipper_103_v02.bin", "klipper.bin"),
         ("klipper_103_28KBBootloader_CR10Smart_v02.bin", "klipper.bin"),
         ("klipper_ender7_103_v02.bin", "klipper.bin"),
+    ],
+    "f103_64k_usart1_pa0": [
+        ("klipper_103_64KBBootloader_CR10Smart_v02.bin", "klipper.bin"),
+        ("serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin", "klipper.bin"),
     ],
     "f401_64k_usart1": [
         ("STM32F4_UPDATE/klipper_401_v02.bin", "klipper.bin"),
@@ -464,8 +479,8 @@ def main(argv=None):
         15: "V4.2.2 config warns it may carry GD32F103 instead of STM32F103; the shared F103 28KiB build disables SWD at startup so it covers both documented chips.",
         33: "Shared vendor 64KiB F401 path is built with PA0 high because CR-10 Smart Pro requires it; the non-Pro CR-10 Smart config does not use PA0.",
         34: "Stock config requires PA0 GPIO high at startup; generated build sets CONFIG_INITIAL_PINS=PA0.",
-        32: "Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leaves 0 application bytes. No valid v0.14 F103 64KiB build exists without changing pinned source.",
-        35: "Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leaves 0 application bytes. The F401 Smart Pro variant (row 34) is restored; use it only if the board really has an STM32F401.",
+        32: "Restored via genuine upstream STM32F103 64KiB bootloader support. Shared PA0-high build (same vendor asset for rows 32/35); non-Pro config does not use PA0. Offline build valid, physical MCU validation not run.",
+        35: "Restored via genuine upstream STM32F103 64KiB bootloader support; stock config requires PA0 high. Shared vendor asset with row 32. Offline build valid, physical MCU validation not run. The F401 Smart Pro variant (row 34) remains available if the board really has STM32F401.",
         46: "Flsun Q5 directory contains both generated variants: Robin_nano.bin (STM32F103 28KiB USART3, MKS XOR) and Robin_nano35.bin (STM32F407 32KiB USART3 + !PC6,!PD13). F407 settings rest on community evidence; confirm board revision before flashing.",
         47: "Flsun SR directory contains Robin_nano_v3.bin (MKS Robin Nano V3: STM32F407 48KiB 8MHz USB) only. The legacy firmware.bin (early SKR variant) was not generated/validated; confirm board is MKS Robin Nano V3.",
         48: "Prusa Mini STM32F407 128KiB+512B bootloader, USB; direct flash request is forwarded to the original vendor implementation only when the generated asset path exists.",
@@ -569,7 +584,7 @@ def main(argv=None):
             overall = "blocked_unsupported"
             m["conditions"].append("GD32F303RET6 has no pinned Klipper v0.14 target/profile and no proven v0.14 build; legacy vendor binary remains quarantined only.")
         if mid in (32, 35):
-            overall = "blocked_unsupported"
+            overall = "restored_offline_conditional"
         if mid == 47:
             overall = "restored_offline_conditional_mks_only"
         if mid == 21 or mid == 22:

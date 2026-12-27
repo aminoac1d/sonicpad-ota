@@ -100,7 +100,15 @@ def validate_firmware(profile, elf_path, bin_path):
         if elf["entry"] not in allowed_entries:
             raise ElfError("ELF entry 0x%x does not match allowed %s" %
                            (elf["entry"], ", ".join("0x%x" % x for x in allowed_entries)))
-        limit = profile["flash_size"] - offset
+        # Klipper's generic armcm linker places the application at
+        # CONFIG_FLASH_APPLICATION_ADDRESS with LENGTH=CONFIG_FLASH_SIZE.  On
+        # STM32F103, FLASH_SIZE (0x10000) is the application-region length, not
+        # the total physical part capacity (F103xE has 512KiB).  Enforce both
+        # the upstream linker region and the physical flash boundary.
+        app_limit = profile.get("app_flash_size", profile["flash_size"])
+        physical = profile.get("physical_flash_size", profile["flash_size"])
+        available = physical - offset
+        limit = app_limit if available >= app_limit else max(0, available)
         if image is not None:
             if len(image) > limit:
                 raise ElfError("binary size %d exceeds flash limit %d" % (len(image), limit))

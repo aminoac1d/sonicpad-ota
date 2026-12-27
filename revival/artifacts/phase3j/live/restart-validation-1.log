@@ -1,0 +1,17 @@
+=== before original restart endpoint ===
+server_info 200 {"result":{"klippy_connected":false,"klippy_state":"disconnected","components":["secrets","template","klippy_connection","jsonrpc","internal_transport","application","websockets","database","dbus_manager","file_manager","authorization","klippy_apis","shell_command","machine","data_store","proc_stats","job_state","job_queue","history","http_client","announcements","webcam","extensions","octoprint_compat"],"failed_components":[],"registered_directories":["config","logs","gcodes"],"warnings":[],"we
+printer_info 404
+restart_endpoint_http 200 elapsed 0.23 body {"code": "0000", "msg": "success", "data": null}
+poll 0 {"connected": null, "klippy_state": null, "printer_http": null, "state": null, "state_message": ""}
+poll 3 {"connected": true, "klippy_state": "ready", "printer_http": 200, "state": "ready", "state_message": "Printer is ready"}
+ready True last {"connected": true, "klippy_state": "ready", "printer_http": 200, "state": "ready", "state_message": "Printer is ready"}
+query_http 200
+mcu {"mcu_version": null, "mcu_build_versions": null, "mcu_constants": null, "last_stats": null}
+print_stats null
+serial [('usb_serial_2', '/dev/ttyUSB0')]
+temp_query_http 200
+health {"current": "rc7", "failure_streak": 0, "healthy": true, "last_error": "slot 2: Klipper not ready: klippy_state=None klippy_connected=None; slot 2: Moonraker port 7126 unreachable", "last_sample_utc": "2026-12-27T10:51:17Z", "sample_count": 162, "trial": null, "trial_result": null}
+health_klipper_errors []
+health_errors []
+timelapse_sha256 932de2926d29b21c681b8892d3d12e16c96de05cdc476dcf2afd8618dba00873
+printer_cfg_sha256 9c18098f1338e4e6dea76596f7c1a61eca6cc154c9d2571a2a79db1e762dfeae

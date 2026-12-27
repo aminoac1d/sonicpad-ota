@@ -1,0 +1,174 @@
+2026-12-27T10:28:40Z
+35634.00 121644.37
+=== printer_state ===
+{
+  "busy_slots": [],
+  "configured_slots": [
+    2
+  ],
+  "failed_slots": [],
+  "safe_to_restart": false,
+  "schema": "sonicpad-printer-state/1",
+  "slots": [
+    {
+      "config_dir": "/mnt/UDISK/printer_config",
+      "configured": false,
+      "klipper_expected": false,
+      "klipper_processes": 0,
+      "klipper_service": "klipper_service",
+      "logs_dir": "/mnt/UDISK/printer_logs",
+      "moonraker_cfg": "/mnt/UDISK/printer_config/moonraker.conf",
+      "moonraker_expected": true,
+      "moonraker_reachable": true,
+      "moonraker_service": "moonraker_service",
+      "port": 7125,
+      "printer_cfg": "/mnt/UDISK/printer_config/printer.cfg",
+      "probe": {
+        "error": "print_stats: HTTP 404 on /printer/objects/query?print_stats",
+        "http_ok": true,
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "moonraker_version": "v0.11.0+985c1d0",
+        "print_state": null,
+        "print_stats_present": false,
+        "reachable": true
+      },
+      "service_enabled": true,
+      "service_failure": false,
+      "slot": 1,
+      "state": "unused",
+      "stock_config_dir": "/usr/share/klipper-brain/printer_config",
+      "suffix": "",
+      "uds": "/tmp/klippy_uds",
+      "uds_exists": false
+    },
+    {
+      "config_dir": "/mnt/UDISK/printer_config2",
+      "configured": true,
+      "klipper_expected": true,
+      "klipper_processes": 1,
+      "klipper_service": "klipper_service.2",
+      "logs_dir": "/mnt/UDISK/printer_logs2",
+      "moonraker_cfg": "/mnt/UDISK/printer_config2/moonraker.conf",
+      "moonraker_expected": true,
+      "moonraker_reachable": true,
+      "moonraker_service": "moonraker_service.2",
+      "port": 7126,
+      "printer_cfg": "/mnt/UDISK/printer_config2/printer.cfg",
+      "probe": {
+        "error": "print_stats missing",
+        "http_ok": true,
+        "klippy_connected": true,
+        "klippy_state": "error",
+        "moonraker_version": "v0.11.0+985c1d0",
+        "print_state": null,
+        "print_stats_present": false,
+        "reachable": true
+      },
+      "service_enabled": true,
+      "service_failure": false,
+      "slot": 2,
+      "state": "unknown",
+      "stock_config_dir": "/usr/share/klipper-brain/printer_config2",
+      "suffix": "2",
+      "uds": "/tmp/klippy_uds2",
+      "uds_exists": true
+    },
+    {
+      "config_dir": "/mnt/UDISK/printer_config3",
+      "configured": false,
+      "klipper_expected": false,
+      "klipper_processes": 0,
+      "klipper_service": "klipper_service.3",
+      "logs_dir": "/mnt/UDISK/printer_logs3",
+      "moonraker_cfg": "/mnt/UDISK/printer_config3/moonraker.conf",
+      "moonraker_expected": true,
+      "moonraker_reachable": true,
+      "moonraker_service": "moonraker_service.3",
+      "port": 7127,
+      "printer_cfg": "/mnt/UDISK/printer_config3/printer.cfg",
+      "probe": {
+        "error": "print_stats: HTTP 404 on /printer/objects/query?print_stats",
+        "http_ok": true,
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "moonraker_version": "v0.11.0+985c1d0",
+        "print_state": null,
+        "print_stats_present": false,
+        "reachable": true
+      },
+      "service_enabled": true,
+      "service_failure": false,
+      "slot": 3,
+      "state": "unused",
+      "stock_config_dir": "/usr/share/klipper-brain/printer_config3",
+      "suffix": "3",
+      "uds": "/tmp/klippy_uds3",
+      "uds_exists": false
+    },
+    {
+      "config_dir": "/mnt/UDISK/printer_config4",
+      "configured": false,
+      "klipper_expected": false,
+      "klipper_processes": 0,
+      "klipper_service": "klipper_service.4",
+      "logs_dir": "/mnt/UDISK/printer_logs4",
+      "moonraker_cfg": "/mnt/UDISK/printer_config4/moonraker.conf",
+      "moonraker_expected": true,
+      "moonraker_reachable": true,
+      "moonraker_service": "moonraker_service.4",
+      "port": 7128,
+      "printer_cfg": "/mnt/UDISK/printer_config4/printer.cfg",
+      "probe": {
+        "error": "print_stats: HTTP 404 on /printer/objects/query?print_stats",
+        "http_ok": true,
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "moonraker_version": "v0.11.0+985c1d0",
+        "print_state": null,
+        "print_stats_present": false,
+        "reachable": true
+      },
+      "service_enabled": true,
+      "service_failure": false,
+      "slot": 4,
+      "state": "unused",
+      "stock_config_dir": "/usr/share/klipper-brain/printer_config4",
+      "suffix": "4",
+      "uds": "/tmp/klippy_uds4",
+      "uds_exists": false
+    }
+  ],
+  "success": false,
+  "unknown_slots": [
+    2
+  ],
+  "unused_slots": [
+    1,
+    3,
+    4
+  ],
+  "userdata": "/mnt/UDISK"
+}
+
+=== moonraker slot2 printer info ===
+http://127.0.0.1:7126/printer/info {"state": "error", "state_message": "Include file '/mnt/UDISK//printer_config2/timelapse.cfg' does not exist\n\nOnce the underlying issue is corrected, use the \"RESTART\"\ncommand to reload the config and restart the host software.\nPrinter is halted\n"}
+http://127.0.0.1:7126/server/info {"klippy_connected": true, "klippy_state": "error", "warnings": []}
+=== relevant processes ===
+ 1635 root     1915m S    qt-browser --no-sandbox -platform eglfs --js-flags=--no-icu-timezone-data
+ 1819 root     21900 S    /usr/bin/python3.7 /usr/lib/sonicpad/health_supervisor.py --root /mnt/UDISK/sonicpad --interval 5
+ 1850 root      465m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 -m mcu_builder.routing_proxy --port 8005 --upstream htt
+ 1927 root      109m S<   /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/klipper/klippy/klippy.py /m
+ 1997 root      182m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 /usr/lib/sonicpad/mcu_builder.service_compat.py mcu_bui
+ 2054 root     1438m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3309 root      553m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3401 root      954m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+=== recent upload/config state ===
+-rwxr-xrwx    1 root     root             0 Dec 26 07:56 /mnt/UDISK/printer_config/printer.cfg
+-rw-r--r--    1 root     root             0 Jan  1  2020 /mnt/UDISK/printer_config/timelapse.cfg
+-rwxr-xrwx    1 root     root          6204 Dec 27 01:35 /mnt/UDISK/printer_config2/printer.cfg
+=== serial ===
+ls: /dev/serial/by-id/: No such file or directory
+=== idle marker ===
+no-trial
+no-restart-pending

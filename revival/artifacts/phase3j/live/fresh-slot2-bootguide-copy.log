@@ -1,0 +1,75 @@
+fresh_slot_backup /mnt/UDISK/sonicpad/bootguide-backups/fresh-slot2-before-bootguide-20261227T105533Z [{"name": "printer.cfg", "bytes": 6172, "sha256": "9c18098f1338e4e6dea76596f7c1a61eca6cc154c9d2571a2a79db1e762dfeae"}, {"name": "cx_printer.cfg", "bytes": 55, "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"}, {"name": "cx_gmcro.cfg", "bytes": 101, "sha256": "1cf6e5e0fd391108ccce13cef2198bab7f6ead56a092b96b4531d7419c280430"}, {"name": "timelapse.cfg", "bytes": 21947, "sha256": "932de2926d29b21c681b8892d3d12e16c96de05cdc476dcf2afd8618dba00873"}, {"name": "moonraker.conf", "bytes": 919, "sha256": "e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7"}]
+removed_helpers ["cx_printer.cfg", "cx_gmcro.cfg", "timelapse.cfg"]
+bootguide_copy_http 200
+bootguide_copy_body {"code": "0000", "msg": "success", "data": null}
+slot_after [{"name": "printer.cfg", "bytes": 6172, "sha256": "9c18098f1338e4e6dea76596f7c1a61eca6cc154c9d2571a2a79db1e762dfeae"}, {"name": "cx_printer.cfg", "bytes": 55, "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"}, {"name": "cx_gmcro.cfg", "bytes": 101, "sha256": "1cf6e5e0fd391108ccce13cef2198bab7f6ead56a092b96b4531d7419c280430"}, {"name": "timelapse.cfg", "bytes": 21947, "sha256": "932de2926d29b21c681b8892d3d12e16c96de05cdc476dcf2afd8618dba00873"}]
+state bootguide-middleware-last.json {
+  "request": {
+    "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender3s1plus-401.cfg",
+    "slot": 2,
+    "slot_dir": "/mnt/UDISK/printer_config2",
+    "target_path": "/mnt/UDISK/printer_config2/printer.cfg"
+  },
+  "result": {
+    "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T105534Z-printer_config2-24804",
+    "blocked": false,
+    "changed": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "compatibility": "ready",
+    "errors": [],
+    "helpers": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "migrations_applied": [],
+    "ok": true,
+    "preserved": [],
+    "preset": "printer-Ender3s1plus-401.cfg",
+    "schema": "sonicpad-bootguide-slot-result/1",
+    "slot_dir": "/mnt/UDISK/printer_config2",
+    "validation": {
+      "engine": "klipper-v0.14+c9559fa",
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "updated_utc": "2026-12-27T10:55:36Z"
+}
+
+state bootguide-slot-printer_config2.json {
+  "result": {
+    "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T105534Z-printer_config2-24804",
+    "blocked": false,
+    "changed": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "compatibility": "ready",
+    "errors": [],
+    "helpers": [
+      "cx_gmcro.cfg",
+      "cx_printer.cfg",
+      "timelapse.cfg"
+    ],
+    "migrations_applied": [],
+    "ok": true,
+    "preserved": [],
+    "preset": "printer-Ender3s1plus-401.cfg",
+    "schema": "sonicpad-bootguide-slot-result/1",
+    "slot_dir": "/mnt/UDISK/printer_config2",
+    "validation": {
+      "engine": "klipper-v0.14+c9559fa",
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    }
+  },
+  "updated_utc": "2026-12-27T10:55:36Z"
+}
+

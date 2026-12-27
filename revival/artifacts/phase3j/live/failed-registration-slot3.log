@@ -1,0 +1,28 @@
+slot3_before [{"rel": ".moonraker.conf.bkp", "bytes": 559, "sha256": "75438c207f856d07423e6ca35885be00ac9e85795624eb8953757163dd977a61"}, {"rel": "cx_printer.cfg", "bytes": 56, "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78"}, {"rel": "moonraker.conf", "bytes": 919, "sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81"}, {"rel": "moonraker_bak.conf", "bytes": 919, "sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81"}]
+slot3_paths_before [".moonraker.conf.bkp", "cx_printer.cfg", "moonraker.conf", "moonraker_bak.conf"]
+failed_registration_http 200
+failed_registration_body {"code": "4331", "msg": "Printer configuration compatibility check failed: Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation.", "data": {"reason": "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation."}}
+slot3_after [{"rel": ".moonraker.conf.bkp", "bytes": 559, "sha256": "75438c207f856d07423e6ca35885be00ac9e85795624eb8953757163dd977a61"}, {"rel": "cx_printer.cfg", "bytes": 56, "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78"}, {"rel": "moonraker.conf", "bytes": 919, "sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81"}, {"rel": "moonraker_bak.conf", "bytes": 919, "sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81"}]
+slot3_paths_after [".moonraker.conf.bkp", "cx_printer.cfg", "moonraker.conf", "moonraker_bak.conf"]
+slot3_unchanged True
+state bootguide-middleware-last.json {
+  "request": {
+    "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender-3V3SE.cfg",
+    "slot": 3,
+    "slot_dir": "/mnt/UDISK/printer_config3",
+    "target_path": "/mnt/UDISK/printer_config3/printer.cfg"
+  },
+  "result": {
+    "blocked": true,
+    "compatibility": "unsupported",
+    "errors": [
+      "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation."
+    ],
+    "ok": false
+  },
+  "updated_utc": "2026-12-27T11:00:12Z",
+  "vendor_called": false
+}
+
+slot2_printer_info {"result":{"state":"ready","state_message":"Printer is ready","hostname":"spad-d399","klipper_path":"/mnt/UDISK/sonicpad/releases/rc7/klipper","python_path":"/mnt/UDISK/sonicpad/current/python/bin/python3.12","process_id":25322,"user_id":0,"group_id":0,"log_file":"/mnt/UDISK//printer_logs2/klippy.log","config_file":"/mnt/UDISK//printer_config2/printer.cfg","software_version":"v0.14.0+c9559fa","cpu_info":"4 core ARMv8 Processor rev 4 (v8l)"}}
+health {"healthy": true, "last_error": "slot 2: Klipper not ready: klippy_state=None klippy_connected=None; slot 2: Moonraker port 7126 unreachable"}

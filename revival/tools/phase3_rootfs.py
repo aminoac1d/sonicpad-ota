@@ -171,7 +171,9 @@ def install_assets(tree):
     libdir.mkdir(parents=True, exist_ok=True)
     for name in ("phase3_release.py", "c3_lifecycle.py", "phase3_runtime_manager.py",
                  "printer_state.py", "service_control.py",
-                 "legacy_moonraker_migration.py", "moonraker_config.py"):
+                 "legacy_moonraker_migration.py", "moonraker_config.py",
+                 "phase3j_bootguide_compat.py",
+                 "phase3j_klipper_config_check.py"):
         src = HERE / name
         require(src.is_file(), "missing runtime manager module: " + name)
         dest = libdir / name
@@ -839,6 +841,8 @@ def main(argv=None):
                 "--rc7-architecture requires rc7 release/rootfs labels")
         rc7_result = phase3h_rc7_boot.install(
             args.tree, args.release_version, args.rootfs_version)
+        import phase3j_bootguide_hotfix
+        phase3j_bootguide_hotfix.install_rootfs(args.tree)
     manifest = build_manifest(args.tree, args, seed_sha, release_sha,
                               args.release_version)
     if ota_result is not None:

@@ -1,0 +1,73 @@
+{
+  "backup_root": "/mnt/UDISK/sonicpad/recovery-backups/bootguide-compat-hotfix-20261227c",
+  "changed": [
+    "usr/lib/sonicpad/phase3j_bootguide_compat.py"
+  ],
+  "created_utc": "2026-12-27T10:59:11Z",
+  "policy": {
+    "deploys_bootguide_asset_files": true,
+    "no_mcu_flashing": true,
+    "no_printer_config_writes": true,
+    "no_rc8_build": true
+  },
+  "rows": [
+    {
+      "changed": true,
+      "existed": true,
+      "new_sha256": "f8a901740040de8d8e02c0ea82e76ce5e7266f914442f5823df556044f668a5e",
+      "old_sha256": "29d31a5329366d64404ba1ac189c54ad1b77aa4511e4ec6d026b99bd231c2da4",
+      "rel": "usr/lib/sonicpad/phase3j_bootguide_compat.py"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "88c4920268c46dcf02541aafe00cf5b586404a3db55c546700a59a922e8a1498",
+      "old_sha256": "88c4920268c46dcf02541aafe00cf5b586404a3db55c546700a59a922e8a1498",
+      "rel": "usr/lib/sonicpad/phase3j_klipper_config_check.py"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "e5c30fe7b64debf527c59108817f04262dc5756c03eb738caa85ef2bbca61239",
+      "old_sha256": "e5c30fe7b64debf527c59108817f04262dc5756c03eb738caa85ef2bbca61239",
+      "rel": "usr/lib/sonicpad/bootguide-compat-manifest.json"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+      "old_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+      "rel": "usr/share/klipper-brain/bootguide-manifest.json"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+      "old_sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+      "rel": "usr/lib/sonicpad/health_supervisor.py"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "14cce0fd0133db11058fdb7b94ce2dd294759851be27125d4bb4d8ad5c7aea4c",
+      "old_sha256": "14cce0fd0133db11058fdb7b94ce2dd294759851be27125d4bb4d8ad5c7aea4c",
+      "rel": "usr/lib/sonicpad/printer_state.py"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+      "old_sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+      "rel": "usr/lib/sonicpad/runtime_boot.sh"
+    },
+    {
+      "changed": false,
+      "existed": true,
+      "new_sha256": "a8a39255f8b6255d7c3bb731a50e017e2c5f9ad8f9986cd865e5226e74af8c5a",
+      "old_sha256": "a8a39255f8b6255d7c3bb731a50e017e2c5f9ad8f9986cd865e5226e74af8c5a",
+      "rel": "usr/share/klipper-brain/CrealityPrint/manage.py"
+    }
+  ],
+  "schema": "sonicpad-phase3j-bootguide-hotfix/1",
+  "status": "applied"
+}

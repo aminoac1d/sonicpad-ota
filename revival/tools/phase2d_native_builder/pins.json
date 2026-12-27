@@ -31,8 +31,8 @@
       "target_path": "builder/mcu_builder/core.py"
     },
     {
-      "bytes": 6375,
-      "sha256": "1da9cbe9877ac4c72e0ab16ad88c7ebe9172e5958f9120e7788640e98e19df92",
+      "bytes": 6964,
+      "sha256": "3511a41a074b294b9bc28c708f15cdde199c6480f422731b5c1a7134d890b622",
       "source_path": "mcu_builder/elfcheck.py",
       "target_path": "builder/mcu_builder/elfcheck.py"
     },
@@ -43,8 +43,8 @@
       "target_path": "builder/mcu_builder/eligibility.py"
     },
     {
-      "bytes": 14528,
-      "sha256": "efaacf8848978022d11a6acf364ab17644b8e2a6328f1b273e40f909e2b70ae3",
+      "bytes": 17703,
+      "sha256": "ee1d868ed22b48c56564b854f3ca90e2f0e5af3ab45055e73d08113d5e8304bc",
       "source_path": "mcu_builder/profiles.py",
       "target_path": "builder/mcu_builder/profiles.py"
     },

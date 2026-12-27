@@ -1,0 +1,26 @@
+=== before ===
+2026-12-27T10:37:49Z
+ 1819 root     21900 R    /usr/bin/python3.7 /usr/lib/sonicpad/health_supervisor.py --root /mnt/UDISK/sonicpad --interval 5
+ 2054 root     1438m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3309 root      553m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3401 root      954m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+=== restart health supervisor ===
+ 2054 root     1438m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3309 root      553m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3401 root      954m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+16216 root     21540 R    /usr/bin/python3.7 /usr/lib/sonicpad/health_supervisor.py --root /mnt/UDISK/sonicpad --interval 5
+=== health after restart (expect healthy false / Klipper error) ===
+{"current": "rc7", "failure_streak": 2, "healthy": false, "last_error": "slot 2: Klipper not ready: Include file '/mnt/UDISK//printer_config2/timelapse.cfg' does not exist", "last_sample_utc": "2026-12-27T10:37:57Z", "sample_count": 2, "trial": null, "trial_result": null}
+klipper_errors ["slot 2: Klipper not ready: Include file '/mnt/UDISK//printer_config2/timelapse.cfg' does not exist"]
+errors ["slot 2: Klipper not ready: Include file '/mnt/UDISK//printer_config2/timelapse.cfg' does not exist"]
+=== restart Django to activate manage.py middleware wrapper ===
+django_wait_seconds=1 http=200
+=== after Django restart ===
+ 2019 root      3296 S    {S99cxgunicorn} /bin/sh /etc/rc.common /etc/rc.d/S99cxgunicorn boot
+ 2054 root     1438m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3309 root      553m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+ 3401 root      954m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload
+=== django log tail ===
+sh: nohup: not found
+=== serial now ===
+ls: /dev/serial/by-id/: No such file or directory

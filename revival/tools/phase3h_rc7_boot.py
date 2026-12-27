@@ -17,6 +17,7 @@ from pathlib import Path
 import stat
 
 import phase3h_overlay_migration as overlay
+import phase3j_bootguide_hotfix as bootguide_hotfix
 
 INIT_REL = "etc/init.d/sonicpad-runtime"
 BOOT_REL = "usr/lib/sonicpad/runtime_boot.sh"
@@ -187,6 +188,10 @@ def install(tree, release_version, rootfs_version):
             "RC7 boot installer must run after validated RC6 hotfix embedding")
     text, changed = patch_boot(boot.read_text("utf-8"))
     require(changed, "RC7 runtime_boot already present before install")
+    # RC7 also installs the universal BootGuide preset reconciliation hook;
+    # the hook is part of the managed lower payload and runs before services
+    # start on every boot.
+    text, _hook_changed = bootguide_hotfix.patch_runtime_boot(text)
     boot.write_text(text, encoding="utf-8")
     boot.chmod(0o755)
     init = tree / INIT_REL

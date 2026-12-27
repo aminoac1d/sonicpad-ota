@@ -1,0 +1,9 @@
+{
+  "archive": "/mnt/UDISK/sonicpad/recovery-backups/pre-bootguide-compat-20261227T102944Z.tar.gz",
+  "archive_bytes": 2584370,
+  "archive_sha256": "9ac96d7924ac0e102674ce3440b4d71ef67469cb639044927d704dffa2fc2b0a",
+  "backup_dir": "/mnt/UDISK/sonicpad/recovery-backups/pre-bootguide-compat-20261227T102944Z",
+  "file_records": 97,
+  "manifest_sha256": "acaa1c9da89dfa06049ceaab1e0b9c8c63162f2355124f06da394d6e94d9da0c",
+  "ok": true
+}

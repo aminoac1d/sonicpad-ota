@@ -103,6 +103,19 @@
       "source_output": "klipper.bin",
       "transform": "copy"
     },
+    "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin": {
+      "build": "f103_64k_usart1_pa0",
+      "bytes": 34760,
+      "kind": "file",
+      "models": [
+        32,
+        35
+      ],
+      "rel": "klipper_103_64KBBootloader_CR10Smart_v02.bin",
+      "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8",
+      "source_output": "klipper.bin",
+      "transform": "copy"
+    },
     "/usr/share/klipper-brain/printer_config/firmware/klipper_103_v02.bin": {
       "build": "f103_28k_usart1_gd32safe",
       "bytes": 34744,
@@ -229,6 +242,19 @@
       "source_output": "klipper.elf.hex",
       "transform": "copy"
     },
+    "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin": {
+      "build": "f103_64k_usart1_pa0",
+      "bytes": 34760,
+      "kind": "file",
+      "models": [
+        32,
+        35
+      ],
+      "rel": "serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
+      "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8",
+      "source_output": "klipper.bin",
+      "transform": "copy"
+    },
     "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_serial_usart3.bin": {
       "build": "f103_28k_usart3_serial",
       "bytes": 34724,
@@ -269,9 +295,7 @@
       "transform": "copy"
     }
   },
-  "blocked_builds": {
-    "f103_64k_usart1": "Pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000; a 64KiB bootloader leaves 0 application bytes. CR-10 Smart/Pro F103 64KiB rows are blocked pending an upstream-supported flash geometry."
-  },
+  "blocked_builds": {},
   "builds": {
     "avr_atmega1284p_uart0": {
       "build_id": "bg-avr_atmega1284p_uart0-0858a87def",
@@ -486,6 +510,52 @@
         "text_addr": "0x8007000",
         "text_size": 34672,
         "vector_reset": "0x800c279",
+        "vector_sp": "0x20005000"
+      }
+    },
+    "f103_64k_usart1_pa0": {
+      "build_id": "bg-f103_64k_usart1_pa0-6874a60291",
+      "config": "CONFIG_LOW_LEVEL_OPTIONS=y\nCONFIG_MACH_STM32=y\nCONFIG_MACH_STM32F103=y\nCONFIG_BOARD_DIRECTORY=\"stm32\"\nCONFIG_MCU=\"stm32f103xe\"\nCONFIG_STM32_FLASH_START_10000=y\nCONFIG_STM32_CLOCK_REF_8M=y\nCONFIG_STM32_SERIAL_USART1=y\nCONFIG_SERIAL_BAUD=250000\nCONFIG_INITIAL_PINS=\"PA0\"\n",
+      "config_sha256": "6874a60291ba6b2ad72fdc2eb4cc22f10748270c34003564b8ad5f8d075fc5b4",
+      "effective_config": {
+        "clock_hz": 72000000,
+        "flash_size": 65536,
+        "low_level_options": true,
+        "mcu": "stm32f103xe",
+        "ram_size": 20480,
+        "ram_start": 536870912
+      },
+      "evidence": "Upstream Klipper v0.14 supports STM32F103 64KiB bootloader (commit 91a27ef; Kconfig STM32_FLASH_START_10000 + MACH_STM32F1); stock CR-10 Smart/Pro CR-FDM-v2.5.S1 configs explicitly request STM32F103, 64KiB bootloader, USART1, 250000; Pro requires PA0 high. Klipper's generic linker gives a 64KiB application region at 0x8010000; the 34,784-byte image fits; physical STM32F103xE flash is 512KiB. Offline build only; physical host/MCU validation not run.",
+      "outputs": {
+        "klipper.bin": {
+          "bytes": 34760,
+          "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8"
+        },
+        "klipper.elf": {
+          "bytes": 465408,
+          "sha256": "465a82868bf94c339fc8f8de0c7672d3edb50598906c94c5389974b4f6fd7d0c"
+        }
+      },
+      "profile": "STM32F103",
+      "reused": false,
+      "toolchain": {
+        "arm_gcc": "arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437]",
+        "avr_gcc": "avr-gcc (GCC) 14.3.0",
+        "cpp": "cpp (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "make": "GNU Make 4.4.1"
+      },
+      "validation": {
+        "application_addr": "0x8010000",
+        "bootloader_offset": 65536,
+        "entry": "0x8010000",
+        "flash_base": "0x8000000",
+        "flash_limit": 65536,
+        "format": "arm-elf32",
+        "image_bytes": 34760,
+        "machine": "ARM",
+        "text_addr": "0x8010000",
+        "text_size": 34708,
+        "vector_reset": "0x8015271",
         "vector_sp": "0x20005000"
       }
     },
@@ -845,7 +915,7 @@
     }
   },
   "firmware_root": "/usr/share/klipper-brain/printer_config/firmware",
-  "generated_utc": "2026-12-24T02:36:13Z",
+  "generated_utc": "2026-12-27T10:07:29Z",
   "models": [
     {
       "card_firmware": {
@@ -2000,14 +2070,17 @@
     {
       "card_firmware": {
         "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_64k_usart1_pa0",
+        "bytes": 34760,
         "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
-        "reason": "no proven v0.14 target/asset",
-        "status": "blocked_missing_generated_asset"
+        "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8",
+        "status": "generated"
       },
       "catalog_id": 32,
       "chip_model": "STM32F103(V2.5.S1_100)",
       "conditions": [
-        "Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leaves 0 application bytes. No valid v0.14 F103 64KiB build exists without changing pinned source."
+        "Restored via genuine upstream STM32F103 64KiB bootloader support. Shared PA0-high build (same vendor asset for rows 32/35); non-Pro config does not use PA0. Offline build valid, physical MCU validation not run."
       ],
       "config_install": {
         "source": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg",
@@ -2020,13 +2093,15 @@
       "group": "CR",
       "id": "bg-32",
       "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg",
-      "overall_status": "blocked_unsupported",
+      "overall_status": "restored_offline_conditional",
       "printer_model": "CR-10 Smart",
       "serial_firmware": {
         "applicable": true,
+        "build": "f103_64k_usart1_pa0",
+        "bytes": 34760,
         "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
-        "reason": "serial interface not proven or vendor path conflicts across models",
-        "status": "blocked_missing_generated_asset"
+        "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8",
+        "status": "generated"
       },
       "version": [
         "V2.5.S1_100"
@@ -2111,14 +2186,17 @@
     {
       "card_firmware": {
         "applicable": true,
+        "asset_kind": "file",
+        "build": "f103_64k_usart1_pa0",
+        "bytes": 34760,
         "origin": "/usr/share/klipper-brain/printer_config/firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin",
-        "reason": "no proven v0.14 target/asset",
-        "status": "blocked_missing_generated_asset"
+        "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8",
+        "status": "generated"
       },
       "catalog_id": 35,
       "chip_model": "STM32F103(V2.5.S1_100)",
       "conditions": [
-        "Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leaves 0 application bytes. The F401 Smart Pro variant (row 34) is restored; use it only if the board really has an STM32F401."
+        "Restored via genuine upstream STM32F103 64KiB bootloader support; stock config requires PA0 high. Shared vendor asset with row 32. Offline build valid, physical MCU validation not run. The F401 Smart Pro variant (row 34) remains available if the board really has STM32F401."
       ],
       "config_install": {
         "source": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-103.cfg",
@@ -2131,13 +2209,15 @@
       "group": "CR",
       "id": "bg-35",
       "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Cr10Smartpro-103.cfg",
-      "overall_status": "blocked_unsupported",
+      "overall_status": "restored_offline_conditional",
       "printer_model": "CR-10 Smart Pro",
       "serial_firmware": {
         "applicable": true,
+        "build": "f103_64k_usart1_pa0",
+        "bytes": 34760,
         "origin": "/usr/share/klipper-brain/printer_config/firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin",
-        "reason": "serial interface not proven or vendor path conflicts across models",
-        "status": "blocked_missing_generated_asset"
+        "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8",
+        "status": "generated"
       },
       "version": []
     },
@@ -2745,13 +2825,13 @@
     "klipper_version": "v0.14.0"
   },
   "summary": {
-    "assets_files": 18,
+    "assets_files": 20,
     "directory_assets": 2,
     "models": 50,
     "status_counts": {
-      "blocked_unsupported": 3,
+      "blocked_unsupported": 1,
       "restored_offline": 11,
-      "restored_offline_conditional": 4,
+      "restored_offline_conditional": 6,
       "restored_offline_conditional_mks_only": 1,
       "restored_offline_direct_flash": 10,
       "restored_offline_usb_only": 21

@@ -1,0 +1,158 @@
+{
+  "blocked_models_investigated": [
+    {
+      "chip": "GD32F303RET6",
+      "disposition": "Keep config unsupported and builder blocked; do not install config or claim functional. Requires vendor module port or standard probe/calibration rewrite plus hardware validation.",
+    "evidence": [
+        "Pinned Klipper v0.14.0 src/stm32/Kconfig has no GD32F303/GD32F303RET6 target (only STM32F103 clone helper STM32F103GD_DISABLE_SWD).",
+        "Vendor preset requires prtouch_v2 and z_compensate sections and Z_OFFSET_AUTO/CXSAVE_CONFIG/CX_PRINT_LEVELING_CALIBRATION/Z_OFFSET_CALIBRATION commands absent from pinned Klipper v0.14.0.",
+        "CrealityOfficial/Ender-3_V3_KE_Klipper issue #1 reports prtouch_v2.o binary blob/no source; not an upstream solution."
+      ],
+      "id": "bg-20",
+      "model": "Ender-3 V3 SE",
+      "verdict": "remains_unsupported"
+    },
+    {
+      "chip": "STM32F103(V2.5.S1_100)",
+      "disposition": "Generated offline firmware asset via shared PA0-high build f103_64k_usart1_pa0; catalog model now restored_offline_conditional; physical host/MCU validation not run and no MCU flashing performed.",
+      "evidence": [
+        "Stock printer-Cr10Smart-CR-FDM-v2.5.S1-103-64Kib.cfg header instructs STM32F103, 64KiB bootloader, USART1 PA10/PA9.",
+        "Klipper upstream commit 91a27ef (2016) added 64KiB bootloader on STM32F103; v0.14.0 src/stm32/Kconfig exposes STM32_FLASH_START_10000 if MACH_STM32F1 (includes MACH_STM32F103).",
+        "Klipper src/generic/armcm_link.lds.S uses LENGTH=CONFIG_FLASH_SIZE (0x10000) from application address 0x8010000; physical STM32F103xE flash is 512KiB.",
+      "Prior block was our elfcheck reasoning: limit=flash_size-offset=0; fixed to enforce app_flash_size and physical_flash_size separately."
+      ],
+      "id": "bg-32",
+      "model": "CR-10 Smart (F103 64KiB)",
+      "verdict": "genuine_upstream_support_restored_offline_conditional"
+    },
+    {
+      "chip": "STM32F103(V2.5.S1_100)",
+      "disposition": "Restored offline conditional using shared PA0-high asset; physical validation not run; no MCU flashing performed.",
+      "evidence": [
+        "Stock printer-Cr10Smartpro-103.cfg header instructs STM32F103, 64KiB bootloader, USART1, and Enable PA0 GPIO pin on startup.",
+        "Same upstream STM32F103 64KiB bootloader support as bg-32; shared vendor origin_bin path for rows 32/35.",
+        "Build f103_64k_usart1_pa0 sets CONFIG_STM32_FLASH_START_10000=y and CONFIG_INITIAL_PINS=\"PA0\"."
+      ],
+      "id": "bg-35",
+      "model": "CR-10 Smart Pro (F103 64KiB)",
+      "verdict": "genuine_upstream_support_restored_offline_conditional"
+    }
+  ],
+  "builder_build": {
+    "build_id": "bg-f103_64k_usart1_pa0-6874a60291",
+    "config_sha256": "6874a60291ba6b2ad72fdc2eb4cc22f10748270c34003564b8ad5f8d075fc5b4",
+    "created_at": "2026-12-27T10:07:28Z",
+    "effective_config": {
+      "clock_hz": 72000000,
+      "flash_size": 65536,
+      "low_level_options": true,
+      "mcu": "stm32f103xe",
+      "ram_size": 20480,
+      "ram_start": 536870912
+    },
+    "flash_eligibility": {
+      "actual_hardware_validated": false,
+      "crystal_verified": false,
+      "effective_config_valid": true,
+      "known_board_mismatches": [],
+      "known_board_profile_id": null,
+      "known_board_profile_matched": false,
+      "known_board_profile_name": null,
+      "offline_build_valid": true,
+      "physical_flash_eligible": false,
+      "reason": "no verified board-specific profile matches this build",
+      "structural_binary_valid": true
+    },
+    "outputs": {
+      "klipper.bin": {
+        "bytes": 34760,
+        "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8"
+      },
+      "klipper.elf": {
+        "bytes": 465408,
+        "sha256": "465a82868bf94c339fc8f8de0c7672d3edb50598906c94c5389974b4f6fd7d0c"
+      }
+    },
+    "schema": "sonicpad-mcu-build/2",
+    "selected": {
+      "bootloader": {
+        "label": "64KiB bootloader",
+        "offset": 65536,
+        "symbol": "CONFIG_STM32_FLASH_START_10000"
+      },
+      "clock": {
+        "label": "8 MHz crystal",
+        "symbol": "CONFIG_STM32_CLOCK_REF_8M"
+      },
+      "interface": {
+        "baud": 250000,
+        "kind": "serial",
+        "label": "Serial (on USART1 PA10/PA9)",
+        "symbol": "CONFIG_STM32_SERIAL_USART1"
+      }
+    },
+    "source": {
+      "archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "version": "v0.14.0"
+    },
+    "status": "success",
+    "validation": {
+      "application_addr": "0x8010000",
+      "bootloader_offset": 65536,
+      "entry": "0x8010000",
+      "flash_base": "0x8000000",
+      "flash_limit": 65536,
+      "format": "arm-elf32",
+      "image_bytes": 34760,
+      "machine": "ARM",
+      "text_addr": "0x8010000",
+      "text_size": 34708,
+      "vector_reset": "0x8015271",
+      "vector_sp": "0x20005000"
+    }
+  },
+  "builder_changes": [
+    "mcu_builder/profiles.py: app_flash_size + physical_flash_size for STM32F103",
+    "mcu_builder/elfcheck.py: enforce min(app_flash_size, physical_flash_size - offset)",
+    "phase3f_qt_bridge_compat.py: bootloader bound uses physical_flash_size",
+    "phase3f_bootguide_pipeline.py: f103_64k_usart1_pa0 target, two asset paths, no F103 64K block"
+  ],
+  "created_utc": "2026-12-27T11:15:00Z",
+  "laser_profiles": {
+    "profiles": [
+      "printer-Ender3-Laser.cfg",
+      "printer-Ender3s1-103_laser_print.cfg"
+    ],
+    "status": "disabled_pending_safety"
+  },
+  "no_mcu_flashing": true,
+  "physical_flash_validation": {
+    "actual_hardware_validated": false,
+    "mcu_flashing_performed": false,
+    "note": "Offline build and structural/vector validation only; remaining conditional until physical host/MCU validation."
+  },
+  "schema": "sonicpad-bootguide-f103-64k-investigation/1",
+  "upstream_references": [
+    {
+      "claim": "stm32: Add support for 64KiB bootloader on stm32f103",
+      "source": "Klipper commit 91a27ef",
+      "url": "https://github.com/Klipper3d/klipper/commit/91a27ef083966b59289b8bfb71a3fb3166b8615f"
+    },
+    {
+      "claim": "STM32_FLASH_START_10000 enabled for MACH_STM32F1; FLASH_SIZE=0x10000 for MACH_STM32F103; MCU stm32f103xe",
+      "path": "src/stm32/Kconfig",
+      "source": "Klipper v0.14.0 src/stm32/Kconfig"
+    },
+    {
+      "claim": "rom ORIGIN=CONFIG_FLASH_APPLICATION_ADDRESS, LENGTH=CONFIG_FLASH_SIZE",
+      "path": "src/generic/armcm_link.lds.S",
+      "source": "Klipper v0.14.0 src/generic/armcm_link.lds.S"
+    },
+    {
+      "claim": "prtouch_v2.o missing source / binary blob; no upstream Klipper module",
+      "source": "CrealityOfficial/Ender-3_V3_KE_Klipper issue #1",
+      "url": "https://github.com/CrealityOfficial/Ender-3_V3_KE_Klipper/issues/1"
+    }
+  ]
+}

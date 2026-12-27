@@ -1,0 +1,492 @@
+{
+  "backup_dir": "/mnt/UDISK/sonicpad/recovery-backups/pre-bootguide-compat-20261227T102944Z",
+  "created_utc": "2026-12-27T10:29:44Z",
+  "files": [
+    {
+      "bytes": 14131,
+      "rel": "files/usr/lib/sonicpad/c3_lifecycle.py",
+      "sha256": "336c5320829f756bdd8ab6cee271042635313a3c28eee1037f26c8846d965677"
+    },
+    {
+      "bytes": 21534,
+      "rel": "files/usr/lib/sonicpad/health_supervisor.py",
+      "sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc"
+    },
+    {
+      "bytes": 3201,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/klipper_service",
+      "sha256": "48d2c7917f884626359cb2d9647fa8b6447088ee78f20e5196dc8129801d3cf3"
+    },
+    {
+      "bytes": 1237,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/klipper_service.2",
+      "sha256": "b1eea9f67eccbfe416228f37a4603c6670e776d9198bef862fdd4bda7709be75"
+    },
+    {
+      "bytes": 1237,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/klipper_service.3",
+      "sha256": "f25c6ee41eb7296cb745e4515d10801aa056b69c8477007f537a173f6830af73"
+    },
+    {
+      "bytes": 1237,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/klipper_service.4",
+      "sha256": "98a7e6146003567202d4d5102800c142efbce429586ebe997e2c1525ddd52c29"
+    },
+    {
+      "bytes": 1720,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/moonraker_service",
+      "sha256": "45fd781009064e7df59d4f88b1107bb943ee2ec6bcee87e9cc6a6688798db4c2"
+    },
+    {
+      "bytes": 1797,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/moonraker_service.2",
+      "sha256": "6fec64573d5ae690901106f2af6265028e6ef92ba434d0bdfc2b3877310d8eb2"
+    },
+    {
+      "bytes": 1797,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/moonraker_service.3",
+      "sha256": "19ac4f1f16d89892da1b465ca2daa07d41d66ed9a180cbf7e6e135459a5318d4"
+    },
+    {
+      "bytes": 1797,
+      "rel": "files/usr/lib/sonicpad/legacy-a-init/moonraker_service.4",
+      "sha256": "5e448d6dc9d7960f5aafe09f9dfc3f363e5a7d7a8f9483c8d2ab88a140dac7c2"
+    },
+    {
+      "bytes": 16113,
+      "rel": "files/usr/lib/sonicpad/legacy_moonraker_migration.py",
+      "sha256": "579f3394090da70288c90618833baa9dfc093ec579f9a8bf11ae2c548eb75685"
+    },
+    {
+      "bytes": 4235,
+      "rel": "files/usr/lib/sonicpad/mcu_builder.service_compat.py",
+      "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+    },
+    {
+      "bytes": 5304,
+      "rel": "files/usr/lib/sonicpad/moonraker_config.py",
+      "sha256": "4f2c982d4dc44f1506b9235a0bd574a30d5e8519b97ef21eee605b06dc523e1d"
+    },
+    {
+      "bytes": 2302,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service",
+      "sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38"
+    },
+    {
+      "bytes": 1990,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service.2",
+      "sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812"
+    },
+    {
+      "bytes": 1990,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service.3",
+      "sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf"
+    },
+    {
+      "bytes": 1990,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service.4",
+      "sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83"
+    },
+    {
+      "bytes": 2473,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service",
+      "sha256": "16d5be44920cc09f0e8a28ce6f48493f5ad4e01132a3e3022a91ae3ca62c5e91"
+    },
+    {
+      "bytes": 2478,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service.2",
+      "sha256": "6017e28d26529018e308af6123eb5f9a8a42772f2f78944f21d707f4558baccc"
+    },
+    {
+      "bytes": 2478,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service.3",
+      "sha256": "1d43c4a3bc5204e59c173384b320aba596e116371b7bf9f6f94bcba2e32d1a24"
+    },
+    {
+      "bytes": 2478,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service.4",
+      "sha256": "e954db61a41b32273517b2da2a4f5373253a8989f689374b27a983e98c9e1569"
+    },
+    {
+      "bytes": 1711,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/sonicpad-builder",
+      "sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+    },
+    {
+      "bytes": 675,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/sonicpad-health",
+      "sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac"
+    },
+    {
+      "bytes": 1285,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/etc/init.d/sonicpad-routing-proxy",
+      "sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c"
+    },
+    {
+      "bytes": 9943,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/manifest.json",
+      "sha256": "fd7c22d7dd74aaca2004e6fa8a31e616176005dc6ce70392aef355faeb15280a"
+    },
+    {
+      "bytes": 21534,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/health_supervisor.py",
+      "sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc"
+    },
+    {
+      "bytes": 4235,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/mcu_builder.service_compat.py",
+      "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+    },
+    {
+      "bytes": 13607,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+      "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+    },
+    {
+      "bytes": 13495,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+      "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+    },
+    {
+      "bytes": 7658,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/runtime_boot.sh",
+      "sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df"
+    },
+    {
+      "bytes": 101872,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+      "sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+    },
+    {
+      "bytes": 55,
+      "rel": "files/usr/lib/sonicpad/overlay-managed/current/usr/share/klipper-brain/printer_config/config/cx_printer.cfg",
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    },
+    {
+      "bytes": 37946,
+      "rel": "files/usr/lib/sonicpad/phase3_release.py",
+      "sha256": "94e3acbc53eaf9de3ec30857e8f0a28a7baa32822044d19a4f62b1a542b17d10"
+    },
+    {
+      "bytes": 12887,
+      "rel": "files/usr/lib/sonicpad/phase3_runtime_manager.py",
+      "sha256": "da3753e3a17211230893181115c456bd351c14a4d6e8eb5c6ac7035aaee9897f"
+    },
+    {
+      "bytes": 13607,
+      "rel": "files/usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+      "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+    },
+    {
+      "bytes": 13495,
+      "rel": "files/usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+      "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+    },
+    {
+      "bytes": 24715,
+      "rel": "files/usr/lib/sonicpad/phase3h_overlay_migration.py",
+      "sha256": "504b7242f7bbf85912bc8e1a1ce2570d18fea26700ac2d033bae4272d9344b8f"
+    },
+    {
+      "bytes": 9575,
+      "rel": "files/usr/lib/sonicpad/printer_state.py",
+      "sha256": "430bad33405fa16b8246c9b694cd33f8f12368f1abf6c7fc07650e7f33d0c719"
+    },
+    {
+      "bytes": 429,
+      "rel": "files/usr/lib/sonicpad/restart_runtime.sh",
+      "sha256": "a662230559ce8ad24015bc0b73b5337ac7249aa649dd874a44c00711692460e5"
+    },
+    {
+      "bytes": 7658,
+      "rel": "files/usr/lib/sonicpad/runtime_boot.sh",
+      "sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df"
+    },
+    {
+      "bytes": 13556,
+      "rel": "files/usr/lib/sonicpad/service_control.py",
+      "sha256": "e977b359858441d1c88e9f14121014cc8ec6e9fee1b732c3b840996ed88b00c3"
+    },
+    {
+      "bytes": 684,
+      "rel": "files/usr/share/klipper-brain/CrealityPrint/manage.py",
+      "sha256": "6a19ef83f1e4916616161817315f3ddd10139dd2a70a93966da880270f7d5d97"
+    },
+    {
+      "bytes": 104009,
+      "rel": "files/usr/share/klipper-brain/bootguide-manifest.json",
+      "sha256": "d83b9d0c9501288edfd124c33f27e23fbae9433169af196b2691124e39e1029d"
+    },
+    {
+      "bytes": 52,
+      "rel": "files/etc/sonicpad-release",
+      "sha256": "4273f37e25f4a164b97e6e631e0e1fda6b8c456fda397c966971d9b1fe40698d"
+    },
+    {
+      "bytes": 852,
+      "rel": "files/mnt/UDISK/printer_config/.moonraker.conf.bkp",
+      "sha256": "44507bd17e5dab8384ea2d650c5e754ee5aaca34317000ac7f0b8e72fcb9bb28"
+    },
+    {
+      "bytes": 101,
+      "rel": "files/mnt/UDISK/printer_config/cx_gmcro.cfg",
+      "sha256": "1cf6e5e0fd391108ccce13cef2198bab7f6ead56a092b96b4531d7419c280430"
+    },
+    {
+      "bytes": 55,
+      "rel": "files/mnt/UDISK/printer_config/cx_printer.cfg",
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    },
+    {
+      "bytes": 1697,
+      "rel": "files/mnt/UDISK/printer_config/moonraker.conf",
+      "sha256": "9b2be46a14e83d749ec5d7bba45dd40808f1cb366cca4ca7127218c2885c381c"
+    },
+    {
+      "bytes": 1578,
+      "rel": "files/mnt/UDISK/printer_config/moonraker.conf.pre-rc2.bak",
+      "sha256": "a32b0879963a577c333792c30a58814a50cc03343497f6ea05fa835040c2f6bd"
+    },
+    {
+      "bytes": 6204,
+      "rel": "files/mnt/UDISK/printer_config/printer-20261226_000741.cfg",
+      "sha256": "707ea2ed5df1e9097889fc71b185b85058976ce1737952393c4a72d2544c5ec1"
+    },
+    {
+      "bytes": 6467,
+      "rel": "files/mnt/UDISK/printer_config/printer-20261226_001555.cfg",
+      "sha256": "d5f84c70a68993d4fb0f9eb931a8e6a2eda8feafbb7571b5c43eac74bbe09242"
+    },
+    {
+      "bytes": 0,
+      "rel": "files/mnt/UDISK/printer_config/printer.cfg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6172,
+      "rel": "files/mnt/UDISK/printer_config/printer.cfg.bak",
+      "sha256": "3dd991b9015b1ad092d53cccce0122e801ea96ce454a8e31c51403e9b65210d2"
+    },
+    {
+      "bytes": 6204,
+      "rel": "files/mnt/UDISK/printer_config/printer.cfg.pre-serial-20261224T221008Z.bak",
+      "sha256": "30d5643ba62abb67a7db59b2340fd386b40252347dda494854ffb2b9a930e182"
+    },
+    {
+      "bytes": 0,
+      "rel": "files/mnt/UDISK/printer_config/timelapse.cfg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 559,
+      "rel": "files/mnt/UDISK/printer_config2/.moonraker.conf.bkp",
+      "sha256": "5fff5f20e08209878675a2770ffea67d1f3dcde4f5360532e86d80a6f6537c18"
+    },
+    {
+      "bytes": 101,
+      "rel": "files/mnt/UDISK/printer_config2/cx_gmcro.cfg",
+      "sha256": "1cf6e5e0fd391108ccce13cef2198bab7f6ead56a092b96b4531d7419c280430"
+    },
+    {
+      "bytes": 55,
+      "rel": "files/mnt/UDISK/printer_config2/cx_printer.cfg",
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    },
+    {
+      "bytes": 919,
+      "rel": "files/mnt/UDISK/printer_config2/moonraker.conf",
+      "sha256": "e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7"
+    },
+    {
+      "bytes": 919,
+      "rel": "files/mnt/UDISK/printer_config2/moonraker_bak.conf",
+      "sha256": "e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7"
+    },
+    {
+      "bytes": 6204,
+      "rel": "files/mnt/UDISK/printer_config2/printer.cfg",
+      "sha256": "707ea2ed5df1e9097889fc71b185b85058976ce1737952393c4a72d2544c5ec1"
+    },
+    {
+      "bytes": 6172,
+      "rel": "files/mnt/UDISK/printer_config2/printer.cfg.bak",
+      "sha256": "9c18098f1338e4e6dea76596f7c1a61eca6cc154c9d2571a2a79db1e762dfeae"
+    },
+    {
+      "bytes": 559,
+      "rel": "files/mnt/UDISK/printer_config3/.moonraker.conf.bkp",
+      "sha256": "75438c207f856d07423e6ca35885be00ac9e85795624eb8953757163dd977a61"
+    },
+    {
+      "bytes": 56,
+      "rel": "files/mnt/UDISK/printer_config3/cx_printer.cfg",
+      "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78"
+    },
+    {
+      "bytes": 919,
+      "rel": "files/mnt/UDISK/printer_config3/moonraker.conf",
+      "sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81"
+    },
+    {
+      "bytes": 919,
+      "rel": "files/mnt/UDISK/printer_config3/moonraker_bak.conf",
+      "sha256": "8101f52d7ae5a8cf57141f61fe27edf02dcac9c498542361fb6808c5401e2d81"
+    },
+    {
+      "bytes": 559,
+      "rel": "files/mnt/UDISK/printer_config4/.moonraker.conf.bkp",
+      "sha256": "8f35008085feed83c1c2d2d30959a0087cc66cacacddf16d884a966a6511ba60"
+    },
+    {
+      "bytes": 56,
+      "rel": "files/mnt/UDISK/printer_config4/cx_printer.cfg",
+      "sha256": "ce8b14174e0599f54355eb79d363a9c5c96b3a04c435325df253b988020a7e78"
+    },
+    {
+      "bytes": 919,
+      "rel": "files/mnt/UDISK/printer_config4/moonraker.conf",
+      "sha256": "15b8805522a07c4a0983c6db9958c5e2d6330330936e914f363ed16beb6d0902"
+    },
+    {
+      "bytes": 919,
+      "rel": "files/mnt/UDISK/printer_config4/moonraker_bak.conf",
+      "sha256": "15b8805522a07c4a0983c6db9958c5e2d6330330936e914f363ed16beb6d0902"
+    },
+    {
+      "bytes": 7447,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Clothespin_PLA_20m17s-300x300.png",
+      "sha256": "524959693ebc50690a092e4eb9e0bf0ed4a00607fbe5252b1fea35ce70c87ff7"
+    },
+    {
+      "bytes": 1364,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Clothespin_PLA_20m17s-32x32.png",
+      "sha256": "8b6bd9ecef5e04a8035c53d29652c48529053d242b0ba727bfe22d200dd68ac5"
+    },
+    {
+      "bytes": 1132,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Clothespin_PLA_20m17s-48x48.png",
+      "sha256": "2ee4267b52503a164578d2e6d21b72568bf6c72eeec3b57db413c745db9afa1e"
+    },
+    {
+      "bytes": 7447,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Clothespin_PLA_39m33s-300x300.png",
+      "sha256": "524959693ebc50690a092e4eb9e0bf0ed4a00607fbe5252b1fea35ce70c87ff7"
+    },
+    {
+      "bytes": 1364,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Clothespin_PLA_39m33s-32x32.png",
+      "sha256": "8b6bd9ecef5e04a8035c53d29652c48529053d242b0ba727bfe22d200dd68ac5"
+    },
+    {
+      "bytes": 1132,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Clothespin_PLA_39m33s-48x48.png",
+      "sha256": "2ee4267b52503a164578d2e6d21b72568bf6c72eeec3b57db413c745db9afa1e"
+    },
+    {
+      "bytes": 10395,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Uchwyt_odkurzacz_PLA_3h21m-300x300.png",
+      "sha256": "7d00d2edd8a3541692d1e49db89b65f9fed99e9a5637fe588995d6c213b75b1d"
+    },
+    {
+      "bytes": 1030,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Uchwyt_odkurzacz_PLA_3h21m-32x32.png",
+      "sha256": "e527f8eb7384408a58bfbbbce85eacabcd871c5517b7c730dcdd9b8867bff19c"
+    },
+    {
+      "bytes": 1169,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/.thumbs/Uchwyt_odkurzacz_PLA_3h21m-48x48.png",
+      "sha256": "009a310ef914817e3d5c9869755ba2fb34ba4567095dd0d9655a8c9f415e9b08"
+    },
+    {
+      "bytes": 672692,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/Clothespin_PLA_20m17s.gcode",
+      "sha256": "fb91d810f9868186e8067efb6fb607ede1af4e53814e7f2b3557c7e8d5c3e73a"
+    },
+    {
+      "bytes": 1204121,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/Clothespin_PLA_39m33s.gcode",
+      "sha256": "dfea2cc78eae79e5b82e18c00484e6ec789595a2112902f886306c8bb177e995"
+    },
+    {
+      "bytes": 8665428,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/Uchwyt_odkurzacz_PLA_3h21m.gcode",
+      "sha256": "da6c82a631bfe42e7a3a6ab3dbe80b1cea4d73daae2916b0f48e120395b50af1"
+    },
+    {
+      "bytes": 595,
+      "rel": "files/mnt/UDISK/.crealityprint/upload/phase3g_firstlayer_10c98222.gcode",
+      "sha256": "c1245adca569945eb43be66b74fb2a2b55d3c7812f7757b2a2b84379c335e981"
+    },
+    {
+      "bytes": 6,
+      "rel": "files/mnt/UDISK/.crealityprint/default_printer.yaml",
+      "sha256": "d6bae4a60ad0ef8a6dee9a3fadb606d0e8cc0092a74b7e36dcbd2260e3526b8d"
+    },
+    {
+      "bytes": 3,
+      "rel": "files/mnt/UDISK/.crealityprint/printer_1.yaml",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "bytes": 42,
+      "rel": "files/mnt/UDISK/.crealityprint/printer_2.yaml",
+      "sha256": "70cb418cba15ec6105a89c69cdbee956157627b8ca66ce108385e910f13e8cd4"
+    },
+    {
+      "bytes": 3,
+      "rel": "files/mnt/UDISK/.crealityprint/printer_3.yaml",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "bytes": 3,
+      "rel": "files/mnt/UDISK/.crealityprint/printer_4.yaml",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "bytes": 303,
+      "rel": "files/mnt/UDISK/.crealityprint/config.yaml",
+      "sha256": "d4b12605fa1fb9455a4a3c9b25be840d2ccda1ec03a0048d9819fd13bd69f6f7"
+    },
+    {
+      "bytes": 22,
+      "rel": "files/mnt/UDISK/.crealityprint/screen.yaml",
+      "sha256": "b11ebe22210b23734cdbb11a15b203b50396518dff98478ec227592ef3f7dd90"
+    },
+    {
+      "bytes": 9696,
+      "rel": "files/mnt/UDISK/sonicpad/state/health.json",
+      "sha256": "dfa364823563f5da12c63fb09843a25dec525a1706a1e6176d8f6b582acfebfa"
+    },
+    {
+      "bytes": 17261,
+      "rel": "files/mnt/UDISK/sonicpad/state/runtime_boot.log",
+      "sha256": "f2eff273d4f859f15c065cbb641c2bab9938bd8a04661bd81293e399e85987ed"
+    },
+    {
+      "bytes": 64,
+      "rel": "files/mnt/UDISK/sonicpad/state/runtime-ready",
+      "sha256": "8578e4a2aa1038ffbfd0699855439f599b9d0b61f6e2873b07a01dec9632df39"
+    },
+    {
+      "bytes": 191786,
+      "rel": "files/mnt/UDISK/sonicpad/state/service_control.log",
+      "sha256": "1377d40de10f1025929bbfdb71c74026e22faecdcf12917caf02a901e8cf670c"
+    },
+    {
+      "bytes": 10354,
+      "rel": "files/mnt/UDISK/sonicpad/state/overlay-migration.json",
+      "sha256": "534005bb39f97157c783df9b6ff23f0723244c8e15c643446fd5755d43e0b919"
+    },
+    {
+      "bytes": 2832,
+      "rel": "files/mnt/UDISK/sonicpad/state/qt_bridge_compat.jsonl",
+      "sha256": "c43cdc36730ee12b76982b3bfbc8ab9b3f550822c154ba9f00981f466f44da42"
+    },
+    {
+      "bytes": 1347,
+      "rel": "files/mnt/UDISK/sonicpad/state/qt_bridge_compat_last.json",
+      "sha256": "49624d431ee1d754323dccbba73c43416a79160ed9e6aafc5f19a83222d823f5"
+    }
+  ],
+  "schema": "sonicpad-pre-bootguide-compat-backup/1"
+}

@@ -35,10 +35,10 @@ Offline matrix generated from the sanitized 50-row catalog, the generated asset 
 | 29 | CR | CR-6 SE | STM32F103(V4.5.2) | restored_offline | generated (2ff9c13ef672) | n/a | f103_28k_usart1_gd32safe |
 | 30 | CR | CR-6 Max | STM32F103(V4.5.3) | restored_offline | generated (2ff9c13ef672) | n/a | f103_28k_usart1_gd32safe |
 | 31 | CR | CR-10 Smart | STM32F103(V1.2) | restored_offline_usb_only | generated (2ff9c13ef672) | n/a | f103_28k_usart1_gd32safe |
-| 32 | CR | CR-10 Smart | STM32F103(V2.5.S1_100) | blocked_unsupported | blocked_missing_generated_asset | n/a | Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leav |
+| 32 | CR | CR-10 Smart | STM32F103(V2.5.S1_100) | restored_offline_conditional | generated (5cc598c2e13b) | n/a | f103_64k_usart1_pa0 |
 | 33 | CR | CR-10 Smart | STM32F401(V2.5.S1_100) | restored_offline_usb_only | generated (c5fc2fbe0056) | n/a | f401_64k_usart1_pa0 |
 | 34 | CR | CR-10 Smart Pro | STM32F401(V2.5.S1_100) | restored_offline_usb_only | generated (c5fc2fbe0056) | n/a | f401_64k_usart1_pa0 |
-| 35 | CR | CR-10 Smart Pro | STM32F103(V2.5.S1_100) | blocked_unsupported | blocked_missing_generated_asset | n/a | Blocked: pinned Klipper v0.14.0 MACH_STM32F103 declares FLASH_SIZE=0x10000, so the stock-requested 64KiB bootloader leav |
+| 35 | CR | CR-10 Smart Pro | STM32F103(V2.5.S1_100) | restored_offline_conditional | generated (5cc598c2e13b) | n/a | f103_64k_usart1_pa0 |
 | 36 | CR | CR-10S Pro V2 | atmega2560 | restored_offline_direct_flash | n/a | generated (6a1a6d4810dc) | avr_atmega2560_uart0 |
 | 37 | CR | CR-10 V2 | atmega2560 | restored_offline_direct_flash | n/a | generated (6a1a6d4810dc) | avr_atmega2560_uart0 |
 | 38 | CR | CR-10 V3 | atmega2560 | restored_offline_direct_flash | n/a | generated (6a1a6d4810dc) | avr_atmega2560_uart0 |

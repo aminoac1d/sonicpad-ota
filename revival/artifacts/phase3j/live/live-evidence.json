@@ -1,0 +1,342 @@
+{
+  "bootguide_builder": {
+    "blocked_builds": {},
+    "firmware/klipper_103_64KBBootloader_CR10Smart_v02.bin": {
+      "bytes": 34760,
+      "exists": true,
+      "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8"
+    },
+    "firmware/serial/klipper_103_64K_Bootloader_CR10Smart_serial.bin": {
+      "bytes": 34760,
+      "exists": true,
+      "sha256": "5cc598c2e13b55cccfbdea25c2959288d25e625af257a24ad84a0ef8a680daf8"
+    },
+    "models_with_status": {
+      "20": "blocked_unsupported",
+      "32": "restored_offline_conditional",
+      "35": "restored_offline_conditional"
+    },
+    "schema": "sonicpad-phase3f-bootguide-manifest/1",
+    "summary": {
+      "assets_files": 20,
+      "directory_assets": 2,
+      "models": 50,
+      "status_counts": {
+        "blocked_unsupported": 1,
+        "restored_offline": 11,
+        "restored_offline_conditional": 6,
+        "restored_offline_conditional_mks_only": 1,
+        "restored_offline_direct_flash": 10,
+        "restored_offline_usb_only": 21
+      }
+    }
+  },
+  "collected_utc": "2026-12-27T11:01:44Z",
+  "compatibility_manifest": {
+    "blocked_models": [
+      "20"
+    ],
+    "catalog_status_counts": {
+      "migrated": 4,
+      "ready": 45,
+      "unsupported": 1
+    },
+    "preset_status_counts": {
+      "compatible_non_catalog": 7,
+      "disabled_pending_safety": 2,
+      "excluded_test_fixture": 1,
+      "excluded_user_placeholder": 1,
+      "migrated": 4,
+      "ready": 45,
+      "unsupported": 2
+    },
+    "schema": "sonicpad-bootguide-compat/1",
+    "total_catalog_models": 50,
+    "total_presets": 62
+  },
+  "health": {
+    "current": "rc7",
+    "errors": [],
+    "errors_list": [],
+    "failure_streak": 0,
+    "healthy": true,
+    "klipper_errors": [],
+    "last_error": "slot 2: Klipper not ready: klippy_state=None klippy_connected=None; slot 2: Moonraker port 7126 unreachable",
+    "last_sample_utc": "2026-12-27T11:01:42Z",
+    "sample_count": 287,
+    "trial": null,
+    "trial_result": null
+  },
+  "hostname": "spad-d399",
+  "installed_files": {
+    "usr/lib/sonicpad/bootguide-compat-manifest.json": {
+      "bytes": 112574,
+      "exists": true,
+      "sha256": "e5c30fe7b64debf527c59108817f04262dc5756c03eb738caa85ef2bbca61239"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 22644,
+      "exists": true,
+      "sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb"
+    },
+    "usr/lib/sonicpad/phase3j_bootguide_compat.py": {
+      "bytes": 38061,
+      "exists": true,
+      "sha256": "f8a901740040de8d8e02c0ea82e76ce5e7266f914442f5823df556044f668a5e"
+    },
+    "usr/lib/sonicpad/phase3j_klipper_config_check.py": {
+      "bytes": 2817,
+      "exists": true,
+      "sha256": "88c4920268c46dcf02541aafe00cf5b586404a3db55c546700a59a922e8a1498"
+    },
+    "usr/lib/sonicpad/printer_state.py": {
+      "bytes": 10667,
+      "exists": true,
+      "sha256": "14cce0fd0133db11058fdb7b94ce2dd294759851be27125d4bb4d8ad5c7aea4c"
+    },
+    "usr/lib/sonicpad/runtime_boot.sh": {
+      "bytes": 8062,
+      "exists": true,
+      "sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636"
+    },
+    "usr/share/klipper-brain/CrealityPrint/manage.py": {
+      "bytes": 1348,
+      "exists": true,
+      "sha256": "a8a39255f8b6255d7c3bb731a50e017e2c5f9ad8f9986cd865e5226e74af8c5a"
+    },
+    "usr/share/klipper-brain/bootguide-manifest.json": {
+      "bytes": 107343,
+      "exists": true,
+      "sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3"
+    }
+  },
+  "recovery": {
+    "/mnt/UDISK/sonicpad/bootguide-backups": [
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "20261227T104039Z-printer_config2-17591"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "20261227T104803Z-printer_config2-16875"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "20261227T105534Z-printer_config2-24804"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "fresh-slot2-before-bootguide-20261227T104802Z"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "fresh-slot2-before-bootguide-20261227T105533Z"
+      }
+    ],
+    "/mnt/UDISK/sonicpad/recovery-backups": [
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "bootguide-compat-hotfix-20261227"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "bootguide-compat-hotfix-20261227b"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "bootguide-compat-hotfix-20261227c"
+      },
+      {
+        "bytes": 4096,
+        "dir": true,
+        "name": "pre-bootguide-compat-20261227T102944Z"
+      },
+      {
+        "bytes": 2584370,
+        "dir": false,
+        "name": "pre-bootguide-compat-20261227T102944Z.tar.gz"
+      }
+    ]
+  },
+  "schema": "sonicpad-bootguide-live-evidence/1",
+  "serial": [
+    {
+      "name": "usb_serial_2",
+      "target": "/dev/ttyUSB0"
+    }
+  ],
+  "slot2": {
+    "bootguide-compat-last.json": {
+      "result": {
+        "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T105534Z-printer_config2-24804",
+        "blocked": false,
+        "changed": [
+          "cx_gmcro.cfg",
+          "cx_printer.cfg",
+          "timelapse.cfg"
+        ],
+        "compatibility": "ready",
+        "errors": [],
+        "helpers": [
+          "cx_gmcro.cfg",
+          "cx_printer.cfg",
+          "timelapse.cfg"
+        ],
+        "migrations_applied": [],
+        "ok": true,
+        "preserved": [],
+        "preset": "printer-Ender3s1plus-401.cfg",
+        "schema": "sonicpad-bootguide-slot-result/1",
+        "slot_dir": "/mnt/UDISK/printer_config2",
+        "validation": {
+          "engine": "klipper-v0.14+c9559fa",
+          "errors": [],
+          "ok": true,
+          "warnings": []
+        }
+      },
+      "updated_utc": "2026-12-27T10:55:36Z"
+    },
+    "bootguide-middleware-last.json": {
+      "request": {
+        "origin_file": "/usr/share/klipper-brain/printer_config/config/printer-Ender-3V3SE.cfg",
+        "slot": 3,
+        "slot_dir": "/mnt/UDISK/printer_config3",
+        "target_path": "/mnt/UDISK/printer_config3/printer.cfg"
+      },
+      "result": {
+        "blocked": true,
+        "compatibility": "unsupported",
+        "errors": [
+          "Vendor-only [prtouch_v2] and [z_compensate] modules and macros (Z_OFFSET_AUTO, Z_OFFSET_CALIBRATION, CX_PRINT_LEVELING_CALIBRATION, CXSAVE_CONFIG) have no implementation in pinned Klipper v0.14.0; GD32F303RET6 also has no pinned upstream target. Not silently removed; model stays unsupported until a real port/validation."
+        ],
+        "ok": false
+      },
+      "updated_utc": "2026-12-27T11:00:12Z",
+      "vendor_called": false
+    },
+    "bootguide-slot-printer_config2.json": {
+      "result": {
+        "backup_dir": "/mnt/UDISK/sonicpad/bootguide-backups/20261227T105534Z-printer_config2-24804",
+        "blocked": false,
+        "changed": [
+          "cx_gmcro.cfg",
+          "cx_printer.cfg",
+          "timelapse.cfg"
+        ],
+        "compatibility": "ready",
+        "errors": [],
+        "helpers": [
+          "cx_gmcro.cfg",
+          "cx_printer.cfg",
+          "timelapse.cfg"
+        ],
+        "migrations_applied": [],
+        "ok": true,
+        "preserved": [],
+        "preset": "printer-Ender3s1plus-401.cfg",
+        "schema": "sonicpad-bootguide-slot-result/1",
+        "slot_dir": "/mnt/UDISK/printer_config2",
+        "validation": {
+          "engine": "klipper-v0.14+c9559fa",
+          "errors": [],
+          "ok": true,
+          "warnings": []
+        }
+      },
+      "updated_utc": "2026-12-27T10:55:36Z"
+    },
+    "cx_gmcro.cfg": {
+      "bytes": 101,
+      "exists": true,
+      "sha256": "1cf6e5e0fd391108ccce13cef2198bab7f6ead56a092b96b4531d7419c280430"
+    },
+    "cx_printer.cfg": {
+      "bytes": 55,
+      "exists": true,
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    },
+    "mcu": {
+      "last_stats": {
+        "bytes_invalid": 0,
+        "bytes_read": 49755,
+        "bytes_retransmit": 9,
+        "bytes_write": 3589,
+        "freq": 84001230,
+        "mcu_awake": 0.001,
+        "mcu_task_avg": 1.2e-05,
+        "mcu_task_stddev": 7e-06,
+        "ready_bytes": 0,
+        "receive_seq": 511,
+        "retransmit_seq": 2,
+        "rto": 0.025,
+        "rttvar": 0.0,
+        "send_seq": 511,
+        "srtt": 0.003,
+        "upcoming_bytes": 0
+      },
+      "mcu_build_versions": "gcc: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 6.3.1 20170620 (release) [ARM/embedded-6-branch revision 249437] binutils: (GNU Tools for ARM Embedded Processors 6-2022-q4-major) 2.28.0.20170620",
+      "mcu_constants": {
+        "ADC_MAX": 4095,
+        "CLOCK_FREQ": 84000000,
+        "MCU": "stm32f401xc",
+        "SERIAL_BAUD": 250000
+      },
+      "mcu_kconfig": "CONFIG_MACH_STM32=y\nCONFIG_MACH_STM32F401=y\nCONFIG_STM32_FLASH_START_10000=y\nCONFIG_STM32_SERIAL_USART1=y\n",
+      "mcu_version": "v0.14.0+c9559fa-20261224_215947-spad-d399"
+    },
+    "moonraker.conf": {
+      "bytes": 919,
+      "exists": true,
+      "sha256": "e43940c374a1c4e6d13cc282c2eaa0575a2e9e8107c6f8516cfe35a3370a50d7"
+    },
+    "print_stats": {
+      "filament_used": 0.0,
+      "filename": "",
+      "print_duration": 0.0,
+      "state": "standby",
+      "total_duration": 0.0
+    },
+    "printer.cfg": {
+      "bytes": 6172,
+      "exists": true,
+      "sha256": "9c18098f1338e4e6dea76596f7c1a61eca6cc154c9d2571a2a79db1e762dfeae"
+    },
+    "printer_info": {
+      "result": {
+        "config_file": "/mnt/UDISK//printer_config2/printer.cfg",
+        "cpu_info": "4 core ARMv8 Processor rev 4 (v8l)",
+        "group_id": 0,
+        "hostname": "spad-d399",
+        "klipper_path": "/mnt/UDISK/sonicpad/releases/rc7/klipper",
+        "log_file": "/mnt/UDISK//printer_logs2/klippy.log",
+        "process_id": 25322,
+        "python_path": "/mnt/UDISK/sonicpad/current/python/bin/python3.12",
+        "software_version": "v0.14.0+c9559fa",
+        "state": "ready",
+        "state_message": "Printer is ready",
+        "user_id": 0
+      }
+    },
+    "server_info_summary": {
+      "failed_components": [],
+      "klippy_connected": true,
+      "klippy_state": "ready",
+      "moonraker_version": "v0.11.0+985c1d0",
+      "warnings": []
+    },
+    "timelapse.cfg": {
+      "bytes": 21947,
+      "exists": true,
+      "sha256": "932de2926d29b21c681b8892d3d12e16c96de05cdc476dcf2afd8618dba00873"
+    }
+  }
+}
