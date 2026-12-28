@@ -1,0 +1,153 @@
+{
+  "acquisition_limitations": [
+    "No second stock Sonic Pad available; stock evidence is from the preserved official 1.0.6.54.20 RAR extraction and earlier preservation records, not a freshly flashed pad.",
+    "Tree fingerprints cover the listed user-facing/component subtrees, not the full rootfs; stock conversion/runtime environments and firmware source archives are excluded.",
+    "RC7 lower tree is the packaged 1.0.6.54.27-rc7 lower rootfs, not the merged live overlay."
+  ],
+  "audit_baseline_commit": "190b64fadc29ca33bb94b9e2dceaeddae45a2390",
+  "collected_utc": "2026-12-27T21:50:01Z",
+  "rc7_lower": {
+    "label": "RC7 packaged lower rootfs (repaired-live provenance baseline)",
+    "source_commit": "deda4ec (packaged RC7) + live Phase 3I/J/K overlays",
+    "trees": {
+      "etc/init.d": {
+        "bytes": 60622,
+        "exists": true,
+        "files": 46,
+        "tree_sha256": "ec6419a70cdd77e901826835a1a019868aa5e69c0f945ce9028b946acd2f3059"
+      },
+      "etc/nginx": {
+        "bytes": 64623,
+        "exists": true,
+        "files": 8,
+        "tree_sha256": "9060173cc5b8c82f569d90d25ab2d2305811aa75068c5c575652cb9b9e1807ea"
+      },
+      "usr/lib/sonicpad": {
+        "bytes": 407886,
+        "exists": true,
+        "files": 34,
+        "tree_sha256": "07af465e69cece0824821f5b3cade1042871f25c99452d761cacdbe6d6a812e4"
+      },
+      "usr/share/fluidd": {
+        "bytes": 11503540,
+        "exists": true,
+        "files": 114,
+        "tree_sha256": "2eb50d8c017a237bde3e68ac8d550d9f6aad04324af7c0ba8b71015a12adff15"
+      },
+      "usr/share/fluidd-pad": {
+        "bytes": 37208042,
+        "exists": true,
+        "files": 706,
+        "tree_sha256": "5d7f0258b50b606ef6298395624bc364fabb32724ba88aec2b8f1935ba141815"
+      },
+      "usr/share/klipper-brain/CrealityPrint": {
+        "bytes": 18656260,
+        "exists": true,
+        "files": 128,
+        "tree_sha256": "ffab5a55022a4cae7c403730eb2c331edb00cf5311648272a8c0c4906eead3c2"
+      },
+      "usr/share/klipper-brain/printer_config/config": {
+        "bytes": 407188,
+        "exists": true,
+        "files": 65,
+        "tree_sha256": "cf0be2783d5f37e8ee2e5467fd9786646034a745c58c4babfe74b894a94323b1"
+      },
+      "usr/share/klipper-brain/printer_config/firmware": {
+        "bytes": 1074157,
+        "exists": true,
+        "files": 18,
+        "tree_sha256": "b85ee3862a44a419f36ffe09d59d0c5abbd5acf93d094f646b1ee89121d60591"
+      },
+      "usr/share/mainsail": {
+        "bytes": 7446592,
+        "exists": true,
+        "files": 31,
+        "tree_sha256": "75e6f6430f9584064f872670d381dee054f4c49c8f1b35d75c3e87c52b9217e0"
+      },
+      "usr/share/script": {
+        "bytes": 7059159,
+        "exists": true,
+        "files": 8,
+        "tree_sha256": "f74b9f7d2c03aeda475dcdc9dc8117fb212365975c8ca63e16bf7276849d93bc"
+      },
+      "usr/share/web": {
+        "bytes": 100485,
+        "exists": true,
+        "files": 3,
+        "tree_sha256": "dee2adabd03c35281de90484231f877faab18a66477226400bbd0f101b21e0da"
+      }
+    }
+  },
+  "schema": "sonicpad-phase3l-reference-freeze/1",
+  "stock": {
+    "archive_bytes": 407166234,
+    "archive_sha256": "c3fe60aba85ce73b6cfcd98380608097932cafa54b8819fa40366fe21ab41293",
+    "label": "Official Creality Sonic Pad V1.0.6.54.20",
+    "provenance": "revival/docs/STOCK_RECOVERY_GUIDE.md and revival/artifacts/phase1/backup-sha256.txt",
+    "trees": {
+      "etc/init.d": {
+        "bytes": 51966,
+        "exists": true,
+        "files": 42,
+        "tree_sha256": "acc139e953279efb385f47d87dc11f2a9b49429287bd5fedc92ca356f4acb010"
+      },
+      "etc/nginx": {
+        "bytes": 62713,
+        "exists": true,
+        "files": 8,
+        "tree_sha256": "54299851da8b336d1c5cd7955c4642bbfc919541100207cfa174ed819575c476"
+      },
+      "usr/lib/sonicpad": {
+        "exists": false
+      },
+      "usr/share/fluidd": {
+        "bytes": 11503540,
+        "exists": true,
+        "files": 114,
+        "tree_sha256": "2eb50d8c017a237bde3e68ac8d550d9f6aad04324af7c0ba8b71015a12adff15"
+      },
+      "usr/share/fluidd-pad": {
+        "bytes": 37207264,
+        "exists": true,
+        "files": 706,
+        "tree_sha256": "f83b95ec0a0bd205972189fd23b2d22aee394d852fcf0eb198c31036d0f61b29"
+      },
+      "usr/share/klipper-brain/CrealityPrint": {
+        "bytes": 18656260,
+        "exists": true,
+        "files": 128,
+        "tree_sha256": "951fad88233b27110242b8b1520ad7412ed9ea90aa0b70bb4e0b104fb14a7ea7"
+      },
+      "usr/share/klipper-brain/printer_config/config": {
+        "bytes": 407169,
+        "exists": true,
+        "files": 65,
+        "tree_sha256": "060fd8a9254430488d893a99eb4daef689a1e5474f1ad2338260936c50c7094b"
+      },
+      "usr/share/klipper-brain/printer_config/firmware": {
+        "bytes": 983354,
+        "exists": true,
+        "files": 32,
+        "tree_sha256": "f0c063dd101ce271b60975ce21795aaf6df1b3ceda006c30edcddc8e123cb0e3"
+      },
+      "usr/share/mainsail": {
+        "bytes": 7446592,
+        "exists": true,
+        "files": 31,
+        "tree_sha256": "75e6f6430f9584064f872670d381dee054f4c49c8f1b35d75c3e87c52b9217e0"
+      },
+      "usr/share/script": {
+        "bytes": 7059159,
+        "exists": true,
+        "files": 8,
+        "tree_sha256": "f74b9f7d2c03aeda475dcdc9dc8117fb212365975c8ca63e16bf7276849d93bc"
+      },
+      "usr/share/web": {
+        "bytes": 100485,
+        "exists": true,
+        "files": 3,
+        "tree_sha256": "dee2adabd03c35281de90484231f877faab18a66477226400bbd0f101b21e0da"
+      }
+    }
+  }
+}

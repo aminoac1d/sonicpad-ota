@@ -1,0 +1,462 @@
+{
+  "schema": "sonicpad-phase3l-evidence-index/1",
+  "created_utc": "2026-12-28T10:37:29Z",
+  "audit_baseline_commit": "190b64fadc29ca33bb94b9e2dceaeddae45a2390",
+  "engineering_baseline_commit": "448ff928e1fe39c9004a9fdeb60172fd4740715e",
+  "branch": "phase2d/native-builder-corrections",
+  "acquisition_notes": [
+    "All stock evidence comes from the preserved official V1.0.6.54.20 archive extraction and earlier preservation records; no second stock Sonic Pad was available.",
+    "The candidate is the repaired live RC7 device as observed read-only on 2026-12-27T21:00Z plus fresh offline tests against source commit 190b64f/448ff92 assets.",
+    "Historical Phase 3F/3I/3J/3K physical/live evidence is labelled and not automatically a current pass; current live state changed after Phase 3K (owner moved to slot2-only).",
+    "No raw proprietary archives, private keys, serial numbers, MAC addresses, SSIDs, user G-code or unredacted logs are included. Evidence contains hashes/model names/state only."
+  ],
+  "evidence_ids": [
+    {
+      "id": "STOCK-REF",
+      "kind": "stock-reference",
+      "evidence_level": "STATIC",
+      "description": "Official Creality 1.0.6.54.20 RAR hash/size, prior preservation records, and scoped stock/RC7 rootfs tree SHA-256 fingerprints computed from the preserved extracted roots.",
+      "limitations": "No second stock pad exists; extracted rootfs and prior provenance are the stock reference. Tree fingerprints exclude toolchain/runtime envs and raw firmware internals.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/stock-reference-freeze.json",
+          "bytes": 5678,
+          "sha256": "760c97892c1bc4dfc8aab8004a95beb933e118daf416c3cb074555043a734b35"
+        },
+        {
+          "path": "revival/docs/STOCK_RECOVERY_GUIDE.md",
+          "bytes": 6933,
+          "sha256": "a97a75770213c26992c68bd28218042e4ccd4d9898ec56906d9ef9d331da0013"
+        },
+        {
+          "path": "revival/artifacts/phase1/backup-sha256.txt",
+          "bytes": 1937,
+          "sha256": "500a1506d79af877e1b89632d4d9a7690ce40a0449327e9d035a5acba9df92a0"
+        }
+      ]
+    },
+    {
+      "id": "STOCK-UI",
+      "kind": "stock-inventory",
+      "evidence_level": "STATIC",
+      "description": "Static extraction from actual stock fluidd-pad JS: 130 Vue routes, 142 method literals, 119 endpoint/event literals, 14 locale bundles, 7 QML methods, 42 init scripts.",
+      "limitations": "Literal/static extraction, not runtime trace; includes hidden/dev/laser/cloud routes; backend handler existence is not proven by a frontend literal.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/stock-ui-api-native-extraction.json",
+          "bytes": 13185,
+          "sha256": "087ff5b2a9cfe1b325863ab948407d14d8c8501e51aac1a58aeb12b1a3050c1c"
+        }
+      ]
+    },
+    {
+      "id": "STOCK-KLIPPER",
+      "kind": "stock-vs-rc7-diff",
+      "evidence_level": "STATIC",
+      "description": "AST symbol-name comparison of stock Creality Klipper vs pinned RC7 Klipper v0.14.0; stock-only symbols and missing stock-only extras modules.",
+      "limitations": "Name-level presence only; some stock symbols are equivalent upstream renames (e.g. BLTouchEndstopWrapper -> BLTouchProbe), and equivalents were manually reviewed.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/stock-vs-rc7-klipper-symbol-diff.json",
+          "bytes": 13630,
+          "sha256": "ea9d7af2d6770a07d1a6a258daa8f64db127af5b2235c9ecb6f415035eed371f"
+        },
+        {
+          "path": "revival/artifacts/phase3l/evidence/stock-source-references.md",
+          "bytes": 5587,
+          "sha256": "43c3ffce1ce4edb324eed97d9b1c007081985e967106ba6cfe17fcbb99279853"
+        }
+      ]
+    },
+    {
+      "id": "STOCK-SRC",
+      "kind": "stock-source-references",
+      "evidence_level": "STATIC",
+      "description": "Sanitized stock source locations/line ranges for missing Klipper extensions, Moonraker endpoints, nginx routing and positive no-change observations.",
+      "limitations": "Excerpts/locations, not a redistribution of proprietary source.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/stock-source-references.md",
+          "bytes": 5587,
+          "sha256": "43c3ffce1ce4edb324eed97d9b1c007081985e967106ba6cfe17fcbb99279853"
+        }
+      ]
+    },
+    {
+      "id": "STOCK-DELTA",
+      "kind": "stock-vs-rc7-diff",
+      "evidence_level": "STATIC",
+      "description": "User-facing stock vs RC7 lower rootfs file-level delta: 2586 vs 2481 compared files, 45 added, 150 removed, 37 changed; changed files enumerated.",
+      "limitations": "Excludes large legacy environments/toolchain trees and raw firmware internals; lower tree only, not merged live overlay.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/stock-vs-rc7-rootfs-delta.json",
+          "bytes": 7709,
+          "sha256": "3f0768531c5d87d57f9d89a7abc2b77c84c144d9c7ed86478c508513edbaa8ba"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3F",
+      "kind": "historical-evidence",
+      "evidence_level": "PHYSICAL/STATIC (historical)",
+      "description": "Prior RC4 physical vendor Qt Generate/Export evidence, request captures, small-flash MCU optimization evidence and restrictive-profile decision.",
+      "limitations": "Historical physical evidence applies to RC4-era components and is not a current RC7/RC8 physical pass. Current live adapter hash differs (SETUP-014).",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3F_QT_BRIDGE_COMPAT_HOTFIX_REPORT.md",
+          "bytes": 12831,
+          "sha256": "5190f1f248fc53683c9a7a0b253480767f6dfda7a01fa708d2297804c7d4dd94"
+        },
+        {
+          "path": "revival/artifacts/phase3f/qt-bridge/physical-requests.json",
+          "bytes": 8178,
+          "sha256": "04f66848630d4ad443540558f9f45a273e8bcf3b1e659eb669d0235d3654bc5b"
+        },
+        {
+          "path": "revival/artifacts/phase3f/qt-bridge/live-validation.json",
+          "bytes": 20581,
+          "sha256": "c03e24a4818a0d6053ffa8b70473bc22879858eb990f0ef615a7c0bd180a9a4a"
+        },
+        {
+          "path": "revival/docs/PHASE3F_MCU_OPTIMIZATION.md",
+          "bytes": 10018,
+          "sha256": "c25c6b3ca5de48eaa9b6bc600e021796f4dce7887fa28e47d9a58ad575dd38e5"
+        },
+        {
+          "path": "revival/artifacts/phase3f/small-flash-audit.json",
+          "bytes": 23665,
+          "sha256": "3048995e59a1f0eb26c68974976ea04a9f49d27739ed67c45b2a468df168d917"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3G",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE",
+      "description": "Prior MCU version/virtual_sdcard path diagnosis and persistent path fix rationale.",
+      "limitations": "Historical; current 3L retests are in baseline suite/live snapshot.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3G_MCU_STATUS_AND_VIRTUAL_SDCARD_FIX.md",
+          "bytes": 8183,
+          "sha256": "5d2cc431a9e5b27139a97bda2a0e891205203320b2bf5aad1bd98102b69a6b09"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3H",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE",
+      "description": "Prior RC6 release audit, OTA isolation and A/B/IMG/offline validation.",
+      "limitations": "Historical RC6 evidence; RC8 is unbuilt and old defective packages must not be reinstalled.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3H_RC6_FINAL_RELEASE_AUDIT.md",
+          "bytes": 10322,
+          "sha256": "ad9aadf58e3250f0d706da1375ecd99ad3ad2aa1b6844560207da2625cc71537"
+        },
+        {
+          "path": "revival/artifacts/phase3h/rc6-final-release-audit.json",
+          "bytes": 17144,
+          "sha256": "6ae8bf389ff6c9adc6601f2cda3749ce153734416eaa84facf6c8b96158dde0e"
+        },
+        {
+          "path": "revival/artifacts/phase3h/rc6-offline-validation.json",
+          "bytes": 3343,
+          "sha256": "b4dc3f9094885f908c8d0f4caedb10ecd8be69b9f78546ccf0712733e3d16575"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3I",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE/LIVE_API (historical)",
+      "description": "RC7 transactional activation/overlay/TLS architecture, RC7 package audit and the authorized physical recovery report.",
+      "limitations": "RC7 package built before current Phase 3I/J/K live fixes; current live is repaired by overlays and is not an installable package.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3I_RC7_RELEASE_REPORT.md",
+          "bytes": 15380,
+          "sha256": "23d825e8ab9a81962289e0cfabc53a5c44cb95112f160d98f42fe9db419b2e07"
+        },
+        {
+          "path": "revival/docs/PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md",
+          "bytes": 13506,
+          "sha256": "f1ef66e3b21ab27ff326c58d6893cb1063f6c50b4082579aaf67cc080c1f7cd0"
+        },
+        {
+          "path": "revival/artifacts/phase3i/rc7-final-audit.json",
+          "bytes": 23373,
+          "sha256": "0854965cb10bd18064b0547d8cd37f4c90efd91987872282e59ae0bb894bb9cd"
+        },
+        {
+          "path": "revival/artifacts/phase3i/rc7-test-summary.json",
+          "bytes": 1515,
+          "sha256": "a9062ee63b693ea6ddb28e25120319995d5bf3803b71cfed94aa23ac33017db8"
+        },
+        {
+          "path": "revival/artifacts/phase3i/rc7-release-summary.json",
+          "bytes": 6441,
+          "sha256": "6be919c63877f2a2700b3df6dc112c344f801cec44ee270bc47cd78923d27546"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3J",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE/LIVE_API (historical)",
+      "description": "Phase 3J manifest coverage for 62 presets/50 catalog rows, helper closure, four schema migrations, real Klipper catalog load and F103 64 KiB restoration evidence.",
+      "limitations": "Ready/config-loader pass is not board/support qualification; 1 catalog model remains unsupported, lasers disabled, 2 catalog assets conditional offline.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3J_BOOTGUIDE_PRESET_COMPATIBILITY.md",
+          "bytes": 16486,
+          "sha256": "68e69b868cd29cbdc1fc51977f8c3f4ccd57625dd90e8fae6c0fb111c113a617"
+        },
+        {
+          "path": "revival/artifacts/phase3j/bootguide-compat-manifest.json",
+          "bytes": 112574,
+          "sha256": "e5c30fe7b64debf527c59108817f04262dc5756c03eb738caa85ef2bbca61239"
+        },
+        {
+          "path": "revival/artifacts/phase3j/real-klipper-catalog-test.log",
+          "bytes": 301,
+          "sha256": "4c0dd681f9a8afade43bf992de9d809f7fe684aebba94cec1806b3fdf7f97ffa"
+        },
+        {
+          "path": "revival/artifacts/phase3j/f103_64k_upstream_investigation.json",
+          "bytes": 6990,
+          "sha256": "f3a91e1a66e3a9d420db8ff7b6f1de26ca567e16ef70f9fe6b6257a2cf7ccf0f"
+        },
+        {
+          "path": "revival/artifacts/phase3j/final-suite-summary.json",
+          "bytes": 393,
+          "sha256": "d71f0bdd026b3386839860cedb3c87a9da6eac8f5a912e5f50b320536e472af1"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3K",
+      "kind": "historical-evidence",
+      "evidence_level": "LIVE_API/BROWSER (historical)",
+      "description": "Phase 3K live multi-printer restoration evidence: native endpoints, status transitions, batch pre-vendor guard, registration/deletion/switch, USB disconnect/reconnect, full reboot engineering and original Fluidd browser menu.",
+      "limitations": "Historical live evidence at the earlier live fixture (two registered printers, only USB1 MCU). Current live snapshot (2026-12-27T21:00Z) has only slot2 registered/ready on USB2; owner has since changed fixture state. Code hashes for restored compatibility files match current live. Historical physical events are not repeated in 3L.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
+          "bytes": 25752,
+          "sha256": "735ea287e8498b0e3f8e0aed72f1d7d38d1384a7c3a7fb77a5be219117c390c8"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/13-structured-live-evidence.json",
+          "bytes": 21426,
+          "sha256": "68af2ad8e139b152279d4afbc78b367657045904ac346bf25ba7ceef2c4d21a3"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/browser-fluidd-evidence.json",
+          "bytes": 3118,
+          "sha256": "46ddaeeae98dfd28cbd8af4b6785f446fbaa68736da2c4fe6f0f31d68ff3bbbb"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/05-batch-guard.log",
+          "bytes": 3327,
+          "sha256": "00da4f53e6a40669162378d77f3d9102ab91a998e9d491ccd1083ba358de4f15"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/06-usb-disconnect-reconnect.log",
+          "bytes": 1736,
+          "sha256": "85e6f26d5e2611cc345823ca4b86555ffa117a4b9a751c66095518e6bd2f2a6b"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/08-canonical-registration-after-fix.log",
+          "bytes": 6247,
+          "sha256": "9dce1444f7ae0bccb4931ee7f3947713e53590a8faedee3aa891d83d25e8fe99"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/11-post-reboot-validate.log",
+          "bytes": 6755,
+          "sha256": "255d3c1c8ecb434950076945588c6f221b81f5c3f8848eaeabfd325b2d97cf79"
+        },
+        {
+          "path": "revival/artifacts/phase3k/live/fluidd-printer-menu-final.png",
+          "bytes": 128969,
+          "sha256": "b763c7dfa6fa84c7d484436a925993c38b2cf47c5b8327242fe6e18a37492262"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3E",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE",
+      "description": "Prior legacy MCU quarantine impact and minimal-write SWU evaluation.",
+      "limitations": "Historical/offline; minimal-write is project-specific optional, not a stock feature.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3E_QUARANTINE_IMPACT.md",
+          "bytes": 22405,
+          "sha256": "62ef468feb36ea7c3fdf98fdc2b5015972e8b3e3aaf1755275385122d15c0b6c"
+        },
+        {
+          "path": "revival/docs/PHASE3E_SWU_MINIMAL_WRITE.md",
+          "bytes": 5895,
+          "sha256": "7ff3b14aefad82b7a84be5e0c6b8c0128dc5e67dc7d1f571f1bb317277773618"
+        },
+        {
+          "path": "revival/artifacts/phase3e/legacy-mcu-quarantine-impact.json",
+          "bytes": 186033,
+          "sha256": "dd7f90a7629badf18f355e5ac6d0f5ffe94806db99db7e124d25e9d11d426df1"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3D",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE",
+      "description": "Earlier migration/history preservation and recovery evidence baseline.",
+      "limitations": "Historical; current 3L baseline suite reruns the applicable tests.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3D_RC2.md",
+          "bytes": 27600,
+          "sha256": "79b7597854d5b264ec977435bb24cea9a72bd2cb38b85830e815ed18b5bd8865"
+        }
+      ]
+    },
+    {
+      "id": "PHASE2C",
+      "kind": "historical-evidence",
+      "evidence_level": "OFFLINE",
+      "description": "Prior firmware-builder coverage including AVR/non-STM32 local path and board eligibility.",
+      "limitations": "Historical/offline compile evidence, not physical MCU flash qualification.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE2C_ENGINEERING_REPORT.md",
+          "bytes": 15045,
+          "sha256": "f9c15b64c59caff28cc3f0db76a10c409df503f7ccbdf437ec90def6d234f954"
+        },
+        {
+          "path": "revival/docs/BOARD_ELIGIBILITY_MATRIX.md",
+          "bytes": 5861,
+          "sha256": "a25bd0c0f06754e9b23d7da722766716da708c74cc727019783b0704f4c113c3"
+        },
+        {
+          "path": "revival/docs/MCU_BUILDER_TESTED_MATRIX.md",
+          "bytes": 8313,
+          "sha256": "50f0bfed370db624a103bec7df0c25e2215b2f35c79162b4040fa7bd893af3f9"
+        }
+      ]
+    },
+    {
+      "id": "CAND-LIVE",
+      "kind": "live-readonly",
+      "evidence_level": "LIVE_API",
+      "description": "Read-only live RC7 snapshot 2026-12-27T21:00Z: rc7 active, rootfs 1.0.6.54.27-rc7, kernel 4.9.191 aarch64, registry slot2 default2, usb_serial_2, port7126 ready, other ports disconnected, native endpoints 200, health true, overlay applied, installed hashes.",
+      "limitations": "No serial number/MAC/user file names; safe GET/read-only file/ps only. No device write, restart, reboot, USB bind/unbind, file operation, G-code or cloud call was performed.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/live-readonly-snapshot.json",
+          "bytes": 11959,
+          "sha256": "4db5dd03298a2a6b8de9414c6ba43b316f308db6ec2ddf6d985d4a1999e8339e"
+        }
+      ]
+    },
+    {
+      "id": "CAND-TESTS",
+      "kind": "baseline-tests",
+      "evidence_level": "OFFLINE",
+      "description": "Fresh baseline run: 193 tools tests OK (skipped=1), 24 routing-proxy tests OK, real pinned Klipper loader over 49 ready/migrated catalog configs OK.",
+      "limitations": "Offline temp fixtures; not physical printing/heating/motion/MCU/hardware validation.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/baseline-tests.json",
+          "bytes": 988,
+          "sha256": "64b2d635e59e5a60f5da0fe6417fc031ea23ec1b7f1ccc5233ca2532ef4d16de"
+        },
+        {
+          "path": "revival/artifacts/phase3l/evidence/baseline-tools-tests.log",
+          "bytes": 30280,
+          "sha256": "37c9fa63ada4c5130046939c85bbf5503a4976da121491773fefd802e0bd9d8a"
+        },
+        {
+          "path": "revival/artifacts/phase3l/evidence/baseline-routing-proxy-tests.log",
+          "bytes": 3836,
+          "sha256": "d4990c91d4e089afd7d00e23cd3354dd47a1c92ab9179d4c48d2afa8c734fd2a"
+        },
+        {
+          "path": "revival/artifacts/phase3l/evidence/baseline-real-klipper-catalog.log",
+          "bytes": 301,
+          "sha256": "0e83f355b7ba7fc7f8ce69a6f60e5df554b80a830c6e6cc1a51f4f152aa8cfe7"
+        }
+      ]
+    },
+    {
+      "id": "CAND-PROBE",
+      "kind": "offline-audit-probe",
+      "evidence_level": "OFFLINE",
+      "description": "Audit-only disposable probes of current health_supervisor.py: expected offline registered printer => healthy=false; simulated attempt_rollback => rolled_back (P1 MULTI-009).",
+      "limitations": "Uses mocked safety input/rollback function; proves the current code branch, not a live trial. No device state changed and no fix was implemented.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/offline-audit-probes.json",
+          "bytes": 1277,
+          "sha256": "b694dab279cd7b6b33b014498e5c82377445e8f153ba671b2c97553e336a121c"
+        },
+        {
+          "path": "revival/tools/phase3l_audit_checks.py",
+          "bytes": 5855,
+          "sha256": "4ede868f69ea3d0183f1e1b26e8c27d21291c0139075bb3a08f9a7f9ce53aeee"
+        }
+      ]
+    },
+    {
+      "id": "CAND-QT",
+      "kind": "offline-audit-probe",
+      "evidence_level": "OFFLINE",
+      "description": "Identical STM32F103 64 KiB Qt request: live RC7 adapter 1538e6a1... fails; repo source 01f2075b... succeeds with CONFIG_STM32_FLASH_START_10000=y.",
+      "limitations": "Offline import of two adapter files; no firmware build or MCU flash.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/qt-adapter-live-vs-source-probe.json",
+          "bytes": 409,
+          "sha256": "497f301ad1994dd6acf52a151a783c5f1d7d306e0c47faf162888080867e39db"
+        }
+      ]
+    },
+    {
+      "id": "CAND-CROSSWALK",
+      "kind": "crosswalk",
+      "evidence_level": "STATIC",
+      "description": "Discovered-vs-covered crosswalk: 130 routes, 142 methods, 119 endpoint/event literals, 123 Cython modules, 7 QML methods, 42 init scripts, 230 stock-only Klipper symbols, 4 stock-only Klipper files; all mapped to matrix rows; 0 unclassified in these inventories.",
+      "limitations": "Mapping is keyword/heuristic; 100% mapping coverage is NOT 100% behavioral test coverage. Dynamic URLs, hidden menu/dialog semantics and backend handler implementation are not proven; limitations documented in crosswalk.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/ui-api-native-crosswalk.json",
+          "bytes": 194177,
+          "sha256": "575796639b5ebe7de31e6341df89835faea39d2af53783cc3462b56a7017ba13"
+        }
+      ]
+    },
+    {
+      "id": "CAND-RESUME-FLAGS",
+      "kind": "live-readonly",
+      "evidence_level": "LIVE_API",
+      "description": "Read-only live flag check: print_switch {\"switch\": true}; print_activate_continue_print=false; no interrupted print resume files currently present; no print started.",
+      "limitations": "Presence of power-loss switch is confirmed; feature behavior cannot be tested without a power interruption and print (not done in 3L).",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3l/evidence/live-resume-flags.json",
+          "bytes": 387,
+          "sha256": "524b05c619695c45d5f0f457adb88afe8882499db251afd2ca4a29eac47cd137"
+        }
+      ]
+    }
+  ],
+  "evidence_level_legend": {
+    "STATIC": "presence/source/static extraction only",
+    "OFFLINE": "real target-equivalent offline component/test on disposable fixtures",
+    "LIVE_API": "safe read-only live API/process/file observation",
+    "BROWSER": "verified browser UI flow (historical Phase 3K; no browser automation in 3L)",
+    "PHYSICAL": "actual hardware operation (historical only where labelled; none newly performed)"
+  }
+}

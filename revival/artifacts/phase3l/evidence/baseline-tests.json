@@ -1,0 +1,33 @@
+{
+  "collected_utc": "2026-12-27T21:50:01Z",
+  "command_tools": "unittest discover revival/tools test_*.py, then routing_proxy tests (run from the workstation WSL test runner; local absolute path omitted)",
+  "logs": [
+    "evidence/baseline-tools-tests.log",
+    "evidence/baseline-routing-proxy-tests.log",
+    "evidence/baseline-real-klipper-catalog.log"
+  ],
+  "not_run": [
+    "Destructive boot/rollback rehearsal on a real device.",
+    "Printer motion/heating/extrusion or print.",
+    "Any live install/update/flash/factory reset."
+  ],
+  "real_klipper_catalog": {
+    "ok": true,
+    "ran": 1,
+    "scope": "all 49 ready/migrated catalog configs load with pinned real Klipper v0.14",
+    "seconds": 26.03
+  },
+  "routing_proxy": {
+    "ok": true,
+    "ran": 24,
+    "seconds": 4.024,
+    "skipped": 0
+  },
+  "schema": "sonicpad-phase3l-baseline-tests/1",
+  "tools": {
+    "ok": true,
+    "ran": 193,
+    "seconds": 48.177,
+    "skipped": 1
+  }
+}

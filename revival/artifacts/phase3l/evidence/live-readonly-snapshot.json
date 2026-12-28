@@ -1,0 +1,385 @@
+{
+  "apis": {
+    "fluidd_machine_get_machine_info": {
+      "body": "<omitted-sensitive-values>",
+      "http": 200,
+      "summary": {
+        "chip_type": "str",
+        "complie_time": "str",
+        "local_size": "1.1G/8.0G",
+        "mac_addr": "str",
+        "mac_addr_wifi": "str",
+        "machine_name": "dict",
+        "machine_size": "str",
+        "machine_version": "V1.0.6.54.27",
+        "printer_image_path": "str",
+        "printer_name": "str",
+        "printer_type": "Ender-3 S1 Plus",
+        "serial_number": "str",
+        "shapre_calibrate_type": "int",
+        "up_right_now_time_str": "str",
+        "use_time": "str"
+      }
+    },
+    "fluidd_machine_multi_machine": {
+      "body": "<omitted>",
+      "http": 200,
+      "summary": [
+        {
+          "is_img_touch": false,
+          "machine_name": "Ender-3 S1 Plus",
+          "machine_type": "Ender-3 S1 Plus",
+          "moonraker_port": 7126,
+          "printer_id": 2,
+          "status": 1,
+          "total_print_time": 48,
+          "touch_status": false
+        }
+      ]
+    },
+    "vendor_get_add_printer_id": {
+      "body": "<omitted>",
+      "http": 200,
+      "summary": [
+        {
+          "moonraker_port": 7125,
+          "printer_id": 1,
+          "serial": "/dev/serial/by-id/usb_serial_1"
+        },
+        {
+          "moonraker_port": 7127,
+          "printer_id": 3,
+          "serial": "/dev/serial/by-id/usb_serial_3"
+        },
+        {
+          "moonraker_port": 7128,
+          "printer_id": 4,
+          "serial": "/dev/serial/by-id/usb_serial_4"
+        }
+      ]
+    },
+    "vendor_get_current_printer": {
+      "body": "<omitted>",
+      "http": 200,
+      "summary": {
+        "machine_type": "Ender-3 S1 Plus",
+        "moonraker_port": 7126,
+        "name": "Ender-3 S1 Plus",
+        "printer_id": 2,
+        "status": 1
+      }
+    },
+    "vendor_get_machine_info": {
+      "body": "<omitted-sensitive-values>",
+      "http": 200,
+      "summary": {
+        "chip_type": "str",
+        "complie_time": "str",
+        "local_size": "1.1G/8.0G",
+        "mac_addr": "str",
+        "mac_addr_wifi": "str",
+        "machine_name": "dict",
+        "machine_size": "str",
+        "machine_version": "V1.0.6.54.27",
+        "printer_image_path": "str",
+        "printer_name": "str",
+        "printer_type": "Ender-3 S1 Plus",
+        "serial_number": "str",
+        "shapre_calibrate_type": "int",
+        "up_right_now_time_str": "str",
+        "use_time": "str"
+      }
+    },
+    "vendor_get_multi_printer_info": {
+      "body": "<omitted>",
+      "http": 200,
+      "summary": [
+        {
+          "is_img_touch": false,
+          "machine_name": "Ender-3 S1 Plus",
+          "machine_type": "Ender-3 S1 Plus",
+          "moonraker_port": 7126,
+          "printer_id": 2,
+          "status": 1,
+          "total_print_time": 48,
+          "touch_status": true
+        }
+      ]
+    },
+    "vendor_get_printer_category": {
+      "body": "<omitted>",
+      "http": 200,
+      "summary": {
+        "category": [
+          {
+            "name": "Ender",
+            "subcategory": [
+              "2",
+              "3",
+              "5",
+              "6",
+              "7",
+              "all"
+            ]
+          },
+          {
+            "name": "CR",
+            "subcategory": [
+              "6",
+              "10",
+              "30",
+              "200",
+              "M4",
+              "all"
+            ]
+          },
+          {
+            "name": "Flsun",
+            "subcategory": [
+              "Q5",
+              "SR",
+              "all"
+            ]
+          },
+          {
+            "name": "Prusa",
+            "subcategory": [
+              "mini",
+              "MK3S",
+              "all"
+            ]
+          },
+          {
+            "name": "Sermoon",
+            "subcategory": [
+              "D1",
+              "all"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "collected_utc": "2026-12-27T21:00:07Z",
+  "health": {
+    "busy_slots": [],
+    "current": "rc7",
+    "errors": [],
+    "failed_slots": [],
+    "failure_streak": 0,
+    "healthy": true,
+    "klipper_errors": [],
+    "last_sample_utc": "2026-12-27T21:00:05Z",
+    "sample_count": 4690,
+    "trial": null,
+    "trial_result": null,
+    "unknown_slots": []
+  },
+  "installed_files": {
+    "etc/init.d/klipper_service": {
+      "bytes": 2302,
+      "sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38"
+    },
+    "etc/init.d/klipper_service.2": {
+      "bytes": 1990,
+      "sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812"
+    },
+    "etc/init.d/moonraker_service": {
+      "bytes": 2508,
+      "sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e"
+    },
+    "etc/init.d/moonraker_service.2": {
+      "bytes": 2513,
+      "sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8"
+    },
+    "etc/init.d/sonicpad-multiprinter": {
+      "bytes": 993,
+      "sha256": "3ac86f1f33a95b7a48649e1aad0d5f5d89bc5b190867b37dc1755e1a50c8f144"
+    },
+    "usr/lib/sonicpad/bootguide-compat-manifest.json": {
+      "bytes": 112574,
+      "sha256": "e5c30fe7b64debf527c59108817f04262dc5756c03eb738caa85ef2bbca61239"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 22644,
+      "sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb"
+    },
+    "usr/lib/sonicpad/moonraker_compat/phase3k_moonraker_compat.py": {
+      "bytes": 13853,
+      "sha256": "39e34e8f746cc11ebb2059476f620cb02f10a914f116fcd02fbcd3edf367b051"
+    },
+    "usr/lib/sonicpad/moonraker_compat/sitecustomize.py": {
+      "bytes": 3138,
+      "sha256": "123304d83f1f2425ea9526119eb4137d8d28b56d4d1b0fa1391904a7ebef1c87"
+    },
+    "usr/lib/sonicpad/phase3j_bootguide_compat.py": {
+      "bytes": 43705,
+      "sha256": "56535ccf3728d3041ed78e8e81dd96f6303dcd880872f015753eda0fe4ffdb83"
+    },
+    "usr/lib/sonicpad/phase3j_klipper_config_check.py": {
+      "bytes": 2817,
+      "sha256": "88c4920268c46dcf02541aafe00cf5b586404a3db55c546700a59a922e8a1498"
+    },
+    "usr/lib/sonicpad/phase3k_multiprinter.py": {
+      "bytes": 24796,
+      "sha256": "6594ac9a6b67fdf8f8e626fcc14583e5a30312e8fefaa785ee65dc1fed69cdc0"
+    },
+    "usr/lib/sonicpad/printer_state.py": {
+      "bytes": 10667,
+      "sha256": "14cce0fd0133db11058fdb7b94ce2dd294759851be27125d4bb4d8ad5c7aea4c"
+    },
+    "usr/lib/sonicpad/runtime_boot.sh": {
+      "bytes": 8062,
+      "sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636"
+    },
+    "usr/share/klipper-brain/CrealityPrint/manage.py": {
+      "bytes": 1460,
+      "sha256": "75d66c209a4282e611529840935035df4f9c548c287035f373e7d6037d00c365"
+    },
+    "usr/share/klipper-brain/bootguide-manifest.json": {
+      "bytes": 107343,
+      "sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3"
+    }
+  },
+  "kernel": {
+    "machine": "aarch64",
+    "release": "4.9.191"
+  },
+  "overlay": {
+    "ledger": {
+      "changed": 0,
+      "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+      "rootfs_version": "1.0.6.54.27-rc7",
+      "runtime_version": "rc7",
+      "schema": "sonicpad-overlay-migration-ledger/1",
+      "status": "applied"
+    },
+    "manifest.json": {
+      "bytes": 10399,
+      "sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798"
+    },
+    "overlay-migration.json": {
+      "bytes": 10355,
+      "sha256": "5445b3d08352b9c73a675ce9839ab5a717404dc5395616653235e8833c820d41"
+    }
+  },
+  "ports": {
+    "7125": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected",
+      "moonraker_version": "v0.11.0+985c1d0",
+      "port": 7125,
+      "printer_info_http": 404,
+      "server_info_http": 200,
+      "websocket_count": 1
+    },
+    "7126": {
+      "config_file": "/mnt/UDISK//printer_config2/printer.cfg",
+      "klippy_connected": true,
+      "klippy_state": "ready",
+      "moonraker_version": "v0.11.0+985c1d0",
+      "port": 7126,
+      "printer_info_http": 200,
+      "process_id": 6463,
+      "server_info_http": 200,
+      "software_version": "v0.14.0+c9559fa",
+      "state": "ready",
+      "state_message_first_line": [
+        "Printer is ready"
+      ],
+      "websocket_count": 2
+    },
+    "7127": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected",
+      "moonraker_version": "v0.11.0+985c1d0",
+      "port": 7127,
+      "printer_info_http": 404,
+      "server_info_http": 200,
+      "websocket_count": 0
+    },
+    "7128": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected",
+      "moonraker_version": "v0.11.0+985c1d0",
+      "port": 7128,
+      "printer_info_http": 404,
+      "server_info_http": 200,
+      "websocket_count": 0
+    }
+  },
+  "processes": [
+    "2186 root     20720 S    /usr/bin/python3.7 -B /usr/lib/sonicpad/phase3k_multiprinter.py --udisk /mnt/UDISK daemon --interval 0.8",
+    "2208 root      182m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 /usr/lib/sonicpad/mcu_builder.service_compat.py mcu_bui",
+    "2217 root      609m S    /mnt/UDISK/sonicpad/current/python/bin/python3.12 -m mcu_builder.routing_proxy --port 8005 --upstream htt",
+    "2337 root     1437m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload",
+    "3418 root      569m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload",
+    "3512 root     1019m S    /usr/share/creality-env/bin/python manage.py runserver 0.0.0.0:8004 --noreload",
+    "6463 root      622m S<   /mnt/UDISK/sonicpad/current/python/bin/python3.12 /mnt/UDISK/sonicpad/current/klipper/klippy/klippy.py /m"
+  ],
+  "rc_d": {
+    "K10sonicpad-builder": "../init.d/sonicpad-builder",
+    "K10sonicpad-health": "../init.d/sonicpad-health",
+    "K10sonicpad-routing-proxy": "../init.d/sonicpad-routing-proxy",
+    "K10sonicpad-runtime": "../init.d/sonicpad-runtime",
+    "S54sonicpad-multiprinter": "../init.d/sonicpad-multiprinter",
+    "S54sonicpad-runtime": "../init.d/sonicpad-runtime",
+    "S56sonicpad-builder": "../init.d/sonicpad-builder",
+    "S56sonicpad-routing-proxy": "../init.d/sonicpad-routing-proxy",
+    "S57sonicpad-health": "../init.d/sonicpad-health"
+  },
+  "registry": {
+    "default_printer": "2\n...",
+    "printer_1": {
+      "exists": true,
+      "name": null,
+      "yaml_bytes": 3
+    },
+    "printer_2": {
+      "exists": true,
+      "name": "Ender-3 S1 Plus",
+      "yaml_bytes": 42
+    },
+    "printer_3": {
+      "exists": true,
+      "name": null,
+      "yaml_bytes": 3
+    },
+    "printer_4": {
+      "exists": true,
+      "name": null,
+      "yaml_bytes": 3
+    }
+  },
+  "release": {
+    "current": "releases/rc7",
+    "manifest_schema": "sonicpad-phase3e-full/1",
+    "manifest_tree_files": 8187,
+    "manifest_version": "rc7",
+    "previous": "releases/rc4"
+  },
+  "rootfs_release": {
+    "base": "1.0.6.54.20",
+    "rootfs": "1.0.6.54.27-rc7",
+    "runtime": "rc7"
+  },
+  "sanitization": "No serial number, MAC address, SSID, user file names or credentials are included. Printer names, model, registry flags, port/config/state, logs hash and state counts only.",
+  "schema": "sonicpad-phase3l-live-readonly-snapshot/1",
+  "serial": {
+    "links": [
+      "usb_serial_2"
+    ],
+    "tty_count": 1
+  },
+  "status_files": {
+    "printer1_stat": null,
+    "printer2_stat": "1",
+    "printer3_stat": null,
+    "printer4_stat": null
+  },
+  "storage": {
+    "udisk_free_bytes": 4960665600,
+    "udisk_total_bytes": 6137622528
+  },
+  "uptime_s": 23474.32
+}

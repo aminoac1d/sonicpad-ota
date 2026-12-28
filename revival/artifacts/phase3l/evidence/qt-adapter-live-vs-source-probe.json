@@ -1,0 +1,17 @@
+{
+  "current_repo_source": {
+    "bootloader": {
+      "label": "64KiB bootloader",
+      "offset": 65536,
+      "symbol": "CONFIG_STM32_FLASH_START_10000"
+    },
+    "config_contains_64k": true,
+    "model": "STM32F103",
+    "ok": true
+  },
+  "live_rc7_installed": {
+    "error": "bootloader offset exceeds profile flash size",
+    "error_type": "QtBridgeCompatError",
+    "ok": false
+  }
+}

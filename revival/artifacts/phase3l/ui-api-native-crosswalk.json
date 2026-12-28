@@ -1,0 +1,8420 @@
+{
+  "api_method_literals": [
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "account_login"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002"
+      ],
+      "method": "add_hide_wifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013"
+      ],
+      "method": "async_complie_klipper"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "batch_gcode_print"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "brightnessCheck"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "cancel_continue_print"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "cancel_export_log"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "cancel_upgrade"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "changeDirection"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "method": "checkTestReport"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "check_disk_size"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002"
+      ],
+      "method": "check_net_status"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "check_print"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "clearStorage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "clear_ai_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "clear_ai_snapshot_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "clear_select_ai_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "clear_test_ai_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "clear_upgrade"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "compileConfig"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002"
+      ],
+      "method": "connection_wifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "controlLED"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "copy_file"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "copy_printer_binary_to_disk"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "cp_for_udisk_preprint"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "cp_sd_card_2_driver"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "delete_file"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "delete_printer_id"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "delete_video"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "disableMotor"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-001"
+      ],
+      "method": "dispressureCPU"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "download_video"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "export_log"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002",
+        "SETUP-001"
+      ],
+      "method": "front_data"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002",
+        "SETUP-001"
+      ],
+      "method": "front_region"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002",
+        "SETUP-001"
+      ],
+      "method": "front_rest_screen_data"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002",
+        "SETUP-001"
+      ],
+      "method": "front_theme_data"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002",
+        "SETUP-001"
+      ],
+      "method": "front_user_privacy"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "get"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "getFileList"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "getGcodeImage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002"
+      ],
+      "method": "getNetwork"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-002"
+      ],
+      "method": "getSensor"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "getStorage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "get_add_printer_id"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "method": "get_ai_auto_check"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "get_ai_brightness_detection"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "get_ai_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "method": "get_ai_msg"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "get_ai_snapshot_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "method": "get_ai_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013"
+      ],
+      "method": "get_brain_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "PRINT-006",
+        "SETUP-002"
+      ],
+      "method": "get_category_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "get_config_env"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "get_config_params"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "get_current_printer"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "PRINT-006",
+        "SETUP-002"
+      ],
+      "method": "get_default_material"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "get_file_detail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "get_files_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001"
+      ],
+      "method": "get_first_boot_device_status"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-001",
+        "SETUP-001"
+      ],
+      "method": "get_machine_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "PRINT-006",
+        "SETUP-002"
+      ],
+      "method": "get_model_detail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "PRINT-006",
+        "SETUP-002"
+      ],
+      "method": "get_model_detail_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "PRINT-006",
+        "SETUP-002"
+      ],
+      "method": "get_model_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "get_multi_printer_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-004"
+      ],
+      "method": "get_png"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "get_print_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-001",
+        "SETUP-001"
+      ],
+      "method": "get_screen_brightness"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "get_sdcard_dir_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013"
+      ],
+      "method": "get_server_url"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "get_slr_camera_config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-008",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "get_sound_level"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "get_system_upgrade_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "get_test_ai_history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-001",
+        "SETUP-001"
+      ],
+      "method": "get_user_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "get_video_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002"
+      ],
+      "method": "get_wired_network_data"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002"
+      ],
+      "method": "ignore_wifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-001",
+        "SETUP-001"
+      ],
+      "method": "interest_rates_screen"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "method": "isSupportManualfocus"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013",
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "launchKlipper"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "line_write_printer"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-010",
+        "UI-002"
+      ],
+      "method": "loadWebside"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-010",
+        "UI-002"
+      ],
+      "method": "loadfinish"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "local_print"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "log_out"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "modify_printer_name"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "multi_print"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-010",
+        "UI-002"
+      ],
+      "method": "onClickOutside"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-010",
+        "UI-002"
+      ],
+      "method": "openSubWindow"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "post"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-001"
+      ],
+      "method": "pressureCPU"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-010",
+        "UI-002"
+      ],
+      "method": "qtRequestGet"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "quick_login"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "read"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "rename_file"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "restore_factory"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "method": "saveTestReport"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "PRINT-006",
+        "SETUP-002"
+      ],
+      "method": "search_model_group"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "setAutoLoginSwitch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "method": "setAutofocus"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "method": "setCxIotSwitch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "method": "setManualfocus"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "setSoftKeyboardAdaptation"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "setStorage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "method": "set_ai_auto_check"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "method": "set_ai_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-008",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "set_bed_mesh_config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "method": "set_camera_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-012",
+        "SETUP-013",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "set_config_env"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "set_config_params"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "set_current_printer"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "set_date_str"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "set_emergency_stop_config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001"
+      ],
+      "method": "set_first_boot_device_status"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "set_idle_timeout"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "set_laser_print_model"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "method": "set_laser_radar_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "set_lida_config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-001",
+        "SETUP-001"
+      ],
+      "method": "set_machine_name_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-008"
+      ],
+      "method": "set_press_advance"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-003",
+        "PRINT-011",
+        "PRINT-017",
+        "PRINT-019",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "set_print_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "set_read_status"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "method": "set_remote_control"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "set_right_time_display"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-001",
+        "SETUP-001"
+      ],
+      "method": "set_screen_brightness"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004",
+        "CAM-005",
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "method": "set_slr_camera_config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-008",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "set_sound_level"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "set_sound_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007"
+      ],
+      "method": "set_voice_prompt_switch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "start_system_install"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "start_system_upgrade"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "stl"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "stripcxbin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012"
+      ],
+      "method": "udisk_ignore_upgrade"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011",
+        "SYSTEM-012",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "udisk_upgrade_file"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "unzip"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-004",
+        "PRINT-013"
+      ],
+      "method": "upload_log"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "method": "uploadfile"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-017",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "watchdogSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "method": "write"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014"
+      ],
+      "method": "write_gcmd"
+    }
+  ],
+  "collected_utc": "2026-12-27T21:50:01Z",
+  "coverage": {
+    "api_method_literals": {
+      "coverage_percent": 100.0,
+      "covered": 142,
+      "total": 142,
+      "unclassified": 0
+    },
+    "cython_modules": {
+      "coverage_percent": 100.0,
+      "covered": 123,
+      "total": 123,
+      "unclassified": 0
+    },
+    "endpoint_paths": {
+      "coverage_percent": 100.0,
+      "covered": 119,
+      "total": 119,
+      "unclassified": 0
+    },
+    "init_scripts": {
+      "coverage_percent": 100.0,
+      "covered": 42,
+      "total": 42,
+      "unclassified": 0
+    },
+    "qml_methods": {
+      "coverage_percent": 100.0,
+      "covered": 7,
+      "total": 7,
+      "unclassified": 0
+    },
+    "routes": {
+      "coverage_percent": 100.0,
+      "covered": 130,
+      "total": 130,
+      "unclassified": 0
+    },
+    "stock_only_klipper_files": {
+      "coverage_percent": 100.0,
+      "covered": 4,
+      "total": 4,
+      "unclassified": 0
+    },
+    "stock_only_klipper_symbols": {
+      "coverage_percent": 100.0,
+      "covered": 230,
+      "total": 230,
+      "unclassified": 0
+    }
+  },
+  "cython_modules": [
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.base"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.config_content"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.global_settings"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.settings"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-001",
+        "UI-010"
+      ],
+      "module": "CrealityPrint.wsgi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "module": "control.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "module": "control.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "module": "control.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "module": "control.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "module": "control.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "module": "control.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "files.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "files.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "files.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "files.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "module": "files.upload_img_models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "files.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-002",
+        "FILES-003",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "files.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.ai_cloud"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.ai_update_parse"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.brightness_adjust_imageenhance"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "SYSTEM-004",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.collect_log"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.common"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.curl"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.encrypt_char"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.error_code"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "SYSTEM-004",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.feedback"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-002",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.file_server"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.first_laser_detect"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.get_time"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-013",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.history"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.logger_buffer"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mcu_rpi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.middleware"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mqtt"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mqttpad"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mqttpad_bak"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mudp"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mudp_scan"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.mymqtt"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.params_verify"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "SYSTEM-004",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.pywget"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.queue_group"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.secret"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.shangyun"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.slice"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.task"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "SYSTEM-004",
+        "SYSTEM-003"
+      ],
+      "module": "plugins.url_reflect"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "plugins.utils"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "printer.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "printer.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "PRINT-003"
+      ],
+      "module": "printer.bak_com"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008"
+      ],
+      "module": "printer.batch_print_cache"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008"
+      ],
+      "module": "printer.batch_printer"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.comm"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.comm_bak"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.cxprinter"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006"
+      ],
+      "module": "printer.cxthingsboard"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.gcode_cmd_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006"
+      ],
+      "module": "printer.master_cxthingsboard"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "PRINT-003"
+      ],
+      "module": "printer.mid"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002",
+        "SYSTEM-003"
+      ],
+      "module": "printer.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006"
+      ],
+      "module": "printer.multi_cxthingsboard"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.print_decorator"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.print_methods"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.recv_front_command"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.snapshot"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-007",
+        "NET-006"
+      ],
+      "module": "printer.tbwebsocket"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002"
+      ],
+      "module": "printer.temperature"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "printer.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002",
+        "SYSTEM-003"
+      ],
+      "module": "printer.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "CAM-002",
+        "SYSTEM-003"
+      ],
+      "module": "printer.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "remote_model.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "remote_model.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "remote_model.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "remote_model.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "remote_model.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "SYSTEM-003"
+      ],
+      "module": "remote_model.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "run"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "run2"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "run3"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "module": "settings.AI_Position_Calibration"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "module": "settings.Brightness_Detection"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003"
+      ],
+      "module": "settings.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003"
+      ],
+      "module": "settings.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "SETUP-002",
+        "MULTI-001",
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "module": "settings.bed_level"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "SETUP-002",
+        "MULTI-001",
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003"
+      ],
+      "module": "settings.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "module": "settings.permissions"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-002",
+        "SETUP-002",
+        "MULTI-001",
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "module": "settings.printer_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003"
+      ],
+      "module": "settings.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-007",
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002"
+      ],
+      "module": "settings.time_zone"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003"
+      ],
+      "module": "settings.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "SETUP-003",
+        "SYSTEM-001",
+        "UI-002",
+        "SYSTEM-003"
+      ],
+      "module": "settings.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "module": "setup"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "slice.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "slice.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004"
+      ],
+      "module": "slice.constant"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "slice.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "slice.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "slice.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004",
+        "SYSTEM-003"
+      ],
+      "module": "slice.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-007",
+        "SYSTEM-003"
+      ],
+      "module": "temperature.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-007",
+        "SYSTEM-003"
+      ],
+      "module": "temperature.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-007",
+        "SYSTEM-003"
+      ],
+      "module": "temperature.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-007",
+        "SYSTEM-003"
+      ],
+      "module": "temperature.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-007",
+        "SYSTEM-003"
+      ],
+      "module": "temperature.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-007",
+        "SYSTEM-003"
+      ],
+      "module": "temperature.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005",
+        "SYSTEM-003"
+      ],
+      "module": "time_lapse.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005",
+        "SYSTEM-003"
+      ],
+      "module": "time_lapse.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005"
+      ],
+      "module": "time_lapse.constant"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005",
+        "SYSTEM-003"
+      ],
+      "module": "time_lapse.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005",
+        "SYSTEM-003"
+      ],
+      "module": "time_lapse.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005",
+        "SYSTEM-003"
+      ],
+      "module": "time_lapse.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005"
+      ],
+      "module": "time_lapse.utils"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005",
+        "SYSTEM-003"
+      ],
+      "module": "time_lapse.views"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003"
+      ],
+      "module": "websocket.admin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003"
+      ],
+      "module": "websocket.apps"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003"
+      ],
+      "module": "websocket.models"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003"
+      ],
+      "module": "websocket.tests"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003"
+      ],
+      "module": "websocket.urls"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003"
+      ],
+      "module": "websocket.views"
+    }
+  ],
+  "endpoint_paths": [
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/api_key"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/login"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/oneshot_token"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/refresh_jwt"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/refresh_token"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/user"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/user/password"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "path": "/access/users/list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-012",
+        "SETUP-013"
+      ],
+      "path": "/api/feedback/get_mcu_config"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-012",
+        "SETUP-013"
+      ],
+      "path": "/api/feedback/update_klipper_bin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/add_custom_material"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/bind_cxsw"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/del_custom_material"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/del_gcode_file"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/delete_params"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/detail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/edit_custom_material"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/edit_gcode"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/getOssInfo"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_category_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_gcode_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_material"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_model_detail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_model_detail_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_model_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/get_verify_code"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/machine_slice_ids"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/printer_config_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/printer_type_list"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/register"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/reset_password"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/saveAs"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/search_model_group"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/slicing"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006"
+      ],
+      "path": "/api/server_upgrade/creality_cloud/update"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-014",
+        "CAM-006"
+      ],
+      "path": "/control/command"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "path": "/files"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004"
+      ],
+      "path": "/model/cxcloud"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-005",
+        "PRINT-015"
+      ],
+      "path": "/printer/query_endstops/status"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013",
+        "NET-003"
+      ],
+      "path": "/server/database/item"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013",
+        "NET-003"
+      ],
+      "path": "/server/files"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013",
+        "NET-003"
+      ],
+      "path": "/server/files/gcodes"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013",
+        "NET-003"
+      ],
+      "path": "/server/files/upload"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "FILES-001"
+      ],
+      "path": "/server/info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-004"
+      ],
+      "path": "/settings/cam"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-010",
+        "SYSTEM-001"
+      ],
+      "path": "/settings/ip"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-007",
+        "FILES-001"
+      ],
+      "path": "/settings/machine_file"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-007",
+        "PRINT-014",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAM-006",
+        "UI-007",
+        "SETUP-002",
+        "SYSTEM-001"
+      ],
+      "path": "/settings/machine_info"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-006",
+        "NET-006"
+      ],
+      "path": "/settings/material"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-003",
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008",
+        "PRINT-017",
+        "UI-010",
+        "SYSTEM-001"
+      ],
+      "path": "/settings/multimachine"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011",
+        "SETUP-013"
+      ],
+      "path": "/settings/printer/bin"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005"
+      ],
+      "path": "/settings/screen_params"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-009",
+        "SYSTEM-010",
+        "SYSTEM-011"
+      ],
+      "path": "/settings/system_upgrade"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-010",
+        "SYSTEM-001"
+      ],
+      "path": "/settings/wifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-006",
+        "FILES-004"
+      ],
+      "path": "/slice/remote"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-005"
+      ],
+      "path": "/time_lapse/time_lapse"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "access/logout"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/cancelFileTransferWithTokenSource"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/createFileTransferCancelTokenSource"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/notify"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/onFileMetaData"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/onServerFilesGetDirectory"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/removeFileDownload"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/removeFileUpload"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/updateFileDownload"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "files/updateFileUpload"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getActiveExtruder"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getAllFans"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getAllLeds"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getChartableSensors"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getHasWarnings"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getHeaters"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getHomedAxes"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getIsPrintComplete"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getKlippyState"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getKlippyStateMessage"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getLimitSensorStatus"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getOutputs"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPins"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPrintLayer"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPrintLayers"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPrintRequestRes"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPrinterConfig"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPrinterSettings"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getPrinterState"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getReductionRatio"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getRotationDistance"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getTimeEstimates"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getToolHeadFans"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/getklippyReady"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onFastNotifyStatusUpdate"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onLimitSensorStatus"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onNotifyStatusUpdate"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrintCancel"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrintEnd"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrintPause"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrintResume"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrintStart"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrinterInfo"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrinterObjectsList"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onPrinterObjectsSubscribe"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onQueryEndstops"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onReductionRatio"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/onRotationDistance"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setDisplayStatus"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setIsPrintComplete"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setPrintRequestRes"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setPrinterInfo"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setPrinterObjectList"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setResetCurrentFile"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-005",
+        "PRINT-007",
+        "PRINT-009",
+        "PRINT-013",
+        "PRINT-014"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "printer/setSocketNotify"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/getConfig"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/getInfo"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/onMachineProcStats"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/onMachineSystemInfo"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/onMachineThrottledState"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/onServerConfig"
+    },
+    {
+      "classification": "frontend-internal-method-or-event",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-001",
+        "SYSTEM-003"
+      ],
+      "note": "captured JS literal without leading slash; not an HTTP path",
+      "path": "server/onServerInfo"
+    }
+  ],
+  "init_scripts": [
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-011",
+        "SYSTEM-015"
+      ],
+      "service": "S99swupdate_autorun"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004"
+      ],
+      "service": "adbd"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005",
+        "UI-006"
+      ],
+      "service": "audio_setting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-007"
+      ],
+      "service": "avahi-daemon"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "NET-003"
+      ],
+      "service": "boot"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-001"
+      ],
+      "service": "browser"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "service": "cron"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "service": "cxgunicorn"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "service": "cxwatchdog"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "service": "dbus"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "NET-003"
+      ],
+      "service": "done"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-004"
+      ],
+      "service": "dropbear"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "service": "fontconfig"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-002",
+        "SYSTEM-002"
+      ],
+      "service": "fstab"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-006",
+        "SETUP-012",
+        "SETUP-013"
+      ],
+      "service": "klipper_mcu"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "service": "klipper_service"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "service": "klipper_service.2"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "service": "klipper_service.3"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-003",
+        "PRINT-014",
+        "SYSTEM-003"
+      ],
+      "service": "klipper_service.4"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "service": "log"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "SYSTEM-004"
+      ],
+      "service": "monitor_service"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003",
+        "MULTI-002"
+      ],
+      "service": "moonraker_service"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003",
+        "MULTI-002"
+      ],
+      "service": "moonraker_service.2"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003",
+        "MULTI-002"
+      ],
+      "service": "moonraker_service.3"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-003",
+        "SYSTEM-003",
+        "MULTI-002"
+      ],
+      "service": "moonraker_service.4"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-007"
+      ],
+      "service": "network"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "NET-003"
+      ],
+      "service": "nginx"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-007"
+      ],
+      "service": "ntpd"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-006"
+      ],
+      "service": "play"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-008",
+        "SYSTEM-011",
+        "SYSTEM-015"
+      ],
+      "service": "restore_service"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-002",
+        "CAM-003"
+      ],
+      "service": "rtsp_server"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005",
+        "UI-006"
+      ],
+      "service": "sys_led"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "service": "sysctl"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003"
+      ],
+      "service": "sysfixtime"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-003",
+        "NET-003"
+      ],
+      "service": "system"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-006",
+        "SYSTEM-002"
+      ],
+      "service": "udev"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-002",
+        "SYSTEM-002"
+      ],
+      "service": "umount"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-002",
+        "SYSTEM-002"
+      ],
+      "service": "usbc0"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-002",
+        "CAM-003"
+      ],
+      "service": "webrtc"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-007"
+      ],
+      "service": "wifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-007"
+      ],
+      "service": "wifi_daemon"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "UI-007"
+      ],
+      "service": "wpa_supplicant"
+    }
+  ],
+  "limitations": [
+    "Route/method/endpoint extraction is static and literal-based; dynamic URL construction, model-specific visibility, menus/dialogs not represented by a route, and backend handler existence are not proven by this list alone.",
+    "Cython modules are counted from the preserved module-name inventory; this audit did not execute vendor backend code or prove each method mapping.",
+    "The mapping is an audit crosswalk, not a claim that every mapped row passed behavior tests; each matrix row carries its own evidence level and verdict.",
+    "Unclassified items are retained; they are coverage debt, not assumed absent or broken."
+  ],
+  "qml_methods": [
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-001",
+        "UI-010"
+      ],
+      "method": "changeDirection"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-002",
+        "UI-010"
+      ],
+      "method": "closeSubWindow"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-004",
+        "UI-010"
+      ],
+      "method": "getKeybordSize"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-002",
+        "UI-010"
+      ],
+      "method": "openSubWindow"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "UI-010"
+      ],
+      "method": "printToPdf"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-004",
+        "UI-010"
+      ],
+      "method": "reboot"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-002",
+        "UI-010"
+      ],
+      "method": "toPageAfterCloseSubWindow"
+    }
+  ],
+  "routes": [
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-001",
+        "UI-002",
+        "PRINT-009"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiAdjust"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiDetect"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiDetectPage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiDetectPre"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiHistory"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "CAM-001",
+        "CAM-002",
+        "CAM-003",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiPhoto"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AiSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AutoLevelPage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/AutoLevelSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/BatchPrintDetail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-006",
+        "MULTI-007",
+        "MULTI-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/BatchPrinting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Booklet"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CloudCut"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CloudCutDetail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CloudCutList"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CommandLine"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Configure"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/ConfigureLaser"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Control"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/ControlLaser"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CrealityAIModel"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CreatorDetail"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CreatorList"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/CreatorSearch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-001",
+        "UI-002",
+        "PRINT-009"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Details"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Developer"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/DeveloperTest"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-005",
+        "MULTI-002"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Disconnect"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-003",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/ExportVideo"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Extrude"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/ExtrusionConfig"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FactoryTest"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FanControl"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/File"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FileMode"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FileSearch"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FirmwareExport"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FirmwareLineBrushTip"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FirmwareTools"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/FunctionalTest"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/GcodePreview"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Home"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/HomeLaser"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-001",
+        "UI-002",
+        "PRINT-009"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Index"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/LaserGuideOne"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/LaserGuideThree"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/LaserGuideTwo"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/LaserRader"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/LimitSensors"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-009",
+        "SETUP-010",
+        "SETUP-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/LineBrushFirmware"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/MacroControl"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/MovementParams"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Moving"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/MovingLaser"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PerformanceTest"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-006",
+        "CAM-001",
+        "CAM-002",
+        "CAM-003",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PhotoHistory"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PreHeat"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PrintAdjust"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "FILES-001",
+        "FILES-003",
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PrintHistory"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PrintTest"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Printing"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003",
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/PrivacyAgreement"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/ResetAxis"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-007",
+        "SYSTEM-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/SelectExportWay"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/SelectLanguage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/SelectRegion"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/StartUp"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-005",
+        "MULTI-002"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/SwitchDevice"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/Wifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/advancedBedPid"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/advancedNozzalPid"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "SYSTEM-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/advancedPptions"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/autoCheck"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/bedPid"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-007",
+        "SYSTEM-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/brightnessPreview"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-003",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/camera"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-003",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/cameraControl"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAM-001",
+        "CAM-002",
+        "CAM-003",
+        "CAM-004",
+        "CAM-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/cameraSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/cardFirstStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/cardSecondStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/cardThirdStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/cardfourStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/configAutoHeight"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/configAutoLevel"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/configManualLevel"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/configWifi"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/configZoffset"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/connectionResult"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/customConfigFirstStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/customConfigSecondStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/delayedRadiography"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011",
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/deltaSensor"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/deviceConnection"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-005",
+        "MULTI-002"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/deviceInfo"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/deviceName"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/deviceType"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/engravePage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "SYSTEM-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/exportLog"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-001",
+        "UI-002",
+        "PRINT-009"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/finish"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/huGuanFan"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/lineFirstStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/lineSerialStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/lineZeroStep"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/manualLevelPage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/modelFan"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/networkSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/nozzalPid"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008",
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/nozzleHotBed"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "SYSTEM-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/ohterSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/prompTtone"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SAFETY-005"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/radiographyList"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-005",
+        "MULTI-002"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/replacement"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-007",
+        "SYSTEM-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/restoreSettings"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "MULTI-001",
+        "MULTI-005",
+        "MULTI-002",
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/rootAccount"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SYSTEM-004",
+        "SYSTEM-007"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/saveConfig"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/sensorResult"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/sensorYSample"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-007",
+        "SYSTEM-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/setTime"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "SYSTEM-007",
+        "SYSTEM-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/soundSetting"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003",
+        "UI-011"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/startCheck"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "PRINT-001",
+        "PRINT-002",
+        "PRINT-003",
+        "PRINT-004",
+        "PRINT-005",
+        "PRINT-006",
+        "PRINT-007",
+        "PRINT-008",
+        "PRINT-009",
+        "PRINT-014"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/throatFanPage"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "SETUP-001",
+        "UI-003"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/usbConnection"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/vibration"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/vibrationResult"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/vibrationTypeSelect"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/vibrationXResult"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/vibrationYResult"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "NET-001",
+        "NET-002",
+        "NET-004",
+        "NET-006"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/wiredNetwork"
+    },
+    {
+      "classification": "mapped",
+      "covered": true,
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002",
+        "CAL-003",
+        "CAL-004",
+        "CAL-005",
+        "CAL-006",
+        "CAL-007",
+        "CAL-008"
+      ],
+      "note": "stock Vue route declaration; runtime reachability/model gating not exhaustively traced",
+      "route": "/zOffsetPage"
+    }
+  ],
+  "schema": "sonicpad-phase3l-ui-api-native-crosswalk/1",
+  "source": "stock 1.0.6.54.20 actual frontend/QML/init inventory plus revival/tests/cython_modules.txt; mapping rules are heuristic keywords and require review",
+  "stock_only_klipper_files": [
+    {
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "path": "usr/share/klipper/klippy/extras/metadata.py"
+    },
+    {
+      "matrix_ids": [
+        "PRINT-018",
+        "NET-007"
+      ],
+      "path": "usr/share/klipper/klippy/extras/tool.py"
+    },
+    {
+      "matrix_ids": [
+        "CAL-009",
+        "CAL-002"
+      ],
+      "path": "usr/share/klipper/klippy/extras/prtouch_v2.py"
+    },
+    {
+      "matrix_ids": [
+        "CAL-009",
+        "CAL-002"
+      ],
+      "path": "usr/share/klipper/klippy/extras/z_compensate.py"
+    }
+  ],
+  "stock_only_klipper_symbols": [
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.__init__"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.cmd_BLTOUCH_DEBUG"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.cmd_BLTOUCH_STORE"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.get_position_endstop"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.handle_connect"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.handle_mcu_identify"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.home_start"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.lower_probe"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.multi_probe_begin"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.multi_probe_end"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.probe_finish"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.probe_prepare"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.raise_probe"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.send_cmd"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.set_output_mode"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.store_output_mode"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.sync_mcu_print_time"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.sync_print_time"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.test_sensor"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.verify_raise_probe"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.verify_state"
+    },
+    {
+      "file": "extras/bltouch.py",
+      "matrix_ids": [
+        "CAL-001",
+        "CAL-002"
+      ],
+      "symbol": "BLTouchEndstopWrapper.wait_for_trigger"
+    },
+    {
+      "file": "extras/gcode_move.py",
+      "matrix_ids": [
+        "PRINT-005",
+        "SAFETY-002"
+      ],
+      "symbol": "GCodeMove._handle_home_rails_end"
+    },
+    {
+      "file": "extras/gcode_move.py",
+      "matrix_ids": [
+        "PRINT-011"
+      ],
+      "symbol": "GCodeMove.cmd_CX_RESTORE_GCODE_STATE"
+    },
+    {
+      "file": "extras/gcode_move.py",
+      "matrix_ids": [
+        "PRINT-011"
+      ],
+      "symbol": "GCodeMove.cmd_CX_SAVE_GCODE_STATE"
+    },
+    {
+      "file": "extras/gcode_move.py",
+      "matrix_ids": [
+        "PRINT-017"
+      ],
+      "symbol": "GCodeMove.cmd_SWAP_RESUME"
+    },
+    {
+      "file": "extras/gcode_move.py",
+      "matrix_ids": [
+        "PRINT-017"
+      ],
+      "symbol": "GCodeMove.recordPrintFileName"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.__init__"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer._check_has_objects"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer._parse_max_float"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer._parse_min_float"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.has_objects"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_gcode_end_byte"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_gcode_start_byte"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_layer_count"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_nozzle_diameter"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "BaseSlicer.set_data"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_layer_count"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Creality.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.has_objects"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_layer_count"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_nozzle_diameter"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Cura.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_layer_count"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_nozzle_diameter"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IceSL.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.has_objects"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_nozzle_diameter"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "IdeaMaker.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KISSlicer.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_layer_count"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "KiriMoto.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.has_objects"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_layer_count"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_nozzle_diameter"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "PrusaSlicer.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D._get_first_layer_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D._get_first_layer_temp_v5"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D._get_temp_items"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_filament_name"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_filament_type"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_nozzle_diameter"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Simplify3D.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Slic3r.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Slic3r.parse_estimated_time"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Slic3r.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Slic3r.parse_filament_weight_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Slic3rPE.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "Slic3rPE.parse_filament_total"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.check_identity"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.parse_chamber_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.parse_first_layer_bed_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.parse_first_layer_extr_temp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.parse_first_layer_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.parse_model_info"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "UnknownSlicer.parse_object_height"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "_regex_find_first"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "_regex_find_floats"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "_regex_find_int"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "_regex_find_ints"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "_regex_find_string"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "extract_metadata"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "extract_ufp"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "get_print_file_metadata"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "get_slicer"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "log_to_stderr"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "main"
+    },
+    {
+      "file": "extras/metadata.py",
+      "matrix_ids": [
+        "FILES-004",
+        "PRINT-013"
+      ],
+      "symbol": "process_objects"
+    },
+    {
+      "file": "extras/pause_resume.py",
+      "matrix_ids": [
+        "CAL-006",
+        "PRINT-017"
+      ],
+      "symbol": "PauseResume._handle_extruder_gear_ratio_request"
+    },
+    {
+      "file": "extras/pause_resume.py",
+      "matrix_ids": [
+        "CAL-006",
+        "PRINT-017"
+      ],
+      "symbol": "PauseResume._handle_extruder_rotation_distance_request"
+    },
+    {
+      "file": "extras/pause_resume.py",
+      "matrix_ids": [
+        "CAL-006",
+        "PRINT-017"
+      ],
+      "symbol": "PauseResume._set_extruder_gear_ratio_request"
+    },
+    {
+      "file": "extras/pause_resume.py",
+      "matrix_ids": [
+        "CAL-006",
+        "PRINT-017"
+      ],
+      "symbol": "PauseResume._set_extruder_rotation_distance_request"
+    },
+    {
+      "file": "extras/pause_resume.py",
+      "matrix_ids": [
+        "PRINT-017"
+      ],
+      "symbol": "PauseResume.cmd_M600"
+    },
+    {
+      "file": "extras/pause_resume.py",
+      "matrix_ids": [
+        "CAL-006",
+        "PRINT-017"
+      ],
+      "symbol": "PauseResume.request_restart"
+    },
+    {
+      "file": "extras/print_stats.py",
+      "matrix_ids": [
+        "PRINT-013",
+        "PRINT-019"
+      ],
+      "symbol": "PrintStats.get_last_total_print_time"
+    },
+    {
+      "file": "extras/print_stats.py",
+      "matrix_ids": [
+        "PRINT-013",
+        "PRINT-019"
+      ],
+      "symbol": "PrintStats.set_total_print_time"
+    },
+    {
+      "file": "extras/tool.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "NET-007"
+      ],
+      "symbol": "compress_key701"
+    },
+    {
+      "file": "extras/tool.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "NET-007"
+      ],
+      "symbol": "get_print_file_metadata"
+    },
+    {
+      "file": "extras/tool.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "NET-007"
+      ],
+      "symbol": "reportInformation"
+    },
+    {
+      "file": "extras/tool.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "NET-007"
+      ],
+      "symbol": "reportPrintFileInfo"
+    },
+    {
+      "file": "extras/tool.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "NET-007"
+      ],
+      "symbol": "send"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD._capture_slr_gphoto"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD._capture_slr_gphoto_set_config"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD._last_reset_file"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD._local_log_save"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD._record_local_log"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD._record_local_log_start_print"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD.capture_slr_gphoto"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD.capture_slr_gphoto_set_config"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD.check_slr_camera"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD.create_video"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-006",
+        "CAM-008"
+      ],
+      "symbol": "VirtualSD.deal_first_layer_complete_status1"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-006",
+        "CAM-008"
+      ],
+      "symbol": "VirtualSD.deal_first_layer_complete_status2"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-006",
+        "CAM-008"
+      ],
+      "symbol": "VirtualSD.flow_detect"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.getXYZE"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-013",
+        "PRINT-018",
+        "FILES-004"
+      ],
+      "symbol": "VirtualSD.get_print_file_metadata"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.get_print_temperature"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.get_yaml_info"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-015",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.handle_shutdown"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-006",
+        "CAM-008"
+      ],
+      "symbol": "VirtualSD.lida_detect"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.local_log_save"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-013",
+        "PRINT-018",
+        "FILES-004"
+      ],
+      "symbol": "VirtualSD.record_print_history"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.record_status"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.set_yaml_info"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-011",
+        "PRINT-013",
+        "PRINT-018"
+      ],
+      "symbol": "VirtualSD.tail_read"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "CAM-007",
+        "CAM-005"
+      ],
+      "symbol": "VirtualSD.timelapse_move"
+    },
+    {
+      "file": "extras/virtual_sdcard.py",
+      "matrix_ids": [
+        "PRINT-013",
+        "PRINT-018",
+        "FILES-004"
+      ],
+      "symbol": "VirtualSD.update_print_history_info"
+    },
+    {
+      "file": "klippy.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "SYSTEM-007"
+      ],
+      "symbol": "Printer._get_versions"
+    },
+    {
+      "file": "klippy.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "SYSTEM-007"
+      ],
+      "symbol": "Printer._record_local_log"
+    },
+    {
+      "file": "klippy.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "SYSTEM-007"
+      ],
+      "symbol": "Printer.get_yaml_info"
+    },
+    {
+      "file": "klippy.py",
+      "matrix_ids": [
+        "PRINT-018",
+        "SYSTEM-007"
+      ],
+      "symbol": "Printer.set_yaml_info"
+    },
+    {
+      "file": "webhooks.py",
+      "matrix_ids": [
+        "PRINT-015",
+        "PRINT-018"
+      ],
+      "symbol": "ServerSocket._handle_shutdown"
+    }
+  ]
+}

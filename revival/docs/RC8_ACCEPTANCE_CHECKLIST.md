@@ -2,13 +2,31 @@
 
 All unchecked until linked to exact evidence. Phase 3L does not build RC8 or perform physical operations.
 
+**Phase 3L audit (2026-12-28):** audit executed and published in
+[PHASE3L_AUDIT_REPORT.md](PHASE3L_AUDIT_REPORT.md); 113-row matrix at
+`artifacts/phase3l/feature-parity-matrix.csv`. **NOT APPROVED FOR RC8.**
+Confirmed open P1 findings: power-loss resume missing (PRINT-011), M600/
+SWAP_RESUME material-break path missing (PRINT-006/010/017), health/trial
+rollback with expected offline registered printer (MULTI-009), and no rebuilt
+candidate package (SYSTEM-020). P2 findings include missing LIDA/SLR/cloud
+lifecycle hooks, live Qt adapter drift for F103 64 KiB, and V3 SE/KE
+unsupported (`prtouch_v2`/`z_compensate`). These require owner review and
+remediation before RC8 packaging.
+
 ## A. Audit and engineering
-- [ ] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented.
-- [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions.
+- [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
+- [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
 - [ ] Investigate and disposition every P2/P3 and stock feature gap; record any scope exceptions explicitly with owner.
-- [ ] Confirm latest repaired RC7 source and live signatures, incorporate all fixes including 9020557, 7f9d22f, 448ff928 or verified successors into a reproducible candidate.
+- [ ] Confirm latest repaired RC7 source and live signatures, incorporate all fixes including 9020557, 7f9d22f, 448ff928 or verified successors into a reproducible candidate. **Partly evidenced:** 190b64f synced/pushed; live hashes mostly match, but `phase3f_qt_bridge_compat.py` live is stale (`1538e6a1…` vs source `01f2075b…`); no rebuilt candidate exists (SYSTEM-019/020).
 - [ ] Approved remediation and full offline regression suite with real component tests, negative paths, direct init execution and realistic overlay/rollback rehearsal. Recreate missing test fixtures; document exclusions.
 - [ ] Original UI preserved; complete stock feature matrix revalidated, including onboarding, firmware tools, multi-printer, printing, calibration, cameras, data, system and recovery.
+
+Phase 3L baseline evidence (not a release pass): 193 tools tests OK
+(skipped=1), 24 routing-proxy tests OK, real pinned Klipper loader 49/49 ready
+or migrated catalog configs OK; live read-only snapshot reported rc7 active,
+overlay applied, health true, one registered slot2 on USB2/7126. Physical
+printing, heating, motion, cables, cameras, multi-MCU, batch printing, power
+loss, factory reset and recovery remain owner-gated and untested in 3L.
 
 ## B. Package and offline acceptance (future approval)
 - [ ] Versioned release manifest, pinned runtime/source/MCU toolchains, all audited hotfixes, clean seed and full managed overlay hashes; no private data.

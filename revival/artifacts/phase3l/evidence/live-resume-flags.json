@@ -1,0 +1,10 @@
+{
+  "collected_utc": "2026-12-27T21:50:01Z",
+  "interrupted_print_resume_files_present": 0,
+  "note": "No interrupted print state exists; no print was started or resumed.",
+  "print_activate_continue_print": false,
+  "print_list_switch": true,
+  "print_switch": true,
+  "schema": "sonicpad-phase3l-live-resume-flags/1",
+  "source": "read-only SSH file reads on repaired RC7"
+}

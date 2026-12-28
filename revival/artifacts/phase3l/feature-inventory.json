@@ -1,207 +1,331 @@
 {
-  "schema": "sonicpad-phase3l-inventory/1",
-  "stage": "STARTER_ONLY_NOT_AUDITED",
-  "baseline_commit": "448ff928e1fe39c9004a9fdeb60172fd4740715e",
+  "schema": "sonicpad-phase3l-feature-inventory/2",
+  "stage": "AUDIT_EXECUTED_OWNER_REVIEW_PENDING",
+  "baseline_commit": "190b64fadc29ca33bb94b9e2dceaeddae45a2390",
   "stock_version": "1.0.6.54.20",
-  "candidate": "Live RC7 with Phase 3I/J/K repairs",
-  "note": "Seed list is a discovery checklist, not evidence that every item exists in stock. Expand individual workflows, hidden routes, variants and per-slot/model tests. Historical leads are not current verdicts. Do not remove unsupported rows.",
+  "candidate": "Live repaired RC7 (rootfs 1.0.6.54.27-rc7, runtime rc7) read-only snapshot 2026-12-27T21:00Z; source baseline 190b64f; one registered printer on USB2/7126 at snapshot",
+  "note": "Audit executed against actual stock source and safe live read-only snapshot. Candidate statuses are scoped: PASS only where the stated evidence and contract are satisfied; PARTIAL/UNTESTED/FAIL are not passes. No fixes or RC8 build were performed. Historical physical evidence is labelled and not treated as a current physical pass.",
   "features": [
     {
       "id": "UI-001",
       "domain": "UI",
       "feature": "Touch UI boot, rendering and navigation",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock QML shell (main.qml) and fluidd-pad bundle are present and unchanged in type; only the Phase 3F error-UX chunk differs. No current hardware rendering/navigation test was run in this audit (read-only boundary excludes UI automation); prior RC4 Qt bridge flow is historical.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Dashboards/buttons/dialogs need an owner-approved physical UI smoke on the repaired device or RC8.",
+      "approval_gate": "Owner-approved physical UI smoke; no UI automation in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-002",
       "domain": "UI",
       "feature": "All menus, dialogs, controls and error messages",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "130 stock Vue route declarations, 142 API method literals and 119 endpoint/event literals extracted from stock fluidd-pad; all 130 routes, 142 methods, 119 endpoints/events mapped in the crosswalk to at least one matrix row. This is a static inventory, not exhaustive runtime click/dialog coverage; no exhaustive UI test was attempted.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Run an owner-approved UI acceptance matrix for menus/dialogs/errors; keep route inventory as baseline.",
+      "approval_gate": "Owner-approved physical/browser UI test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-003",
       "domain": "UI",
       "feature": "Language switching and translations",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "All 14 stock locale bundles extracted and fluidd-pad locale files are byte-identical; language selection route is present. Runtime language switching was not exercised.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Verify language switch and persistence on owner-approved UI test.",
+      "approval_gate": "Physical UI test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-004",
       "domain": "UI",
       "feature": "On-screen keyboard and text input",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "QML VirtualKeyboard imports, keyboard sizing and getKeybordSize are present in the unchanged main.qml; on-screen typing was not exercised.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Physical touch keyboard test.",
+      "approval_gate": "Physical UI test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-005",
       "domain": "UI",
       "feature": "Brightness, sleep and wake",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock screen/brightness/audio/sys_led assets and routes are present. No brightness, sleep, wake or display hardware test in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Physical display/brightness/sleep test.",
+      "approval_gate": "Physical hardware test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-006",
       "domain": "UI",
       "feature": "Sound, mute and touch feedback",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock sound settings/API literals and audio_setting/play assets are present; speaker, mute and touch feedback were not hardware-tested.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Physical audio test.",
+      "approval_gate": "Physical hardware test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-007",
       "domain": "UI",
       "feature": "Date/time/timezone and locale",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "setTime route, date/time/region/timezone API literals and stock zoneinfo assets are present; no RTC/timezone write test was run (read-only boundary).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved clock/locale test.",
+      "approval_gate": "Physical/system setting test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-008",
       "domain": "UI",
       "feature": "Original web Fluidd and mobile access",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "test_method": "Read-only GET snapshot 2026-12-27T21:00Z plus historical Phase 3K browser evidence.",
+      "observed_result": "Live repaired RC7 serves /machine/multi_machine and web assets over the original stack; the fixture has one registered printer (slot 2, ready) and reports it. Previous Phase 3K browser evidence showed the original Fluidd menu with USB1/USB2; this audit did not repeat browser automation.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Re-run browser smoke on the current owner configuration when approved.",
+      "approval_gate": "Owner-approved browser observation",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-009",
       "domain": "UI",
       "feature": "Mainsail availability if stock provides it",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock /usr/share/mainsail tree is byte-identical in RC7 lower (tree SHA-256 75e6f643..., 31 files); nginx stock 8819 listener remains in the copied config. No Mainsail browser session was run.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Browser smoke on port 8819; confirm stock intent for Mainsail exposure.",
+      "approval_gate": "Owner decision on alternative UI support",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "UI-010",
       "domain": "UI",
       "feature": "Qt native and JS bridge calls, including native-only actions",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3F"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "test_method": "Stock QML/JS static inspection + previous Phase 3F physical evidence; current adapter hash probe.",
+      "observed_result": "QML has 7 json.method handlers and WebChannel qtObject; vendor Cython backend and fluidd-pad request relay remain. Earlier Phase 3F physical Qt Generate/Export evidence was on RC4, and the current live adapter is stale for F103 64 KiB (SETUP-014); no fresh Qt bridge test in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Include updated adapter in next candidate and run a physical Qt Generate/Export smoke.",
+      "approval_gate": "Owner-approved physical firmware-tool test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-001",
       "domain": "SETUP",
       "feature": "First boot wizard and onboarding",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Onboarding routes/assets and first-boot literals are present; no fresh-device onboarding or factory reset was performed (prohibited in 3L).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved clean-slot onboarding rehearsal.",
+      "approval_gate": "Owner-approved clean-state physical test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-002",
       "domain": "SETUP",
       "feature": "Printer model catalog (all 50 entries) and all 62 preset classifications",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3J_BOOTGUIDE_PRESET_COMPATIBILITY.md",
@@ -209,38 +333,66 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "real pinned Klipper loader over 49 catalog configs; compatibility manifest counts.",
+      "observed_result": "Phase 3J manifest/real-Klipper results cover all 62 bundled presets and 50 catalog entries: 45 ready + 4 migrated; 2 presets unsupported, 2 laser disabled, 2 fixture/user placeholders; catalog has 1 unsupported model (bg-20 Ender-3 V3 SE); 49 ready/migrated catalog configs load with real pinned Klipper. Not universal model support.",
+      "severity": "P2",
+      "remediation": "Owner disposition for Ender-3 V3 SE/KE and laser scope; do not convert unsupported rows to pass.",
+      "approval_gate": "Owner scope decision and hardware-specific qualification",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-003",
       "domain": "SETUP",
       "feature": "Add printer, custom printer import and select board",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Original add-printer/copy_file/delete/switch APIs were exercised on scratch slot 3/4 in Phase 3K; canonical target redirect and rollback are tested. Custom printer import/board selection beyond the stock presets was only statically inventoried, not live-tested.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved custom printer import test on a disposable slot.",
+      "approval_gate": "Physical add-printer test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-004",
       "domain": "SETUP",
       "feature": "Delete printer and re-register clean slot",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -248,21 +400,34 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "Phase 3K original API workflow + registry/rollback inspection; current read-only snapshot.",
+      "observed_result": "Original delete_printer_id and scratch re-registration passed live in Phase 3K (printer_3 yaml reset, status removed, default reverted); failed invalid registration left slot byte-identical. Current live registry (slot 2 only, default 2) is consistent and was not altered by 3L.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "Owner reports latest multi-printer fix works; scope limited to their setup.",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-005",
       "domain": "SETUP",
       "feature": "Configuration include closure and schema migration",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3J_BOOTGUIDE_PRESET_COMPATIBILITY.md",
@@ -271,71 +436,126 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Include closure and four known schema migrations are covered by Phase 3J; 49 ready/migrated catalog configs load with real Klipper, unsupported/laser rows excluded. No new config migration was applied to live in this audit; compatibility manifest is installed.",
+      "severity": "P2",
+      "remediation": "Keep unsupported presets fail-closed; reconcile remaining scope exceptions.",
+      "approval_gate": "Owner scope decision",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-006",
       "domain": "SETUP",
       "feature": "USB port selection and serial mapping",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "test_method": "Live serial/port read-only snapshot; four-slot unit tests in baseline suite.",
+      "observed_result": "USB serial mapping is correct for the attached fixture: current live /dev/serial/by-id contains only usb_serial_2, port 7126 serves config2. Phase 3K exercised USB1 disconnect/reconnect and four-slot unit cases. Simultaneous physical USB1-USB4/MCU identity is not verified.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Physical multi-MCU qualification with four independent boards.",
+      "approval_gate": "Owner physical multi-MCU test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-007",
       "domain": "SETUP",
       "feature": "BootGuide card-mode firmware generation/copy/export",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3F"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Phase 3J BootGuide manifest records 45 ready + 4 migrated presets and 20 firmware assets plus 2 F103 64 KiB assets; legacy assets quarantined. No BootGuide card write/export or printer MCU flash was performed in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved BootGuide card-mode generation/export verification on supported hardware.",
+      "approval_gate": "Owner-approved physical USB export / MCU test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-008",
       "domain": "SETUP",
       "feature": "BootGuide direct line-write workflow and safety guard",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "BootGuide direct line-write workflow and guard exist in stock UI and current builder; no serial bootloader line-write was attempted (physical write prohibited).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Separate owner approval for physical serial bootloader write only.",
+      "approval_gate": "Owner-approved physical line-write",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-009",
       "domain": "SETUP",
       "feature": "Firmware Tools STM32 Generate and Export",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3F"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3F_QT_BRIDGE_COMPAT_HOTFIX_REPORT.md",
@@ -343,21 +563,36 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "Offline adapter probe vs live/current source; baseline test suite; Phase 3F historical physical evidence.",
+      "observed_result": "13 STM32 Qt selectors are covered by the current adapter and tests; prior RC4 vendor Qt Generate/Export was physically observed. Current live RC7 still has the older adapter hash 1538e6a1... which rejects F103 64 KiB; the repo source 01f2075b... succeeds (SETUP-014). No current live Generate/Export in 3L.",
+      "severity": "P2",
+      "remediation": "Ship current source adapter + refreshed manifest in next candidate; re-test Generate/Export physically.",
+      "approval_gate": "Owner-approved physical firmware-tool test; printer MCU flash never automatic",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-010",
       "domain": "SETUP",
       "feature": "Firmware Tools AVR / non-STM32 local Generate and Export",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE2C",
+        "PHASE3F"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3E_RC3.md",
@@ -366,20 +601,34 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "AVR/non-STM32 local builder paths are preserved in prior Phase 2C/3F evidence (ATmega2560/1284P/644P builds; ATmega32U4/328P/328/168 fail closed). No AVR hardware flash was tested in 3L and the remote-service replacement is not re-validated live here.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Keep fail-closed small-flash profiles; owner hardware test for any claimed board.",
+      "approval_gate": "Owner-approved board/test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-011",
       "domain": "SETUP",
       "feature": "Firmware Tools unsupported, errors, cancel, repeated builds and stale output",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3F"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3F_QT_BRIDGE_COMPAT_HOTFIX_REPORT.md",
@@ -388,20 +637,34 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Current fluidd-pad failure-handling patch (Phase 3F) covers failed build, 30-poll timeout and request errors; unit/static tests are in baseline. Current live run did not exercise error/cancel or stale export UX through the Qt bridge.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner physical error/cancel/stale-output acceptance test.",
+      "approval_gate": "Owner-approved physical test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-012",
       "domain": "SETUP",
       "feature": "Board-specific MCU eligibility and host/MCU version matching",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3F"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3J_BOOTGUIDE_PRESET_COMPATIBILITY.md",
@@ -410,37 +673,63 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Only the Ender-3 S1 Plus F401 8 MHz profile has prior board/clock/hardware evidence. Other STM32/F103 profiles lack board qualification; STM32F042 and SAMD21E15 remain fail-closed because upstream full profiles exceed flash (limited-code-size candidates are evidence only).",
+      "severity": "P2",
+      "remediation": "Owner scope decision/printed board manifest for any additional profile; do not enable generic reductions.",
+      "approval_gate": "Owner-approved board qualification and physical validation",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SETUP-013",
       "domain": "SETUP",
       "feature": "Firmware Tools pass to board and flash verification",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3J"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT",
+        "PHASE3G"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Offline generate/export and prior MCU flash attempts are documented, but no printer MCU flash, firmware identity check or post-flash verification succeeded in this audit; live state is read-only and no flash was attempted.",
+      "severity": "P1",
+      "remediation": "Owner-approved supervised flash and read-back identity verification on the exact board.",
+      "approval_gate": "Explicit owner approval per destructive flash; no automatic MCU reflashing",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-001",
       "domain": "MULTI",
       "feature": "Registration registry and default printer selection",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -448,21 +737,33 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "live read-only snapshot; Phase 3K live operations/tests.",
+      "observed_result": "Current live registry: printer_2.yaml registered, printer_1/3/4 unregistered ({}), default_printer=2; only printer2_stat exists with value 1. Phase 3K established canonical registration rollback and default switching. No 3L write occurred.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "Owner reports latest multi-printer fix works; scope limited to their setup.",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-002",
       "domain": "MULTI",
       "feature": "Fluidd printer discovery and machine info endpoints",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -470,21 +771,33 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "GET snapshot 2026-12-27T21:00Z + Phase 3K all-port evidence.",
+      "observed_result": "Repaired RC7 live serves /machine/multi_machine HTTP 200 with native result multi_printer_info (one registered slot 2, status 1, port 7126) and /machine/get_machine_info HTTP 200 with stock keys; all-port HTTP/WS tests were passed in Phase 3K and the live compatibility code hash matches.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "Owner reports latest multi-printer fix works; scope limited to their setup.",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-003",
       "domain": "MULTI",
       "feature": "Connected, offline, idle, printing and paused status transitions",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -492,21 +805,33 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "test_method": "Phase 3K live transitions + status state-machine tests in baseline suite.",
+      "observed_result": "Ready/offline transitions were verified live in Phase 3K (USB disconnect -> 0, offline registered slot 2 -> 0, ready -> 1); current live slot 2 ready -> 1. Printing/paused -> 2 is unit-tested only because no print may be started in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved print/pause/complete transition test on real hardware.",
+      "approval_gate": "Owner-approved physical print (not in Phase 3L)",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-004",
       "domain": "MULTI",
       "feature": "Four independently routed printers and WebSockets",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -515,20 +840,32 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Ports 7125-7128 serve their own configs/identity; current live 7126 is ready on config2 and 7125/7127/7128 are cleanly disconnected; Phase 3K tested slot1 ready/7125 and slot2 error/7126 plus WebSockets. Four simultaneous physical MCUs are not verified; only one MCU currently attached (USB2).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Physical four-MCU routing test with independent boards; not a software claim.",
+      "approval_gate": "Owner-provided four MCUs and physical test schedule",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-005",
       "domain": "MULTI",
       "feature": "USB disconnect/reconnect, switch and reboot persistence",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -536,38 +873,62 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "Phase 3K live USB/reboot evidence with matching source hashes; current read-only snapshot.",
+      "observed_result": "Phase 3K ran live USB1 unbind/rebind, original restart_klipper_and_mcu recovery, and a full reboot; the device came back with rc7 active, daemon running, status files 1/0 and migration applied. 3L did not repeat USB/reboot (prohibited); current live uptime and stable slot2 configuration are consistent.",
+      "severity": "NONE",
+      "remediation": "Re-run one owner-approved reboot/USB test on the next candidate/RC8.",
+      "approval_gate": "Owner-approved reboot/USB physical test",
+      "owner_reported": "Owner reports latest multi-printer fix works; scope limited to their setup.",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-006",
       "domain": "MULTI",
       "feature": "Batch selection and target identity",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Native multi-printer payload carries stable printer_id, slot-specific moonraker_port and status; batch check validates IDs/slot identity/ports. UI batch selection and target multi-select were not exercised in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved UI batch selection test (no print) on disposable/idle setup.",
+      "approval_gate": "Owner-approved UI batch-selection test; batch print itself owner-gated",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-007",
       "domain": "MULTI",
       "feature": "Batch rejection for offline, unregistered, duplicate or busy targets",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -575,38 +936,63 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "unit tests + Phase 3K live pre-vendor guard tests.",
+      "observed_result": "Offline matrix rejects unregistered/offline/duplicate/wrong-identity targets before vendor; live Phase 3K rejected [2] offline, [1,2] mixed and [3] unregistered with code 4331 and vendor_called=false; no batch state changed.",
+      "severity": "NONE",
+      "remediation": "Keep fail-closed; add any missing busy/unknown live cases only under owner-approved test.",
+      "approval_gate": "",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-008",
       "domain": "MULTI",
       "feature": "Valid batch print and per-printer isolation/control",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
       "candidate_status": "UNTESTED",
       "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "No actual batch print was run (forbidden in 3L and by owner boundary); positive path is only a unit test with a stub vendor handler. No claim of real batch operation.",
+      "severity": "P1",
+      "remediation": "Owner-supervised physical positive batch test after all gate fixes; never automatic.",
+      "approval_gate": "Explicit owner approval and idle/multi-MCU hardware",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "MULTI-009",
       "domain": "MULTI",
       "feature": "Health semantics: infrastructure vs expected offline vs genuine failure",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-UI",
+        "PHASE3K"
+      ],
+      "candidate_status": "FAIL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K",
+        "CAND-PROBE"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3K_MULTIPRINTER_NATIVE_RESTORATION.md",
@@ -614,480 +1000,812 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "phase3l_audit_checks.py offline probes on current health_supervisor.py code (identical hash e9f718c7... live); no device state changed.",
+      "observed_result": "Offline audit probe: with one registered offline printer, check_services returns healthy=false and errors=klipper_errors (correctly not healthy). However that state is classified idle/offline with busy_slots=[] and unknown_slots=[]; attempt_rollback() on the trial-timeout branch calls rollback_trial and returns rolled_back (outcome rolled_back, rollback_trial_called=1). A new-release trial would therefore be rolled back after the timeout while an expected printer is merely disconnected.",
+      "severity": "P1",
+      "remediation": "Do not simply force healthy=true. Split infrastructure health from expected configured-offline state, define trial commit/rollback eligibility explicitly for offline registered printers, preserve real Klipper failure/unknown/busy deferral, and add deterministic tests. Owner decision needed.",
+      "approval_gate": "Owner review of health/trial semantics; no weakening of safety guards",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-001",
       "domain": "PRINT",
       "feature": "Start from local touchscreen file",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock local touchscreen file-start UI/routes and Moonraker start path exist; no print was started in 3L, so successful start/heat/motion is unverified.",
+      "severity": "P1",
+      "remediation": "Owner-approved physical print acceptance.",
+      "approval_gate": "Explicit owner approval; Phase 3L prohibits G-code/motion/heating",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-002",
       "domain": "PRINT",
       "feature": "Start from web UI and slicer upload",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock web/slicer upload/start routes and Moonraker file APIs remain; uploads/starts were not performed in 3L.",
+      "severity": "P1",
+      "remediation": "Owner-approved upload/start test on idle hardware.",
+      "approval_gate": "Explicit owner approval; no G-code execution in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-003",
       "domain": "PRINT",
       "feature": "Pause, resume and cancel",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Standard upstream pause/resume/cancel handlers exist; no print was running to test pause/resume/cancel. Stock M600/SWAP_RESUME material-swap path is a separate confirmed gap (PRINT-017).",
+      "severity": "P1",
+      "remediation": "Physical print plus pause/resume/cancel test.",
+      "approval_gate": "Explicit owner approval",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-004",
       "domain": "PRINT",
       "feature": "Emergency stop and shutdown",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock E-stop/Klippy shutdown routes and services exist. A prior automated browser probe accidentally hit Klippy: Shutdown and recovered via restart_klipper_and_mcu; 3L did not deliberately test E-stop.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved controlled E-stop/recovery test; do not repeat accidental UI clicks.",
+      "approval_gate": "Explicit owner approval for motion/emergency-stop test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-005",
       "domain": "PRINT",
       "feature": "Homing and individual axis movement",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Homing/movement routes, macros and upstream Klipper modules exist; no motion command was issued in 3L.",
+      "severity": "P1",
+      "remediation": "Owner-approved homing/movement acceptance after safety review.",
+      "approval_gate": "Explicit owner approval; no G-code/motion in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-006",
       "domain": "PRINT",
       "feature": "Extrusion/retraction and filament load/unload",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "FAIL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "static stock UI + stock/RC7 Klipper symbol comparison; no G-code sent.",
+      "observed_result": "Original extrusion/filament UI flow includes material-break dialog that sends M600 then SWAP_RESUME (stock fluidd-pad chunk-31668f64). Stock Klipper registers cmd_M600 in pause_resume.py L22/L200 and cmd_SWAP_RESUME in gcode_move.py L228; RC7 upstream pause_resume registers only PAUSE/RESUME/CLEAR_PAUSE/CANCEL_PRINT and gcode_move has no SWAP_RESUME. The load/unload material-break recovery path will hit unknown commands; ordinary manual extrude controls are static-only (no motion tested).",
+      "severity": "P1",
+      "remediation": "Restore stock-compatible filament-swap commands/macros (M600/SWAP_RESUME semantics) or a reviewed safe mapping preserving UI workflow; add command/config tests and owner physical test.",
+      "approval_gate": "Safety review + owner-approved physical filament test; do not send G-code in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-007",
       "domain": "PRINT",
       "feature": "Heater controls, presets, cooldown and temperature graphs",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Heater/thermistor/thermal-limit configs and upstream Klipper heater modules are present; no heating or temperature control was tested in 3L.",
+      "severity": "P1",
+      "remediation": "Owner-approved supervised heater/PID/cooldown test.",
+      "approval_gate": "Explicit owner approval; no heating in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-008",
       "domain": "PRINT",
       "feature": "Fan controls and speed/flow overrides",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Fan/flow override routes and upstream fan modules are present; no fan or flow change was commanded.",
+      "severity": "P2",
+      "remediation": "Owner-approved print/fan acceptance.",
+      "approval_gate": "Explicit owner approval",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-009",
       "domain": "PRINT",
       "feature": "Progress, ETA, print stats and notifications",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Standard Moonraker job_state/history and status notifications remain; stock virtual_sdcard custom progress/history hooks and reportInformation/record_local_log callbacks are absent (PRINT-018). Live history totals exist (48s); no print progress UI was exercised.",
+      "severity": "P2",
+      "remediation": "Define which stock progress/notification behaviors are required and restore them without duplicating Moonraker job_state; add print test.",
+      "approval_gate": "Owner decision on stock-specific notifications",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-010",
       "domain": "PRINT",
       "feature": "Filament runout and recovery",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "FAIL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "stock UI flow extraction + stock/RC7 Klipper symbol comparison; no runout print test.",
+      "observed_result": "Stock filament runout/material-break recovery UI sends M600/SWAP_RESUME and depends on stock filament_switch_sensor tool.reportInformation hooks. Those commands/callbacks are missing in RC7 upstream; standard runout pause may still occur but the original recovery flow is not restored.",
+      "severity": "P1",
+      "remediation": "Restore runout/material-break commands and local workflow, then owner physical runout test.",
+      "approval_gate": "Safety review + owner-approved physical runout/filament test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-011",
       "domain": "PRINT",
       "feature": "Power-loss resume if supported by stock",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "FAIL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "stock source locations + RC7 symbol absence; live read-only flag check; no power loss induced.",
+      "observed_result": "Stock power-loss resume is a real Creality Klipper extension: virtual_sdcard reads print_switch.txt, saves *_gcode_coordinate.save/*_print_file_name.save and resumes via CX_RESTORE_GCODE_STATE; gcode_move implements cmd_CX_SAVE/RESTORE and SWAP_RESUME. RC7 upstream has none of these. Live print_switch.txt is {\"switch\": true} and there are no resume state files currently (no interrupted print); the feature will not arm/restore on RC7. No power-cut test was performed.",
+      "severity": "P1",
+      "remediation": "Restore original power-loss/continue-print contract (state save, safe resume, UI continue flow) and add offline tests + owner physical power-loss test. Do not simulate on a live heater/motion session.",
+      "approval_gate": "Owner-approved physical power-loss/recovery test; implement only after audit approval",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-012",
       "domain": "PRINT",
       "feature": "Object exclusion if supported by stock",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "RC7 upstream includes exclude_object.py and stock presets (53 with [exclude_object]) are migrated; stock custom exclude_object_info persistence for power-loss is not present. No object-exclusion print was run.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner physical object-exclusion test; account for stock state persistence in PRINT-011.",
+      "approval_gate": "Owner-approved physical print",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-013",
       "domain": "PRINT",
       "feature": "Print history, statistics and reprint",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "test_method": "live read-only history total; baseline migration/config tests; static symbol diff.",
+      "observed_result": "Moonraker history/totals are live (current list row total_print_time=48) and migration tests pass; stock virtual_sdcard record_print_history/update_print_history_info and cloud reportInformation/key701/key608 are missing. Local vs cloud history parity is not established.",
+      "severity": "P2",
+      "remediation": "Audit Moonraker history DB against stock records; restore stock cloud/report hooks only after owner decision.",
+      "approval_gate": "Owner review of history/cloud requirements",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-014",
       "domain": "PRINT",
       "feature": "Macros, console and custom G-code",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "PHASE3J",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Standard console/macros remain and Phase 3J migrated vendor CX_SAVE_CONFIG for Flsun; stock custom M600/SWAP_RESUME and power-loss CX_* commands are absent (PRINT-006/PRINT-011/PRINT-017).",
+      "severity": "P2",
+      "remediation": "Restore documented stock macros/commands or provide tested compatibility mappings.",
+      "approval_gate": "Owner review; physical macro test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "PRINT-015",
       "domain": "PRINT",
       "feature": "Safe states during MCU/USB disconnect",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Phase 3K live USB disconnect caused status 0 and Klipper shutdown; original restart_klipper_and_mcu recovered; no active print was running during disconnect. Current live slot2 ready. Safety during an active print is untested.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved disconnect-during-print behavior test; do not induce while printing in 3L.",
+      "approval_gate": "Owner-approved physical print/disconnect test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-001",
       "domain": "CAL",
       "feature": "Manual leveling and Z offset",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock manual-level/Z-offset routes and macros remain; Ender-3 S1 Plus BLTouch config loads with real pinned Klipper (Phase 3J). No motor/probe movement or Z-offset write was performed.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved manual-level/Z-offset physical test (motion).",
+      "approval_gate": "Explicit owner approval; no motion in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-002",
       "domain": "CAL",
       "feature": "Automatic bed mesh and probe",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock bed mesh/probe/bltouch modules exist upstream, and the current Ender-3 S1 Plus config loads with real Klipper; no probe/mesh action was run. Ender-3 V3 SE/KM prtouch_v2 and z_compensate modules are vendor-only and not in RC7 (CAL-009).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved probe/bed-mesh test; do not claim unsupported models.",
+      "approval_gate": "Explicit owner approval for motion/probing",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-003",
       "domain": "CAL",
       "feature": "PID calibration hotend and bed",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "PID calibration UI/routes and upstream heater modules are present; no heating/PID test in 3L.",
+      "severity": "P1",
+      "remediation": "Owner-approved supervised PID test (heating).",
+      "approval_gate": "Explicit owner approval; no heating in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-004",
       "domain": "CAL",
       "feature": "Input shaping / resonance measurement",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock/RC7 both contain adxl345/input_shaper/resonance_tester/shaper modules; stock vibration routes are present. Accelerometer hardware, resonance measurement and input shaper application were not tested.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved accelerometer/resonance test on supported hardware.",
+      "approval_gate": "Explicit owner approval; hardware needed",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-005",
       "domain": "CAL",
       "feature": "Pressure advance",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock pressure-advance UI methods and upstream Klipper pressure_advance support exist; no extrusion/test print was performed.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved calibration test.",
+      "approval_gate": "Explicit owner approval; motion/extrusion prohibited in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-006",
       "domain": "CAL",
       "feature": "Extruder calibration and motion limits",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Extruder/rotation_distance/reduction_ratio UI methods and upstream Klipper support exist; stock pause_resume custom gear/rotation requests are not in RC7. No extruder motion was performed.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved extruder calibration test; reconcile stock vendor methods if needed.",
+      "approval_gate": "Explicit owner approval for motion/calibration",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-007",
       "domain": "CAL",
       "feature": "SAVE_CONFIG / vendor save and calibration persistence",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Upstream SAVE_CONFIG and vendor SAVE_CONFIG migration are present; current Ender-3 S1 Plus BLTouch saved z_offset is in #*# SAVE_CONFIG lines and parsed by Klipper. No calibration write was performed; stock SAVE_CONFIG line preservation needs owner-approved test.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved SAVE_CONFIG round-trip and vendor UI calibration persistence test.",
+      "approval_gate": "Explicit owner approval for calibration write",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAL-008",
       "domain": "CAL",
       "feature": "G-sensor accelerometer and original vendor calibration workflows",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock G-sensor/vibration UI and adxl345/resonance modules are retained; no G-sensor hardware or vendor calibration workflow test was run in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved G-sensor/vendor calibration test with supported hardware.",
+      "approval_gate": "Explicit owner approval; hardware and motion",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-001",
       "domain": "FILES",
       "feature": "Local storage browsing and file list",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock/Moonraker file list and vendor file APIs/routes exist; current live file API was not browsed in 3L (read-only low-impact snapshot). No file was uploaded/deleted/selected.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Read-only owner browse test on current setup; no mutations without approval.",
+      "approval_gate": "Owner-approved file UI test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-002",
       "domain": "FILES",
       "feature": "USB storage detection, mount, removal and file import/export",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock USB mount/umount/usbc init and vendor file transfer helpers remain; no USB storage insertion, mount or removal was performed in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved USB storage mount/import/export test.",
+      "approval_gate": "Owner-approved physical USB storage test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-003",
       "domain": "FILES",
       "feature": "Upload, download, rename, delete, select and storage capacity",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Moonraker file manager and stock vendor file endpoints are present; no upload/download/rename/delete/capacity action was performed (prohibited in 3L).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved file mutation test on disposable files.",
+      "approval_gate": "Owner approval; no file writes in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-004",
       "domain": "FILES",
       "feature": "File thumbnail, metadata, G-code preview, STL/CXBin native parsing",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock vendor preview/thumbnail/STL/Klipper metadata code is retained; RC7 uses Moonraker metadata/thumbnails, while stock extras/metadata.py and virtual_sdcard.get_print_file_metadata are absent. No preview/metadata rendering was tested; cloud print metadata reporting is also affected by PRINT-018.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved preview/metadata comparison for representative G-code/STL/CXBin/thumbnail files; restore stock metadata fields only if required.",
+      "approval_gate": "Owner file-format acceptance test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-005",
       "domain": "FILES",
       "feature": "Virtual SD path across every slot",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3G"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3G_MCU_STATUS_AND_VIRTUAL_SDCARD_FIX.md",
@@ -1095,225 +1813,369 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "Phase 3G tests (all slots) + baseline suite + live config/snapshot; no live print.",
+      "observed_result": "Stock virtual_sdcard path was ~/gcode_files; RC7 cx_printer.cfg now sets the shared /mnt/UDISK/.crealityprint/upload path across all slots and the Phase 3G fix regression tests pass. Live current config loads and prints history references the shared upload; no file was modified in 3L.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "Owner reports latest multi-printer setup works; scope limited to their setup.",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-006",
       "domain": "FILES",
       "feature": "Print file integrity, shared path vs per-printer ownership",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3G"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "The shared upload directory is preserved for all slots and the Phase 3G path mismatch is fixed; concurrent multi-slot ownership/integrity (same file selected by two printers, mid-print overwrite/deletion) is not tested or blocked. No file mutation was performed in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Define and test concurrent-slot file ownership/integrity policy; do not add writes in 3L.",
+      "approval_gate": "Owner decision on multi-printer file semantics; physical test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "FILES-007",
       "domain": "FILES",
       "feature": "File/history data migration and recovery",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3D",
+        "PHASE3E"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "LMDB-to-SQLite migration tests and backups exist in prior Phase 3 evidence; no destructive history migration or restore was performed in 3L. Current live Moonraker history API works read-only, but full data completeness against stock records is not re-proven.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Offline backup-restore and history row-count/content comparison on a disposable copy.",
+      "approval_gate": "Owner-approved restore rehearsal using verified backup",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAM-001",
       "domain": "CAM",
       "feature": "USB webcam enumeration and slot association",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock webcam/rtsp/mjpg streamer assets and nginx webcam blocks remain; no camera was enumerated or associated with a slot in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved camera enumeration/slot association test.",
+      "approval_gate": "Owner-provided camera hardware",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAM-002",
       "domain": "CAM",
       "feature": "Live camera stream in original UI and web",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock camera UI/queries and nginx /webcam paths remain; no live stream was opened in 3L.",
+      "severity": "P2",
+      "remediation": "Owner-approved live stream test in original UI/browser.",
+      "approval_gate": "Owner camera hardware + UI test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAM-003",
       "domain": "CAM",
       "feature": "Multiple cameras and reconnect",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock multi-camera configs/nginx paths and camera APIs remain; multiple cameras/reconnect were not tested.",
+      "severity": "P2",
+      "remediation": "Owner-approved multi-camera/reconnect test.",
+      "approval_gate": "Owner hardware",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAM-004",
       "domain": "CAM",
       "feature": "Camera resolution, focus and settings",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock resolution/focus/settings UI methods and camera config endpoints remain; no camera focus/resolution change was applied in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved camera settings test.",
+      "approval_gate": "Owner camera hardware + UI test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAM-005",
       "domain": "CAM",
       "feature": "Timelapse capture, render, export, settings and macros",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Moonraker standard timelapse component and [timelapse] configs are present (RC7 component list includes timelapse.py; printer_config configs reference timelapse.cfg), but stock Klipper-integrated timelapse hooks (VirtualSD.create_video, timelapse_move, SLR/gphoto) are absent in RC7 (CAM-007). No camera/timelapse capture/render/export was run.",
+      "severity": "P2",
+      "remediation": "Owner-approved standard USB camera timelapse test; restore stock SLR/timelapse hooks if required.",
+      "approval_gate": "Owner camera hardware test; no capture in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "CAM-006",
       "domain": "CAM",
       "feature": "AI failure detection and cloud dependencies if stock supports them",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "candidate_status": "FAIL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock Creality virtual_sdcard contains LIDA/AI triggers: deal_first_layer_complete_status1/2, lida_detect, flow_detect with backend lida_first_layer_detect/lida_flow_detect calls and pause/first-layer state. RC7 upstream virtual_sdcard has none of these, so the stock AI first-layer/flow detection hooks cannot fire. Stock AI backend endpoints/modules remain; no cloud account or camera hardware was contacted.",
+      "severity": "P2",
+      "remediation": "Owner decision on AI camera/first-layer/flow parity; porting these hooks is a safety-sensitive print-control change and must be separately approved/tested.",
+      "approval_gate": "Owner scope/privacy/safety decision; hardware + camera + AI service tests",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-001",
       "domain": "NET",
       "feature": "Ethernet and Wi-Fi network scan/connect/disconnect",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock Wi-Fi/network UI routes, wifi/wpa_supplicant/network/udhcpc scripts and vendor endpoints remain; no network scan/connect/disconnect/reconfiguration was attempted (prohibited in 3L).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved network configuration test; likely requires local network access.",
+      "approval_gate": "Owner-approved network test; no network reconfiguration in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-002",
       "domain": "NET",
       "feature": "Network reconnect, DHCP/static settings and hostname",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock DHCP/static/hostname UI/scripts remain; no network reconnect or address change was attempted in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved reconnect/DHCP/static/hostname test.",
+      "approval_gate": "Owner-approved network test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-003",
       "domain": "NET",
       "feature": "Web API HTTP/WebSocket and CORS",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "HTTP/WS APIs are served live on 7125-7128 and :80 native endpoints return 200; Phase 3K all-port WebSocket JSON-RPC tests passed; CORS and browser WebSocket origin behavior were not re-tested in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved browser/WebSocket/CORS smoke.",
+      "approval_gate": "Owner-approved browser observation",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-004",
       "domain": "NET",
       "feature": "SSH and original access configuration",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock dropbear/adbd services and SSH configuration remain; no SSH login or access-config change was tested in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved SSH/access test.",
+      "approval_gate": "Owner-approved access test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-005",
       "domain": "NET",
       "feature": "TLS verification and CA trust",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md",
@@ -1322,105 +2184,183 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "RC7 sets SSL_CERT_FILE/REQUESTS_CA_BUNDLE to the pinned release certifi CA for all four Moonraker services; Phase 3I tests pass and no CERT_NONE/isolation bypass remains. Real cloud TLS endpoints were not contacted in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved cloud/TLS reachability test with recorded data only.",
+      "approval_gate": "Owner cloud-account decision; no real cloud contact in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-006",
       "domain": "NET",
       "feature": "Creality cloud login, device pairing and unrelated cloud features",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3E"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock cloud modules and UI endpoints are retained; only OTA-related hosts/methods are isolated and the three ThingsBoard modules are patched solely from ports 8003/8004 to routing proxy 8005. No real cloud account, pairing, login, model library or slicing service was contacted; full cloud parity is unproven.",
+      "severity": "P2",
+      "remediation": "Owner-approved mock or real-account cloud acceptance; do not claim cloud parity from static module presence.",
+      "approval_gate": "Owner cloud-account/privacy approval; no real cloud contact in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-007",
       "domain": "NET",
       "feature": "Remote monitoring, feedback and telemetry if stock supports them",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "ThingsBoard/vendor backend modules remain, but Klipper-originated cloud events (reportInformation, record_local_log, record_log_to_remote_sererver) are missing (PRINT-018). Local APIs work; remote monitoring/feedback/telemetry parity is not established and no cloud was contacted.",
+      "severity": "P2",
+      "remediation": "Decide cloud reporting scope; restore Klipper event hooks with mocked verification or scope-exempt them.",
+      "approval_gate": "Owner cloud/privacy decision; mock-only verification",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "NET-008",
       "domain": "NET",
       "feature": "Offline/LAN-only behavior and upstream outage handling",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "STOCK-UI"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Local LAN APIs and UI work without cloud dependency in the live snapshot; OTA isolation policy is offline-tested. A full upstream-outage/long-offline soak was not run in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved offline soak and upstream-outage test.",
+      "approval_gate": "Owner-approved network-isolated test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-001",
       "domain": "SYSTEM",
       "feature": "CPU/RAM/disk/temperature/uptime reporting",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Live read-only snapshot confirms healthy current release, uptime/disk and service processes; stock CPU/RAM/disk/temperature/uptime vendor APIs were not exhaustively queried, and no stress/load metrics were measured in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved monitoring/status smoke.",
+      "approval_gate": "No stress/load in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-002",
       "domain": "SYSTEM",
       "feature": "Hardware display/touch/USB/serial/GPIO/PWM/SPI/I2C paths as stock exposes them",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "STOCK-REF"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock display/touch/USB/serial/GPIO/PWM/SPI/I2C assets and system paths are preserved; live snapshot confirms USB serial path for the attached MCU. No broad hardware/probe stress was performed.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved hardware inventory test.",
+      "approval_gate": "Physical hardware test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-003",
       "domain": "SYSTEM",
       "feature": "Service cold boot, procd native execution and bounded readiness",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md",
@@ -1429,37 +2369,64 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Current live is running rc7 with healthy supervisor (sample_count 4690) and active compatibility processes; Phase 3K previously verified a full reboot/startup. 3L did not reboot/start/stop services (prohibited).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved full cold boot of next candidate.",
+      "approval_gate": "Owner-approved reboot/service test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-004",
       "domain": "SYSTEM",
       "feature": "Processes, logs, service restart and crash recovery",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Read-only process/state snapshot shows expected compatibility processes and clean current health; logs were not exhaustively read and no service restart/crash-recovery test was run in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved log/crash/restart test on next candidate.",
+      "approval_gate": "Owner-approved service restart test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-005",
       "domain": "SYSTEM",
       "feature": "Persistent overlay ownership, migration, crash rollback",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "PHASE3K"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md",
@@ -1467,21 +2434,35 @@
         }
       ],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "live read-only overlay ledger/manifest; baseline Phase 3I tests.",
+      "observed_result": "Live overlay ledger is applied (changed=0), manifest SHA-256 9d165457... matches the current manifest, and Phase 3I overlay migration/crash/unknown-hash tests pass in baseline. 3L made no overlay writes; prior live full reboot after refresh reported no migration warning.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-006",
       "domain": "SYSTEM",
       "feature": "Runtime seed install, activate, commit, fallback and rejected-trial recovery",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "CAND-PROBE"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md",
@@ -1490,71 +2471,124 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Phase 3I tests cover seed activation/commit/fallback/rejected trial and RC7 live current pointer; no trial/activation was performed in 3L. The MULTI-009 offline-printer trial-rollback defect is a separate open P1.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Fix/review health/trial semantics (MULTI-009) before using a trial for RC8; owner-approved activation rehearsal on disposable copy.",
+      "approval_gate": "Owner-approved install/rollback rehearsal",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-007",
       "domain": "SYSTEM",
       "feature": "Configuration backup/export/import and user-data retention",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Verified backups exist from prior phases, current compatibility state was snapshotted read-only; no new backup export/import or user-data restore was performed in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved backup export/import/restore test on a disposable target.",
+      "approval_gate": "Owner-approved backup/restore test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-008",
       "domain": "SYSTEM",
       "feature": "Factory reset and offline runtime reseed",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock factory reset/reseed scripts are preserved and Phase 3I offline policy/tests exist; factory reset and offline runtime reseed were not performed (destructive/prohibited in 3L).",
+      "severity": "P1",
+      "remediation": "Separate owner approval with verified backups, exact reset scope and recovery resources.",
+      "approval_gate": "Explicit owner approval for destructive factory reset/reseed",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-009",
       "domain": "SYSTEM",
       "feature": "Original stock firmware version and local update prompts",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock local version display/update prompts and version 1.0.6.54.27 are present live; OTA isolation policy is offline-tested. No online/local update prompt flow was exercised in 3L (no OTA contact).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved local/manual update prompt test; never activate online OTA in audit.",
+      "approval_gate": "Owner-approved update test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-010",
       "domain": "SYSTEM",
       "feature": "Creality automatic ONLINE firmware OTA isolation",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3I_RC7_PHYSICAL_RECOVERY_REPORT.md",
@@ -1563,20 +2597,33 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "RC7 OTA isolation is test-covered in baseline (deny/commands/hosts/ThingsBoard port patch/manual SWU allowlist) and live routing proxy process is running with the policy flag; no OTA method was invoked in 3L because real cloud contact/upgrade activation is prohibited. Manual SWU was not reinstalled.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Mock-only running-proxy capability probe or separately approved offline test; keep policy fail-closed.",
+      "approval_gate": "No real OTA/cloud contact; owner approval for any update test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-011",
       "domain": "SYSTEM",
       "feature": "Manual USB full SWU and config.ini installation",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3F_RC4_POSTBOOT_HOTFIX_REPORT.md",
@@ -1585,37 +2632,64 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock manual USB full SWU/config.ini packaging and allowlist are preserved; RC7 packages exist in prior artifacts but no USB install or boot was performed in 3L; historical RC7 packages are defective and must not be reinstalled.",
+      "severity": "P1",
+      "remediation": "Build fresh approved candidate packages, then separate owner-approved single USB install on a backed-up device.",
+      "approval_gate": "Explicit owner approval; never reinstall defective historical RC7; no install in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-012",
       "domain": "SYSTEM",
       "feature": "Manual minimal-write SWU (separately approved)",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "NOT_PRESENT",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "N/A",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "PHASE3E"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Project-specific optional minimal-write SWU variant, not a stock feature; Phase 3E evaluated it offline and RC7 offline artifacts exist. No physical minimal-write install in 3L.",
+      "severity": "P3",
+      "remediation": "Owner decides whether the optional variant is in scope for RC8; keep stock full SWU separately.",
+      "approval_gate": "Owner approval; not a stock-parity claim",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-013",
       "domain": "SYSTEM",
       "feature": "A/B actual slot effects and previous-release recovery",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3I_RC7_RELEASE_REPORT.md",
@@ -1624,20 +2698,33 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "SWU descriptor manifests show A/B slot effects (inactive slot write; no automatic boot fallback) and previous pointer rc4 exists; no bootenv/A/B write was performed in 3L. IMG would overwrite both slots (not run).",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved A/B install/fallback rehearsal on disposable device/slots only.",
+      "approval_gate": "Explicit owner approval; no partition writes in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-014",
       "domain": "SYSTEM",
       "feature": "PC/cable PhoenixSuit/FEL IMG and stock recovery tooling",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3H_RC6_RELEASE_REPORT.md",
@@ -1646,156 +2733,271 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock recovery resources and PhoenixSuit/FEL guidance are preserved; PhoenixSuit/FEL detection is not proof of a successful burn and no PC/cable/FEL burn was attempted in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved PC/FEL burn and recovery test on a recovery unit; exact artifact hashes and backup first.",
+      "approval_gate": "Explicit owner approval for destructive PC/FEL recovery test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-015",
       "domain": "SYSTEM",
       "feature": "Recovery from failed/interrupted flash and verified backup restore",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Prior verified backups/restoration records exist and offline rollback/overlay tests pass; no failed/interrupted flash or restore was physically performed in 3L. Recovery capability remains a physical gate, not a tested pass.",
+      "severity": "P0",
+      "remediation": "Owner-approved interrupted-flash/restore drill with verified stock recovery resources; do not risk the only repaired pad.",
+      "approval_gate": "Explicit owner approval; physical recovery test separately gated",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-016",
       "domain": "SYSTEM",
       "feature": "Release packaging, hash consistency and partition fit",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "RC6/RC7 release artifacts and offline audit manifests exist; current source has later Phase 3I/J/K fixes and the live device is repaired via overlays, not a rebuilt package. No RC8 build was performed in 3L.The old published RC7 images are explicitly defective and must not be reinstalled.",
+      "severity": "P1",
+      "remediation": "After owner review/approval, rebuild a clean release candidate from current source including all audited fixes and rerun package/offline gates.",
+      "approval_gate": "Owner review before any RC8 build",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-017",
       "domain": "SYSTEM",
       "feature": "Settings, printer data, calibration and UI assets preserved across updates",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Live read-only snapshot confirms owner registry state and current configs remain present; the 3L audit made no device writes. Upload/history/calibration/user data were not enumerated or restored in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved before/after data preservation check during next install.",
+      "approval_gate": "Owner-approved install/data check",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SYSTEM-018",
       "domain": "SYSTEM",
       "feature": "Stock resources, permissions, clock guard and long-run stability",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-DELTA",
+        "PHASE3I"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "STOCK-REF",
+        "STOCK-DELTA"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Stock resources are mostly preserved (UI trees identical; rootfs delta limited); clock guard tests pass; current live uptime is only several hours, not a long soak. No long-run stability test in 3L.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved long soak on next candidate; retain clock guard regression tests.",
+      "approval_gate": "Owner-approved soak test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-001",
       "domain": "SAFETY",
       "feature": "Thermal runaway, limits and heater shutdown",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock/RC7 heater safety configs and upstream Klipper thermal modules are present and the current config loads with real Klipper offline; no heating/runaway/thermal shutdown test was performed in 3L.",
+      "severity": "P0",
+      "remediation": "Owner-approved supervised thermal safety test and review before RC8 release.",
+      "approval_gate": "Explicit owner approval; no heating/safety test in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-002",
       "domain": "SAFETY",
       "feature": "Endstop/probe safety and motion bounds",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
       "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "evidence_level": "STATIC",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Endstop/probe configs and upstream Klipper modules are present; no homing/probe/motion bounds test in 3L.",
+      "severity": "P0",
+      "remediation": "Owner-approved physical endstop/probe safety test.",
+      "approval_gate": "Explicit owner approval; no motion in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-003",
       "domain": "SAFETY",
       "feature": "Emergency stop, MCU shutdown and safe reconnect",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "LIVE_API",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
+      "observed_result": "Previous Phase 3K live USB disconnect/reconnect caused Klipper shutdown and safe restart_klipper_and_mcu recovery; a prior accidental browser shutdown was recovered. No deliberate M112/E-stop test in 3L; stock and upstream emergency endpoints exist.",
       "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "remediation": "Owner-approved E-stop/MCU shutdown/reconnect safety test.",
+      "approval_gate": "Explicit owner approval for emergency-stop physical test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-004",
       "domain": "SAFETY",
       "feature": "Unsafe model, invalid profile and unsupported hardware rejection",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "Phase 3J config validation tests and Phase 3K live invalid rollback evidence; baseline suite.",
+      "observed_result": "Phase 3J middleware rejects unsupported/laser/invalid presets before vendor writes; invalid canonical registration returned 4331 with real Klipper error and left target byte-identical (Phase 3K); unsupported bg-20/V3 KE/laser mapped in manifest. No unsafe config was applied in 3L.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-005",
       "domain": "SAFETY",
       "feature": "Laser modes disabled pending dedicated safety acceptance",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
+      "candidate_status": "INTENTIONALLY_DISABLED",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3J_BOOTGUIDE_PRESET_COMPATIBILITY.md",
@@ -1804,20 +3006,32 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Stock laser routes exist in the bundled UI, but candidate BootGuide manifest marks laser presets/disabled pending dedicated safety acceptance and middleware rejects them; laser hardware was not tested or enabled. This is an explicit scope exception, not parity.",
+      "severity": "P2",
+      "remediation": "Dedicated laser safety acceptance and owner approval before any re-enable; keep disabled.",
+      "approval_gate": "Owner decision; dedicated laser safety program required",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-006",
       "domain": "SAFETY",
       "feature": "Small-flash MCU profiles: upstream-proven candidates only",
-      "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
+      "candidate_status": "PARTIAL",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3F"
+      ],
       "historical_leads": [
         {
           "doc": "PHASE3F_MCU_OPTIMIZATION.md",
@@ -1826,44 +3040,489 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
-      "remediation": "",
-      "approval_gate": ""
+      "observed_result": "Six small-flash generic profiles remain fail-closed (STM32F042, ATmega32U4, ATmega328P, ATmega328, ATmega168, SAMD21E15); upstream limited-code-size candidates are recorded only as evidence, not enabled. No arbitrary feature removal or unsafe size workaround.",
+      "severity": "P2",
+      "remediation": "Only enable board-aware, safety-reviewed profiles; owner scope decision for unsupported models.",
+      "approval_gate": "Owner board qualification and physical test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-007",
       "domain": "SAFETY",
       "feature": "Busy and unknown printer state gates before restart/update",
       "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "baseline service/printer-state tests + Phase 3K live guard; offline probe MULTI-009.",
+      "observed_result": "Busy/unknown printer state gates and operation lock are unit-tested in the baseline suite; Phase 3K batch guard rejects busy/unknown/offline before vendor; current live snapshot shows no busy/unknown/restart pending. The separate offline-registered trial rollback defect (MULTI-009) must be fixed without weakening these gates.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     },
     {
       "id": "SAFETY-008",
       "domain": "SAFETY",
       "feature": "No unwanted print, heater, motion or remote firmware update",
       "stock_status": "UNVERIFIED",
-      "stock_evidence": [],
-      "candidate_status": "UNTESTED",
-      "evidence_level": "NONE",
-      "candidate_evidence": [],
+      "stock_evidence": [
+        "STOCK-REF",
+        "STOCK-SRC",
+        "PHASE3J"
+      ],
+      "candidate_status": "PASS",
+      "evidence_level": "OFFLINE",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3K"
+      ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "",
-      "severity": "UNTRIAGED",
+      "test_method": "audit boundary review + OTA/guard tests; no live side-effect APIs invoked.",
+      "observed_result": "Phase 3L itself made no device writes, started no service, ran no G-code/motion/heating/flash and did not execute UI/console commands; OTA isolation and batch pre-vendor guard are covered by offline tests. Historical accidental browser shutdown (Phase 3K) was disclosed, recovered and not repeated.",
+      "severity": "NONE",
       "remediation": "",
-      "approval_gate": ""
+      "approval_gate": "",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "UI-011",
+      "domain": "UI",
+      "feature": "Hidden developer/factory/test routes and methods",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-UI",
+        "STOCK-REF"
+      ],
+      "stock_contract": "Stock fluidd-pad exposes Developer, DeveloperTest, FactoryTest, FunctionalTest, PerformanceTest, PrintTest, autoCheck and sensor pages/methods; retained but not exercised in 3L.",
+      "dependencies": [
+        "UI-002"
+      ],
+      "candidate_status": "PARTIAL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK"
+      ],
+      "evidence_level": "STATIC",
+      "historical_leads": [],
+      "test_method": "stock route/method extraction; no hidden UI actions triggered.",
+      "observed_result": "Hidden/developer/factory/test Vue routes and methods exist in the stock bundle and are retained; not exercised. No new visibility/gate change was made.",
+      "severity": "UNTRIAGED",
+      "remediation": "Confirm whether these stock hidden surfaces require owner access restrictions or acceptance tests.",
+      "approval_gate": "Owner decision; do not expose/trigger dev or factory actions casually",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "SETUP-014",
+      "domain": "SETUP",
+      "feature": "Current live Qt legacy firmware adapter parity for F103 64 KiB",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "PHASE3J",
+        "STOCK-SRC",
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "stock_contract": "Stock Firmware Tools/Qt bridge supports STM32F103 64 KiB bootloader offset (CR-10 Smart/Pro) and the Phase 3J offline fix enables it.",
+      "dependencies": [
+        "SETUP-009",
+        "UI-010"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3J",
+        "CAND-QT"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [
+        "PHASE3K",
+        "PHASE3J"
+      ],
+      "test_method": "phase3l_qt_adapter_probe.py imported both adapters with the identical F103 request.",
+      "observed_result": "Current live RC7 phase3f_qt_bridge_compat.py SHA-256 1538e6a1... rejects stock F103 64 KiB bootloader request with QtBridgeCompatError(\"bootloader offset exceeds profile flash size\"); current repo source 01f2075b... accepts it (CONFIG_STM32_FLASH_START_10000=y) and live overlay manifest still pins the old hash. Live/source deployment gap, not a source regression.",
+      "severity": "P2",
+      "remediation": "Rebuild/deploy candidate with the updated adapter and refreshed manifest; verify live hash and F103 64 KiB generate/export, then owner-approved hardware test.",
+      "approval_gate": "Owner-approved F103 64 KiB hardware test before claiming that model path",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "MULTI-010",
+      "domain": "MULTI",
+      "feature": "Native touch_status parity for Ender-3 S1 Plus BLTouch saved z_offset",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "PHASE3K",
+        "STOCK-SRC",
+        "STOCK-REF",
+        "STOCK-UI"
+      ],
+      "stock_contract": "Stock get_multi_printer_info touch_status should reflect the printer probe/touch configuration.",
+      "dependencies": [
+        "MULTI-002",
+        "CAL-002"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3K"
+      ],
+      "evidence_level": "LIVE_API",
+      "historical_leads": [
+        "PHASE3K",
+        "PHASE3J"
+      ],
+      "test_method": "live read-only vendor vs Fluidd endpoint comparison; slot2 config inspection.",
+      "observed_result": "Current live vendor get_multi_printer_info reports touch_status=true for Ender-3 S1 Plus, while Fluidd /machine/multi_machine reports touch_status=false/is_img_touch=false. Saved z_offset is in SAVE_CONFIG lines (#*# [bltouch] z_offset = 2.100) that the compatibility parser does not consume. Name/id/port/status agree.",
+      "severity": "P3",
+      "remediation": "Align touch_status parsing with stock/saved config; cosmetic only.",
+      "approval_gate": "",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "PRINT-017",
+      "domain": "PRINT",
+      "feature": "Original filament-swap / material-break recovery commands (M600, SWAP_RESUME)",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-KLIPPER",
+        "STOCK-SRC",
+        "STOCK-REF"
+      ],
+      "stock_contract": "Stock pause_resume registers M600; gcode_move implements SWAP_RESUME; original UI sends both in material-break/filament-exchange dialog.",
+      "dependencies": [
+        "PRINT-006",
+        "PRINT-010",
+        "PRINT-014"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [],
+      "test_method": "stock UI flow extraction + stock/RC7 Klipper AST symbol comparison; no G-code sent.",
+      "observed_result": "Stock pause_resume registers M600 (L22/L200) and gcode_move implements SWAP_RESUME (L228); the original fluidd-pad material-break dialog sends both. RC7 upstream pause_resume registers only PAUSE/RESUME/CLEAR_PAUSE/CANCEL_PRINT and gcode_move has no SWAP_RESUME; the original filament-swap workflow will hit unknown commands. Ordinary upstream PAUSE/RESUME remain but do not implement the stock M600 state machine.",
+      "severity": "P1",
+      "remediation": "Restore exact stock M600/SWAP_RESUME behavior or a reviewed equivalent with tests; no G-code in 3L.",
+      "approval_gate": "Safety review + owner-approved physical filament test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "PRINT-018",
+      "domain": "PRINT",
+      "feature": "Creality print lifecycle/backend event callbacks and cloud reporting",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-KLIPPER",
+        "STOCK-SRC",
+        "STOCK-REF"
+      ],
+      "stock_contract": "Stock Klipper klippy.py/virtual_sdcard/tool.py emit record_local_log, record_log_to_remote_sererver and reportInformation key events (pause/resume/cancel, filament, probe, bed mesh, print start/end/history).",
+      "dependencies": [
+        "PRINT-009",
+        "PRINT-013",
+        "NET-007"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [],
+      "test_method": "static stock/RC7 source and symbol extraction; live cloud not contacted (prohibited).",
+      "observed_result": "Stock klippy.py::_record_local_log calls record_log_to_remote_sererver; virtual_sdcard._record_local_log/start_print call record_local_log; extras/tool.py reportInformation/compress_key701 sends key601/602/603/605/606/607/608/701 events and print metadata. None of extras/tool.py or these calls exist in RC7 upstream. Local print control can still work, but stock cloud telemetry/print-report/log-upload behavior is not restored; no cloud account was contacted.",
+      "severity": "P2",
+      "remediation": "Owner decision: restore stock cloud event/log hooks (mock/recorded testing) or explicitly scope-exempt cloud reporting; never contact real cloud accounts in audit.",
+      "approval_gate": "Owner cloud-account/product decision + privacy review; mock-only testing",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "PRINT-019",
+      "domain": "PRINT",
+      "feature": "Per-printer total print time persistence and cross-API parity",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-KLIPPER",
+        "STOCK-SRC",
+        "STOCK-REF"
+      ],
+      "stock_contract": "Stock print_stats exposes get/set_total_print_time; vendor and Fluidd should agree on total print time.",
+      "dependencies": [
+        "PRINT-013",
+        "MULTI-002"
+      ],
+      "candidate_status": "PARTIAL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "CAND-RESUME-FLAGS",
+        "STOCK-KLIPPER"
+      ],
+      "evidence_level": "LIVE_API",
+      "historical_leads": [],
+      "test_method": "live read-only vendor/native total comparison; static symbol diff.",
+      "observed_result": "Stock print_stats get/set_total_print_time custom methods are absent; Moonraker history totals and vendor/native total_print_time agree live (48s current) but per-print persistence and update across a new print were not tested.",
+      "severity": "P3",
+      "remediation": "Compare history DB/total after an owner-approved print; restore stock total-time semantics only if a measured gap exists.",
+      "approval_gate": "Owner-approved print test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "CAM-007",
+      "domain": "CAM",
+      "feature": "Stock SLR/gphoto camera and Klipper timelapse move/capture hooks",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-KLIPPER",
+        "STOCK-SRC",
+        "STOCK-REF"
+      ],
+      "stock_contract": "Stock virtual_sdcard check_slr_camera/capture_slr_gphoto/create_video/timelapse_move integrate SLR and timelapse with print position and Z lift.",
+      "dependencies": [
+        "CAM-005",
+        "CAM-006"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [],
+      "test_method": "stock source references + RC7 symbol absence; no camera action.",
+      "observed_result": "Stock virtual_sdcard SLR/gphoto camera and Klipper timelapse hooks are absent on RC7: check_slr_camera L612, _capture_slr_gphoto* L687-715, create_video L476, timelapse_move L1381. Standard Moonraker timelapse exists but does not implement these stock print-position/gphoto behaviors.",
+      "severity": "P2",
+      "remediation": "Owner-approved SLR/timelapse workflow restoration or explicit scope exemption.",
+      "approval_gate": "Owner hardware/scope decision; no camera action in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "CAM-008",
+      "domain": "CAM",
+      "feature": "Stock LIDA first-layer/flow detection Klipper trigger hooks",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-KLIPPER",
+        "STOCK-SRC",
+        "STOCK-REF"
+      ],
+      "stock_contract": "Stock virtual_sdcard lida_detect/flow_detect/deal_first_layer_complete_status1/2 call vendor AI backend at first layer/flow events; no equivalent trigger exists in RC7 upstream.",
+      "dependencies": [
+        "CAM-006",
+        "PRINT-003"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER",
+        "STOCK-SRC"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [],
+      "test_method": "static symbol/source extraction; no camera or cloud action.",
+      "observed_result": "Companion of CAM-006: stock virtual_sdcard LIDA first-layer/flow detection hooks are missing from RC7 upstream (lida_detect L423, flow_detect L719, first-layer completion L81/L102); no evidence another preserved component triggers them. Stock AI backend/modules remain; no camera/AI service was contacted.",
+      "severity": "P2",
+      "remediation": "See CAM-006; restore only with owner-approved safety/privacy test or scope-exempt explicitly.",
+      "approval_gate": "Owner scope/privacy/safety decision; hardware + camera + service test",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "CAL-009",
+      "domain": "CAL",
+      "feature": "Vendor prtouch_v2/z_compensate calibration workflow (V3 SE/V3 KE only)",
+      "stock_status": "CONFIRMED",
+      "stock_evidence": [
+        "STOCK-KLIPPER",
+        "PHASE3J",
+        "STOCK-REF",
+        "STOCK-SRC"
+      ],
+      "stock_contract": "Stock Ender-3 V3 SE and V3 KE configs use prtouch_v2 and z_compensate vendor Klipper extras; these models are unsupported in the RC7 catalog.",
+      "dependencies": [
+        "SETUP-002",
+        "CAL-002"
+      ],
+      "candidate_status": "UNSUPPORTED",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "STOCK-KLIPPER",
+        "PHASE3J"
+      ],
+      "evidence_level": "STATIC",
+      "historical_leads": [],
+      "test_method": "stock-only Klipper extras list + stock config [prtouch_v2]/[z_compensate] scan + Phase 3J catalog manifest.",
+      "observed_result": "Stock-only extras prtouch_v2.py and z_compensate.py are absent in RC7 upstream; only Ender-3 V3 SE (catalog bg-20, unsupported) and V3 KE (non-catalog) configs use them. Other 49 ready/migrated catalog configs load. V3 SE/KE stock calibration/workflow is not preserved; scope exception required.",
+      "severity": "P2",
+      "remediation": "Owner decision: treat V3 SE/KE as unsupported (current fail-closed) or fund a future port with board/hardware safety qualification. Do not claim parity for those models.",
+      "approval_gate": "Owner scope decision; no speculative port in 3L",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "SYSTEM-019",
+      "domain": "SYSTEM",
+      "feature": "Current live repaired RC7 matches current source and overlay manifest",
+      "stock_status": "NOT_PRESENT",
+      "stock_evidence": [
+        "STOCK-DELTA",
+        "STOCK-REF",
+        "PHASE3I"
+      ],
+      "stock_contract": "N/A (project reproducibility invariant): repaired live files should match the pinned source candidate and manifest; drift can silently leave fixes undeployed.",
+      "dependencies": [
+        "SETUP-014",
+        "SYSTEM-016"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H",
+        "CAND-QT"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [],
+      "test_method": "live installed-file hash snapshot vs repo source/overlay manifest comparison.",
+      "observed_result": "Current live phase3f_qt_bridge_compat.py = 1538e6a1... (manifest pins it); current repo source = 01f2075b...; other inspected hotfix files match (phase3j/3k compat, health, virtual_sd, manage wrapper). Reproducible-candidate drift (see SETUP-014).",
+      "severity": "P2",
+      "remediation": "Rebuild/redeploy from a single pinned source manifest; verify every managed hash after activation.",
+      "approval_gate": "Owner approval for next candidate deployment",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "SYSTEM-020",
+      "domain": "SYSTEM",
+      "feature": "Rebuilt release candidate contains all current audited fixes (RC8 unbuilt)",
+      "stock_status": "NOT_PRESENT",
+      "stock_evidence": [
+        "PHASE3I",
+        "PHASE3H",
+        "STOCK-REF",
+        "STOCK-DELTA"
+      ],
+      "stock_contract": "N/A (project release invariant): there is no rebuilt package for the repaired live state; historical defective RC7 packages must not be reinstalled.",
+      "dependencies": [
+        "SYSTEM-016",
+        "SYSTEM-019"
+      ],
+      "candidate_status": "FAIL",
+      "candidate_evidence": [
+        "CAND-LIVE",
+        "CAND-TESTS",
+        "CAND-CROSSWALK",
+        "PHASE3I",
+        "PHASE3H"
+      ],
+      "evidence_level": "OFFLINE",
+      "historical_leads": [],
+      "test_method": "stock/release artifact inventory and current source/live comparison; no RC8 build.",
+      "observed_result": "No rebuilt release package contains current source (190b64f/448ff92 + Phase 3L findings are not implemented or built); existing RC7 packages are historical and defective. The repaired live device cannot be reinstalled from those packages. RC8 remains unbuilt by design.",
+      "severity": "P1",
+      "remediation": "Owner review -> approved remediation -> rebuild RC8 with all audited fixes and repeat package/offline/physical gates. Do not proceed automatically.",
+      "approval_gate": "Owner review and explicit next-phase approval before any RC8 build",
+      "owner_reported": "",
+      "stock_evidence_level": "STATIC",
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
     }
-  ]
+  ],
+  "engineering_baseline_commit": "448ff928e1fe39c9004a9fdeb60172fd4740715e",
+  "audit_commit_base": "190b64fadc29ca33bb94b9e2dceaeddae45a2390",
+  "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+  "status_totals": {
+    "candidate_status": {
+      "FAIL": 13,
+      "INTENTIONALLY_DISABLED": 1,
+      "N/A": 1,
+      "PARTIAL": 72,
+      "PASS": 10,
+      "UNSUPPORTED": 1,
+      "UNTESTED": 15
+    },
+    "stock_status": {
+      "CONFIRMED": 108,
+      "NOT_PRESENT": 3,
+      "UNVERIFIED": 2
+    },
+    "severity": {
+      "NONE": 10,
+      "P0": 3,
+      "P1": 17,
+      "P2": 22,
+      "P3": 3,
+      "UNTRIAGED": 58
+    },
+    "evidence_level": {
+      "LIVE_API": 21,
+      "NONE": 1,
+      "OFFLINE": 43,
+      "STATIC": 48
+    }
+  }
 }
