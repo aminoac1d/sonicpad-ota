@@ -1,0 +1,42 @@
+{
+  "files": {
+    "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 27575,
+      "sha256": "f6aba9f5c7f273ea19e04a4767b01350aba5a42e6f5e11fb4a39509e68640351"
+    },
+    "revival/tools/phase3f_qt_bridge_compat.py": {
+      "bytes": 13668,
+      "sha256": "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70"
+    },
+    "revival/tools/phase3h_rc7_boot.py": {
+      "bytes": 10555,
+      "sha256": "5f507e93aa9244631ef13d6bf9b1b223afd9f273d3feb6f5e6b52701af4ddc38"
+    },
+    "revival/tools/phase3k_multiprinter.py": {
+      "bytes": 25555,
+      "sha256": "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa"
+    },
+    "revival/tools/phase3m_compat_hotfix.py": {
+      "bytes": 4836,
+      "sha256": "f65a2dce1fa83b81aec05136527ba252cbc4382b1b40fa2715e55a0fef159990"
+    },
+    "revival/tools/phase3m_klipper_compat.py": {
+      "bytes": 28919,
+      "sha256": "18fc921a21ebf08f2ff5e47b8e24e2d283a8b72cf10d8b361e91077e0e238637"
+    },
+    "revival/tools/phase3m_klipper_sitecustomize.py": {
+      "bytes": 1771,
+      "sha256": "460fb6d30c72294afd5840cf576cdc494a0fc4f37882b411a5550b96fb246680"
+    },
+    "revival/tools/test_phase3m_parity.py": {
+      "bytes": 30539,
+      "sha256": "e67648584109f3e0cd1cb6400253daffb3ff2dac8dc23324427017dccfc7d5b8"
+    }
+  },
+  "generated_utc": "2026-12-29T04:56:36Z",
+  "notes": [
+    "phase3m_compat_hotfix.install_rootfs copies phase3f_qt_bridge_compat.py (current source sha) into the rootfs tree and verifies it; old live upper adapter sha 1538e6a1... is listed in overlay.KNOWN_SHADOWS for migration.",
+    "No live deployment was performed; the live device still runs the older Phase 3K overlay until the next owner-approved deployment."
+  ],
+  "schema": "sonicpad-phase3m-source-hashes/1"
+}

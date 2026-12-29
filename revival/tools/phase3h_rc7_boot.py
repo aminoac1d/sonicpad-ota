@@ -19,6 +19,7 @@ import stat
 import phase3h_overlay_migration as overlay
 import phase3j_bootguide_hotfix as bootguide_hotfix
 import phase3k_multiprinter_hotfix as multiprinter_hotfix
+import phase3m_compat_hotfix as phase3m_hotfix
 
 INIT_REL = "etc/init.d/sonicpad-runtime"
 BOOT_REL = "usr/lib/sonicpad/runtime_boot.sh"
@@ -208,6 +209,12 @@ def install(tree, release_version, rootfs_version):
     # desired overlay payload and the live ledger stays verifiable after reboot.
     multiprinter_info = multiprinter_hotfix.install_rootfs(tree)
     require(multiprinter_info.get("ok"), "RC7 multi-printer compatibility verification failed")
+    # Phase 3M restored Klipper parity workflows (power-loss resume, M600/
+    # SWAP_RESUME) and pins the current Qt adapter in the tree.  Must also run
+    # before write_manifest so the patched Klipper inits become desired
+    # overlay payload and the old adapter upper is migratable.
+    phase3m_info = phase3m_hotfix.install_rootfs(tree)
+    require(phase3m_info.get("ok"), "RC7 Phase 3M Klipper compatibility verification failed")
     overlay_info = overlay.write_manifest(tree, release_version, rootfs_version)
     check = verify(tree)
     require(check["ok"], "RC7 boot architecture verification failed")
@@ -222,5 +229,6 @@ def install(tree, release_version, rootfs_version):
                              "sha256": sha_file(migrator), "mode": "0755"},
         "overlay_manifest": overlay_info,
         "multiprinter_compat": multiprinter_info,
+        "phase3m_klipper_compat": phase3m_info,
         "verify": check,
     }

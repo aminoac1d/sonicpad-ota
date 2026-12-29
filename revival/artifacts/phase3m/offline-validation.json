@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "3764b77b7788bb070516533b647ffde2156cacb8",
+  "generated_utc": "2026-12-29T04:56:36Z",
+  "not_run": [
+    "Live deployment",
+    "RC8/SWU/IMG packaging",
+    "Physical power-loss test",
+    "Physical M600/SWAP_RESUME filament swap or runout",
+    "Actual batch print",
+    "Thermal/motion/calibration/camera hardware tests",
+    "Four physical MCUs",
+    "Factory reset",
+    "USB bind/unbind or reboot",
+    "Cloud/account contact or OTA"
+  ],
+  "phase3m_new_tests": {
+    "ok": true,
+    "ran": 19,
+    "seconds": 0.47
+  },
+  "previous_audit_probe": {
+    "healthy_remains_false": true,
+    "phase3l_result": "rolled_back; rollback_trial_called=1",
+    "phase3m_result": "deferred_expected_offline; rollback_trial_called=0",
+    "scope": "offline probe of current health_supervisor.py; no live trial"
+  },
+  "real_klipper_catalog": {
+    "ok": true,
+    "ran": 1,
+    "scope": "49 ready/migrated catalog configs load with pinned Klipper v0.14",
+    "seconds": 26.19
+  },
+  "routing_proxy_suite": {
+    "ok": true,
+    "ran": 24,
+    "seconds": 4.024,
+    "skipped": 0
+  },
+  "schema": "sonicpad-phase3m-offline-validation/1",
+  "scope": "offline implementation and regression only; no live device changes, no RC8 packaging",
+  "tools_suite": {
+    "ok": true,
+    "ran": 212,
+    "seconds": 48.131,
+    "skipped": 1
+  }
+}

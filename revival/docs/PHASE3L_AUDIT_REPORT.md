@@ -11,6 +11,15 @@ device was inspected read-only only; there were **no device writes, service
 starts/stops, reboot, USB bind/unbind, file operations, G-code, motion/heating,
 MCU access/flash, cloud contact or OTA activation** in Phase 3L.
 
+> **Post-audit Phase 3M update (2026-12-29):** offline implementation of the
+> P1 code findings is recorded in
+> [PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md](PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md)
+> and `artifacts/phase3m/remediation-status.json`. Power-loss resume,
+> M600/SWAP_RESUME, health/trial expected-offline semantics and saved
+> touch_status were implemented offline; source/build Qt adapter drift was
+> fixed. Live deployment, physical tests and RC8 packaging were not performed.
+> The 113-row matrix below remains the Phase 3L audit baseline.
+
 ## 1. Executive summary
 
 The repaired live RC7 is substantially stock-preserving: original Linux/kernel,

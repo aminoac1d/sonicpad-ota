@@ -111,10 +111,12 @@ def probe_trial_rollback_with_offline_registered_printer():
         "safety_slot_state": [s.get("state") for s in extra.get("slots", [])],
         "safety_klipper_error": [s.get("klipper_error") for s in extra.get("slots", [])],
         "interpretation": (
-            "An offline registered printer is classified idle/offline with "
-            "klipper_error=true but busy_slots=[] and unknown_slots=[]; "
-            "attempt_rollback therefore does not defer and performs a "
-            "release rollback if called from the trial timeout branch."),
+            "Offline probe of the current health_supervisor.py: an offline "
+            "registered printer remains healthy=false (honest) but is "
+            "classified expected-offline for trial/rollback purposes. "
+            "Phase 3M changed attempt_rollback to return "
+            "deferred_expected_offline without calling rollback_trial; "
+            "Phase 3L baseline evidence recorded rolled_back."),
     }
 
 

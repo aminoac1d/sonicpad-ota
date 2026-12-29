@@ -1,0 +1,71 @@
+{
+  "baseline_audit_commit": "3764b77b7788bb070516533b647ffde2156cacb8",
+  "generated_utc": "2026-12-29T04:56:36Z",
+  "items": {
+    "MULTI-009": {
+      "candidate_status_after_phase3m": "PASS (offline scope)",
+      "finding": "Expected offline registered printer caused trial rollback at timeout",
+      "implementation": "health_supervisor.py separates healthy (honest false) from infrastructure_ok; expected-offline classification requires reachable Moonraker, Klipper unable-to-connect, known idle state and absent USB serial link; trial commits; attempt_rollback defers only expected-offline; busy/unknown/real errors still rollback/defer safely",
+      "offline_result": "PASS: 6 health tests incl. trial commit after 3 samples; 0 rollbacks; real error still unexpected",
+      "remaining_gate": "Live candidate trial/rollback rehearsal on next owner-approved deployment"
+    },
+    "MULTI-010": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "touch_status=false for saved SAVE_CONFIG z_offset",
+      "implementation": "phase3k_multiprinter.read_config_info parses #*# saved block as effective bltouch z_offset",
+      "offline_result": "PASS touch-status parse test (2.100 saved value -> true semantics)",
+      "remaining_gate": "Live deployment/recheck; source fixed, live still old"
+    },
+    "PRINT-006": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "M600 material-break command missing in RC7 upstream PauseResume",
+      "implementation": "M600 compat command (pause, SAVE_GCODE_STATE M600/PAUSE, retract/lift/move/extrude)",
+      "offline_result": "PASS offline command registration/sequence test",
+      "remaining_gate": "Physical extrude/retract/filament material-break test"
+    },
+    "PRINT-010": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "Filament runout/material-break recovery flow depends on M600/SWAP_RESUME",
+      "implementation": "Same M600/SWAP_RESUME compatibility; upstream runout pause retained",
+      "offline_result": "Offline commands restored; no physical runout test",
+      "remaining_gate": "Physical runout/recovery test; optional P2 cloud reportInformation hooks remain"
+    },
+    "PRINT-011": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "Stock Creality power-loss/continue-print state machine absent in RC7 upstream Klipper",
+      "implementation": "phase3m_klipper_compat.py: VirtualSD save/resume hooks, CX_SAVE/RESTORE_GCODE_STATE, recordPrintFileName, preheat/position validation",
+      "offline_result": "PASS (unit/integration against real pinned RC7 modules)",
+      "remaining_gate": "Owner-approved physical power-loss/continue-print test; deployment not performed"
+    },
+    "PRINT-017": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "Stock SWAP_RESUME command missing in RC7 upstream GCodeMove",
+      "implementation": "SWAP_RESUME registered; stock behavior (RESUME when no M600_state)",
+      "offline_result": "PASS offline stock-behavior test",
+      "remaining_gate": "Physical M600 -> resume/filament-change workflow"
+    },
+    "SETUP-014": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "Live Qt adapter stale vs source for F103 64 KiB",
+      "implementation": "phase3m_compat_hotfix.install_rootfs copies current source adapter 01f2075b... and verifies; overlay KNOWN_SHADOWS includes old 1538e6a1... for migration",
+      "offline_result": "PASS offline F103 64 KiB probe + build-install drift test; current live still old by boundary",
+      "remaining_gate": "Owner-approved live deployment; physical F103 64 KiB Generate/Export test"
+    },
+    "SYSTEM-019": {
+      "candidate_status_after_phase3m": "PARTIAL",
+      "finding": "Live/source drift: stale live Qt adapter pinned in live overlay manifest",
+      "implementation": "New candidate build path forces current adapter into tree; overlay migration known old hash; no live change in Phase 3M",
+      "offline_result": "PASS source/build consistency test; live remains old until deployment",
+      "remaining_gate": "Owner-approved live deployment (not performed)"
+    },
+    "SYSTEM-020": {
+      "candidate_status_after_phase3m": "FAIL",
+      "finding": "No rebuilt package contains current source; RC8 unbuilt",
+      "implementation": "Build integration added (phase3m_compat_hotfix called before overlay.write_manifest)",
+      "offline_result": "Build-path tests pass; no RC8 image/SWU built (explicit stop boundary)",
+      "remaining_gate": "Owner review then RC8 packaging phase; stop before packaging honored"
+    }
+  },
+  "note": "Phase 3L matrix remains the audit baseline. This file records Phase 3M source/offline results; physical gates and undeployed live state remain unverified until owner approval.",
+  "schema": "sonicpad-phase3m-remediation-status/1"
+}

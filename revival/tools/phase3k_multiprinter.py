@@ -118,7 +118,16 @@ def _strip_comment(line):
 
 
 def read_config_info(path):
-    """Parse only the model header, [mcu] serial and [bltouch] z_offset."""
+    """Parse only the model header, [mcu] serial and [bltouch] z_offset.
+
+    Stock Creality reads the effective z_offset, including values written by
+    SAVE_CONFIG at the end of printer.cfg as ``#*# [bltouch]`` /
+    ``#*# z_offset = ...`` lines.  The initial Phase 3K parser skipped every
+    line beginning with ``#`` and therefore reported ``touch_status=false``
+    for an Ender-3 S1 Plus whose z_offset had been saved.  Treat the
+    ``#*#`` saved block exactly like active configuration while keeping
+    ordinary comments ignored.
+    """
     out = {"exists": False, "model": "unknown", "serial": None,
            "bltouch_z_offset": None, "error": None}
     path = Path(path)
@@ -141,7 +150,13 @@ def read_config_info(path):
             break
     section = None
     for raw in lines:
-        s = _strip_comment(raw).strip()
+        # SAVE_CONFIG writes active values prefixed with "#*#".  Strip only
+        # that machine-generated prefix; a normal comment still starts with
+        # "#" and is ignored by _strip_comment().
+        if raw.startswith("#*#"):
+            s = raw[3:].strip()
+        else:
+            s = _strip_comment(raw).strip()
         if not s:
             continue
         if s.startswith("[") and s.endswith("]"):

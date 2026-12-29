@@ -186,21 +186,10 @@ def check_services(root, not_before_uptime=None):
     # be reported as healthy.  Process freshness and port checks alone cannot
     # see a config load error (e.g. a missing [include]); inspect the actual
     # Klipper state returned by Moonraker and fail closed until it is ready.
-    klipper_errors = []
-    for s in safety["slots"]:
-        if not (s.get("configured") and s.get("service_enabled")):
-            continue
-        probe = s.get("probe") or {}
-        kstate = probe.get("klipper_state") or probe.get("klippy_state")
-        connected = probe.get("klippy_connected")
-        if kstate == "ready" and connected is True:
-            continue
-        message = probe.get("klipper_state_message") or ""
-        detail = next((line.strip() for line in message.splitlines() if line.strip()), "")
-        if not detail:
-            detail = "klippy_state=%r klippy_connected=%r" % (kstate, connected)
-        klipper_errors.append("slot %d: Klipper not ready: %s" % (s["slot"], detail))
+    klipper_errors, expected_offline, unexpected_klipper = classify_klipper(safety)
     details["klipper_errors"] = klipper_errors
+    details["expected_offline_slots"] = expected_offline
+    details["unexpected_klipper_errors"] = unexpected_klipper
     details["errors"].extend(klipper_errors)
     details["moonraker"] = bool(verify.get("ok"))
     details["builder"] = bool(verify.get("builder"))
@@ -225,9 +214,96 @@ def check_services(root, not_before_uptime=None):
         if count <= 0:
             details["errors"].append("no fresh active-release process for %s" % key)
     details["errors"].extend(verify.get("errors") or [])
-    healthy = bool(verify.get("ok") and not klipper_errors and
-                   not any("fresh active-release" in e for e in details["errors"]))
+    fresh_ok = not any("fresh active-release" in e for e in details["errors"])
+    # Keep ``healthy`` honest: a registered printer that is merely disconnected
+    # is still not ready and must not be shown as healthy.  Separately expose
+    # infrastructure health so the trial machinery does not roll back a good
+    # release solely because an expected printer is offline.
+    infrastructure_ok = bool(
+        verify.get("ok") and fresh_ok and not unexpected_klipper and
+        not safety.get("busy_slots") and not safety.get("unknown_slots"))
+    details["infrastructure_ok"] = infrastructure_ok
+    healthy = bool(verify.get("ok") and not klipper_errors and fresh_ok)
     return healthy, details
+
+
+def _expected_serial_link(slot):
+    try:
+        slot = int(slot)
+    except (TypeError, ValueError):
+        return None
+    if slot < 1 or slot > 4:
+        return None
+    return "/dev/serial/by-id/usb_serial_%d" % slot
+
+
+def is_expected_offline_slot(slot_info):
+    """True only for a configured printer whose MCU serial link is absent.
+
+    A real Klipper failure (missing include, config error, MCU communication
+    failure while the serial device exists) is never classified expected
+    offline.  The match is deliberately narrow: Moonraker/Klipper must be
+    reachable, print_stats must be known idle, the Klipper message must be the
+    native "Unable to connect" failure, and the slot's expected USB serial
+    symlink must be absent.
+    """
+    if not (slot_info.get("configured") and slot_info.get("service_enabled")):
+        return False
+    probe = slot_info.get("probe") or {}
+    if probe.get("reachable") is not True or probe.get("klippy_connected") is not True:
+        return False
+    kstate = probe.get("klipper_state") or probe.get("klippy_state")
+    if kstate != "error":
+        return False
+    if probe.get("print_state") not in ("standby", "complete", "cancelled"):
+        return False
+    message = (probe.get("klipper_state_message") or "").lower()
+    if "unable to connect" not in message and "failed to connect" not in message:
+        return False
+    link = _expected_serial_link(slot_info.get("slot"))
+    if link is None or os.path.exists(link):
+        return False
+    return True
+
+
+def classify_klipper(safety):
+    """Return (all klipper errors, expected-offline slots, unexpected slots)."""
+    errors = []
+    expected = []
+    unexpected = []
+    for s in safety.get("slots", []):
+        if not (s.get("configured") and s.get("service_enabled")):
+            continue
+        probe = s.get("probe") or {}
+        kstate = probe.get("klipper_state") or probe.get("klippy_state")
+        connected = probe.get("klippy_connected")
+        if kstate == "ready" and connected is True:
+            continue
+        message = probe.get("klipper_state_message") or ""
+        detail = next((line.strip() for line in message.splitlines() if line.strip()), "")
+        if not detail:
+            detail = "klippy_state=%r klippy_connected=%r" % (kstate, connected)
+        errors.append("slot %d: Klipper not ready: %s" % (s["slot"], detail))
+        if is_expected_offline_slot(s):
+            expected.append(s["slot"])
+        else:
+            unexpected.append(s["slot"])
+    return errors, expected, unexpected
+
+
+def trial_eligible(details, trial):
+    """Whether a release trial may count this sample toward commit.
+
+    Infrastructure must be healthy and no printer busy/unknown.  Expected
+    offline registered printers do not block commit; unexpected Klipper errors
+    (already reflected in infrastructure_ok) do.  A pending rollback request
+    disables commit until the deferred rollback is retried.
+    """
+    return bool(
+        details.get("infrastructure_ok") and
+        not details.get("busy_slots") and
+        not details.get("unknown_slots") and
+        not (trial or {}).get("rollback_requested"))
 
 
 def quarantine_marker(root, reason):
@@ -288,13 +364,23 @@ def marker_write(root, trial):
         return False
 
 
-def attempt_rollback(root, trial, restart_script=None):
-    """Restore the previous release and restart only if all printers are safe."""
+def attempt_rollback(root, trial, restart_script=None, allow_expected_offline=True):
+    """Restore the previous release and restart only if all printers are safe.
+
+    An expected-offline registered printer (MCU USB serial link absent) is not
+    by itself a release failure.  On the generic timeout path defer instead of
+    rolling back a healthy release.  A failed release verification passes
+    ``allow_expected_offline=False`` so a real infrastructure failure still
+    rolls back even when a printer is offline.
+    """
     safety = ps.inspect_all()
     if safety.get("busy_slots"):
         return "deferred_busy", safety
     if safety.get("unknown_slots"):
         return "deferred_unknown", safety
+    _kerrors, expected, unexpected = classify_klipper(safety)
+    if allow_expected_offline and expected and not unexpected:
+        return "deferred_expected_offline", safety
     try:
         with sc.operation_lock(root):
             safety2 = ps.inspect_all()
@@ -302,6 +388,9 @@ def attempt_rollback(root, trial, restart_script=None):
                 return "deferred_busy", safety2
             if safety2.get("unknown_slots"):
                 return "deferred_unknown", safety2
+            _kerrors2, expected2, unexpected2 = classify_klipper(safety2)
+            if allow_expected_offline and expected2 and not unexpected2:
+                return "deferred_expected_offline", safety2
             current = current_name(root)
             if trial.get("current") != current:
                 quarantine_marker(root, "trial current mismatch")
@@ -449,6 +538,9 @@ def main(argv=None):
             healthy, details = check_services(root, start_uptime)
             state["healthy"] = healthy
             state["details"] = details
+            state["infrastructure_ok"] = details.get("infrastructure_ok")
+            state["expected_offline_slots"] = details.get("expected_offline_slots", [])
+            state["unexpected_klipper_errors"] = details.get("unexpected_klipper_errors", [])
             state["last_error"] = "; ".join(details.get("errors", [])) or state.get("last_error")
             if not healthy:
                 failure_streak += 1
@@ -469,7 +561,9 @@ def main(argv=None):
                             trial_verified = True
                         except Exception as e:
                             state["last_error"] = "trial release verify failed: %s" % e
-                            outcome, extra = attempt_rollback(root, trial, args.restart_script)
+                            outcome, extra = attempt_rollback(
+                                root, trial, args.restart_script,
+                                allow_expected_offline=False)
                             state["trial_result"] = outcome
                             state["rollback_details"] = extra
                             if outcome == "rolled_back":
@@ -482,7 +576,11 @@ def main(argv=None):
                                 trial = None
                                 trial_verified = False
                     if trial is not None:
-                        if healthy:
+                        # Trial eligibility is separate from user-facing
+                        # health: expected-offline printers keep healthy=false
+                        # but must not roll back a good release.
+                        eligible = trial_eligible(details, trial)
+                        if eligible:
                             trial["healthy_samples"] = int(trial.get("healthy_samples", 0)) + 1
                         else:
                             trial["healthy_samples"] = 0
@@ -503,9 +601,8 @@ def main(argv=None):
                                 elapsed = time.time() - epoch
                             except Exception:
                                 elapsed = 0.0
-                        if (healthy and int(trial.get("healthy_samples", 0)) >= args.trial_samples and
-                                not details.get("unknown_slots") and
-                                not trial.get("rollback_requested")):
+                        if (eligible and
+                                int(trial.get("healthy_samples", 0)) >= args.trial_samples):
                             try:
                                 rel.commit_trial(root, allow_device=True)
                                 state["trial_result"] = "committed"
@@ -515,7 +612,8 @@ def main(argv=None):
                             trial_verified = False
                             state["trial"] = None
                             state["trial_healthy_samples"] = 0
-                        elif elapsed is not None and elapsed >= args.trial_timeout:
+                        elif (elapsed is not None and
+                              elapsed >= args.trial_timeout and not eligible):
                             outcome, extra = attempt_rollback(root, trial, args.restart_script)
                             state["trial_result"] = outcome
                             state["rollback_details"] = extra
@@ -532,6 +630,11 @@ def main(argv=None):
                                 trial = None
                                 trial_verified = False
                                 state["trial"] = None
+                        elif elapsed is not None and elapsed >= args.trial_timeout:
+                            # Infrastructure is healthy; only expected-offline
+                            # printers keep healthy=false.  Wait for a normal
+                            # trial sample to commit instead of rolling back.
+                            state["trial_result"] = "deferred_expected_offline"
             else:
                 state["trial"] = None
                 state["trial_healthy_samples"] = 0

@@ -13,6 +13,15 @@ lifecycle hooks, live Qt adapter drift for F103 64 KiB, and V3 SE/KE
 unsupported (`prtouch_v2`/`z_compensate`). These require owner review and
 remediation before RC8 packaging.
 
+**Phase 3M offline implementation (2026-12-29):** P1 offline code scope
+implemented in `revival/tools/phase3m_klipper_compat.py`,
+`phase3m_klipper_sitecustomize.py`, `phase3m_compat_hotfix.py`, health
+supervisor and touch_status parser; 19 new tests and 212+24 suite tests pass.
+No live deployment or RC8 packaging. Physical power-loss/material-break/print/
+thermal/calibration/camera/multi-MCU tests, live adapter deployment and RC8
+packaging remain owner gates. See
+[PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md](PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md).
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.

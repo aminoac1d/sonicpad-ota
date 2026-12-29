@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-29T04:54:00Z",
+  "health_with_all_configured_printers_ready": {
+    "busy_slots": [],
+    "errors": [],
+    "healthy": true,
+    "klipper_errors": [],
+    "safe_to_restart_field": true,
+    "unknown_slots": []
+  },
+  "health_with_registered_offline_printer": {
+    "busy_slots": [],
+    "errors": [
+      "slot 2: Klipper not ready: mcu 'mcu': Unable to connect"
+    ],
+    "healthy": false,
+    "klipper_errors": [
+      "slot 2: Klipper not ready: mcu 'mcu': Unable to connect"
+    ],
+    "safe_to_restart_field": true,
+    "unknown_slots": []
+  },
+  "schema": "sonicpad-phase3l-audit-checks/1",
+  "scope": "offline audit probes only; no live device access or writes",
+  "trial_rollback_with_offline_registered_printer": {
+    "interpretation": "Offline probe of the current health_supervisor.py: an offline registered printer remains healthy=false (honest) but is classified expected-offline for trial/rollback purposes. Phase 3M changed attempt_rollback to return deferred_expected_offline without calling rollback_trial; Phase 3L baseline evidence recorded rolled_back.",
+    "outcome": "deferred_expected_offline",
+    "rollback_trial_called": 0,
+    "safety_busy_slots": [],
+    "safety_klipper_error": [
+      true
+    ],
+    "safety_slot_state": [
+      "idle"
+    ],
+    "safety_unknown_slots": []
+  }
+}

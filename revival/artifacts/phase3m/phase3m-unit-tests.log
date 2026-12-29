@@ -1,0 +1,29 @@
+test_attempt_rollback_defers_only_expected_offline (test_phase3m_parity.HealthSemanticsTests.test_attempt_rollback_defers_only_expected_offline) ... ok
+test_busy_or_unknown_blocks_trial_even_if_infrastructure_ok (test_phase3m_parity.HealthSemanticsTests.test_busy_or_unknown_blocks_trial_even_if_infrastructure_ok) ... ok
+test_expected_offline_printer_is_not_healthy_but_infrastructure_is_ok (test_phase3m_parity.HealthSemanticsTests.test_expected_offline_printer_is_not_healthy_but_infrastructure_is_ok) ... ok
+test_main_commits_trial_with_expected_offline_printer (test_phase3m_parity.HealthSemanticsTests.test_main_commits_trial_with_expected_offline_printer) ... {"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": null, "trial_result": "committed", "unknown_slots": []}
+ok
+test_mcu_unable_to_connect_with_link_present_is_unexpected (test_phase3m_parity.HealthSemanticsTests.test_mcu_unable_to_connect_with_link_present_is_unexpected) ... ok
+test_real_klipper_error_is_unexpected_even_with_link_absent (test_phase3m_parity.HealthSemanticsTests.test_real_klipper_error_is_unexpected_even_with_link_absent) ... ok
+test_record_save_and_restore_power_loss_state (test_phase3m_parity.KlipperCompatGCodeTests.test_record_save_and_restore_power_loss_state) ... ok
+test_swap_resume_matches_stock_behavior (test_phase3m_parity.KlipperCompatGCodeTests.test_swap_resume_matches_stock_behavior) ... ok
+test_m600_registered_and_pause_sequence (test_phase3m_parity.KlipperCompatPauseTests.test_m600_registered_and_pause_sequence) ... ok
+test_mismatched_file_or_disabled_switch_does_not_resume (test_phase3m_parity.KlipperCompatVirtualSDTests.test_mismatched_file_or_disabled_switch_does_not_resume) ... WARNING:root:phase3m power-loss resume ignored: file mismatch '/root/gcode_files/other.gcode' vs '/tmp/tmp7h4x491i/UDISK/.crealityprint/upload/part.gcode'
+ok
+test_out_of_range_position_fails_closed_and_manual_resume_skips (test_phase3m_parity.KlipperCompatVirtualSDTests.test_out_of_range_position_fails_closed_and_manual_resume_skips) ... WARNING:root:phase3m power-loss resume ignored: position 173 outside 73
+ok
+test_saver_writes_stock_compatible_files_and_cancel_clears (test_phase3m_parity.KlipperCompatVirtualSDTests.test_saver_writes_stock_compatible_files_and_cancel_clears) ... ok
+test_valid_saved_state_resumes_at_position_with_preheat_and_state_restore (test_phase3m_parity.KlipperCompatVirtualSDTests.test_valid_saved_state_resumes_at_position_with_preheat_and_state_restore) ... ok
+test_work_handler_normal_completion_keeps_upstream_flow (test_phase3m_parity.KlipperCompatVirtualSDTests.test_work_handler_normal_completion_keeps_upstream_flow) ... ok
+test_loader_patches_real_rc7_extras_at_import (test_phase3m_parity.SitecustomizeLoadingTests.test_loader_patches_real_rc7_extras_at_import) ... ok
+test_build_installer_installs_current_adapter_and_klipper_loader (test_phase3m_parity.SourceDriftTests.test_build_installer_installs_current_adapter_and_klipper_loader) ... ok
+test_current_adapter_matches_hotfix_pin_and_old_live_hash_is_migratable (test_phase3m_parity.SourceDriftTests.test_current_adapter_matches_hotfix_pin_and_old_live_hash_is_migratable) ... ok
+test_active_bltouch_offset_and_plain_comment (test_phase3m_parity.TouchStatusTests.test_active_bltouch_offset_and_plain_comment) ... ok
+test_saved_bltouch_z_offset_enables_touch_status (test_phase3m_parity.TouchStatusTests.test_saved_bltouch_z_offset_enables_touch_status) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.470s
+
+OK

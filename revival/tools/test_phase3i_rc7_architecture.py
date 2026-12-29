@@ -430,7 +430,8 @@ class RuntimeBootActivationTests(unittest.TestCase):
                     shutil.copy2(src, dest)
                 else:
                     dest.parent.mkdir(parents=True, exist_ok=True)
-                    if rel.startswith("etc/init.d/moonraker_service"):
+                    if (rel.startswith("etc/init.d/moonraker_service") or
+                            rel.startswith("etc/init.d/klipper_service")):
                         # Realistic lower fixture: the multiprinter build step
                         # patches the existing PYTHONPATH line in this script.
                         dest.write_text(
