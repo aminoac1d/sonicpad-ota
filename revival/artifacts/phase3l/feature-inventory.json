@@ -984,14 +984,15 @@
         "STOCK-UI",
         "PHASE3K"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PASS",
       "evidence_level": "OFFLINE",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3K",
-        "CAND-PROBE"
+        "CAND-PROBE",
+        "PHASE3M1"
       ],
       "historical_leads": [
         {
@@ -1001,13 +1002,14 @@
       ],
       "dependencies": [],
       "test_method": "phase3l_audit_checks.py offline probes on current health_supervisor.py code (identical hash e9f718c7... live); no device state changed.",
-      "observed_result": "Offline audit probe: with one registered offline printer, check_services returns healthy=false and errors=klipper_errors (correctly not healthy). However that state is classified idle/offline with busy_slots=[] and unknown_slots=[]; attempt_rollback() on the trial-timeout branch calls rollback_trial and returns rolled_back (outcome rolled_back, rollback_trial_called=1). A new-release trial would therefore be rolled back after the timeout while an expected printer is merely disconnected.",
-      "severity": "P1",
-      "remediation": "Do not simply force healthy=true. Split infrastructure health from expected configured-offline state, define trial commit/rollback eligibility explicitly for offline registered printers, preserve real Klipper failure/unknown/busy deferral, and add deterministic tests. Owner decision needed.",
-      "approval_gate": "Owner review of health/trial semantics; no weakening of safety guards",
+      "observed_result": "Phase 3M.1 preserves the Phase 3M fix and adds a release-health compatibility gate: expected-offline printer keeps healthy=false/infrastructure_ok=true; real errors plus disconnected slot produce unexpected error and no trial eligibility; missing service freshness, busy/unknown, missing/partial Klipper compat status all block health/trial; fallback release is exempt. 6 health semantics tests + 3 compat/service gate tests pass.",
+      "severity": "NONE",
+      "remediation": "Live candidate trial/rollback rehearsal remains an owner-approved deployment gate.",
+      "approval_gate": "Owner-approved live candidate rehearsal; do not force healthy=true",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "regression revalidated with compat integration; live rehearsal pending"
     },
     {
       "id": "PRINT-001",
@@ -1166,7 +1168,7 @@
         "STOCK-KLIPPER",
         "STOCK-SRC"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "evidence_level": "OFFLINE",
       "candidate_evidence": [
         "CAND-LIVE",
@@ -1174,18 +1176,20 @@
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M1"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "static stock UI + stock/RC7 Klipper symbol comparison; no G-code sent.",
-      "observed_result": "Original extrusion/filament UI flow includes material-break dialog that sends M600 then SWAP_RESUME (stock fluidd-pad chunk-31668f64). Stock Klipper registers cmd_M600 in pause_resume.py L22/L200 and cmd_SWAP_RESUME in gcode_move.py L228; RC7 upstream pause_resume registers only PAUSE/RESUME/CLEAR_PAUSE/CANCEL_PRINT and gcode_move has no SWAP_RESUME. The load/unload material-break recovery path will hit unknown commands; ordinary manual extrude controls are static-only (no motion tested).",
+      "observed_result": "Phase 3M.1 traces the original Fluidd-pad material-break dialog: it calls Moonraker printer.print.pause/resume -> stock preset PAUSE/RESUME macros (park/lift/retract), while addConsoleEntry(\"M600\"/\"SWAP_RESUME\") only writes console display text. PAUSE/RESUME macros remain untouched. Optional stock M600 command is registered only at klippy:connect when no user macro owns the name; guards refuse no-print/cold/unhomed states, and script failure leaves the job paused. Real pinned PauseResume/GCodeMove state tests and UI/static trace pass; physical pinch/extrusion test pending.",
       "severity": "P1",
-      "remediation": "Restore stock-compatible filament-swap commands/macros (M600/SWAP_RESUME semantics) or a reviewed safe mapping preserving UI workflow; add command/config tests and owner physical test.",
-      "approval_gate": "Safety review + owner-approved physical filament test; do not send G-code in 3L",
+      "remediation": "Supervised physical filament park/swap test and confirmation that no user macros are shadowed.",
+      "approval_gate": "Owner-approved supervised physical filament test; no live deployment",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "corrected UI trace; optional M600 conditional; physical test pending"
     },
     {
       "id": "PRINT-007",
@@ -1286,7 +1290,7 @@
         "STOCK-KLIPPER",
         "STOCK-SRC"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "evidence_level": "OFFLINE",
       "candidate_evidence": [
         "CAND-LIVE",
@@ -1294,18 +1298,20 @@
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M1"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "stock UI flow extraction + stock/RC7 Klipper symbol comparison; no runout print test.",
-      "observed_result": "Stock filament runout/material-break recovery UI sends M600/SWAP_RESUME and depends on stock filament_switch_sensor tool.reportInformation hooks. Those commands/callbacks are missing in RC7 upstream; standard runout pause may still occur but the original recovery flow is not restored.",
+      "observed_result": "Original material-break recovery uses PAUSE/RESUME macros and is preserved; optional M600/SWAP_RESUME compatible commands are available when no user macro owns those names. Guard/state/failure tests pass offline; actual filament runout sensor and physical recovery remain untested. P2 cloud reportInformation hooks remain backlog.",
       "severity": "P1",
-      "remediation": "Restore runout/material-break commands and local workflow, then owner physical runout test.",
-      "approval_gate": "Safety review + owner-approved physical runout/filament test",
+      "remediation": "Physical runout/filament material-break test; keep cloud reporting scope decision separate.",
+      "approval_gate": "Owner-approved physical runout/filament test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "offline workflow covered; physical runout gate remains"
     },
     {
       "id": "PRINT-011",
@@ -1317,7 +1323,7 @@
         "STOCK-KLIPPER",
         "STOCK-SRC"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "evidence_level": "OFFLINE",
       "candidate_evidence": [
         "CAND-LIVE",
@@ -1325,18 +1331,20 @@
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M1"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "stock source locations + RC7 symbol absence; live read-only flag check; no power loss induced.",
-      "observed_result": "Stock power-loss resume is a real Creality Klipper extension: virtual_sdcard reads print_switch.txt, saves *_gcode_coordinate.save/*_print_file_name.save and resumes via CX_RESTORE_GCODE_STATE; gcode_move implements cmd_CX_SAVE/RESTORE and SWAP_RESUME. RC7 upstream has none of these. Live print_switch.txt is {\"switch\": true} and there are no resume state files currently (no interrupted print); the feature will not arm/restore on RC7. No power-cut test was performed.",
+      "observed_result": "Phase 3M.1 replaces the unsafe prototype with a transactional, policy-gated checkpoint/recovery design: stock pair + integrity manifest with full file/config/generation identity, reactor-thread complete-command checkpoints, drained-queue/executed-position proof, real G28 homing and policy safe_z clearance. Default missing policy disables automatic recovery; any failed recovery aborts without running file G-code, turns heaters off, reports print_stats error and preserves bounded evidence. Offline positive/negative/fault-injection tests pass using real pinned Klipper modules with controlled motion/heater mocks.",
       "severity": "P1",
-      "remediation": "Restore original power-loss/continue-print contract (state save, safe resume, UI continue flow) and add offline tests + owner physical power-loss test. Do not simulate on a live heater/motion session.",
-      "approval_gate": "Owner-approved physical power-loss/recovery test; implement only after audit approval",
+      "remediation": "Owner must review supervised physical acceptance protocol and approve a root-owned qualification policy per model (safe_z/clearance) before enabling automatic resume; physical power-loss test remains mandatory.",
+      "approval_gate": "Owner-approved qualification policy + supervised physical power-loss test; live deployment not performed",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "offline transaction/policy safety implemented; physical gate remains"
     },
     {
       "id": "PRINT-012",
@@ -3030,7 +3038,8 @@
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
-        "PHASE3F"
+        "PHASE3F",
+        "PHASE3M1"
       ],
       "historical_leads": [
         {
@@ -3040,13 +3049,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Six small-flash generic profiles remain fail-closed (STM32F042, ATmega32U4, ATmega328P, ATmega328, ATmega168, SAMD21E15); upstream limited-code-size candidates are recorded only as evidence, not enabled. No arbitrary feature removal or unsafe size workaround.",
+      "observed_result": "Reconciled against current pins (Klipper v0.14.0 c9559fa / archive ab4d61a9; 39 current profiles = Phase 2C 38 + HC32F460). Under canonical ARM64 vendor toolchain (GCC 6.3.1/AVR 5.4.0) Phase 2C is 36/38 build success: only STM32F042 (5,202 B overflow) and SAMD21E15 (7,174 B) fail full-featured capacity. The four small AVR profiles (ATmega32U4/328P/328/168) failed only under Phase 2B x86 GCC 12.2.1 and build under canonical ARM64; they remain not physically flash eligible because no verified board profile exists. Phase 3F limited-code-size candidates fit only STM32F042/SAMD21E15 but stay disabled (no block wiring/board evidence, no silent feature removal). Only Ender-3 S1 Plus F401 is a verified board profile; physical hardware validation is false for all profiles. HC32F460 added later for BootGuide Ender-2 Pro offline conditional build, not part of 36/38 Phase2C verdict.",
       "severity": "P2",
-      "remediation": "Only enable board-aware, safety-reviewed profiles; owner scope decision for unsupported models.",
-      "approval_gate": "Owner board qualification and physical test",
+      "remediation": "Do not re-label six profiles as full-featured capacity failures or enable unsupported boards. Keep four AVR build coverage distinct from physical-flash eligibility; require board/wiring profile and physical evidence before any new eligibility.",
+      "approval_gate": "Owner profile/board qualification decision; no unsupported board enablement",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "reconciled toolchain/capacity vs board-validation exclusions"
     },
     {
       "id": "SAFETY-007",
@@ -3153,13 +3163,14 @@
         "SETUP-009",
         "UI-010"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3J",
-        "CAND-QT"
+        "CAND-QT",
+        "PHASE3M1"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [
@@ -3167,13 +3178,14 @@
         "PHASE3J"
       ],
       "test_method": "phase3l_qt_adapter_probe.py imported both adapters with the identical F103 request.",
-      "observed_result": "Current live RC7 phase3f_qt_bridge_compat.py SHA-256 1538e6a1... rejects stock F103 64 KiB bootloader request with QtBridgeCompatError(\"bootloader offset exceeds profile flash size\"); current repo source 01f2075b... accepts it (CONFIG_STM32_FLASH_START_10000=y) and live overlay manifest still pins the old hash. Live/source deployment gap, not a source regression.",
+      "observed_result": "Phase 3M.1 installer still pins/copies current Qt adapter 01f2075b and writes the Klipper compat requirement marker. Live remains old adapter 1538e6a1 until approved deployment; old hash is migratable.",
       "severity": "P2",
-      "remediation": "Rebuild/deploy candidate with the updated adapter and refreshed manifest; verify live hash and F103 64 KiB generate/export, then owner-approved hardware test.",
-      "approval_gate": "Owner-approved F103 64 KiB hardware test before claiming that model path",
+      "remediation": "Owner-approved deployment then F103 64 KiB physical Generate/Export test.",
+      "approval_gate": "Owner-approved deployment + physical F103 64 KiB test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "source/build path verified; live unchanged"
     },
     {
       "id": "MULTI-010",
@@ -3191,26 +3203,28 @@
         "MULTI-002",
         "CAL-002"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
-        "PHASE3K"
+        "PHASE3K",
+        "PHASE3M1"
       ],
-      "evidence_level": "LIVE_API",
+      "evidence_level": "OFFLINE",
       "historical_leads": [
         "PHASE3K",
         "PHASE3J"
       ],
       "test_method": "live read-only vendor vs Fluidd endpoint comparison; slot2 config inspection.",
-      "observed_result": "Current live vendor get_multi_printer_info reports touch_status=true for Ender-3 S1 Plus, while Fluidd /machine/multi_machine reports touch_status=false/is_img_touch=false. Saved z_offset is in SAVE_CONFIG lines (#*# [bltouch] z_offset = 2.100) that the compatibility parser does not consume. Name/id/port/status agree.",
+      "observed_result": "Phase 3M parser retains SAVE_CONFIG #*# z_offset support; source-only test passes. No live deployment yet, so live vendor/Fluidd touch_status parity remains pending.",
       "severity": "P3",
-      "remediation": "Align touch_status parsing with stock/saved config; cosmetic only.",
-      "approval_gate": "",
+      "remediation": "Deploy approved candidate and verify vendor/Fluidd touch_status on live slot.",
+      "approval_gate": "Owner-approved deployment/recheck",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "source fix retained; live pending"
     },
     {
       "id": "PRINT-017",
@@ -3228,25 +3242,27 @@
         "PRINT-010",
         "PRINT-014"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M1"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock UI flow extraction + stock/RC7 Klipper AST symbol comparison; no G-code sent.",
-      "observed_result": "Stock pause_resume registers M600 (L22/L200) and gcode_move implements SWAP_RESUME (L228); the original fluidd-pad material-break dialog sends both. RC7 upstream pause_resume registers only PAUSE/RESUME/CLEAR_PAUSE/CANCEL_PRINT and gcode_move has no SWAP_RESUME; the original filament-swap workflow will hit unknown commands. Ordinary upstream PAUSE/RESUME remain but do not implement the stock M600 state machine.",
+      "observed_result": "Original UI logs M600/SWAP_RESUME only as console text; actual UI flow uses PAUSE/RESUME. Phase 3M.1 nevertheless fixes complete optional M600 -> SWAP_RESUME: SWAP_RESUME now resumes through PauseResume.cmd_RESUME once when M600 state exists, second call is a no-op, repeated swap works, and cold/no-print/unhomed/cancelled/failed-maneuver cases are guarded. Real pinned PauseResume/GCodeMove tests pass with mocked hardware.",
       "severity": "P1",
-      "remediation": "Restore exact stock M600/SWAP_RESUME behavior or a reviewed equivalent with tests; no G-code in 3L.",
-      "approval_gate": "Safety review + owner-approved physical filament test",
+      "remediation": "Physical filament swap + abrupt-failure acceptance; record that M600/SWAP_RESUME are optional stock commands not invoked by this UI dialog.",
+      "approval_gate": "Owner-approved supervised physical filament test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "exactly-once optional M600/SWAP_RESUME fixed; physical test pending"
     },
     {
       "id": "PRINT-018",
@@ -3436,25 +3452,27 @@
         "SETUP-014",
         "SYSTEM-016"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "CAND-QT"
+        "CAND-QT",
+        "PHASE3M1"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "live installed-file hash snapshot vs repo source/overlay manifest comparison.",
-      "observed_result": "Current live phase3f_qt_bridge_compat.py = 1538e6a1... (manifest pins it); current repo source = 01f2075b...; other inspected hotfix files match (phase3j/3k compat, health, virtual_sd, manage wrapper). Reproducible-candidate drift (see SETUP-014).",
+      "observed_result": "Source/build drift remains fixed; Phase 3M.1 adds rootfs Klipper compat marker and verification. Live device was intentionally not contacted in Phase 3M.1; live still runs the older Phase 3K overlay until owner deployment.",
       "severity": "P2",
-      "remediation": "Rebuild/redeploy from a single pinned source manifest; verify every managed hash after activation.",
-      "approval_gate": "Owner approval for next candidate deployment",
+      "remediation": "Deploy and verify live hashes; no live deployment authorized in 3M.1.",
+      "approval_gate": "Owner-approved live deployment",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "build/source consistent; live deployment pending"
     },
     {
       "id": "SYSTEM-020",
@@ -3478,18 +3496,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3M1"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock/release artifact inventory and current source/live comparison; no RC8 build.",
-      "observed_result": "No rebuilt release package contains current source (190b64f/448ff92 + Phase 3L findings are not implemented or built); existing RC7 packages are historical and defective. The repaired live device cannot be reinstalled from those packages. RC8 remains unbuilt by design.",
+      "observed_result": "No RC8/SWU/IMG package was built (explicit Phase 3M.1 stop boundary). Build integration for Phase 3M.1 is tested; packaging and full release audit remain the next owner gate.",
       "severity": "P1",
-      "remediation": "Owner review -> approved remediation -> rebuild RC8 with all audited fixes and repeat package/offline/physical gates. Do not proceed automatically.",
-      "approval_gate": "Owner review and explicit next-phase approval before any RC8 build",
+      "remediation": "Owner review then separate authorized RC8 packaging phase; do not reinstall historical defective RC7 packages.",
+      "approval_gate": "Owner review + explicit RC8 packaging approval; not performed",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m1_status_note": "still open by stop boundary"
     }
   ],
   "engineering_baseline_commit": "448ff928e1fe39c9004a9fdeb60172fd4740715e",
@@ -3497,11 +3517,11 @@
   "audit_timestamp_utc": "2026-12-27T22:00:00Z",
   "status_totals": {
     "candidate_status": {
-      "FAIL": 13,
+      "FAIL": 5,
       "INTENTIONALLY_DISABLED": 1,
       "N/A": 1,
-      "PARTIAL": 72,
-      "PASS": 10,
+      "PARTIAL": 79,
+      "PASS": 11,
       "UNSUPPORTED": 1,
       "UNTESTED": 15
     },
@@ -3511,18 +3531,20 @@
       "UNVERIFIED": 2
     },
     "severity": {
-      "NONE": 10,
+      "NONE": 11,
       "P0": 3,
-      "P1": 17,
+      "P1": 16,
       "P2": 22,
       "P3": 3,
       "UNTRIAGED": 58
     },
     "evidence_level": {
-      "LIVE_API": 21,
+      "LIVE_API": 20,
       "NONE": 1,
-      "OFFLINE": 43,
+      "OFFLINE": 44,
       "STATIC": 48
     }
-  }
+  },
+  "phase3m1_update_utc": "2026-12-29T12:00:00Z",
+  "phase3m1_report": "docs/PHASE3M1_SAFETY_INTEGRATION_REVIEW.md"
 }

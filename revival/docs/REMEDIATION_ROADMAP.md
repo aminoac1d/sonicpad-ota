@@ -1,26 +1,30 @@
-# Phase 3L/3M remediation roadmap — Phase 3M offline implementation complete
+# Phase 3L/3M/3M.1 remediation roadmap — offline safety review complete
 
 Audit milestone: 2026-12-28. Phase 3M offline implementation: 2026-12-29.
+Phase 3M.1 safety/integration review: 2026-12-29 (offline only).
 Sources: [PHASE3L_AUDIT_REPORT.md](PHASE3L_AUDIT_REPORT.md),
-[PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md](PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md),
-`artifacts/phase3m/remediation-status.json`. **Live deployment, physical tests
+[PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md](PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md)
+(historical; safety-corrected), [PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md),
+`artifacts/phase3m1/` and `artifacts/phase3l/`. **Live deployment, physical tests
 and RC8 packaging remain unauthorized until owner review.**
 
 | Stage | Work | Exit gate |
 |---|---|---|
 | 3L | Stock vs repaired live RC7 audit; offline reproductions; safe live read-only evidence | **Completed**: traceable 113-row matrix, prioritized defects, uncovered workflows, explicit limitations; owner review pending |
-| 3M — offline implementation (this phase) | Implemented: health/trial expected-offline semantics (MULTI-009), Klipper compat for power-loss resume (PRINT-011), M600/SWAP_RESUME material-break (PRINT-006/010/017), SAVE_CONFIG touch_status parsing (MULTI-010), source/build Qt adapter drift fix (SETUP-014/SYSTEM-019). 19 new tests; 212+24 regression tests and 49 real-Klipper catalog loads pass. No live deployment or RC8 packaging. | **Done for offline code scope** — physical gates and live deployment remain |
-| 3M — owner decision / remaining scope | Review Phase 3M report; decide physical test window and remaining P2 items (PRINT-018 cloud/lifecycle events, CAM-006/007/008 LIDA/SLR hooks), V3 SE/KE/laser/small-flash scope, and when to deploy the next candidate | Recorded owner decisions; separate authorized physical-test/deployment phase |
-| 3N — approved physical checks | Owner-supervised printer tests per operation (power-loss, material-break, print/pause, calibration/thermal, camera, multi-MCU, actual batch, factory reset/minimal SWU/FEL recovery), with backups/idle/hardware identities | No new regressions; supported scope accepted; genuinely untested/unsafe items stay explicitly untested |
+| 3M — offline implementation (historical; superseded by 3M.1) | Initial offline work: health/trial semantics, Klipper compat, SAVE_CONFIG touch_status parsing, Qt adapter drift fix. Its power-loss resume prototype and UI material-break claim were **unsafe/incorrect and replaced in 3M.1**; 19-test count is historical. No live deployment or RC8 packaging. | Superseded |
+| 3M.1 — safety/integration review (offline) | **Completed offline**: rewrote power-loss recovery as policy-gated transactional checkpoint design (default disabled); fixed failed-resume abort, full identity/manifest consistency, real G28 + model safe_z/clearance; corrected material-break UI trace and conditional exactly-once M600/SWAP_RESUME; added compat status/health trial gate; reconciled small-flash coverage. 28 new tests; 221 tools + 24 proxy tests pass; 49 catalog loads OK. No live deployment/physical tests/RC8 packaging. | **Done offline** — owner reviews [PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md); physical gates remain |
+| 3N — remaining scope decisions | Decide P2 cloud/lifecycle (PRINT-018/NET-007) vs privacy exemption, LIDA/SLR hooks, V3 SE/KE/laser/small-flash profile scope; no unsupported board enablement | Recorded owner decisions; verified board profiles only; keep physical eligibility gate |
+| 3N — owner-approved supervised physical acceptance | Deploy approved candidate and run §8 of the Phase 3M.1 report (security/clearance, power-loss, material-break, print/pause, calibration/thermal, camera, multi-MCU, batch, factory reset/minimal SWU/FEL recovery) with explicit per-step approval, backups, idle machine and hardware identities | No new regressions; physical power-loss recovery policy enabled only after supervised clearance/homing tests; no unattended retry; genuinely untested/unsafe items stay explicitly untested |
 | RC8 packaging | Build a fresh reproducible USB SWU + config.ini and PhoenixSuit IMG from current source plus approved fixes; include every post-RC4 live hotfix and updated overlay manifest | Re-run package/offline audit, exact hashes, both slot effects, rollback rehearsals; no omission of live fixes; never reinstall defective RC7 packages |
 | RC8 acceptance | Separately approved USB installation, clean boot, physical acceptance and recovery as distinct gates | Verified physical behaviors and recovery or documented owner-approved limitations; no unattended deployment |
 
-## Status after Phase 3M (details in report and remediation-status.json)
-1. **PRINT-011** — offline Klipper compatibility implemented and tested; physical power-loss test and live deployment pending.
-2. **PRINT-006/010/017** — M600/SWAP_RESUME offline implemented and tested; physical filament/material-break test pending.
+## Status after Phase 3M.1 (details in report and artifacts/phase3m1/)
+0. **Phase 3M power-loss prototype unsafe** — replaced by Phase 3M.1 policy-gated transactional design; automatic recovery is **disabled by default** until an owner-approved model policy and supervised physical test. Failed recovery aborts job (no file G-code, heaters off, print_stats error, bounded evidence, explicit new start needed).
+1. **PRINT-011** — Phase 3M.1 transactional checkpoint/recovery implemented/tested; default-disabled pending owner policy + physical power-loss test; live deployment pending.
+2. **PRINT-006/010/017** — original UI trace corrected to PAUSE/RESUME macros (M600/SWAP console text is display-only); optional M600/SWAP_RESUME conditional exactly-once compat tested; physical filament test pending.
 3. **MULTI-009** — fixed offline: honest healthy=false, separate infrastructure_ok/trial eligibility; expected-offline trial commits, rollback defers; real errors/busy/unknown remain fail-safe. Live candidate trial rehearsal pending.
 4. **MULTI-010** — fixed source parser for SAVE_CONFIG `#*#` z_offset; offline test passes; live recheck pending deployment.
-5. **SETUP-014 / SYSTEM-019** — source/build adapter drift fixed; old live hash migratable. **Live still old until approved deployment.**
+5. **SETUP-014 / SYSTEM-019** — source/build adapter drift fixed; old live hash migratable; Klipper compat marker/status gate added for health. **Live still old until approved deployment.**
 6. **P2 PRINT-018 / NET-007** — stock lifecycle/cloud callbacks and `extras/tool.py reportInformation` **still missing; remaining compatibility gap** (owner decision).
 7. **P2 CAM-006/008 / CAM-007** — LIDA first-layer/flow and SLR/gphoto/Klipper timelapse hooks **still missing; remaining compatibility gap** (owner decision).
 8. **P2 CAL-009 / SETUP-002 / SAFETY-005/006** — V3 SE/KE unsupported, lasers disabled, small-flash fail-closed (unchanged).

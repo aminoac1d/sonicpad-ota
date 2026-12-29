@@ -302,10 +302,14 @@ deployment done in 3L.**
 * **CAL-009 / SETUP-002:** Ender-3 V3 SE (catalog `bg-20`) and V3 KE
   (non-catalog) depend on stock-only `prtouch_v2.py` and `z_compensate.py`;
   unsupported. Other 49 ready/migrated catalog configs load. Lasers
-  (`SAFETY-005`) are **INTENTIONALLY_DISABLED**; six generic small-flash
-  profiles remain fail-closed. These are explicit scope decisions, not hidden
-  pass. **Owner decision:** accept unsupported scope or fund safety-qualified
-  port.
+  (`SAFETY-005`) are **INTENTIONALLY_DISABLED**; small-flash/AVR profiles
+  remain fail-closed pending board qualification. **Phase 3M.1 correction:**
+  canonical ARM64 coverage is 36/38, with only STM32F042 and SAMD21E15 failing
+  full-featured capacity; the four small AVR profiles build under canonical
+  ARM64 but lack verified board/wiring profiles and remain not physically
+  flash eligible. See [PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md)
+  §6. These are explicit scope decisions, not hidden pass. **Owner decision:**
+  accept unsupported scope or fund safety-qualified port.
 * **MULTI-010:** `touch_status` mismatch (vendor true vs Fluidd false) on
   Ender-3 S1 Plus due SAVE_CONFIG `#*#` z_offset; cosmetic P3.
 * **PRINT-013/019:** Moonraker history totals work live (48 s), but stock
@@ -357,8 +361,9 @@ Proposed decisions (in order):
    printer as expected offline (and never hides busy/unknown). No silent
    weakening of `healthy` or batch guards.
 3. **Unsupported scope (P2):** confirm V3 SE/KE unsupported, laser disabled,
-   six small-flash generic profiles fail-closed, and any F103 64 KiB hardware
-   claim conditional on supervisor verification.
+   small-flash/AVR profiles fail-closed pending board qualification (reconciled
+   in Phase 3M.1 §6), and any F103 64 KiB hardware claim conditional on
+   supervisor verification.
 4. **Release gate (P1):** approve remediation stage and only then a clean RC8
    rebuild from current source plus all approved fixes; do not reinstall
    defective historical RC7 packages. No RC8 build in Phase 3L.

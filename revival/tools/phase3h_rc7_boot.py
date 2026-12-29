@@ -213,7 +213,7 @@ def install(tree, release_version, rootfs_version):
     # SWAP_RESUME) and pins the current Qt adapter in the tree.  Must also run
     # before write_manifest so the patched Klipper inits become desired
     # overlay payload and the old adapter upper is migratable.
-    phase3m_info = phase3m_hotfix.install_rootfs(tree)
+    phase3m_info = phase3m_hotfix.install_rootfs(tree, runtime=release_version)
     require(phase3m_info.get("ok"), "RC7 Phase 3M Klipper compatibility verification failed")
     overlay_info = overlay.write_manifest(tree, release_version, rootfs_version)
     check = verify(tree)

@@ -1,0 +1,18 @@
+{
+  "conclusion": "The original material-break dialog is the standard PAUSE/RESUME macro workflow, not M600/SWAP_RESUME. M600/SWAP_RESUME are optional stock Klipper commands (present in stock klippy extra source) and are restored conditionally at klippy:connect only when no user macro owns those names. PAUSE/RESUME and user macros are not replaced.",
+  "created_utc": "2026-12-29T16:32:35Z",
+  "fluidd_pad": {
+    "addConsoleEntry_definition": "app.45351586.js: addConsoleEntry dispatches console/onAddConsoleEntry only; it does not send G-code or M600/SWAP_RESUME commands",
+    "material_break_handleConfirm": "chunk-31668f64...: handleConfirm calls printerPrintPause() and addConsoleEntry(\"M600\"); resume branch calls printerPrintResume() and addConsoleEntry(\"SWAP_RESUME\")",
+    "printerPrintPause": "app.45351586.js: dispatches printer.print.pause",
+    "printerPrintResume": "app.45351586.js: dispatches printer.print.resume"
+  },
+  "schema": "sonicpad-phase3m1-vendor-ui-trace/1",
+  "stock_klipper_preset": {
+    "M600_SWAP_RESUME_in_preset": "none found in 65 stock configs",
+    "PAUSE": "includes PAUSE_BASE after retract + Z lift + park XY macro actions; user preset owns PAUSE macro",
+    "RESUME": "extrudes retract amount then calls RESUME_BASE",
+    "file": "printer_config/config/printer-Ender3s1plus-401.cfg"
+  },
+  "stock_root": "official 1.0.6.54.20 extracted rootfs"
+}

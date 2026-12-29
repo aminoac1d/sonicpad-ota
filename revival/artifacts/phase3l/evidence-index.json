@@ -404,8 +404,8 @@
         },
         {
           "path": "revival/tools/phase3l_audit_checks.py",
-          "bytes": 5855,
-          "sha256": "4ede868f69ea3d0183f1e1b26e8c27d21291c0139075bb3a08f9a7f9ce53aeee"
+          "bytes": 5976,
+          "sha256": "9cfc85b14c9099ab076ee82a0f1e33f7cfc2173128bee09d96664e953080da13"
         }
       ]
     },
@@ -448,6 +448,90 @@
           "path": "revival/artifacts/phase3l/evidence/live-resume-flags.json",
           "bytes": 387,
           "sha256": "524b05c619695c45d5f0f457adb88afe8882499db251afd2ca4a29eac47cd137"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3M1",
+      "kind": "phase3m1-safety-review",
+      "evidence_level": "OFFLINE",
+      "description": "Phase 3M.1 transactional safety rewrite, real pinned Klipper component tests, health/compat integration gate, small-flash reconciliation and proposed physical protocol.",
+      "limitations": "Hardware effects are controlled mocks; no live/device contact or physical validation. Real pinned Klipper classes run with controlled fakes; vendor UI trace is static, not a browser test.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3M1_SAFETY_INTEGRATION_REVIEW.md",
+          "bytes": 28110,
+          "sha256": "8c407ccaf25a9d40380c5cb9b7ff279722e0c12a30316aca9740088462b60023"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/offline-validation.json",
+          "bytes": 1464,
+          "sha256": "724466f00012e07c790b174ad188f7aed62e4035e968afba44db7b7a0a268b13"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/output-file-notes.md",
+          "bytes": 851,
+          "sha256": "93e7e481af44ce7f1b8d822ab13cbbaadb690c49bf15d9226e2a36170773f120"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/phase3m1-full-suite-tools.log",
+          "bytes": 46716,
+          "sha256": "ff9a548639fb765d2b5cfc28b0efed8141cd606a3a16ff417c8a65c21a5b0096"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/phase3m1-real-klipper-catalog.log",
+          "bytes": 301,
+          "sha256": "291adf0368ab6414f3c2a4a2ad4ec5d8eae0bad9be0a641d49fb92ce2da25fb8"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/phase3m1-routing-proxy.log",
+          "bytes": 3836,
+          "sha256": "6929ad93ba51e1dbd152f9b35198e83f31e5f75261d3a0ff7c9e09280693f627"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/phase3m1-unit-tests.log",
+          "bytes": 16535,
+          "sha256": "7699c363de2e189e9451633e30f0e7c927cea80d25deb6ba1d45d2498bfe7057"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/profile-reconciliation.json",
+          "bytes": 3711,
+          "sha256": "065e1d215b3e0f4970dfcc0a72f95b355fb2207467e5663d47db66e94350cb56"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/source-hashes.json",
+          "bytes": 1098,
+          "sha256": "aca6c2829491f7ea21749e742e8a56f24d2a44faefd535cc10a0a7c379aac959"
+        },
+        {
+          "path": "revival/artifacts/phase3m1/vendor-ui-trace.json",
+          "bytes": 1395,
+          "sha256": "2f5789233509bc1405990321ea307e83f5752913dd67b3cd048f092ee04cd9f1"
+        },
+        {
+          "path": "revival/tools/phase3m_klipper_compat.py",
+          "bytes": 70288,
+          "sha256": "8dcb2610ff562229cf42e28d6bade0aae2351d0695320431386daacf0e77913d"
+        },
+        {
+          "path": "revival/tools/phase3m_klipper_sitecustomize.py",
+          "bytes": 1771,
+          "sha256": "460fb6d30c72294afd5840cf576cdc494a0fc4f37882b411a5550b96fb246680"
+        },
+        {
+          "path": "revival/tools/phase3m_compat_hotfix.py",
+          "bytes": 6966,
+          "sha256": "944d51f37af7178f02fe6e696270dc7d295c496838bb4935948eaf5bfee1296b"
+        },
+        {
+          "path": "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py",
+          "bytes": 32398,
+          "sha256": "ea36cff579987381943bb75361101c02c2b384d4c43cb646e9c17f72ee050c15"
+        },
+        {
+          "path": "revival/tools/test_phase3m1_safety.py",
+          "bytes": 64770,
+          "sha256": "c9af9d03be00d972a40cc6b448b37f16b67fdbce4aa936d6f6c9ae8d3ab42b80"
         }
       ]
     }

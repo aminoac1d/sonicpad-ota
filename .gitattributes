@@ -4,6 +4,8 @@
 *.config text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
+*.log text eol=lf
+*.csv text eol=lf
 *.sha256 text eol=lf
 revival/mcu_builder/bin/g++ text eol=lf
 revival/mcu_builder/bin/elf2uf2-aarch64 binary

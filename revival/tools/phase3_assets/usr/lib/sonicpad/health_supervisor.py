@@ -191,6 +191,10 @@ def check_services(root, not_before_uptime=None):
     details["expected_offline_slots"] = expected_offline
     details["unexpected_klipper_errors"] = unexpected_klipper
     details["errors"].extend(klipper_errors)
+    compat = check_klipper_compat(root, safety)
+    details["klipper_compat"] = compat
+    details["compat_errors"] = compat.get("errors", [])
+    details["errors"].extend(details["compat_errors"])
     details["moonraker"] = bool(verify.get("ok"))
     details["builder"] = bool(verify.get("builder"))
     details["proxy"] = bool(verify.get("proxy"))
@@ -221,10 +225,104 @@ def check_services(root, not_before_uptime=None):
     # release solely because an expected printer is offline.
     infrastructure_ok = bool(
         verify.get("ok") and fresh_ok and not unexpected_klipper and
+        not details["compat_errors"] and
         not safety.get("busy_slots") and not safety.get("unknown_slots"))
     details["infrastructure_ok"] = infrastructure_ok
-    healthy = bool(verify.get("ok") and not klipper_errors and fresh_ok)
+    healthy = bool(verify.get("ok") and not klipper_errors and fresh_ok and
+                   not details["compat_errors"])
     return healthy, details
+
+
+def _pid_is_klipper(pid, slot):
+    """Return True only when pid is a live klippy.py for the expected slot."""
+    try:
+        pid = int(pid)
+        if pid <= 0:
+            return False
+        raw = Path("/proc/%d/cmdline" % pid).read_bytes()
+        args = raw.split(b"\0")
+        if not any(b"klippy.py" in a for a in args):
+            return False
+        suffix = "" if int(slot) == 1 else str(int(slot))
+        target = ("/tmp/klippy_uds" + suffix).encode()
+        return target in args
+    except Exception:
+        return False
+
+
+def check_klipper_compat(root, safety, rootfs=None):
+    """Verify Phase 3M Klipper patches loaded for the active rootfs runtime.
+
+    The requirement marker is installed into the rootfs by the build.  An
+    older runtime fallback (active release != marker runtime) is deliberately
+    exempt so rollback to rc4/previous release still works.  Missing,
+    partial or stale capability status is an infrastructure failure and can
+    never produce a false trial pass.
+    """
+    rootfs = Path(rootfs if rootfs is not None else
+                  os.environ.get("SONICPAD_ROOTFS", "/"))
+    marker = rootfs / "etc/sonicpad-klipper-compat.json"
+    result = {"expected": False, "ok": True, "errors": [], "slots": {}}
+    if not marker.is_file():
+        result["note"] = "no Klipper compatibility requirement in this rootfs"
+        return result
+    try:
+        import json as _json
+        doc = _json.loads(marker.read_text(encoding="utf-8"))
+        if not isinstance(doc, dict) or doc.get("schema") != "sonicpad-klipper-compat-requirement/1":
+            raise ValueError("unexpected requirement marker schema")
+        runtime = doc.get("runtime")
+        if not runtime:
+            raise ValueError("requirement marker lacks runtime")
+        active = current_name(root)
+        if active != runtime:
+            result["note"] = "active release %r differs from rootfs runtime %r (fallback exempt)" % (
+                active, runtime)
+            return result
+        result["expected"] = True
+        udisk_root = Path(root) if Path(root).name == "sonicpad" else Path(root) / "sonicpad"
+        for slot_info in safety.get("slots", []):
+            if not (slot_info.get("configured") and slot_info.get("service_enabled")):
+                continue
+            slot = int(slot_info["slot"])
+            row = {"slot": slot}
+            result["slots"][str(slot)] = row
+            p = udisk_root / "state" / ("klipper-compat-slot%d.json" % slot)
+            try:
+                status = _json.loads(p.read_text(encoding="utf-8"))
+            except Exception as exc:
+                row["ok"] = False
+                row["error"] = "capability status missing/unreadable: %s: %s" % (
+                    type(exc).__name__, exc)
+                result["errors"].append("slot %d: %s" % (slot, row["error"]))
+                result["ok"] = False
+                continue
+            patches = status.get("patches") if isinstance(status, dict) else None
+            commands = status.get("commands") if isinstance(status, dict) else None
+            errors = status.get("errors") if isinstance(status, dict) else None
+            checks = [
+                isinstance(status, dict) and status.get("schema") == "sonicpad-klipper-compat-status/1",
+                isinstance(status, dict) and status.get("ok") is True,
+                isinstance(status, dict) and status.get("slot") == slot,
+                isinstance(status, dict) and bool(status.get("serial")),
+                isinstance(patches, dict) and all(patches.get(m) is True for m in
+                                                  ("gcode_move", "pause_resume", "virtual_sdcard")),
+                isinstance(commands, dict) and all(commands.get(c) in ("registered", "existing")
+                                                  for c in ("M600", "SWAP_RESUME")),
+                isinstance(errors, list) and not errors,
+                isinstance(status, dict) and _pid_is_klipper(status.get("pid"), slot),
+            ]
+            row["ok"] = all(checks)
+            if not row["ok"]:
+                row["error"] = "partial/missing Klipper compatibility verification"
+                result["errors"].append("slot %d: %s" % (slot, row["error"]))
+                result["ok"] = False
+        return result
+    except Exception as exc:
+        result["errors"].append("Klipper compatibility requirement invalid: %s: %s" % (
+            type(exc).__name__, exc))
+        result["ok"] = False
+        return result
 
 
 def _expected_serial_link(slot):

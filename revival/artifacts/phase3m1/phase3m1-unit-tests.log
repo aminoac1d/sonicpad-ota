@@ -1,0 +1,168 @@
+test_build_installer_current_adapter_marker_and_klipper_loader (test_phase3m1_safety.BuildAndDriftTests.test_build_installer_current_adapter_marker_and_klipper_loader) ... ok
+test_policy_missing_disables_auto_recovery_and_blocks_stale_artifacts (test_phase3m1_safety.CheckpointSafetyTests.test_policy_missing_disables_auto_recovery_and_blocks_stale_artifacts) ... ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_power_loss_during_checkpoint_write_leaves_rejectable_state (test_phase3m1_safety.CheckpointSafetyTests.test_power_loss_during_checkpoint_write_leaves_rejectable_state) ... ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_torn_legacy_cross_slot_config_file_and_policy_rejected (test_phase3m1_safety.CheckpointSafetyTests.test_torn_legacy_cross_slot_config_file_and_policy_rejected) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplw73u9qn/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unsupported_kinematics_transform_heaters_and_limits_reject (test_phase3m1_safety.CheckpointSafetyTests.test_unsupported_kinematics_transform_heaters_and_limits_reject) ... ok
+test_valid_checkpoint_requires_drained_executed_state_and_policy (test_phase3m1_safety.CheckpointSafetyTests.test_valid_checkpoint_requires_drained_executed_state_and_policy) ... ok
+test_missing_or_partial_compat_cannot_pass_health_or_trial (test_phase3m1_safety.HealthCompatAndServiceGateTests.test_missing_or_partial_compat_cannot_pass_health_or_trial) ... ok
+test_missing_service_freshness_is_real_infrastructure_failure (test_phase3m1_safety.HealthCompatAndServiceGateTests.test_missing_service_freshness_is_real_infrastructure_failure) ... ok
+test_real_klipper_error_with_disconnected_slot_is_not_trial_eligible (test_phase3m1_safety.HealthCompatAndServiceGateTests.test_real_klipper_error_with_disconnected_slot_is_not_trial_eligible) ... ok
+test_compat_required_status_partial_missing_and_fallback (test_phase3m1_safety.HealthCompatIntegrationTests.test_compat_required_status_partial_missing_and_fallback) ... ok
+test_attempt_rollback_defers_only_expected_offline (test_phase3m1_safety.HealthSemanticsTests.test_attempt_rollback_defers_only_expected_offline) ... ok
+test_busy_or_unknown_blocks_trial_even_if_infrastructure_ok (test_phase3m1_safety.HealthSemanticsTests.test_busy_or_unknown_blocks_trial_even_if_infrastructure_ok) ... ok
+test_expected_offline_printer_is_not_healthy_but_infrastructure_is_ok (test_phase3m1_safety.HealthSemanticsTests.test_expected_offline_printer_is_not_healthy_but_infrastructure_is_ok) ... ok
+test_main_commits_trial_with_expected_offline_printer (test_phase3m1_safety.HealthSemanticsTests.test_main_commits_trial_with_expected_offline_printer) ... {"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": null, "trial_result": "committed", "unknown_slots": []}
+ok
+test_mcu_unable_to_connect_with_link_present_is_unexpected (test_phase3m1_safety.HealthSemanticsTests.test_mcu_unable_to_connect_with_link_present_is_unexpected) ... ok
+test_real_klipper_error_is_unexpected_even_with_link_absent (test_phase3m1_safety.HealthSemanticsTests.test_real_klipper_error_is_unexpected_even_with_link_absent) ... ok
+test_laser_config_rejected (test_phase3m1_safety.LaserAndPauseCheckpointTests.test_laser_config_rejected) ... ok
+test_pause_invalidates_active_checkpoint (test_phase3m1_safety.LaserAndPauseCheckpointTests.test_pause_invalidates_active_checkpoint) ... ok
+test_m600_guards_no_print_cold_and_unhomed (test_phase3m1_safety.PauseResumeWorkflowTests.test_m600_guards_no_print_cold_and_unhomed) ... ok
+test_m600_script_failure_leaves_paused_and_resumable (test_phase3m1_safety.PauseResumeWorkflowTests.test_m600_script_failure_leaves_paused_and_resumable) ... ERROR:root:phase3m M600 maneuver failed; leaving print paused
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1374, in cmd_M600
+    self.gcode.run_script_from_command(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "G91\n"
+        ^^^^^^^
+    ...<5 lines>...
+        "G0 E%s F6000\n"
+        ^^^^^^^^^^^^^^^^
+        "G92 E0" % (z, x, y, e))
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 346, in run_script_from_command
+    return self.run_script(script)
+           ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G1
+ok
+test_m600_swap_resume_complete_sequence_exactly_once (test_phase3m1_safety.PauseResumeWorkflowTests.test_m600_swap_resume_complete_sequence_exactly_once) ... ok
+test_macro_conflicts_preserved_and_runtime_status_reports_commands (test_phase3m1_safety.PauseResumeWorkflowTests.test_macro_conflicts_preserved_and_runtime_status_reports_commands) ... WARNING:root:phase3m: SWAP_RESUME already registered; preserving existing command
+WARNING:root:phase3m: M600 already registered; preserving existing command
+ok
+test_standard_pause_and_cancel (test_phase3m1_safety.PauseResumeWorkflowTests.test_standard_pause_and_cancel) ... ok
+test_standard_pause_resume_preserves_state_and_manual_resume_flag (test_phase3m1_safety.PauseResumeWorkflowTests.test_standard_pause_resume_preserves_state_and_manual_resume_flag) ... ok
+test_vendor_ui_trace_and_preset_macros (test_phase3m1_safety.PauseResumeWorkflowTests.test_vendor_ui_trace_and_preset_macros) ... ok
+test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands (test_phase3m1_safety.RecoveryTransactionTests.test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpwlqtnwee/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_fault_at_every_recovery_stage_aborts_without_file_gcode (test_phase3m1_safety.RecoveryTransactionTests.test_fault_at_every_recovery_stage_aborts_without_file_gcode) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpv3c1t_vp/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1440, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 952, in _run_recovery
+    gcode.run_script("M190 S%s" % _format_temp(bed))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: M190
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: M190. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1440, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 954, in _run_recovery
+    gcode.run_script("M109 S%s" % _format_temp(nozzle))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: M109
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: M109. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1440, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 957, in _run_recovery
+    gcode.run_script("G28")
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G28
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G28. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1440, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 967, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 909, in execute
+    raise FakeError("injected failure: " + token)
+test_phase3m1_safety.FakeError: injected failure: Z50
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: Z50. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1440, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 967, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 910, in execute
+    return orig(line)
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G0
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1440, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 967, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 910, in execute
+    return orig(line)
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G0
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_valid_recovery_uses_real_g28_then_continues_once (test_phase3m1_safety.RecoveryTransactionTests.test_valid_recovery_uses_real_g28_then_continues_once) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp195nf7af/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.667s
+
+OK

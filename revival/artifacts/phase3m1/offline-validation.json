@@ -1,0 +1,53 @@
+{
+  "baseline_commit": "279bf51e65c64992c42c0801e6e079775854375b",
+  "created_utc": "2026-12-29T16:32:35Z",
+  "mocked_vs_real": {
+    "controlled_mocks": [
+      "toolhead motion position/limits/homing",
+      "heaters and temperatures",
+      "MCU print clock/serial name",
+      "Klipper reactor timer callback",
+      "file I/O temp UDisk",
+      "vendor UI static trace (no browser/hardware)"
+    ],
+    "not_tested": [
+      "physical motion/heating/filament/power-loss",
+      "real Jinja macro execution on MCU",
+      "live deployment",
+      "RC8 packaging",
+      "camera/AI/cloud"
+    ],
+    "real_pinned_components": [
+      "extras.gcode_move.GCodeMove",
+      "extras.pause_resume.PauseResume",
+      "extras.virtual_sdcard.VirtualSD",
+      "extras.print_stats.PrintStats",
+      "actual stock printer.cfg/config parser for model/kinematics/serial identity"
+    ]
+  },
+  "schema": "sonicpad-phase3m1-offline-validation/1",
+  "scope": "offline safety/integration implementation only; no live deployment/device contact/RC8 packaging",
+  "test_runs": {
+    "phase3m1_new_tests": {
+      "ok": true,
+      "ran": 28,
+      "seconds": 0.667
+    },
+    "real_klipper_catalog_unchanged": {
+      "ok": true,
+      "ran": 1,
+      "seconds": 20.801
+    },
+    "routing_proxy": {
+      "ok": true,
+      "ran": 24,
+      "seconds": 3.996
+    },
+    "tools_suite": {
+      "ok": true,
+      "ran": 221,
+      "seconds": 45.868,
+      "skipped": 1
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-29T16:32:35Z",
+  "files": {
+    "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 32398,
+      "sha256": "ea36cff579987381943bb75361101c02c2b384d4c43cb646e9c17f72ee050c15"
+    },
+    "revival/tools/phase3h_rc7_boot.py": {
+      "bytes": 10580,
+      "sha256": "3d7c359a73e4ae6ffd5f31a7eb7eb9710e9bd2a3a05e33e03572e9be060fe0c2"
+    },
+    "revival/tools/phase3m_compat_hotfix.py": {
+      "bytes": 6966,
+      "sha256": "944d51f37af7178f02fe6e696270dc7d295c496838bb4935948eaf5bfee1296b"
+    },
+    "revival/tools/phase3m_klipper_compat.py": {
+      "bytes": 70288,
+      "sha256": "8dcb2610ff562229cf42e28d6bade0aae2351d0695320431386daacf0e77913d"
+    },
+    "revival/tools/phase3m_klipper_sitecustomize.py": {
+      "bytes": 1771,
+      "sha256": "460fb6d30c72294afd5840cf576cdc494a0fc4f37882b411a5550b96fb246680"
+    },
+    "revival/tools/test_phase3m1_safety.py": {
+      "bytes": 64770,
+      "sha256": "c9af9d03be00d972a40cc6b448b37f16b67fdbce4aa936d6f6c9ae8d3ab42b80"
+    }
+  },
+  "schema": "sonicpad-phase3m1-source-hashes/1"
+}

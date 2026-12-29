@@ -8,6 +8,7 @@ the tree.  It does not modify a live device and does not build an RC8 image.
 """
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -26,6 +27,7 @@ KLIPPER_INITS = [
 ]
 ADAPTER_REL = "usr/lib/sonicpad/phase3f_qt_bridge_compat.py"
 ADAPTER_SOURCE = HERE / "phase3f_qt_bridge_compat.py"
+MARKER_REL = "etc/sonicpad-klipper-compat.json"
 PYTHONPATH_PREFIX = "/usr/lib/sonicpad/klipper_compat:"
 PYTHONPATH_ANCHOR = "PYTHONPATH=$CURRENT/site/guard:"
 
@@ -53,7 +55,28 @@ def patch_klipper_init(text):
         "PYTHONPATH=" + PYTHONPATH_PREFIX + "$CURRENT/site/guard:", 1), True
 
 
-def install_rootfs(tree):
+def _rootfs_runtime(tree):
+    release = Path(tree) / "etc/sonicpad-release"
+    try:
+        lines = release.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise ValueError("cannot derive rootfs runtime from etc/sonicpad-release: %s" % exc)
+    for line in lines:
+        if line.startswith("runtime="):
+            value = line.split("=", 1)[1].strip()
+            if value:
+                return value
+        if line.startswith("rootfs="):
+            base = line.split("=", 1)[1].strip()
+            if base.endswith("-rc7"):
+                return "rc7"
+            if base.endswith("-rc8"):
+                return "rc8"
+    raise ValueError(
+        "etc/sonicpad-release must declare runtime=... or rootfs=...-rc7/-rc8")
+
+
+def install_rootfs(tree, runtime=None):
     """Install into a rootfs tree; call BEFORE overlay.write_manifest."""
     tree = Path(tree)
     kl_dir = tree / KL_DIR_REL
@@ -79,13 +102,24 @@ def install_rootfs(tree):
     adapter.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(str(ADAPTER_SOURCE), str(adapter))
     adapter.chmod(0o644)
-    result = verify_rootfs(tree)
+    runtime = runtime or _rootfs_runtime(tree)
+    marker = tree / MARKER_REL
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(
+        "{\n"
+        "  \"schema\": \"sonicpad-klipper-compat-requirement/1\",\n"
+        "  \"runtime\": %s,\n"
+        "  \"required_modules\": [\"gcode_move\", \"pause_resume\", \"virtual_sdcard\"],\n"
+        "  \"note\": \"Verified by health_supervisor when this rootfs runtime is active; fallback releases are exempt\"\n"
+        "}\n" % json.dumps(runtime), encoding="utf-8")
+    marker.chmod(0o644)
+    result = verify_rootfs(tree, runtime=runtime)
     if not result["ok"]:
         raise ValueError("Phase 3M compatibility verification failed: %r" % result)
     return result
 
 
-def verify_rootfs(tree):
+def verify_rootfs(tree, runtime=None):
     tree = Path(tree)
     rows = {}
     ok = True
@@ -116,6 +150,23 @@ def verify_rootfs(tree):
             row["ok"] = False
         rows[rel] = row
         ok = ok and row["ok"]
+    marker = tree / MARKER_REL
+    marker_row = {"exists": marker.is_file()}
+    if marker_row["exists"]:
+        try:
+            doc = json.loads(marker.read_text(encoding="utf-8"))
+            marker_row["schema_ok"] = (
+                doc.get("schema") == "sonicpad-klipper-compat-requirement/1")
+            marker_row["runtime"] = doc.get("runtime")
+            marker_row["ok"] = bool(
+                marker_row["schema_ok"] and doc.get("runtime") and
+                (runtime is None or doc.get("runtime") == runtime))
+        except Exception:
+            marker_row["ok"] = False
+    else:
+        marker_row["ok"] = False
+    rows[MARKER_REL] = marker_row
+    ok = ok and marker_row["ok"]
     return {"ok": ok, "files": rows}
 
 

@@ -1,5 +1,21 @@
 # Phase 3M — P1 workflow restoration, source/live drift resolution and touch_status fix
 
+> **Safety review correction (Phase 3M.1, 2026-12-29):** the Phase 3M
+> power-loss recovery implementation described in this historical report was
+> found unsafe for deployment (fallback to new print after failure, weak
+> identity/consistency, fabricated homing/geometry assumptions, incomplete
+> M600→SWAP_RESUME workflow and fail-open compatibility loader). It has been
+> replaced by the policy-gated transactional design in
+> [PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md).
+> Also, the original Fluidd-pad material-break dialog was traced to
+> PAUSE/RESUME macros; its `addConsoleEntry("M600"/"SWAP_RESUME")` calls only
+> write console text. Its "six small-flash profiles fail-closed" statement also
+> conflated the Phase 2B x86 failures with canonical ARM64 coverage: the
+> reconciled result is 36/38 full-featured builds plus HC32F460, with the four
+> small AVR profiles building but not physically flash eligible (no verified
+> board profile). Treat this document as historical Phase 3M context, not a
+> deployment safety claim. No live deployment occurred.
+
 **Date:** 2026-12-29 (UTC)  
 **Branch:** `phase2d/native-builder-corrections`  
 **Baseline:** `3764b77b7788bb070516533b647ffde2156cacb8` (Phase 3L audit)  

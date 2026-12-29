@@ -22,6 +22,16 @@ thermal/calibration/camera/multi-MCU tests, live adapter deployment and RC8
 packaging remain owner gates. See
 [PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md](PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md).
 
+**Phase 3M.1 safety review (2026-12-29):** Phase 3M power-loss prototype was
+unsafe and has been replaced by a policy-gated transactional implementation
+(default-disabled automatic recovery). Offline tests: 221 tools tests OK
+(skipped=1), 24 proxy OK, 28 new safety tests, 49 catalog loads OK. No live
+deployment/physical tests/RC8 packaging. Health now requires Klipper compat
+status for active rootfs runtime (old fallback exempt); missing/partial compat
+blocks healthy/trial. See
+[PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md).
+Physical acceptance requires separate approval and the §8 protocol.
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.

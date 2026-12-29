@@ -1,0 +1,68 @@
+{
+  "correction": "Phase 3L SAFETY-006 incorrectly merged the Phase 2B x86 six-profile failure list with current canonical ARM64 coverage. The current canonical ARM64 full-feature verdict for the Phase 2C 38 profiles is 36 build success / 2 capacity failures (STM32F042, SAMD21E15). The four small AVR profiles build under canonical ARM64 but are not physically flash eligible because no verified board profile exists. Physical hardware validation remains false for every profile; only Ender-3 S1 Plus F401 8 MHz/64 KiB/USART1 has a verified board profile.",
+  "created_utc": "2026-12-29T16:32:35Z",
+  "current_only_since_phase2c": [
+    "HC32F460"
+  ],
+  "current_profile_count": 39,
+  "current_since_phase2c_notes": "HC32F460 was added in Phase 3F from pinned Klipper v0.14 + Ender-2 Pro evidence and has a BootGuide generated offline-conditional asset; it was not part of the Phase 2C 36/38 full-coverage verdict.",
+  "phase2c_build_failed": 2,
+  "phase2c_build_success": 36,
+  "phase2c_covered_profiles": 38,
+  "phase2c_failures": [
+    "ATSAMD_SAMD21E15",
+    "STM32F042"
+  ],
+  "pinned_source": {
+    "klipper_archive_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03",
+    "klipper_commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "source_of_pins": [
+      "revival/mcu_builder/constants.py",
+      "revival/mcu_builder/source.json",
+      "revival/docs/BOARD_ELIGIBILITY_MATRIX.md"
+    ],
+    "toolchain_from_phase2c": "target-equivalent ARM64 vendor environment: ARM GNU GCC 6.3.1, AVR GCC 5.4.0, private Python 3.12.16, pinned cpp/elf2uf2"
+  },
+  "policy": "No unsupported board enabled and no safety feature removed; HC32F460 and all non-F401 profiles retain the board-validation gate.",
+  "schema": "sonicpad-phase3m1-profile-reconciliation/1",
+  "small_flash": {
+    "ATSAMD_SAMD21E15": {
+      "category": "feature-capacity exclusion (default full-featured build)",
+      "current_default": "fail closed; no output published",
+      "phase2b_x86_gcc12": "failed (flash capacity)",
+      "phase2c_arm64_vendor_gcc6.3.1": "failed (full-featured 7,174 B overflow)",
+      "phase3f_limited_code_size_candidate": "success (not enabled)"
+    },
+    "AVR_atmega168": {
+      "category": "board-validation exclusion (no verified board/wiring profile)",
+      "phase2b_x86_gcc12": "failed (flash capacity)",
+      "phase2c_arm64_vendor_gcc6.3.1": "success (build/effective config valid)",
+      "physical_flash_eligible": false
+    },
+    "AVR_atmega328": {
+      "category": "board-validation exclusion (no verified board/wiring profile)",
+      "phase2b_x86_gcc12": "failed (flash capacity)",
+      "phase2c_arm64_vendor_gcc6.3.1": "success (build/effective config valid)",
+      "physical_flash_eligible": false
+    },
+    "AVR_atmega328p": {
+      "category": "board-validation exclusion (no verified board/wiring profile)",
+      "phase2b_x86_gcc12": "failed (flash capacity)",
+      "phase2c_arm64_vendor_gcc6.3.1": "success (build/effective config valid)",
+      "physical_flash_eligible": false
+    },
+    "AVR_atmega32u4": {
+      "category": "board-validation exclusion (no verified board/wiring profile)",
+      "phase2b_x86_gcc12": "failed (flash capacity)",
+      "phase2c_arm64_vendor_gcc6.3.1": "success (build/effective config valid)",
+      "physical_flash_eligible": false
+    },
+    "STM32F042": {
+      "category": "feature-capacity exclusion (default full-featured build)",
+      "current_default": "fail closed; no output published",
+      "phase2b_x86_gcc12": "failed (flash capacity)",
+      "phase2c_arm64_vendor_gcc6.3.1": "failed (full-featured 5,202 B overflow)",
+      "phase3f_limited_code_size_candidate": "success (not enabled)"
+    }
+  }
+}
