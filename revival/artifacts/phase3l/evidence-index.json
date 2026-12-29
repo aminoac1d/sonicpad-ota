@@ -510,18 +510,18 @@
         },
         {
           "path": "revival/tools/phase3m_klipper_compat.py",
-          "bytes": 70288,
-          "sha256": "8dcb2610ff562229cf42e28d6bade0aae2351d0695320431386daacf0e77913d"
+          "bytes": 75642,
+          "sha256": "19e58dabebb6fceede62fb4f3531735b33160241c2a23491c3d38ab3d2276c14"
         },
         {
           "path": "revival/tools/phase3m_klipper_sitecustomize.py",
-          "bytes": 1771,
-          "sha256": "460fb6d30c72294afd5840cf576cdc494a0fc4f37882b411a5550b96fb246680"
+          "bytes": 2157,
+          "sha256": "338daafe72563ee5d93a948c5e01497eea431da69e626ca3aa15df71eb3ff71c"
         },
         {
           "path": "revival/tools/phase3m_compat_hotfix.py",
-          "bytes": 6966,
-          "sha256": "944d51f37af7178f02fe6e696270dc7d295c496838bb4935948eaf5bfee1296b"
+          "bytes": 7312,
+          "sha256": "1393c964e13ed4d8793e220d1f15f0909a43f6de9bc7b98753322cd44b1d72ef"
         },
         {
           "path": "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py",
@@ -532,6 +532,120 @@
           "path": "revival/tools/test_phase3m1_safety.py",
           "bytes": 64770,
           "sha256": "c9af9d03be00d972a40cc6b448b37f16b67fdbce4aa936d6f6c9ae8d3ab42b80"
+        }
+      ]
+    },
+    {
+      "id": "PHASE3M2",
+      "kind": "phase3m2-local-feature-parity",
+      "evidence_level": "OFFLINE",
+      "description": "Phase 3M.2 local persistence/lifecycle event bridge, Moonraker history alias/count/totaltime compatibility, timelapse saveframes fix, config-closure recovery hardening, camera/SLR/LIDA capability blockers and offline regression evidence.",
+      "limitations": "No live device/network/camera/AI/cloud or physical print; vendor compiled backend and full Moonraker render not executed; SLR/LIDA motion and AI auto-pause remain blocked/disabled; RC8 unbuilt.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md",
+          "bytes": 17870,
+          "sha256": "bbb30cd052d71f3e418ef15cd63afedfad2687f1d6e1a7efe6ef2b089a1f8ba4"
+        },
+        {
+          "path": "revival/docs/PHASE3M2_LOCAL_FEATURE_PARITY_PLAN.md",
+          "bytes": 6534,
+          "sha256": "fdb46803ee645cd4d3ed0c158d2f611f11202c9a9a533a614fb8799748adcaee"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/integration-paths.json",
+          "bytes": 1277,
+          "sha256": "3301d75fc994bfd29bf99dd0db57500e5f1e8f424eb8daa3f8da1f783277aac7"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/offline-validation.json",
+          "bytes": 2302,
+          "sha256": "a00be2ed1afa29d80bc246ec11f2e76fc1e3cf8fd4d44985421564d0a4ebeda2"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/output-file-notes.md",
+          "bytes": 840,
+          "sha256": "753a8a6608ac5b7d8ff117e12790bc99705f4ef8fc48de1f183533321bc1b333"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/phase3m2-full-suite-tools.log",
+          "bytes": 50524,
+          "sha256": "88816e605a415614a8d2491a9f766e10ed070e1e839b2a834b79f5c46780a6af"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/phase3m2-real-klipper-catalog.log",
+          "bytes": 301,
+          "sha256": "70ba7fbaf6b3c08788e7ef51ecdaac775038d57e7c0d727219acf4d5818fcc23"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/phase3m2-routing-proxy.log",
+          "bytes": 3836,
+          "sha256": "e93321dce7388e9a3c85c6cc4f48982dcfbc3086c729db03c5b417bd3f416c7d"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/phase3m2-unit-tests.log",
+          "bytes": 3901,
+          "sha256": "2a10d44fa6f6daaf338e774e7fb45cb4924de4605b6feb51f9635bf4bdd07143"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/source-hashes.json",
+          "bytes": 1732,
+          "sha256": "1033cb08e80682eff1fd8cc8b65d9cc9faec751312a84e66e92f7e0e3456e1fb"
+        },
+        {
+          "path": "revival/artifacts/phase3m2/vendor-contract-trace.json",
+          "bytes": 5724,
+          "sha256": "9dd9aab3746e23c6d4692b5b66fff428fb3d67e83384ae5b222c7c2542907d2a"
+        },
+        {
+          "path": "revival/tools/phase3m_klipper_compat.py",
+          "bytes": 75642,
+          "sha256": "19e58dabebb6fceede62fb4f3531735b33160241c2a23491c3d38ab3d2276c14"
+        },
+        {
+          "path": "revival/tools/phase3m2_klipper_compat.py",
+          "bytes": 23116,
+          "sha256": "7242d3cd5fb6053e86ba06aedda97cc41d78f9363e6d443653b1368145985888"
+        },
+        {
+          "path": "revival/tools/phase3m2_tool.py",
+          "bytes": 9995,
+          "sha256": "1489645c066171c87903cb6e3a3dc57dc70febee128b38b8b07797ecd1b42412"
+        },
+        {
+          "path": "revival/tools/phase3m2_moonraker_compat.py",
+          "bytes": 11424,
+          "sha256": "7b384bd7e74e3f6bda9657dcfb89a71bc39ff873806f751d5a340e499bcefa0b"
+        },
+        {
+          "path": "revival/tools/phase3m_klipper_sitecustomize.py",
+          "bytes": 2157,
+          "sha256": "338daafe72563ee5d93a948c5e01497eea431da69e626ca3aa15df71eb3ff71c"
+        },
+        {
+          "path": "revival/tools/phase3m_compat_hotfix.py",
+          "bytes": 7312,
+          "sha256": "1393c964e13ed4d8793e220d1f15f0909a43f6de9bc7b98753322cd44b1d72ef"
+        },
+        {
+          "path": "revival/tools/phase3k_multiprinter_hotfix.py",
+          "bytes": 19527,
+          "sha256": "f40b497e911e44e5e88ec9ae366232fe223782950e59c0a8b0d8f7c19c78dfff"
+        },
+        {
+          "path": "revival/tools/phase3k_moonraker_sitecustomize.py",
+          "bytes": 3421,
+          "sha256": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239"
+        },
+        {
+          "path": "revival/tools/test_phase3m2_parity.py",
+          "bytes": 38346,
+          "sha256": "6497ab8c66a169c0fa8326b88dd5c7cc3c00d0a6013324c48e61ff61ad3fbeed"
+        },
+        {
+          "path": "revival/tools/test_phase3k_multiprinter.py",
+          "bytes": 31063,
+          "sha256": "c4bbf3fa696cc30303f072e8532d1852e2ea2400cd227b2b4e1f1eca4fda8651"
         }
       ]
     }

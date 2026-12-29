@@ -1,0 +1,30 @@
+{
+  "build_artifacts_built": false,
+  "created_utc": "2026-12-29T20:02:30Z",
+  "klipper_install": {
+    "dir": "usr/lib/sonicpad/klipper_compat",
+    "files": [
+      "phase3m_klipper_compat.py",
+      "phase3m2_klipper_compat.py",
+      "phase3m2_tool.py",
+      "sitecustomize.py"
+    ],
+    "health_gate": "unchanged Phase 3M.1 required patches/commands/PID gate",
+    "installer": "revival/tools/phase3m_compat_hotfix.py",
+    "loader": "phase3m_klipper_sitecustomize.py loads Phase 3M.1 first then Phase 3M.2; M2 import failure is local-diagnostic only, never a false health pass"
+  },
+  "live_device_touched": false,
+  "moonraker_install": {
+    "dir": "usr/lib/sonicpad/moonraker_compat",
+    "files": [
+      "phase3k_moonraker_compat.py",
+      "phase3m2_moonraker_compat.py",
+      "printer_list.py",
+      "sitecustomize.py"
+    ],
+    "installer": "revival/tools/phase3k_multiprinter_hotfix.py",
+    "loader": "phase3k_moonraker_sitecustomize.py installs existing machine compat then Phase 3M.2 history/timelapse import hook"
+  },
+  "rc7_boot": "phase3h_rc7_boot.install copies both installer sets before overlay.write_manifest; new compat files live in the new release tree, overlay MANAGED ledger unchanged",
+  "schema": "sonicpad-phase3m2-integration-paths/1"
+}

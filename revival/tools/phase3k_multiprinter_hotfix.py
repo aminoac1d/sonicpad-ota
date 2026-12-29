@@ -31,6 +31,7 @@ import phase3j_bootguide_hotfix as bgh  # noqa: E402
 MULTIPRINTER_REL = "usr/lib/sonicpad/phase3k_multiprinter.py"
 MOONRAKER_DIR_REL = "usr/lib/sonicpad/moonraker_compat"
 MOONRAKER_COMPAT_REL = MOONRAKER_DIR_REL + "/phase3k_moonraker_compat.py"
+MOONRAKER_M2_COMPAT_REL = MOONRAKER_DIR_REL + "/phase3m2_moonraker_compat.py"
 MOONRAKER_SITECUSTOMIZE_REL = MOONRAKER_DIR_REL + "/sitecustomize.py"
 PRINTER_LIST_REL = MOONRAKER_DIR_REL + "/printer_list.py"
 INIT_REL = "etc/init.d/sonicpad-multiprinter"
@@ -78,6 +79,7 @@ start_service() {
 STAGE_FILES = {
     "phase3k_multiprinter.py": MULTIPRINTER_REL,
     "phase3k_moonraker_compat.py": MOONRAKER_COMPAT_REL,
+    "phase3m2_moonraker_compat.py": MOONRAKER_M2_COMPAT_REL,
     "phase3k_printer_list.py": PRINTER_LIST_REL,
     "phase3k_moonraker_sitecustomize.py": MOONRAKER_SITECUSTOMIZE_REL,
 }
@@ -312,6 +314,7 @@ def verify(root):
     rows = []
     for rel, marker in ((MULTIPRINTER_REL, "class SonicPadMultiPrinterSafetyMiddleware"),
                         (MOONRAKER_COMPAT_REL, "def patch_machine_module"),
+                        (MOONRAKER_M2_COMPAT_REL, "def patch_history_module"),
                         (MOONRAKER_SITECUSTOMIZE_REL, "_CrealityMachineFinder"),
                         (PRINTER_LIST_REL, "PRINTER_LIST")):
         p = _target(root, rel)
@@ -356,6 +359,7 @@ def install_rootfs(tree):
     for src, rel in (
         (HERE / "phase3k_multiprinter.py", MULTIPRINTER_REL),
         (HERE / "phase3k_moonraker_compat.py", MOONRAKER_COMPAT_REL),
+        (HERE / "phase3m2_moonraker_compat.py", MOONRAKER_M2_COMPAT_REL),
         (HERE / "phase3k_printer_list.py", PRINTER_LIST_REL),
         (HERE / "phase3k_moonraker_sitecustomize.py", MOONRAKER_SITECUSTOMIZE_REL),
     ):

@@ -18,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 
 KL_DIR_REL = "usr/lib/sonicpad/klipper_compat"
 COMPAT_REL = KL_DIR_REL + "/phase3m_klipper_compat.py"
+M2_COMPAT_REL = KL_DIR_REL + "/phase3m2_klipper_compat.py"
+M2_TOOL_REL = KL_DIR_REL + "/phase3m2_tool.py"
 SITECUSTOMIZE_REL = KL_DIR_REL + "/sitecustomize.py"
 KLIPPER_INITS = [
     "etc/init.d/klipper_service",
@@ -83,6 +85,8 @@ def install_rootfs(tree, runtime=None):
     kl_dir.mkdir(parents=True, exist_ok=True)
     for src, rel in (
         (HERE / "phase3m_klipper_compat.py", COMPAT_REL),
+        (HERE / "phase3m2_klipper_compat.py", M2_COMPAT_REL),
+        (HERE / "phase3m2_tool.py", M2_TOOL_REL),
         (HERE / "phase3m_klipper_sitecustomize.py", SITECUSTOMIZE_REL),
     ):
         dest = tree / rel
@@ -125,6 +129,8 @@ def verify_rootfs(tree, runtime=None):
     ok = True
     expected = {
         COMPAT_REL: sha_file(HERE / "phase3m_klipper_compat.py"),
+        M2_COMPAT_REL: sha_file(HERE / "phase3m2_klipper_compat.py"),
+        M2_TOOL_REL: sha_file(HERE / "phase3m2_tool.py"),
         SITECUSTOMIZE_REL: sha_file(HERE / "phase3m_klipper_sitecustomize.py"),
         ADAPTER_REL: sha_file(ADAPTER_SOURCE),
     }

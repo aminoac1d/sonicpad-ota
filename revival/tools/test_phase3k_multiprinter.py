@@ -547,6 +547,7 @@ class HotfixTests(unittest.TestCase):
         for src, name in (
             (HERE / "phase3k_multiprinter.py", "phase3k_multiprinter.py"),
             (HERE / "phase3k_moonraker_compat.py", "phase3k_moonraker_compat.py"),
+            (HERE / "phase3m2_moonraker_compat.py", "phase3m2_moonraker_compat.py"),
             (HERE / "phase3k_printer_list.py", "phase3k_printer_list.py"),
             (HERE / "phase3k_moonraker_sitecustomize.py", "phase3k_moonraker_sitecustomize.py"),
         ):
@@ -639,6 +640,7 @@ class HotfixTests(unittest.TestCase):
             self.assertTrue(result["ok"], result)
             self.assertTrue((root / HOT.MULTIPRINTER_REL).is_file())
             self.assertTrue((root / HOT.MOONRAKER_COMPAT_REL).is_file())
+            self.assertTrue((root / HOT.MOONRAKER_M2_COMPAT_REL).is_file())
             self.assertTrue((root / HOT.MOONRAKER_SITECUSTOMIZE_REL).is_file())
             self.assertEqual((root / HOT.PRINTER_LIST_REL).read_bytes(),
                              (HERE / "phase3k_printer_list.py").read_bytes())

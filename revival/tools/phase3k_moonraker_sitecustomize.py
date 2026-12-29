@@ -82,6 +82,13 @@ try:
         sys.path.insert(0, _parent)
     if not any(isinstance(f, _CrealityMachineFinder) for f in sys.meta_path):
         sys.meta_path.insert(0, _CrealityMachineFinder())
+    try:
+        import phase3m2_moonraker_compat
+        phase3m2_moonraker_compat.install()
+        _mark("phase3m2 history/timelapse compat installed")
+    except Exception as exc:
+        _mark("phase3m2 moonraker compat failed: %s: %s" % (
+            type(exc).__name__, exc))
     _mark("sitecustomize installed guard=%r" % (_guard_ok,))
 except Exception as exc:
     _mark("sitecustomize install failed: %s: %s" % (type(exc).__name__, exc))

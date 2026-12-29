@@ -51,3 +51,12 @@ try:
     _log("installed import hook; guard executed")
 except Exception as exc:
     _log("compat install failed: %s: %s" % (type(exc).__name__, exc))
+try:
+    import phase3m2_klipper_compat
+    phase3m2_klipper_compat.install()
+    _log("installed Phase 3M.2 local event bridge")
+except Exception as exc:
+    # The Phase 3M.1 compatibility layer remains installed and health-gated;
+    # missing local reporting hooks are recorded for diagnostics.
+    _log("Phase 3M.2 local bridge failed: %s: %s" % (
+        type(exc).__name__, exc))

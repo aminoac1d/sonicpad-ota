@@ -1,0 +1,34 @@
+test_capabilities_explicitly_block_missing_hardware_and_ai (test_phase3m2_parity.EventBridgeUnitTests.test_capabilities_explicitly_block_missing_hardware_and_ai) ... ok
+test_lifecycle_edge_triggered_and_key_mapping (test_phase3m2_parity.EventBridgeUnitTests.test_lifecycle_edge_triggered_and_key_mapping) ... ok
+test_patch_hooks_emit_local_diagnostic_events (test_phase3m2_parity.EventBridgeUnitTests.test_patch_hooks_emit_local_diagnostic_events) ... ok
+test_extras_tool_import_alias_uses_local_module (test_phase3m2_parity.IntegrationWiringTests.test_extras_tool_import_alias_uses_local_module) ... ok
+test_installers_and_sitecustomize_wire_phase3m2 (test_phase3m2_parity.IntegrationWiringTests.test_installers_and_sitecustomize_wire_phase3m2) ... ok
+test_config_closure_change_rejects_recovery (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_config_closure_change_rejects_recovery) ... ok
+test_config_closure_rejects_recursive_or_conflicting_config (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_config_closure_rejects_recursive_or_conflicting_config) ... ok
+test_pinned_klipper_work_handler_emits_start_and_complete_once (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_pinned_klipper_work_handler_emits_start_and_complete_once) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_9ganam6/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_count_query_on_real_sqlite_job_history_fixture (test_phase3m2_parity.MoonrakerHistoryCompatTests.test_count_query_on_real_sqlite_job_history_fixture) ... ok
+test_list_objs_alias_and_stock_count_semantics (test_phase3m2_parity.MoonrakerHistoryCompatTests.test_list_objs_alias_and_stock_count_semantics) ... ok
+test_totaltime_mirror_per_slot_and_invalid_inputs (test_phase3m2_parity.MoonrakerHistoryCompatTests.test_totaltime_mirror_per_slot_and_invalid_inputs) ... ok
+test_saveframes_fixed_nameerror_and_zip_contents (test_phase3m2_parity.MoonrakerTimelapseCompatTests.test_saveframes_fixed_nameerror_and_zip_contents) ... ok
+test_saveframes_skip_running_and_error_cleanup (test_phase3m2_parity.MoonrakerTimelapseCompatTests.test_saveframes_skip_running_and_error_cleanup) ... ERROR:root:phase3m2 saveframes failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m2_moonraker_compat.py", line 219, in save_frames_zip
+    os.makedirs(self.out_dir, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 236, in makedirs
+FileExistsError: [Errno 17] File exists: '/tmp/tmpmcvc2t5g/not_a_dir'
+ok
+test_stock_backend_history_and_camera_assets_preserved (test_phase3m2_parity.StockContractEvidenceTests.test_stock_backend_history_and_camera_assets_preserved) ... ok
+test_stock_ui_contracts_and_moonraker_timelapse_identity (test_phase3m2_parity.StockContractEvidenceTests.test_stock_ui_contracts_and_moonraker_timelapse_identity) ... ok
+test_compress_key701_exact_stock_field_order (test_phase3m2_parity.ToolLocalBridgeTests.test_compress_key701_exact_stock_field_order) ... ok
+test_local_bridge_has_no_network_or_shell_execution_imports (test_phase3m2_parity.ToolLocalBridgeTests.test_local_bridge_has_no_network_or_shell_execution_imports) ... ok
+test_metadata_parser_is_local_bounded_and_safe (test_phase3m2_parity.ToolLocalBridgeTests.test_metadata_parser_is_local_bounded_and_safe) ... ok
+test_per_slot_local_spool_bounded_and_mock_transport (test_phase3m2_parity.ToolLocalBridgeTests.test_per_slot_local_spool_bounded_and_mock_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.316s
+
+OK

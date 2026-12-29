@@ -1,0 +1,468 @@
+test_bad_paths (test_phase3_release.Tests.test_bad_paths) ... ok
+test_bad_runtime (test_phase3_release.Tests.test_bad_runtime) ... ok
+test_duplicate (test_phase3_release.Tests.test_duplicate) ... ok
+test_exclusive (test_phase3_release.Tests.test_exclusive) ... ok
+test_first_boot_failure (test_phase3_release.Tests.test_first_boot_failure) ... ok
+test_missing_lib (test_phase3_release.Tests.test_missing_lib) ... ok
+test_modified_candidate (test_phase3_release.Tests.test_modified_candidate) ... ok
+test_native_layout (test_phase3_release.Tests.test_native_layout) ... ok
+test_process_loss (test_phase3_release.Tests.test_process_loss) ... ok
+test_published_pins (test_phase3_release.Tests.test_published_pins) ... ok
+test_space (test_phase3_release.Tests.test_space) ... ok
+test_switch_and_restore (test_phase3_release.Tests.test_switch_and_restore) ... ok
+test_tar_escape (test_phase3_release.Tests.test_tar_escape) ... ok
+test_version_and_cors_metadata (test_phase3_release.Tests.test_version_and_cors_metadata) ... ok
+test_wrong_builder (test_phase3_release.Tests.test_wrong_builder) ... ok
+test_early_exit (test_phase3_services.Integration.test_early_exit) ... ok
+test_missing_module (test_phase3_services.Integration.test_missing_module) ... ok
+test_services_together (test_phase3_services.Integration.test_services_together) ... ok
+test_unrelated_listener (test_phase3_services.Integration.test_unrelated_listener) ... ok
+test_wrong_builder_identity (test_phase3_services.Integration.test_wrong_builder_identity) ... ok
+test_wrong_config (test_phase3_services.Integration.test_wrong_config) ... ok
+test_archive_checksum_refused (test_phase3c_runtime.ProductionReleaseTests.test_archive_checksum_refused) ... ok
+test_corrupted_release_refused (test_phase3c_runtime.ProductionReleaseTests.test_corrupted_release_refused) ... ok
+test_incomplete_extraction_refused (test_phase3c_runtime.ProductionReleaseTests.test_incomplete_extraction_refused) ... ok
+test_install_activate_commit_rollback (test_phase3c_runtime.ProductionReleaseTests.test_install_activate_commit_rollback) ... ok
+test_insufficient_space_refused (test_phase3c_runtime.ProductionReleaseTests.test_insufficient_space_refused) ... ok
+test_rollback_from_damaged_trial_release (test_phase3c_runtime.ProductionReleaseTests.test_rollback_from_damaged_trial_release) ... ok
+test_builtin_update_manager_sections_are_preserved (test_phase3d_config.ConfigMigrationTests.test_builtin_update_manager_sections_are_preserved) ... ok
+test_existing_system_updates_not_duplicated (test_phase3d_config.ConfigMigrationTests.test_existing_system_updates_not_duplicated) ... ok
+test_migrates_warnings_and_is_idempotent (test_phase3d_config.ConfigMigrationTests.test_migrates_warnings_and_is_idempotent) ... ok
+test_result_parses (test_phase3d_config.ConfigMigrationTests.test_result_parses) ... ok
+test_section_with_inline_comment (test_phase3d_config.ConfigMigrationTests.test_section_with_inline_comment) ... ok
+test_section_without_trailing_newline (test_phase3d_config.ConfigMigrationTests.test_section_without_trailing_newline) ... ok
+test_all_idle_configured_and_unused (test_phase3d_printer_state.PrinterStateTests.test_all_idle_configured_and_unused) ... ok
+test_busy_on_second_slot_blocks (test_phase3d_printer_state.PrinterStateTests.test_busy_on_second_slot_blocks) ... ok
+test_klipper_disconnected_is_unknown_or_failed (test_phase3d_printer_state.PrinterStateTests.test_klipper_disconnected_is_unknown_or_failed) ... ok
+test_missing_print_stats_is_unknown (test_phase3d_printer_state.PrinterStateTests.test_missing_print_stats_is_unknown) ... ok
+test_slot_service_names_use_dots (test_phase3d_printer_state.PrinterStateTests.test_slot_service_names_use_dots) ... ok
+test_unreachable_configured_slot_is_not_unused (test_phase3d_printer_state.PrinterStateTests.test_unreachable_configured_slot_is_not_unused) ... ok
+test_allowed_internal_symlink_can_be_changed_or_escaped (test_phase3e_integrity.FullTreeTests.test_allowed_internal_symlink_can_be_changed_or_escaped) ... ok
+test_extra_and_missing_directory_detected (test_phase3e_integrity.FullTreeTests.test_extra_and_missing_directory_detected) ... ok
+test_extra_file_detected (test_phase3e_integrity.FullTreeTests.test_extra_file_detected) ... ok
+test_extra_symlink_and_unsafe_symlink_detected (test_phase3e_integrity.FullTreeTests.test_extra_symlink_and_unsafe_symlink_detected) ... ok
+test_full_manifest_covers_every_entry (test_phase3e_integrity.FullTreeTests.test_full_manifest_covers_every_entry) ... ok
+test_install_activate_commit_rejects_tamper (test_phase3e_integrity.FullTreeTests.test_install_activate_commit_rejects_tamper) ... ok
+test_install_rejects_archive_with_untracked_file (test_phase3e_integrity.FullTreeTests.test_install_rejects_archive_with_untracked_file) ... ok
+test_manifest_downgrade_only_allowed_for_legacy_rc1_rc2 (test_phase3e_integrity.FullTreeTests.test_manifest_downgrade_only_allowed_for_legacy_rc1_rc2) ... ok
+test_missing_file_detected (test_phase3e_integrity.FullTreeTests.test_missing_file_detected) ... ok
+test_modified_untracked_file_detected (test_phase3e_integrity.FullTreeTests.test_modified_untracked_file_detected) ... ok
+test_pack_install_and_verify_preserve_symlinks_and_extra_files (test_phase3e_integrity.FullTreeTests.test_pack_install_and_verify_preserve_symlinks_and_extra_files) ... ok
+test_tracked_file_replaced_by_symlink_detected (test_phase3e_integrity.FullTreeTests.test_tracked_file_replaced_by_symlink_detected) ... ok
+test_trial_commit_and_manifest_anchor (test_phase3e_integrity.FullTreeTests.test_trial_commit_and_manifest_anchor) ... ok
+test_truncated_or_modified_tracked_file_detected (test_phase3e_integrity.FullTreeTests.test_truncated_or_modified_tracked_file_detected) ... ok
+test_unsafe_symlink_refused_during_stage (test_phase3e_integrity.FullTreeTests.test_unsafe_symlink_refused_during_stage) ... ok
+test_copy_migration_preserves_source_and_is_idempotent (test_phase3e_migration.LegacySqliteMigrationTests.test_copy_migration_preserves_source_and_is_idempotent) ... ok
+test_main_falls_back_to_sqlite_when_lmdb_absent (test_phase3e_migration.LegacySqliteMigrationTests.test_main_falls_back_to_sqlite_when_lmdb_absent) ... ok
+test_main_reports_absent_slots_without_creating_databases (test_phase3e_migration.LegacySqliteMigrationTests.test_main_reports_absent_slots_without_creating_databases) ... ok
+test_real_custom_builtin_sections_survive (test_phase3e_migration.UpdateManagerPreservationTests.test_real_custom_builtin_sections_survive) ... ok
+test_builder_location_template_is_loopback_only (test_phase3e_permissions.BuilderAccessControl.test_builder_location_template_is_loopback_only) ... ok
+test_patched_nginx_applies_acl_only_to_builder_routes (test_phase3e_permissions.BuilderAccessControl.test_patched_nginx_applies_acl_only_to_builder_routes) ... ok
+test_no_world_writable_modes_are_created (test_phase3e_permissions.RuntimeBootPermissions.test_no_world_writable_modes_are_created) ... ok
+test_runtime_umask_and_existing_stock_dirs_are_tightened (test_phase3e_permissions.RuntimeBootPermissions.test_runtime_umask_and_existing_stock_dirs_are_tightened) ... ok
+test_shell_syntax (test_phase3e_permissions.RuntimeBootPermissions.test_shell_syntax) ... ok
+test_all_fifty_models_have_a_manifest_row (test_phase3f_bootguide.BootGuideArtifacts.test_all_fifty_models_have_a_manifest_row) ... ok
+test_catalog_is_clean_utf8_and_inventory_is_complete (test_phase3f_bootguide.BootGuideArtifacts.test_catalog_is_clean_utf8_and_inventory_is_complete) ... ok
+test_each_generated_status_has_a_manifest_asset (test_phase3f_bootguide.BootGuideArtifacts.test_each_generated_status_has_a_manifest_asset) ... ok
+test_generated_asset_references_exist_and_are_not_quarantine_paths (test_phase3f_bootguide.BootGuideArtifacts.test_generated_asset_references_exist_and_are_not_quarantine_paths) ... ok
+test_unknown_or_ambiguous_targets_fail_closed (test_phase3f_bootguide.BootGuideArtifacts.test_unknown_or_ambiguous_targets_fail_closed) ... ok
+test_direct_flash_disabled_without_vendor_upstream (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_disabled_without_vendor_upstream) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 403 -
+ok
+test_direct_flash_forwards_verified_asset_to_vendor (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_forwards_verified_asset_to_vendor) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+ok
+test_direct_flash_refuses_tampered_asset (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_refuses_tampered_asset) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+ok
+test_direct_flash_requires_manifest_listed_generated_asset (test_phase3f_bootguide.DirectFlashTests.test_direct_flash_requires_manifest_listed_generated_asset) ... 127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+ok
+test_quarantine_then_install_generated_assets (test_phase3f_bootguide.RootfsBootGuideInstall.test_quarantine_then_install_generated_assets) ... ok
+test_tampered_stage_member_is_refused (test_phase3f_bootguide.RootfsBootGuideInstall.test_tampered_stage_member_is_refused) ... ok
+test_all_13_stm32_models_map_without_f401_hardcode (test_phase3f_qt_bridge_compat.AllSelectorCoverageTests.test_all_13_stm32_models_map_without_f401_hardcode) ... ok
+test_all_bootloader_labels_and_raw_offsets_map (test_phase3f_qt_bridge_compat.AllSelectorCoverageTests.test_all_bootloader_labels_and_raw_offsets_map) ... ok
+test_all_clock_labels_and_values_map (test_phase3f_qt_bridge_compat.AllSelectorCoverageTests.test_all_clock_labels_and_values_map) ... ok
+test_all_interface_labels_map_with_kind_and_defaults (test_phase3f_qt_bridge_compat.AllSelectorCoverageTests.test_all_interface_labels_map_with_kind_and_defaults) ... ok
+test_pinned_kconfig_contains_every_mapped_symbol (test_phase3f_qt_bridge_compat.AllSelectorCoverageTests.test_pinned_kconfig_contains_every_mapped_symbol) ... ok
+test_raw_interface_values_from_physical_ui_map (test_phase3f_qt_bridge_compat.AllSelectorCoverageTests.test_raw_interface_values_from_physical_ui_map) ... ok
+test_fixture_contains_two_real_attempts (test_phase3f_qt_bridge_compat.RealPhysicalRequestTests.test_fixture_contains_two_real_attempts) ... ok
+test_legacy_config_disagreement_is_rejected (test_phase3f_qt_bridge_compat.RealPhysicalRequestTests.test_legacy_config_disagreement_is_rejected) ... ok
+test_real_attempt_1_maps_16k_usb_to_modern_config (test_phase3f_qt_bridge_compat.RealPhysicalRequestTests.test_real_attempt_1_maps_16k_usb_to_modern_config) ... ok
+test_real_attempt_2_maps_64k_usart1_to_modern_config (test_phase3f_qt_bridge_compat.RealPhysicalRequestTests.test_real_attempt_2_maps_64k_usart1_to_modern_config) ... ok
+test_baud_can_and_low_level_validation (test_phase3f_qt_bridge_compat.RejectionAndOptionsTests.test_baud_can_and_low_level_validation) ... ok
+test_conflicting_aliases_are_rejected (test_phase3f_qt_bridge_compat.RejectionAndOptionsTests.test_conflicting_aliases_are_rejected) ... ok
+test_low_level_fields_only_when_requested (test_phase3f_qt_bridge_compat.RejectionAndOptionsTests.test_low_level_fields_only_when_requested) ... ok
+test_missing_or_unknown_core_fields_are_rejected (test_phase3f_qt_bridge_compat.RejectionAndOptionsTests.test_missing_or_unknown_core_fields_are_rejected) ... ok
+test_wrapper_translates_qt_request_and_records (test_phase3f_qt_bridge_hotfix.BuilderWrapperTests.test_wrapper_translates_qt_request_and_records) ... ok
+test_builder_command_keeps_health_matcher_token (test_phase3f_qt_bridge_hotfix.FrontendPatchTests.test_builder_command_keeps_health_matcher_token) ... ok
+test_partial_patch_is_rejected (test_phase3f_qt_bridge_hotfix.FrontendPatchTests.test_partial_patch_is_rejected) ... ok
+test_real_frontend_method_fixture_patches_and_is_idempotent (test_phase3f_qt_bridge_hotfix.FrontendPatchTests.test_real_frontend_method_fixture_patches_and_is_idempotent) ... ok
+test_success_dialog_path_still_present (test_phase3f_qt_bridge_hotfix.FrontendPatchTests.test_success_dialog_path_still_present) ... ok
+test_apply_verify_and_rollback_in_disposable_root (test_phase3f_qt_bridge_hotfix.HotfixApplyTests.test_apply_verify_and_rollback_in_disposable_root) ... ok
+test_refuses_non_rc4_target (test_phase3f_qt_bridge_hotfix.HotfixApplyTests.test_refuses_non_rc4_target) ... ok
+test_verify_detects_reverted_frontend (test_phase3f_qt_bridge_hotfix.HotfixApplyTests.test_verify_detects_reverted_frontend) ... ok
+test_double_slash_matches_for_all_slots (test_phase3f_rc4_postboot_hotfix.HealthPathMatcherTests.test_double_slash_matches_for_all_slots) ... ok
+test_health_patch_transform_accepts_normalized_source (test_phase3f_rc4_postboot_hotfix.HealthPathMatcherTests.test_health_patch_transform_accepts_normalized_source) ... ok
+test_other_paths_and_non_moonraker_processes_are_rejected (test_phase3f_rc4_postboot_hotfix.HealthPathMatcherTests.test_other_paths_and_non_moonraker_processes_are_rejected) ... ok
+test_service_fresh_count_accepts_live_double_slash_argv (test_phase3f_rc4_postboot_hotfix.HealthPathMatcherTests.test_service_fresh_count_accepts_live_double_slash_argv) ... ok
+test_single_and_double_slash_config_paths_match (test_phase3f_rc4_postboot_hotfix.HealthPathMatcherTests.test_single_and_double_slash_config_paths_match) ... ok
+test_apply_refuses_non_rc4_target (test_phase3f_rc4_postboot_hotfix.HotfixDeploymentTests.test_apply_refuses_non_rc4_target) ... ok
+test_apply_verify_and_rollback (test_phase3f_rc4_postboot_hotfix.HotfixDeploymentTests.test_apply_verify_and_rollback) ... ok
+test_backup_manifest_contains_hashes_and_paths (test_phase3f_rc4_postboot_hotfix.HotfixDeploymentTests.test_backup_manifest_contains_hashes_and_paths) ... ok
+test_asset_init_scripts_use_300_second_gate (test_phase3f_rc4_postboot_hotfix.StartupWaitTests.test_asset_init_scripts_use_300_second_gate) ... ok
+test_central_wait_constant_is_300 (test_phase3f_rc4_postboot_hotfix.StartupWaitTests.test_central_wait_constant_is_300) ... ok
+test_patch_init_text_is_targeted_and_idempotent (test_phase3f_rc4_postboot_hotfix.StartupWaitTests.test_patch_init_text_is_targeted_and_idempotent) ... ok
+test_patch_one_init_inserts_300_second_gate_for_all_slots (test_phase3f_rc4_postboot_hotfix.StartupWaitTests.test_patch_one_init_inserts_300_second_gate_for_all_slots) ... ok
+test_add_guard_is_idempotent_and_validates_first_line (test_phase3f_rc4_slot_a_compat.LegacyCompatibilityTests.test_add_guard_is_idempotent_and_validates_first_line) ... ok
+test_apply_verify_and_rollback (test_phase3f_rc4_slot_a_compat.LegacyCompatibilityTests.test_apply_verify_and_rollback) ... ok
+test_guard_delegates_to_legacy_only_without_release_marker (test_phase3f_rc4_slot_a_compat.LegacyCompatibilityTests.test_guard_delegates_to_legacy_only_without_release_marker) ... ok
+test_legacy_scripts_match_phase1_slot_a_hashes (test_phase3f_rc4_slot_a_compat.LegacyCompatibilityTests.test_legacy_scripts_match_phase1_slot_a_hashes) ... ok
+test_refuses_unpatched_wait_or_bad_legacy_hash (test_phase3f_rc4_slot_a_compat.LegacyCompatibilityTests.test_refuses_unpatched_wait_or_bad_legacy_hash) ... ok
+test_apply_verify_idempotence_rollback_and_file_preservation (test_phase3g_virtual_sdcard_fix.ApplyTests.test_apply_verify_idempotence_rollback_and_file_preservation) ... ok
+test_verify_detects_wrong_path (test_phase3g_virtual_sdcard_fix.ApplyTests.test_verify_detects_wrong_path) ... ok
+test_inserts_missing_path_and_missing_section (test_phase3g_virtual_sdcard_fix.RewriteTests.test_inserts_missing_path_and_missing_section) ... ok
+test_preserves_comments_and_other_sections (test_phase3g_virtual_sdcard_fix.RewriteTests.test_preserves_comments_and_other_sections) ... ok
+test_apply_verify_rollback_disposable_root (test_phase3g_virtual_sdcard_hotfix.HookPatchTests.test_apply_verify_rollback_disposable_root) ... ok
+test_patch_is_exact_and_idempotent (test_phase3g_virtual_sdcard_hotfix.HookPatchTests.test_patch_is_exact_and_idempotent) ... ok
+test_apply_is_idempotent_and_preserves_manual_usb_scripts (test_phase3h_ota_isolation.OtaBuildPolicyTests.test_apply_is_idempotent_and_preserves_manual_usb_scripts) ... ok
+test_conflicting_hosts_mapping_fails (test_phase3h_ota_isolation.OtaBuildPolicyTests.test_conflicting_hosts_mapping_fails) ... ok
+test_missing_thingsboard_module_fails (test_phase3h_ota_isolation.OtaBuildPolicyTests.test_missing_thingsboard_module_fails) ... ok
+test_policy_constants_are_shared_by_builder_and_proxy (test_phase3h_ota_isolation.OtaBuildPolicyTests.test_policy_constants_are_shared_by_builder_and_proxy) ... ok
+test_unexpected_marker_count_fails_closed (test_phase3h_ota_isolation.OtaBuildPolicyTests.test_unexpected_marker_count_fails_closed) ... ok
+test_unknown_module_keeps_module_length_and_counts (test_phase3h_ota_isolation.OtaBuildPolicyTests.test_unknown_module_keeps_module_length_and_counts) ... ok
+test_build_roundtrip_and_manifest (test_phase3h_phoenix_img.PhoenixImageTests.test_build_roundtrip_and_manifest) ... ok
+test_existing_output_requires_force (test_phase3h_phoenix_img.PhoenixImageTests.test_existing_output_requires_force) ... ok
+test_immutable_sysconfig_bytes_stay_identical (test_phase3h_phoenix_img.PhoenixImageTests.test_immutable_sysconfig_bytes_stay_identical) ... ok
+test_longer_then_old_version_rewrites_env_safely (test_phase3h_phoenix_img.PhoenixImageTests.test_longer_then_old_version_rewrites_env_safely) ... ok
+test_reject_non_squashfs_rootfs (test_phase3h_phoenix_img.PhoenixImageTests.test_reject_non_squashfs_rootfs) ... ok
+test_rootfs_partition_limit_is_enforced (test_phase3h_phoenix_img.PhoenixImageTests.test_rootfs_partition_limit_is_enforced) ... ok
+test_validator_rejects_bad_gap_fill (test_phase3h_phoenix_img.PhoenixImageTests.test_validator_rejects_bad_gap_fill) ... ok
+test_validator_rejects_env_crc_tamper (test_phase3h_phoenix_img.PhoenixImageTests.test_validator_rejects_env_crc_tamper) ... ok
+test_validator_rejects_tampered_payload (test_phase3h_phoenix_img.PhoenixImageTests.test_validator_rejects_tampered_payload) ... ok
+test_install_embeds_every_hotfix_and_is_idempotent (test_phase3h_rc6_hotfixes.ValidatedHotfixInstallTests.test_install_embeds_every_hotfix_and_is_idempotent) ... ok
+test_missing_hotfix_target_fails_closed (test_phase3h_rc6_hotfixes.ValidatedHotfixInstallTests.test_missing_hotfix_target_fails_closed) ... ok
+test_release_pin_mismatch_is_reported (test_phase3h_rc6_hotfixes.ValidatedHotfixInstallTests.test_release_pin_mismatch_is_reported) ... ok
+test_rootfs_key_files_include_hotfix_targets (test_phase3h_rc6_hotfixes.ValidatedHotfixPinTests.test_rootfs_key_files_include_hotfix_targets) ... ok
+test_sources_and_expected_hashes_match_physical_validation (test_phase3h_rc6_hotfixes.ValidatedHotfixPinTests.test_sources_and_expected_hashes_match_physical_validation) ... ok
+test_all_moonraker_slots_use_modern_pinned_ca_bundle_with_verification_enabled (test_phase3i_rc7_architecture.MoonrakerTLSEnvironmentTests.test_all_moonraker_slots_use_modern_pinned_ca_bundle_with_verification_enabled) ... ok
+test_tls_override_is_scoped_to_moonraker_not_global_disabling (test_phase3i_rc7_architecture.MoonrakerTLSEnvironmentTests.test_tls_override_is_scoped_to_moonraker_not_global_disabling) ... ok
+test_actual_rc4_overlay_routing_proxy_is_reconciled_and_backed_up (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_actual_rc4_overlay_routing_proxy_is_reconciled_and_backed_up) ... ok
+test_bad_guard_first_upper_is_repaired_to_executable_payload (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_bad_guard_first_upper_is_repaired_to_executable_payload) ... ok
+test_generated_routing_proxy_init_selects_flag_for_rc7_and_not_rc4 (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_generated_routing_proxy_init_selects_flag_for_rc7_and_not_rc4) ... ok
+test_guarded_payloads_are_directly_executable_and_dispatch_legacy (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_guarded_payloads_are_directly_executable_and_dispatch_legacy) ... ok
+test_interrupted_transaction_is_restored_before_retry (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_interrupted_transaction_is_restored_before_retry) ... ok
+test_tampered_manifest_set_is_refused (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_tampered_manifest_set_is_refused) ... ok
+test_unknown_upper_hash_is_preserved_and_fails_closed (test_phase3i_rc7_architecture.OverlayMigrationRegression.test_unknown_upper_hash_is_preserved_and_fails_closed) ... ok
+test_boot_activates_new_seed_even_when_old_release_is_valid (test_phase3i_rc7_architecture.RuntimeBootActivationTests.test_boot_activates_new_seed_even_when_old_release_is_valid) ... ok
+test_explicit_rollback_prevents_automatic_reactivation (test_phase3i_rc7_architecture.RuntimeBootActivationTests.test_explicit_rollback_prevents_automatic_reactivation) ... ok
+test_failed_trial_is_rejected_once_and_falls_back_without_reboot_loop (test_phase3i_rc7_architecture.RuntimeBootActivationTests.test_failed_trial_is_rejected_once_and_falls_back_without_reboot_loop) ... ok
+test_rc7_boot_installer_requires_validated_rc6_boot_payload (test_phase3i_rc7_architecture.RuntimeBootActivationTests.test_rc7_boot_installer_requires_validated_rc6_boot_payload) ... ok
+test_swu_metadata_truthfully_reports_inactive_slot_overwrite (test_phase3i_rc7_architecture.SlotSemanticsMetadataTests.test_swu_metadata_truthfully_reports_inactive_slot_overwrite) ... ok
+test_f103_64k_bootloader_geometry_is_upstream_supported (test_phase3j_bootguide_compat.F103UpstreamCompatibilityTests.test_f103_64k_bootloader_geometry_is_upstream_supported) ... ok
+test_configured_klipper_error_is_not_healthy (test_phase3j_bootguide_compat.HealthMonitoringTests.test_configured_klipper_error_is_not_healthy) ... ok
+test_configured_klipper_ready_is_healthy (test_phase3j_bootguide_compat.HealthMonitoringTests.test_configured_klipper_ready_is_healthy) ... ok
+test_printer_state_probe_captures_klipper_error_message (test_phase3j_bootguide_compat.HealthMonitoringTests.test_printer_state_probe_captures_klipper_error_message) ... ok
+test_all_62_presets_and_all_50_catalog_models_are_manifested (test_phase3j_bootguide_compat.ManifestTests.test_all_62_presets_and_all_50_catalog_models_are_manifested) ... ok
+test_all_catalog_models_have_explicit_status (test_phase3j_bootguide_compat.ManifestTests.test_all_catalog_models_have_explicit_status) ... ok
+test_generated_manifest_is_reproducible (test_phase3j_bootguide_compat.ManifestTests.test_generated_manifest_is_reproducible) ... ok
+test_health_wsgi_patch_fields_and_boot_hook_are_present (test_phase3j_bootguide_compat.ManifestTests.test_health_wsgi_patch_fields_and_boot_hook_are_present) ... ok
+test_manifest_matches_stock_hashes_closures_fingerprints_and_migrations (test_phase3j_bootguide_compat.ManifestTests.test_manifest_matches_stock_hashes_closures_fingerprints_and_migrations) ... ok
+test_migrations_preserve_hardware_values_and_apply_only_to_declared_models (test_phase3j_bootguide_compat.ManifestTests.test_migrations_preserve_hardware_values_and_apply_only_to_declared_models) ... ok
+test_all_49_ready_and_migrated_catalog_configs_load_with_real_klipper (test_phase3j_bootguide_compat.RealKlipperCatalogTests.test_all_49_ready_and_migrated_catalog_configs_load_with_real_klipper) ... skipped 'real Klipper source not configured'
+test_canonical_registration_validates_vendor_redirect_slot_and_rolls_back_registry (test_phase3j_bootguide_compat.ReconcileTests.test_canonical_registration_validates_vendor_redirect_slot_and_rolls_back_registry)
+Original BootGuide always posts canonical printer_config/printer.cfg. ... ok
+test_failed_validation_rolls_back_migration_and_new_helpers (test_phase3j_bootguide_compat.ReconcileTests.test_failed_validation_rolls_back_migration_and_new_helpers) ... ok
+test_fresh_slot_reconcile_works_for_each_of_four_slots (test_phase3j_bootguide_compat.ReconcileTests.test_fresh_slot_reconcile_works_for_each_of_four_slots) ... ok
+test_middleware_preserves_success_and_returns_vendor_error_on_failure (test_phase3j_bootguide_compat.ReconcileTests.test_middleware_preserves_success_and_returns_vendor_error_on_failure) ... ok
+test_middleware_rejects_unsupported_model_before_vendor_copy (test_phase3j_bootguide_compat.ReconcileTests.test_middleware_rejects_unsupported_model_before_vendor_copy) ... ok
+test_middleware_restores_slot_when_vendor_copy_writes_then_validation_fails (test_phase3j_bootguide_compat.ReconcileTests.test_middleware_restores_slot_when_vendor_copy_writes_then_validation_fails) ... ok
+test_nested_recursive_helper_closure_installed_transactionally (test_phase3j_bootguide_compat.ReconcileTests.test_nested_recursive_helper_closure_installed_transactionally) ... ok
+test_old_empty_timelapse_placeholder_is_upgraded_with_backup (test_phase3j_bootguide_compat.ReconcileTests.test_old_empty_timelapse_placeholder_is_upgraded_with_backup) ... ok
+test_successful_migration_and_manual_rollback_preserve_user_data (test_phase3j_bootguide_compat.ReconcileTests.test_successful_migration_and_manual_rollback_preserve_user_data) ... ok
+test_unknown_custom_config_is_validated_without_silent_rewrite (test_phase3j_bootguide_compat.ReconcileTests.test_unknown_custom_config_is_validated_without_silent_rewrite) ... ok
+test_unsupported_and_laser_models_fail_closed_without_writes (test_phase3j_bootguide_compat.ReconcileTests.test_unsupported_and_laser_models_fail_closed_without_writes) ... ok
+test_check_multi_print_rejects_offline_and_mixed_targets (test_phase3k_multiprinter.BatchGuardTests.test_check_multi_print_rejects_offline_and_mixed_targets) ... ok
+test_middleware_blocks_offline_batch_before_vendor_and_allows_verified_idle (test_phase3k_multiprinter.BatchGuardTests.test_middleware_blocks_offline_batch_before_vendor_and_allows_verified_idle) ... ok
+test_middleware_blocks_when_status_file_stale_but_target_offline (test_phase3k_multiprinter.BatchGuardTests.test_middleware_blocks_when_status_file_stale_but_target_offline) ... ok
+test_apply_verify_rollback_without_overlay_refresh (test_phase3k_multiprinter.HotfixTests.test_apply_verify_rollback_without_overlay_refresh) ... ok
+test_build_time_install_rootfs_installs_and_verifies_all_components (test_phase3k_multiprinter.HotfixTests.test_build_time_install_rootfs_installs_and_verifies_all_components) ... ok
+test_overlay_refresh_updates_manifest_payload_for_actual_upper (test_phase3k_multiprinter.HotfixTests.test_overlay_refresh_updates_manifest_payload_for_actual_upper) ... ok
+test_patch_moonraker_init_prefixes_pythonpath_idempotently (test_phase3k_multiprinter.HotfixTests.test_patch_moonraker_init_prefixes_pythonpath_idempotently) ... ok
+test_patch_machine_module_registers_original_endpoints (test_phase3k_multiprinter.MoonrakerPatchTests.test_patch_machine_module_registers_original_endpoints) ... ok
+test_sitecustomize_import_hook_patches_fake_machine_package (test_phase3k_multiprinter.MoonrakerPatchTests.test_sitecustomize_import_hook_patches_fake_machine_package) ... ok
+test_machine_info_does_not_claim_unmapped_or_offline_printer_ready (test_phase3k_multiprinter.RegistryStatusTests.test_machine_info_does_not_claim_unmapped_or_offline_printer_ready) ... ok
+test_machine_info_endpoint_payload (test_phase3k_multiprinter.RegistryStatusTests.test_machine_info_endpoint_payload) ... ok
+test_port_and_serial_mapping_is_native_usb1_to_4 (test_phase3k_multiprinter.RegistryStatusTests.test_port_and_serial_mapping_is_native_usb1_to_4) ... ok
+test_registered_disconnected_link_never_reported_idle (test_phase3k_multiprinter.RegistryStatusTests.test_registered_disconnected_link_never_reported_idle) ... ok
+test_registered_offline_printer_stays_visible_but_disconnected (test_phase3k_multiprinter.RegistryStatusTests.test_registered_offline_printer_stays_visible_but_disconnected) ... ok
+test_serial_mismatch_and_duplicate_tty_are_not_batch_targets (test_phase3k_multiprinter.RegistryStatusTests.test_serial_mismatch_and_duplicate_tty_are_not_batch_targets) ... ok
+test_status_transitions_disconnect_reconnect_printing_paused (test_phase3k_multiprinter.RegistryStatusTests.test_status_transitions_disconnect_reconnect_printing_paused) ... ok
+test_unregistered_slots_have_no_ghost_status (test_phase3k_multiprinter.RegistryStatusTests.test_unregistered_slots_have_no_ghost_status) ... ok
+test_wrong_port_or_config_mapping_not_reported_connected (test_phase3k_multiprinter.RegistryStatusTests.test_wrong_port_or_config_mapping_not_reported_connected) ... ok
+test_build_installer_current_adapter_marker_and_klipper_loader (test_phase3m1_safety.BuildAndDriftTests.test_build_installer_current_adapter_marker_and_klipper_loader) ... ok
+test_policy_missing_disables_auto_recovery_and_blocks_stale_artifacts (test_phase3m1_safety.CheckpointSafetyTests.test_policy_missing_disables_auto_recovery_and_blocks_stale_artifacts) ... ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_power_loss_during_checkpoint_write_leaves_rejectable_state (test_phase3m1_safety.CheckpointSafetyTests.test_power_loss_during_checkpoint_write_leaves_rejectable_state) ... ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_torn_legacy_cross_slot_config_file_and_policy_rejected (test_phase3m1_safety.CheckpointSafetyTests.test_torn_legacy_cross_slot_config_file_and_policy_rejected) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6f72y64i/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unsupported_kinematics_transform_heaters_and_limits_reject (test_phase3m1_safety.CheckpointSafetyTests.test_unsupported_kinematics_transform_heaters_and_limits_reject) ... ok
+test_valid_checkpoint_requires_drained_executed_state_and_policy (test_phase3m1_safety.CheckpointSafetyTests.test_valid_checkpoint_requires_drained_executed_state_and_policy) ... ok
+test_missing_or_partial_compat_cannot_pass_health_or_trial (test_phase3m1_safety.HealthCompatAndServiceGateTests.test_missing_or_partial_compat_cannot_pass_health_or_trial) ... ok
+test_missing_service_freshness_is_real_infrastructure_failure (test_phase3m1_safety.HealthCompatAndServiceGateTests.test_missing_service_freshness_is_real_infrastructure_failure) ... ok
+test_real_klipper_error_with_disconnected_slot_is_not_trial_eligible (test_phase3m1_safety.HealthCompatAndServiceGateTests.test_real_klipper_error_with_disconnected_slot_is_not_trial_eligible) ... ok
+test_compat_required_status_partial_missing_and_fallback (test_phase3m1_safety.HealthCompatIntegrationTests.test_compat_required_status_partial_missing_and_fallback) ... ok
+test_attempt_rollback_defers_only_expected_offline (test_phase3m1_safety.HealthSemanticsTests.test_attempt_rollback_defers_only_expected_offline) ... ok
+test_busy_or_unknown_blocks_trial_even_if_infrastructure_ok (test_phase3m1_safety.HealthSemanticsTests.test_busy_or_unknown_blocks_trial_even_if_infrastructure_ok) ... ok
+test_expected_offline_printer_is_not_healthy_but_infrastructure_is_ok (test_phase3m1_safety.HealthSemanticsTests.test_expected_offline_printer_is_not_healthy_but_infrastructure_is_ok) ... ok
+test_main_commits_trial_with_expected_offline_printer (test_phase3m1_safety.HealthSemanticsTests.test_main_commits_trial_with_expected_offline_printer) ... {
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "counts": {
+        "authorized_users": 1,
+        "namespace_store": 2
+      },
+      "integrity_ok": true,
+      "namespaces": [
+        "fluidd",
+        "moonraker"
+      ],
+      "slot": 1,
+      "source": "/tmp/tmpissh22mf/udisk/printer_data/database/moonraker-sql.db",
+      "source_bytes": 16384,
+      "source_kind": "sqlite",
+      "source_sha256": "27f449c5a7d92119e953d5fa5b62057a6798ab86a3e37b2ec3b641b60d00d41a",
+      "source_sidecars": [],
+      "status": "migrated",
+      "tables": [
+        "authorized_users",
+        "namespace_store"
+      ],
+      "target": "/tmp/tmpissh22mf/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+      "target_bytes": 16384,
+      "target_sha256": "eeed1810fc70fe5620ed22372bc0e511702fa4eb30d54a899dd166d7750085e7",
+      "user_version": 4
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "reason": "legacy source absent",
+      "slot": 1,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": null, "trial_result": "committed", "unknown_slots": []}
+ok
+test_mcu_unable_to_connect_with_link_present_is_unexpected (test_phase3m1_safety.HealthSemanticsTests.test_mcu_unable_to_connect_with_link_present_is_unexpected) ... ok
+test_real_klipper_error_is_unexpected_even_with_link_absent (test_phase3m1_safety.HealthSemanticsTests.test_real_klipper_error_is_unexpected_even_with_link_absent) ... ok
+test_laser_config_rejected (test_phase3m1_safety.LaserAndPauseCheckpointTests.test_laser_config_rejected) ... ok
+test_pause_invalidates_active_checkpoint (test_phase3m1_safety.LaserAndPauseCheckpointTests.test_pause_invalidates_active_checkpoint) ... ok
+test_m600_guards_no_print_cold_and_unhomed (test_phase3m1_safety.PauseResumeWorkflowTests.test_m600_guards_no_print_cold_and_unhomed) ... ok
+test_m600_script_failure_leaves_paused_and_resumable (test_phase3m1_safety.PauseResumeWorkflowTests.test_m600_script_failure_leaves_paused_and_resumable) ... ERROR:root:phase3m M600 maneuver failed; leaving print paused
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1492, in cmd_M600
+    self.gcode.run_script_from_command(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "G91\n"
+        ^^^^^^^
+    ...<5 lines>...
+        "G0 E%s F6000\n"
+        ^^^^^^^^^^^^^^^^
+        "G92 E0" % (z, x, y, e))
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 346, in run_script_from_command
+    return self.run_script(script)
+           ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G1
+ok
+test_m600_swap_resume_complete_sequence_exactly_once (test_phase3m1_safety.PauseResumeWorkflowTests.test_m600_swap_resume_complete_sequence_exactly_once) ... ok
+test_macro_conflicts_preserved_and_runtime_status_reports_commands (test_phase3m1_safety.PauseResumeWorkflowTests.test_macro_conflicts_preserved_and_runtime_status_reports_commands) ... WARNING:root:phase3m: SWAP_RESUME already registered; preserving existing command
+WARNING:root:phase3m: M600 already registered; preserving existing command
+ok
+test_standard_pause_and_cancel (test_phase3m1_safety.PauseResumeWorkflowTests.test_standard_pause_and_cancel) ... ok
+test_standard_pause_resume_preserves_state_and_manual_resume_flag (test_phase3m1_safety.PauseResumeWorkflowTests.test_standard_pause_resume_preserves_state_and_manual_resume_flag) ... ok
+test_vendor_ui_trace_and_preset_macros (test_phase3m1_safety.PauseResumeWorkflowTests.test_vendor_ui_trace_and_preset_macros) ... ok
+test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands (test_phase3m1_safety.RecoveryTransactionTests.test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp66h0kyqu/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_fault_at_every_recovery_stage_aborts_without_file_gcode (test_phase3m1_safety.RecoveryTransactionTests.test_fault_at_every_recovery_stage_aborts_without_file_gcode) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpflowg99g/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1558, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1040, in _run_recovery
+    gcode.run_script("M190 S%s" % _format_temp(bed))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: M190
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: M190. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1558, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1042, in _run_recovery
+    gcode.run_script("M109 S%s" % _format_temp(nozzle))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: M109
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: M109. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1558, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1045, in _run_recovery
+    gcode.run_script("G28")
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G28
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G28. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1558, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1055, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 909, in execute
+    raise FakeError("injected failure: " + token)
+test_phase3m1_safety.FakeError: injected failure: Z50
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: Z50. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1558, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1055, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 910, in execute
+    return orig(line)
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G0
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1558, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m_klipper_compat.py", line 1055, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 910, in execute
+    return orig(line)
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G0
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ok
+test_valid_recovery_uses_real_g28_then_continues_once (test_phase3m1_safety.RecoveryTransactionTests.test_valid_recovery_uses_real_g28_then_continues_once) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpxp32j4ce/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_capabilities_explicitly_block_missing_hardware_and_ai (test_phase3m2_parity.EventBridgeUnitTests.test_capabilities_explicitly_block_missing_hardware_and_ai) ... ok
+test_lifecycle_edge_triggered_and_key_mapping (test_phase3m2_parity.EventBridgeUnitTests.test_lifecycle_edge_triggered_and_key_mapping) ... ok
+test_patch_hooks_emit_local_diagnostic_events (test_phase3m2_parity.EventBridgeUnitTests.test_patch_hooks_emit_local_diagnostic_events) ... ok
+test_extras_tool_import_alias_uses_local_module (test_phase3m2_parity.IntegrationWiringTests.test_extras_tool_import_alias_uses_local_module) ... ok
+test_installers_and_sitecustomize_wire_phase3m2 (test_phase3m2_parity.IntegrationWiringTests.test_installers_and_sitecustomize_wire_phase3m2) ... ok
+test_config_closure_change_rejects_recovery (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_config_closure_change_rejects_recovery) ... ok
+test_config_closure_rejects_recursive_or_conflicting_config (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_config_closure_rejects_recursive_or_conflicting_config) ... ok
+test_pinned_klipper_work_handler_emits_start_and_complete_once (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_pinned_klipper_work_handler_emits_start_and_complete_once) ... /mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp97f2ri7h/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_count_query_on_real_sqlite_job_history_fixture (test_phase3m2_parity.MoonrakerHistoryCompatTests.test_count_query_on_real_sqlite_job_history_fixture) ... ok
+test_list_objs_alias_and_stock_count_semantics (test_phase3m2_parity.MoonrakerHistoryCompatTests.test_list_objs_alias_and_stock_count_semantics) ... ok
+test_totaltime_mirror_per_slot_and_invalid_inputs (test_phase3m2_parity.MoonrakerHistoryCompatTests.test_totaltime_mirror_per_slot_and_invalid_inputs) ... ok
+test_saveframes_fixed_nameerror_and_zip_contents (test_phase3m2_parity.MoonrakerTimelapseCompatTests.test_saveframes_fixed_nameerror_and_zip_contents) ... ok
+test_saveframes_skip_running_and_error_cleanup (test_phase3m2_parity.MoonrakerTimelapseCompatTests.test_saveframes_skip_running_and_error_cleanup) ... ERROR:root:phase3m2 saveframes failed
+Traceback (most recent call last):
+  File "/mnt/h/Ai projects/SonicPad/sources/github/sonicpad-ota/revival/tools/phase3m2_moonraker_compat.py", line 219, in save_frames_zip
+    os.makedirs(self.out_dir, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 236, in makedirs
+FileExistsError: [Errno 17] File exists: '/tmp/tmpse8_xm_i/not_a_dir'
+ok
+test_stock_backend_history_and_camera_assets_preserved (test_phase3m2_parity.StockContractEvidenceTests.test_stock_backend_history_and_camera_assets_preserved) ... ok
+test_stock_ui_contracts_and_moonraker_timelapse_identity (test_phase3m2_parity.StockContractEvidenceTests.test_stock_ui_contracts_and_moonraker_timelapse_identity) ... ok
+test_compress_key701_exact_stock_field_order (test_phase3m2_parity.ToolLocalBridgeTests.test_compress_key701_exact_stock_field_order) ... ok
+test_local_bridge_has_no_network_or_shell_execution_imports (test_phase3m2_parity.ToolLocalBridgeTests.test_local_bridge_has_no_network_or_shell_execution_imports) ... ok
+test_metadata_parser_is_local_bounded_and_safe (test_phase3m2_parity.ToolLocalBridgeTests.test_metadata_parser_is_local_bounded_and_safe) ... ok
+test_per_slot_local_spool_bounded_and_mock_transport (test_phase3m2_parity.ToolLocalBridgeTests.test_per_slot_local_spool_bounded_and_mock_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 240 tests in 47.619s
+
+OK (skipped=1)

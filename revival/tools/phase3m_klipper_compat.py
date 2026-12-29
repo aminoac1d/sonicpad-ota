@@ -28,6 +28,7 @@ Restored features:
   fallback skips this requirement via the rootfs marker/runtime check.
 """
 import hashlib
+import glob
 import json
 import logging
 import math
@@ -47,6 +48,9 @@ POLICY_FILENAME = "power-loss-recovery-policy.json"
 MAX_CHECKPOINT_FILE_BYTES = 4 * 1024 * 1024 * 1024
 MAX_EVIDENCE_DIRS = 5
 DEFAULT_CHECKPOINT_INTERVAL_S = 1.0
+MAX_CONFIG_FILES = 128
+MAX_CONFIG_FILE_BYTES = 4 * 1024 * 1024
+MAX_CONFIG_TOTAL_BYTES = 16 * 1024 * 1024
 _PATCH_MARK = "_phase3m_patched"
 
 
@@ -223,7 +227,25 @@ def _select_policy(policy, identity):
         identity.get("model"),))
 
 
+def _config_comment_stripped(line):
+    pos = line.find("#")
+    return line[:pos] if pos >= 0 else line
+
+
+def _config_header(line):
+    stripped = line.strip()
+    if len(stripped) >= 2 and stripped.startswith("[") and stripped.endswith("]"):
+        return stripped[1:-1].strip()
+    return None
+
+
 def _read_config_identity(printer):
+    """Hash the full include closure, not only the top-level printer.cfg.
+
+    Included macros, safe_z_home/homing_override, bed_mesh, probe and geometry
+    files change recovery behavior.  A checkpoint must be rejected if any
+    file in the configuration closure changes, disappears, or is reordered.
+    """
     try:
         args = printer.get_start_args() or {}
     except Exception:
@@ -247,35 +269,101 @@ def _read_config_identity(printer):
         if m:
             model = m.group(1).strip()
             break
-    sections = {}
-    current = None
-    for raw_line in lines:
-        line = raw_line.strip()
-        if not line or line.startswith("#"):
-            continue
-        m = re.match(r"^\[([^\]]+)\]$", line)
-        if m:
-            current = m.group(1).strip().lower()
-            sections.setdefault(current, {})
-            continue
-        if current is None or line.startswith(("[", "{")):
-            continue
-        m = re.match(r"^([A-Za-z0-9_]+)\s*[:=]\s*(.*)$", line)
-        if not m:
-            continue
-        key, value = m.group(1).strip().lower(), m.group(2).split("#", 1)[0].strip()
-        if key not in sections[current]:
-            sections[current][key] = value.strip('"\'')
-    kinematics = sections.get("printer", {}).get("kinematics", "").strip().lower()
-    mcu_serial = sections.get("mcu", {}).get("serial", "").strip()
+    closure = []
+    total_bytes = 0
+    values = {"kinematics": [], "mcu_serial": []}
+
+    def _scan(filename, chain):
+        nonlocal total_bytes
+        filename = os.path.abspath(filename)
+        file_real = os.path.realpath(filename)
+        if file_real in chain:
+            raise RecoveryError("recursive config include: %s" % filename)
+        if len(closure) >= MAX_CONFIG_FILES:
+            raise RecoveryError("config include closure exceeds %d files" %
+                                MAX_CONFIG_FILES)
+        try:
+            st = os.stat(file_real)
+            if not stat.S_ISREG(st.st_mode):
+                raise RecoveryError("config include is not a regular file: %s" %
+                                    file_real)
+            if st.st_size > MAX_CONFIG_FILE_BYTES:
+                raise RecoveryError("config include too large: %s" % file_real)
+            file_raw = Path(file_real).read_bytes()
+        except OSError as exc:
+            raise RecoveryError("cannot read config include %s: %s" %
+                                (file_real, exc))
+        if len(file_raw) != st.st_size:
+            raise RecoveryError("config changed while reading: %s" % file_real)
+        total_bytes += len(file_raw)
+        if total_bytes > MAX_CONFIG_TOTAL_BYTES:
+            raise RecoveryError("config include closure exceeds %d bytes" %
+                                MAX_CONFIG_TOTAL_BYTES)
+        closure.append({
+            "path": file_real,
+            "bytes": len(file_raw),
+            "sha256": hashlib.sha256(file_raw).hexdigest(),
+        })
+        file_text = file_raw.decode("utf-8", errors="replace")
+        current = None
+        for raw_line in file_text.split("\n"):
+            line = _config_comment_stripped(raw_line)
+            header = _config_header(line)
+            if header is not None:
+                if header.startswith("include "):
+                    spec = header[8:].strip()
+                    if not spec:
+                        raise RecoveryError("empty config include in %s" % file_real)
+                    pattern = spec if os.path.isabs(spec) else os.path.join(
+                        os.path.dirname(filename), spec)
+                    matches = sorted(glob.glob(pattern))
+                    if not matches and not glob.has_magic(pattern):
+                        raise RecoveryError("config include does not exist: %s" %
+                                            pattern)
+                    for match in matches:
+                        _scan(match, chain + [file_real])
+                    continue
+                current = header.lower()
+                continue
+            if current is None:
+                continue
+            stripped = line.strip()
+            if not stripped or stripped.startswith(("{", "[")):
+                continue
+            m = re.match(r"^([A-Za-z0-9_]+)\s*[:=]\s*(.*)$", stripped)
+            if not m:
+                continue
+            key, value = m.group(1).strip().lower(), m.group(2).strip().strip('"\'')
+            if current == "printer" and key == "kinematics":
+                values["kinematics"].append(value.lower())
+            elif current == "mcu" and key == "serial":
+                values["mcu_serial"].append(value)
+
+    _scan(str(path), [])
+    if not closure or closure[0]["sha256"] != hashlib.sha256(raw).hexdigest():
+        raise RecoveryError("printer config changed during identity scan")
+    unique = {}
+    for name, found in values.items():
+        nonempty = [v for v in found if v]
+        if len(set(nonempty)) > 1:
+            raise RecoveryError("conflicting %s values in config closure: %r" %
+                                (name, sorted(set(nonempty))))
+        unique[name] = nonempty[0] if nonempty else ""
+    closure_hash = hashlib.sha256()
+    for entry in closure:
+        closure_hash.update(("%s\0%s\n" % (entry["path"], entry["sha256"])).encode(
+            "utf-8", "surrogateescape"))
+    kinematics = unique["kinematics"] or "unknown"
+    mcu_serial = unique["mcu_serial"]
     is_laser = ("laser" in model.lower()) or (lines and "laser" in lines[0].lower())
     return {
         "path": real,
         "sha256": hashlib.sha256(raw).hexdigest(),
         "model": model,
-        "kinematics": kinematics or "unknown",
+        "kinematics": kinematics,
         "mcu_serial": mcu_serial,
         "is_laser": bool(is_laser),
+        "closure_sha256": closure_hash.hexdigest(),
     }
 
 
@@ -619,7 +707,7 @@ def _write_checkpoint(vsd, snapshot):
         "slot": snapshot["identity"]["slot"],
         "config": {k: snapshot["identity"][k] for k in
                    ("path", "sha256", "model", "kinematics", "mcu_serial",
-                         "is_laser")},
+                         "is_laser", "closure_sha256")},
         "policy_sha256": snapshot["policy_sha256"],
         "policy": {k: snapshot["policy"][k] for k in
                    ("safe_z_mm", "clearance_mm", "resume_retract_mm")},
@@ -807,7 +895,7 @@ def _validate_checkpoint(vsd, eventtime):
                     "checkpoint": None, "detail": base_detail}
         expected_cfg = {k: identity[k] for k in
                         ("path", "sha256", "model", "kinematics", "mcu_serial",
-                         "is_laser")}
+                         "is_laser", "closure_sha256")}
         if manifest.get("config") != expected_cfg:
             return {"requested": True, "ok": False, "stage": "config",
                     "reason": "printer config/model/kinematics identity changed since checkpoint",
@@ -1015,6 +1103,16 @@ def _safe_turn_off_heaters(printer, gcode):
     return "failed"
 
 
+def _notify_m2(owner, name, **data):
+    """Optional Phase 3M.2 local event hook; never affects print behavior."""
+    try:
+        import phase3m2_klipper_compat as m2
+        if getattr(m2, "INSTALLED", False):
+            m2.emit_for_owner(owner, name, **data)
+    except Exception:
+        logging.debug("phase3m2 event hook failed", exc_info=True)
+
+
 def _abort_recovery(vsd, eventtime, stage, reason, detail=None, action="stop"):
     """Stop the job transactionally; never run file G-code or auto-restart."""
     printer = vsd.printer
@@ -1024,6 +1122,10 @@ def _abort_recovery(vsd, eventtime, stage, reason, detail=None, action="stop"):
                "restart. Inspect the preserved checkpoint evidence, then "
                "start a new print explicitly." % (stage, reason))
     logging.error("phase3m %s", message)
+    try:
+        _notify_m2(vsd, "recovery_abort", stage=stage, reason=str(reason))
+    except Exception:
+        pass
     try:
         gcode.respond_raw("// " + message)
     except Exception:
@@ -1117,6 +1219,12 @@ def _runtime_on_connect(printer):
         _RUNTIME["errors"].append("command registration: %s" % exc)
         logging.exception("phase3m connect registration failed")
     _write_runtime_status(printer)
+    try:
+        import phase3m2_klipper_compat as m2
+        if getattr(m2, "INSTALLED", False):
+            m2.on_connect(printer)
+    except Exception:
+        logging.exception("phase3m2 connect hook failed")
 
 
 def _write_runtime_status(printer):
@@ -1302,7 +1410,8 @@ def patch_pause_resume(module):
         # Standard PAUSE/RESUME macros are the original UI path.  Mark the
         # next VirtualSD start as a manual resume so it never enters power-loss
         # recovery; only explicit file-start after process boot checks it.
-        if self.v_sd is not None and getattr(self, "sd_paused", False):
+        was_paused = bool(getattr(self, "sd_paused", False))
+        if self.v_sd is not None and was_paused:
             try:
                 self.v_sd._phase3m_manual_resume = True
             except Exception:
@@ -1314,15 +1423,21 @@ def patch_pause_resume(module):
             except Exception:
                 pass
         if orig_send_resume is not None:
-            return orig_send_resume(self)
-        if self.sd_paused:
-            self.v_sd.do_resume()
-            self.sd_paused = False
+            result = orig_send_resume(self)
         else:
-            self.gcode.respond_info("action:resumed")
-        self.pause_command_sent = False
+            if self.sd_paused:
+                self.v_sd.do_resume()
+                self.sd_paused = False
+            else:
+                self.gcode.respond_info("action:resumed")
+            self.pause_command_sent = False
+            result = None
+        if was_paused:
+            _notify_m2(self, "print_resume", source="resume")
+        return result
 
     def cmd_pause(self, gcmd):
+        was_paused = bool(getattr(self, "is_paused", False))
         result = orig_cmd_pause(self, gcmd) if orig_cmd_pause else None
         # A pause macro may physically park the head after PAUSE_BASE returns.
         # The pre-pause checkpoint no longer matches the physical state; clear
@@ -1335,6 +1450,8 @@ def patch_pause_resume(module):
                 _clear_active_checkpoint(real_vsd)
         except Exception:
             logging.exception("phase3m pause checkpoint invalidation failed")
+        if not was_paused and getattr(self, "is_paused", False):
+            _notify_m2(self, "print_pause", source="pause")
         return result
 
     def cmd_M600(self, gcmd):
@@ -1356,6 +1473,7 @@ def patch_pause_resume(module):
         # leaves the SD paused and resumable rather than inconsistent.
         self.send_pause_command()
         self.is_paused = True
+        _notify_m2(self, "print_pause", source="m600")
         try:
             cleared = _clear_active_checkpoint(self)
         except Exception:
@@ -1452,6 +1570,7 @@ def _phase3m_work_handler(self, eventtime):
         self.work_timer = None
         return self.reactor.NEVER
     self.print_stats.note_start()
+    _notify_m2(self, "print_start")
     self._phase3m_completed_lines = 0
     self._phase3m_next_checkpoint_time = self.reactor.monotonic()
     self._phase3m_cancelled = False
@@ -1471,6 +1590,7 @@ def _phase3m_work_handler(self, eventtime):
                 logging.exception("virtual_sdcard read")
                 break
             if not data:
+                _notify_m2(self, "print_complete")
                 self.current_file.close()
                 self.current_file = None
                 logging.info("Finished SD card print")
@@ -1520,6 +1640,7 @@ def _phase3m_work_handler(self, eventtime):
     self.work_timer = None
     self.cmd_from_sd = False
     if error_message is not None:
+        _notify_m2(self, "print_error", error=error_message)
         self.print_stats.note_error(error_message)
         _clear_active_checkpoint(self)
     elif self.current_file is not None:
@@ -1554,7 +1675,9 @@ def patch_virtual_sdcard(module):
         try:
             # Call original do_cancel explicitly so the upstream behavior is
             # preserved while active checkpoint artifacts are invalidated.
-            return orig_cancel(self)
+            result = orig_cancel(self)
+            _notify_m2(self, "print_cancel")
+            return result
         finally:
             _clear_active_checkpoint(self)
             self._phase3m_manual_resume = False

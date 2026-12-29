@@ -1,0 +1,117 @@
+{
+  "camera_timelapse_slr": {
+    "fixed_local_contract": "Moonraker saveFramesZip inherited NameError (undefined filename_extend) fixed by Phase 3M.2 loader; synthetic ZIP export and error cleanup tested",
+    "not_restored_or_blocked": [
+      "stock VirtualSD per-layer motion/capture pipeline (hardcoded X5 Y150, blocking sleeps, unjoined photo/capture threads)",
+      "SLR gphoto motion/capture hooks (no hardware and unqualified motion; motion_injection disabled)",
+      "real mjpgstreamer upstream/camera stream (not present in preserved base; no camera contact)"
+    ],
+    "preserved_rc7_assets": [
+      "vendor CrealityPrint backend trees and capture/gphoto2 binaries",
+      "nginx /time_lapse, /control, /webcam* routes",
+      "Moonraker timelapse.py byte-identical to stock",
+      "timelapse.cfg present in all five base copies; 58/60 templates include it"
+    ]
+  },
+  "cloud_transport": {
+    "external_transport": "disabled",
+    "local_effects_restored": true,
+    "owner_decision_required": "privacy/telemetry enablement and transport qualification; not part of M2",
+    "real_network_or_account_contacted": false
+  },
+  "created_utc": "2026-12-29T20:02:30Z",
+  "history_contract": {
+    "authoritative_store": "Moonraker SQL job_history/job_totals",
+    "non_duplication": "no history rows written/synthesized by M2; terminal local event once per active print; idle cancel is ack-only; reconnect is local_log",
+    "stock_alias_restored": "/server/history/list_objs",
+    "stock_count_semantics_restored": "count = full filtered window count",
+    "totaltime_file": "derived per-slot printerN_totaltime mirror from job_totals.total_print_time at component init/finish/reset; not a second Klipper writer",
+    "ui_fields": [
+      "job_id",
+      "filename",
+      "status",
+      "exists",
+      "start_time",
+      "total_duration",
+      "print_duration",
+      "filament_used"
+    ]
+  },
+  "klipper_event_contract": {
+    "601": "PauseResume.cmd_PAUSE after successful state change",
+    "602": "PauseResume.cmd_RESUME after resume",
+    "603": "PauseResume.cmd_CANCEL_PRINT at end, including idle cancel",
+    "605": "RunoutHelper._runout_event_handler after runout script",
+    "606": "BedMeshProfileManager.save_profile after points set",
+    "607": "ProbeCommandHelper.probe_calibrate_finalize after z_offset set",
+    "608": "stock VirtualSD completion/error only when /dev/video0 exists; camera/cloud upload path intentionally not emitted by M2",
+    "701": "stock VirtualSD cancel/completion and key-bearing gcode errors; M2 emits authoritative local summary from PrintStats at terminal lifecycle events (no duplicate history row)",
+    "m2_local_contract": [
+      "per-slot bounded print-events-slotN.jsonl spool",
+      "extras.tool compatibility API (reportInformation, record_local_log, compress_key701, metadata parser)",
+      "mock in-process transport only; no network imports/pipe writes",
+      "M600 pause intentionally has no key601 (stock exact); standard PAUSE emits key601; M600/SWAP_RESUME resume emits key602"
+    ],
+    "record_local_log": [
+      "klippy reconnect/printer_ready/invoke_shutdown",
+      "virtual_sdcard start_print/print_exit_upload_log/local_log_save"
+    ],
+    "stock_unsafe_transport": [
+      "per-event unjoined thread in extras/tool.py",
+      "ping api.crealitycloud.com before pipe write",
+      "single global /mnt/UDISK/pipe with no slot/lock/dedupe",
+      "vendor HTTP record_log/upload endpoints with no timeout"
+    ]
+  },
+  "lida_ai": {
+    "blockers": [
+      "no /dev/ttyLaser or camera/AI hardware in offline environment",
+      "stock first_laser_detect references missing plugins.ai_app_laser",
+      "control backend references missing plugins.ai_test_flow_detect, plugins.laser_xy_cal and plugins.orbbec",
+      "AI services on 127.0.0.1:7126-7128 and /tmp/ai_server_uds absent from preserved source artifacts",
+      "stock status2 one-shot state and unbounded waits are unsafe"
+    ],
+    "m2_behavior": "capabilities report unavailable/blocked explicitly; auto_pause_enabled=false; motion_injection=false; no AI response treated as real and no print-state change",
+    "stock_trigger_contract": "flow_detect on G28 waits for marker and re-runs G28; first-layer status1/2 waits for markers/backend, status2 can issue PAUSE when is_error_pause is true"
+  },
+  "schema": "sonicpad-phase3m2-vendor-contract-trace/1",
+  "sources": {
+    "candidate": "pinned RC7 Klipper v0.14.0 / Moonraker v0.11.0+985c1d0",
+    "stock": "official Creality SonicPad 1.0.6.54.20 preserved rootfs"
+  },
+  "vendor_ui_endpoints": {
+    "camera_flip": [
+      "/webcam/input_0.json",
+      "/webcam/?rotate=0|1"
+    ],
+    "camera_status": "/settings/cam/?method=get_cam_url",
+    "camera_streams": [
+      "/webcam/?action=stream",
+      "/webcam2/?action=stream"
+    ],
+    "history_rpc": [
+      "server.history.list",
+      "server.history.totals",
+      "server.history.delete_job"
+    ],
+    "lida": [
+      "/control/command?method=get_lida_config",
+      "/control/command set_lida_config",
+      "/control/command?method=lida_flow_detect"
+    ],
+    "provenance": "stock Fluidd-pad app/chunk bundles; vendor backend served by stock nginx /time_lapse, /control, /settings and /webcam routes; Moonraker does not serve these camera/SLR/LIDA vendor UI calls",
+    "slr_config": [
+      "/time_lapse/time_lapse/?method=get_slr_camera_config",
+      "/time_lapse/time_lapse/ set_slr_camera_config"
+    ],
+    "timelapse_config": [
+      "/time_lapse/time_lapse/?method=get_config_params",
+      "/time_lapse/time_lapse/ set_config_params"
+    ],
+    "timelapse_video": [
+      "get_video_list",
+      "delete_video",
+      "download_video"
+    ]
+  }
+}

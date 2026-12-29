@@ -1,0 +1,60 @@
+{
+  "baseline_commit": "b03e9af191d037e31ffbf59cd66e59966ee0cec9",
+  "created_utc": "2026-12-29T20:02:30Z",
+  "mocked_vs_real": {
+    "controlled_mocks_or_fixtures": [
+      "Klipper toolhead/heater/MCU/reactor hardware effects",
+      "Moonraker History/Timelapse classes for wrapper unit tests",
+      "fake camera/SLR/LIDA device nodes under a temporary dev root",
+      "mock in-process event transport (no network code)",
+      "synthetic JPEG frames and synthetic print profile"
+    ],
+    "not_tested": [
+      "physical printer motion, heating, pause/resume/M600/runout/power loss",
+      "real camera stream, USB/SLR/gphoto capture, mjpgstreamer",
+      "real LIDA hardware/AI backend and automatic pause",
+      "real Moonraker import/render execution (host deps/ARM64 env unavailable; wrapper tests and source hashes used)",
+      "real cloud account/telemetry or vendor HTTP endpoints",
+      "live deployment/RC8 packaging"
+    ],
+    "real_pinned_components": [
+      "Klipper GCodeMove/PauseResume/VirtualSD/PrintStats via Phase 3M.1 test harness",
+      "pinned RC7 config parser semantics for include closure",
+      "SQLite job_history schema fixture (candidate SQL columns)",
+      "stock 1.0.6.54.20 compiled backend asset/hash checks",
+      "stock Fluidd-pad JS endpoint strings",
+      "stock/RC7 timelapse component and timelapse.cfg hashes"
+    ],
+    "static_only": [
+      "vendor compiled Django camera/LIDA/SLR routes and assets",
+      "nginx webcam/time_lapse/control routes",
+      "stock UI API endpoint names and parameters",
+      "Moonraker timelapse component byte-identity with stock"
+    ]
+  },
+  "schema": "sonicpad-phase3m2-offline-validation/1",
+  "scope": "offline local feature parity implementation and validation only; no device/live deployment, camera/network/cloud contact, physical printer operation, MCU flash or RC8/SWU/IMG packaging",
+  "test_runs": {
+    "phase3m2_new_tests": {
+      "ok": true,
+      "ran": 19,
+      "seconds": 1.316
+    },
+    "real_klipper_catalog_unchanged": {
+      "ok": true,
+      "ran": 1,
+      "seconds": 20.022
+    },
+    "routing_proxy": {
+      "ok": true,
+      "ran": 24,
+      "seconds": 3.99
+    },
+    "tools_suite": {
+      "ok": true,
+      "ran": 240,
+      "seconds": 47.619,
+      "skipped": 1
+    }
+  }
+}

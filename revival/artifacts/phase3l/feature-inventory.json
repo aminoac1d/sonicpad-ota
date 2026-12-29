@@ -992,7 +992,8 @@
         "CAND-CROSSWALK",
         "PHASE3K",
         "CAND-PROBE",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "historical_leads": [
         {
@@ -1002,14 +1003,15 @@
       ],
       "dependencies": [],
       "test_method": "phase3l_audit_checks.py offline probes on current health_supervisor.py code (identical hash e9f718c7... live); no device state changed.",
-      "observed_result": "Phase 3M.1 preserves the Phase 3M fix and adds a release-health compatibility gate: expected-offline printer keeps healthy=false/infrastructure_ok=true; real errors plus disconnected slot produce unexpected error and no trial eligibility; missing service freshness, busy/unknown, missing/partial Klipper compat status all block health/trial; fallback release is exempt. 6 health semantics tests + 3 compat/service gate tests pass.",
+      "observed_result": "Phase 3M/3M.1 expected-offline vs real-error semantics remain intact and were revalidated in the Phase 3M.2 full suite (240 tools tests). healthy stays false for expected offline, infrastructure_ok/trial eligibility stay separate, and real errors/busy/unknown/missing compat still fail safe. Live candidate trial rehearsal remains the owner-approved deployment gate.",
       "severity": "NONE",
-      "remediation": "Live candidate trial/rollback rehearsal remains an owner-approved deployment gate.",
-      "approval_gate": "Owner-approved live candidate rehearsal; do not force healthy=true",
+      "remediation": "Owner-approved live candidate trial/rollback rehearsal; do not force healthy=true.",
+      "approval_gate": "Owner-approved live candidate rehearsal; no live deployment in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "regression revalidated with compat integration; live rehearsal pending"
+      "phase3m1_status_note": "regression revalidated with compat integration; live rehearsal pending",
+      "phase3m2_status_note": "regression revalidated; live rehearsal pending"
     },
     {
       "id": "PRINT-001",
@@ -1177,19 +1179,21 @@
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "static stock UI + stock/RC7 Klipper symbol comparison; no G-code sent.",
-      "observed_result": "Phase 3M.1 traces the original Fluidd-pad material-break dialog: it calls Moonraker printer.print.pause/resume -> stock preset PAUSE/RESUME macros (park/lift/retract), while addConsoleEntry(\"M600\"/\"SWAP_RESUME\") only writes console display text. PAUSE/RESUME macros remain untouched. Optional stock M600 command is registered only at klippy:connect when no user macro owns the name; guards refuse no-print/cold/unhomed states, and script failure leaves the job paused. Real pinned PauseResume/GCodeMove state tests and UI/static trace pass; physical pinch/extrusion test pending.",
+      "observed_result": "Phase 3M.1 corrected UI trace and optional M600/PAUSE compatibility remain; Phase 3M.2 covers local lifecycle/diagnostic events for pause, resume, cancel, runout and print summary without contact with cloud or vendor HTTP. Physical filament park/swap/pinch test remains pending.",
       "severity": "P1",
-      "remediation": "Supervised physical filament park/swap test and confirmation that no user macros are shadowed.",
-      "approval_gate": "Owner-approved supervised physical filament test; no live deployment",
+      "remediation": "Supervised physical filament/material-break test; no live deployment.",
+      "approval_gate": "Owner-approved supervised physical filament test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "corrected UI trace; optional M600 conditional; physical test pending"
+      "phase3m1_status_note": "corrected UI trace; optional M600 conditional; physical test pending",
+      "phase3m2_status_note": "local pause/cancel/runout events covered offline; physical gate remains"
     },
     {
       "id": "PRINT-007",
@@ -1267,18 +1271,20 @@
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Standard Moonraker job_state/history and status notifications remain; stock virtual_sdcard custom progress/history hooks and reportInformation/record_local_log callbacks are absent (PRINT-018). Live history totals exist (48s); no print progress UI was exercised.",
+      "observed_result": "Standard Moonraker progress/ETA/print_stats and notification contracts remain. Phase 3M.2 adds local lifecycle/diagnostic events at print start, pause, resume, cancel, complete and error with per-slot spool; no external cloud progress reporting is enabled and no physical UI/progress test was performed in M2.",
       "severity": "P2",
-      "remediation": "Define which stock progress/notification behaviors are required and restore them without duplicating Moonraker job_state; add print test.",
-      "approval_gate": "Owner decision on stock-specific notifications",
+      "remediation": "Physical print/UI progress and notification check; owner decision on cloud progress reporting.",
+      "approval_gate": "Owner-approved physical UI/progress test; cloud privacy decision",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "local lifecycle events added/tested; physical UI pending"
     },
     {
       "id": "PRINT-010",
@@ -1299,19 +1305,21 @@
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "stock UI flow extraction + stock/RC7 Klipper symbol comparison; no runout print test.",
-      "observed_result": "Original material-break recovery uses PAUSE/RESUME macros and is preserved; optional M600/SWAP_RESUME compatible commands are available when no user macro owns those names. Guard/state/failure tests pass offline; actual filament runout sensor and physical recovery remain untested. P2 cloud reportInformation hooks remain backlog.",
+      "observed_result": "PAUSE/RESUME material-break recovery remains; M2 adds local key605 runout event capture on the canonical filament sensor hook and keeps cloud/vendor upload disabled. Physical runout/filament recovery and sensor hardware tests remain pending.",
       "severity": "P1",
-      "remediation": "Physical runout/filament material-break test; keep cloud reporting scope decision separate.",
+      "remediation": "Physical runout/material-break test; keep cloud reporting scope decision separate.",
       "approval_gate": "Owner-approved physical runout/filament test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "offline workflow covered; physical runout gate remains"
+      "phase3m1_status_note": "offline workflow covered; physical runout gate remains",
+      "phase3m2_status_note": "local runout event hook tested; physical gate remains"
     },
     {
       "id": "PRINT-011",
@@ -1332,19 +1340,21 @@
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "stock source locations + RC7 symbol absence; live read-only flag check; no power loss induced.",
-      "observed_result": "Phase 3M.1 replaces the unsafe prototype with a transactional, policy-gated checkpoint/recovery design: stock pair + integrity manifest with full file/config/generation identity, reactor-thread complete-command checkpoints, drained-queue/executed-position proof, real G28 homing and policy safe_z clearance. Default missing policy disables automatic recovery; any failed recovery aborts without running file G-code, turns heaters off, reports print_stats error and preserves bounded evidence. Offline positive/negative/fault-injection tests pass using real pinned Klipper modules with controlled motion/heater mocks.",
+      "observed_result": "Phase 3M.1 transactional recovery remains default-disabled and is preserved. Phase 3M.2 extends checkpoint config identity with the full recursive include closure (macros, homing, mesh/geometry files); tests reject changed included files, missing/recursive includes and conflicting kinematics/MCU values. No model qualification or physical recovery was performed.",
       "severity": "P1",
-      "remediation": "Owner must review supervised physical acceptance protocol and approve a root-owned qualification policy per model (safe_z/clearance) before enabling automatic resume; physical power-loss test remains mandatory.",
-      "approval_gate": "Owner-approved qualification policy + supervised physical power-loss test; live deployment not performed",
+      "remediation": "Owner-approved model policy (safe_z/clearance) and supervised physical recovery acceptance; keep automatic recovery disabled until then.",
+      "approval_gate": "Owner policy + supervised physical power-loss test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "offline transaction/policy safety implemented; physical gate remains"
+      "phase3m1_status_note": "offline transaction/policy safety implemented; physical gate remains",
+      "phase3m2_status_note": "config closure identity added/tested; recovery remains disabled by default"
     },
     {
       "id": "PRINT-012",
@@ -1393,18 +1403,20 @@
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "live read-only history total; baseline migration/config tests; static symbol diff.",
-      "observed_result": "Moonraker history/totals are live (current list row total_print_time=48) and migration tests pass; stock virtual_sdcard record_print_history/update_print_history_info and cloud reportInformation/key701/key608 are missing. Local vs cloud history parity is not established.",
+      "observed_result": "Moonraker SQL job_history/job_totals remains the sole authoritative local history store. Phase 3M.2 restores the stock backend /server/history/list_objs alias and stock full-window count semantics, and tests them against a SQLite schema fixture; it writes no history rows and does not synthesize jobs or completions. Live/new-print history parity and cloud key701 upload remain pending.",
       "severity": "P2",
-      "remediation": "Audit Moonraker history DB against stock records; restore stock cloud/report hooks only after owner decision.",
-      "approval_gate": "Owner review of history/cloud requirements",
+      "remediation": "Owner-approved live print/history check; keep cloud reporting separate.",
+      "approval_gate": "Owner-approved live print/history check; cloud privacy decision",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "list_objs/count compatibility + SQLite fixture; live parity pending"
     },
     {
       "id": "PRINT-014",
@@ -1901,18 +1913,20 @@
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
-        "CAND-CROSSWALK"
+        "CAND-CROSSWALK",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock webcam/rtsp/mjpg streamer assets and nginx webcam blocks remain; no camera was enumerated or associated with a slot in 3L.",
-      "severity": "UNTRIAGED",
-      "remediation": "Owner-approved camera enumeration/slot association test.",
-      "approval_gate": "Owner-provided camera hardware",
+      "observed_result": "Preserved RC7 base keeps the vendor CrealityPrint camera backend, nginx /settings/cam and /webcam* routes, and capture/gphoto2 assets; stock UI enumerates availability via /settings/cam/?method=get_cam_url. No camera hardware/stream enumeration was performed and the mjpgstreamer upstream launcher is not present in the preserved base artifacts.",
+      "severity": "P2",
+      "remediation": "Owner-provided camera hardware/physical stream enumeration and slot-association test.",
+      "approval_gate": "Owner camera hardware + physical test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "vendor assets/routes statically preserved; hardware unverified"
     },
     {
       "id": "CAM-002",
@@ -1928,18 +1942,20 @@
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
-        "CAND-CROSSWALK"
+        "CAND-CROSSWALK",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock camera UI/queries and nginx /webcam paths remain; no live stream was opened in 3L.",
+      "observed_result": "Stock /settings/cam get_cam_url and nginx /webcam/ routes remain; Moonraker webcam/timelapse components are present. No live stream was opened; the preserved base lacks an mjpgstreamer upstream binary, so live stream remains explicitly untested.",
       "severity": "P2",
-      "remediation": "Owner-approved live stream test in original UI/browser.",
+      "remediation": "Owner-approved live camera stream test in original UI and web.",
       "approval_gate": "Owner camera hardware + UI test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "static preservation verified; live stream not tested"
     },
     {
       "id": "CAM-003",
@@ -1955,18 +1971,20 @@
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
-        "CAND-CROSSWALK"
+        "CAND-CROSSWALK",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock multi-camera configs/nginx paths and camera APIs remain; multiple cameras/reconnect were not tested.",
+      "observed_result": "Stock nginx paths include /webcam2/ and additional webcam upstreams, and multi-printer slot configuration remains; multiple cameras and reconnect were not exercised and no camera hardware was contacted.",
       "severity": "P2",
-      "remediation": "Owner-approved multi-camera/reconnect test.",
-      "approval_gate": "Owner hardware",
+      "remediation": "Owner-provided multi-camera/reconnect test.",
+      "approval_gate": "Owner camera hardware",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "static route evidence only; multi-camera untested"
     },
     {
       "id": "CAM-004",
@@ -1982,18 +2000,20 @@
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
-        "CAND-CROSSWALK"
+        "CAND-CROSSWALK",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock resolution/focus/settings UI methods and camera config endpoints remain; no camera focus/resolution change was applied in 3L.",
-      "severity": "UNTRIAGED",
-      "remediation": "Owner-approved camera settings test.",
+      "observed_result": "Vendor camera resolution/focus/settings routes and UI calls remain in the preserved base; no setting change, focus or resolution test was performed (no camera contact).",
+      "severity": "P2",
+      "remediation": "Owner-approved camera settings test on real hardware.",
       "approval_gate": "Owner camera hardware + UI test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "static preservation verified; settings untested"
     },
     {
       "id": "CAM-005",
@@ -2011,18 +2031,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Moonraker standard timelapse component and [timelapse] configs are present (RC7 component list includes timelapse.py; printer_config configs reference timelapse.cfg), but stock Klipper-integrated timelapse hooks (VirtualSD.create_video, timelapse_move, SLR/gphoto) are absent in RC7 (CAM-007). No camera/timelapse capture/render/export was run.",
+      "observed_result": "Moonraker timelapse.py is byte-identical to stock; all five base timelapse.cfg copies exist and 58/60 stock templates include it. Phase 3M.2 fixes the inherited saveFramesZip NameError (undefined filename_extend) via the compatibility loader and tests synthetic frame ZIP export, skip/running/error cleanup. No camera/hardware timelapse or full render was run; stock VirtualSD per-layer capture is not restored.",
       "severity": "P2",
-      "remediation": "Owner-approved standard USB camera timelapse test; restore stock SLR/timelapse hooks if required.",
-      "approval_gate": "Owner camera hardware test; no capture in 3L",
+      "remediation": "Owner-approved camera hardware test for standard Moonraker timelapse; decide whether stock per-layer capture is required (separate safety/hardware gate).",
+      "approval_gate": "Owner camera hardware + physical timelapse test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "saveframes export bug fixed/tested; hardware/full render pending"
     },
     {
       "id": "CAM-006",
@@ -2040,18 +2062,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock Creality virtual_sdcard contains LIDA/AI triggers: deal_first_layer_complete_status1/2, lida_detect, flow_detect with backend lida_first_layer_detect/lida_flow_detect calls and pause/first-layer state. RC7 upstream virtual_sdcard has none of these, so the stock AI first-layer/flow detection hooks cannot fire. Stock AI backend endpoints/modules remain; no cloud account or camera hardware was contacted.",
+      "observed_result": "AI detection/print control remains blocked and is not enabled. Stock LIDA hooks require /dev/ttyLaser and a vendor AI/laser stack; the preserved rootfs is missing plugins.ai_app_laser, plugins.ai_test_flow_detect, plugins.laser_xy_cal and plugins.orbbec, and no AI service/hardware was available. M2 capability status reports unavailable/blocked explicitly with auto_pause_enabled=false; no fake AI output or print-state change.",
       "severity": "P2",
-      "remediation": "Owner decision on AI camera/first-layer/flow parity; porting these hooks is a safety-sensitive print-control change and must be separately approved/tested.",
-      "approval_gate": "Owner scope/privacy/safety decision; hardware + camera + AI service tests",
+      "remediation": "Separate owner-approved LIDA qualification: obtain complete vendor plugins/AI contract and hardware, perform safety/privacy review; never auto-pause from unvalidated AI.",
+      "approval_gate": "Owner LIDA hardware/AI/safety/privacy qualification; blocked in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "exact missing-plugin/hardware blocker recorded; disabled"
     },
     {
       "id": "NET-001",
@@ -2246,18 +2270,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "ThingsBoard/vendor backend modules remain, but Klipper-originated cloud events (reportInformation, record_local_log, record_log_to_remote_sererver) are missing (PRINT-018). Local APIs work; remote monitoring/feedback/telemetry parity is not established and no cloud was contacted.",
+      "observed_result": "Local diagnostic/event bridge is restored and mock transport is tested; external Creality cloud/ThingsBoard telemetry and vendor log/upload calls remain disabled and were not contacted. Vendor backend assets remain present; remote monitoring/feedback parity is blocked on owner privacy/cloud decision.",
       "severity": "P2",
-      "remediation": "Decide cloud reporting scope; restore Klipper event hooks with mocked verification or scope-exempt them.",
-      "approval_gate": "Owner cloud/privacy decision; mock-only verification",
+      "remediation": "Owner privacy/telemetry decision and separate opt-in transport qualification; do not contact real cloud in audit.",
+      "approval_gate": "Owner cloud/privacy decision; no real cloud contact in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "local bridge only; external telemetry disabled"
     },
     {
       "id": "NET-008",
@@ -3170,7 +3196,8 @@
         "CAND-CROSSWALK",
         "PHASE3J",
         "CAND-QT",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [
@@ -3178,14 +3205,15 @@
         "PHASE3J"
       ],
       "test_method": "phase3l_qt_adapter_probe.py imported both adapters with the identical F103 request.",
-      "observed_result": "Phase 3M.1 installer still pins/copies current Qt adapter 01f2075b and writes the Klipper compat requirement marker. Live remains old adapter 1538e6a1 until approved deployment; old hash is migratable.",
+      "observed_result": "Source/build Qt adapter drift fix and old live hash migration remain. M2 installers now also copy and verify the Phase 3M.2 Klipper/Moonraker compat files; live device was not contacted and still runs the older overlay until owner-approved deployment.",
       "severity": "P2",
-      "remediation": "Owner-approved deployment then F103 64 KiB physical Generate/Export test.",
+      "remediation": "Owner-approved deployment and F103 64 KiB physical Generate/Export test.",
       "approval_gate": "Owner-approved deployment + physical F103 64 KiB test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "source/build path verified; live unchanged"
+      "phase3m1_status_note": "source/build path verified; live unchanged",
+      "phase3m2_status_note": "installer/source path revalidated; live unchanged"
     },
     {
       "id": "MULTI-010",
@@ -3209,7 +3237,8 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3K",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [
@@ -3217,14 +3246,15 @@
         "PHASE3J"
       ],
       "test_method": "live read-only vendor vs Fluidd endpoint comparison; slot2 config inspection.",
-      "observed_result": "Phase 3M parser retains SAVE_CONFIG #*# z_offset support; source-only test passes. No live deployment yet, so live vendor/Fluidd touch_status parity remains pending.",
+      "observed_result": "SAVE_CONFIG #*# z_offset parser fix remains and is covered by the suite; M2 did not change touch_status. Live vendor/Fluidd parity still requires owner-approved deployment.",
       "severity": "P3",
-      "remediation": "Deploy approved candidate and verify vendor/Fluidd touch_status on live slot.",
+      "remediation": "Deploy approved candidate and verify live vendor/Fluidd touch_status.",
       "approval_gate": "Owner-approved deployment/recheck",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "source fix retained; live pending"
+      "phase3m1_status_note": "source fix retained; live pending",
+      "phase3m2_status_note": "source fix retained; live pending"
     },
     {
       "id": "PRINT-017",
@@ -3250,19 +3280,21 @@
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock UI flow extraction + stock/RC7 Klipper AST symbol comparison; no G-code sent.",
-      "observed_result": "Original UI logs M600/SWAP_RESUME only as console text; actual UI flow uses PAUSE/RESUME. Phase 3M.1 nevertheless fixes complete optional M600 -> SWAP_RESUME: SWAP_RESUME now resumes through PauseResume.cmd_RESUME once when M600 state exists, second call is a no-op, repeated swap works, and cold/no-print/unhomed/cancelled/failed-maneuver cases are guarded. Real pinned PauseResume/GCodeMove tests pass with mocked hardware.",
+      "observed_result": "Corrected UI trace (PAUSE/RESUME macros; M600 console text is display only) and optional M600->SWAP_RESUME exactly-once compatibility remain green in the full suite. M2 has no new motion path; physical swap test remains pending.",
       "severity": "P1",
-      "remediation": "Physical filament swap + abrupt-failure acceptance; record that M600/SWAP_RESUME are optional stock commands not invoked by this UI dialog.",
+      "remediation": "Supervised physical filament swap test; no live deployment.",
       "approval_gate": "Owner-approved supervised physical filament test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "exactly-once optional M600/SWAP_RESUME fixed; physical test pending"
+      "phase3m1_status_note": "exactly-once optional M600/SWAP_RESUME fixed; physical test pending",
+      "phase3m2_status_note": "optional M600 path revalidated; physical gate remains"
     },
     {
       "id": "PRINT-018",
@@ -3280,25 +3312,27 @@
         "PRINT-013",
         "NET-007"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "static stock/RC7 source and symbol extraction; live cloud not contacted (prohibited).",
-      "observed_result": "Stock klippy.py::_record_local_log calls record_log_to_remote_sererver; virtual_sdcard._record_local_log/start_print call record_local_log; extras/tool.py reportInformation/compress_key701 sends key601/602/603/605/606/607/608/701 events and print metadata. None of extras/tool.py or these calls exist in RC7 upstream. Local print control can still work, but stock cloud telemetry/print-report/log-upload behavior is not restored; no cloud account was contacted.",
+      "observed_result": "Phase 3M.2 restores the local lifecycle/diagnostic part of the stock extras.tool bridge: per-slot bounded JSONL spool for 601/602/603/605/606/607/701 and local_log events, compress_key701, pure-Python metadata parsing and mock-only transport. It never pings api.crealitycloud.com, writes /mnt/UDISK/pipe or calls vendor HTTP/log upload endpoints. External Creality cloud reporting remains disabled pending owner privacy/account decision.",
       "severity": "P2",
-      "remediation": "Owner decision: restore stock cloud event/log hooks (mock/recorded testing) or explicitly scope-exempt cloud reporting; never contact real cloud accounts in audit.",
-      "approval_gate": "Owner cloud-account/product decision + privacy review; mock-only testing",
+      "remediation": "Owner privacy/cloud-enablement decision; if approved, add an explicit opt-in transport adapter with consent/credential handling and recorded/mock tests. Keep local-only default.",
+      "approval_gate": "Owner privacy/cloud decision + mock-only validation; no real cloud contact in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "local event bridge + mock transport implemented; external cloud disabled"
     },
     {
       "id": "PRINT-019",
@@ -3321,18 +3355,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "CAND-RESUME-FLAGS",
-        "STOCK-KLIPPER"
+        "STOCK-KLIPPER",
+        "PHASE3M2"
       ],
       "evidence_level": "LIVE_API",
       "historical_leads": [],
       "test_method": "live read-only vendor/native total comparison; static symbol diff.",
-      "observed_result": "Stock print_stats get/set_total_print_time custom methods are absent; Moonraker history totals and vendor/native total_print_time agree live (48s current) but per-print persistence and update across a new print were not tested.",
+      "observed_result": "Phase 3M.2 writes a derived, atomic per-slot /mnt/UDISK/.crealityprint/printerN_totaltime mirror from authoritative Moonraker job_totals.total_print_time on component init/job finish/total reset. Per-slot isolation and no-second-writer behavior are tested. The legacy file has no preserved stock reader; live multi-print parity remains unverified.",
       "severity": "P3",
-      "remediation": "Compare history DB/total after an owner-approved print; restore stock total-time semantics only if a measured gap exists.",
-      "approval_gate": "Owner-approved print test",
+      "remediation": "Owner-approved multi-print check; confirm any legacy consumer; do not revive Klipper PrintStats as a second writer.",
+      "approval_gate": "Owner-approved live multi-print total-time check",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "derived totaltime mirror added/tested; live parity pending"
     },
     {
       "id": "CAM-007",
@@ -3355,18 +3391,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock source references + RC7 symbol absence; no camera action.",
-      "observed_result": "Stock virtual_sdcard SLR/gphoto camera and Klipper timelapse hooks are absent on RC7: check_slr_camera L612, _capture_slr_gphoto* L687-715, create_video L476, timelapse_move L1381. Standard Moonraker timelapse exists but does not implement these stock print-position/gphoto behaviors.",
+      "observed_result": "Stock SLR/gphoto Klipper hooks remain absent/blocked: stock VirtualSD injects hardcoded X5 Y150 retract/lift/park motion, blocks the reactor with sleeps/subprocesses, spawns unjoined threads and ignores capture return codes; no SLR hardware exists offline. M2 added no motion or gphoto execution; only the separate Moonraker saveFramesZip defect was fixed.",
       "severity": "P2",
-      "remediation": "Owner-approved SLR/timelapse workflow restoration or explicit scope exemption.",
-      "approval_gate": "Owner hardware/scope decision; no camera action in 3L",
+      "remediation": "Owner hardware/motion safety qualification or explicit scope exemption; do not port stock hooks as-is.",
+      "approval_gate": "Owner SLR hardware + motion safety qualification; blocked in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "motion/capture blocked; exact hazards documented"
     },
     {
       "id": "CAM-008",
@@ -3389,18 +3427,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
-        "STOCK-SRC"
+        "STOCK-SRC",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "static symbol/source extraction; no camera or cloud action.",
-      "observed_result": "Companion of CAM-006: stock virtual_sdcard LIDA first-layer/flow detection hooks are missing from RC7 upstream (lida_detect L423, flow_detect L719, first-layer completion L81/L102); no evidence another preserved component triggers them. Stock AI backend/modules remain; no camera/AI service was contacted.",
+      "observed_result": "Stock LIDA first-layer/flow Klipper triggers remain absent/blocked; stock logic waits indefinitely for /tmp markers, can re-run G28 and can issue PAUSE from an unvalidated AI result, with one-shot status2 state. Preserved backend plugins and /dev/ttyLaser are missing. M2 does not enable any AI-driven G28/PAUSE/motion/flow change.",
       "severity": "P2",
-      "remediation": "See CAM-006; restore only with owner-approved safety/privacy test or scope-exempt explicitly.",
-      "approval_gate": "Owner scope/privacy/safety decision; hardware + camera + service test",
+      "remediation": "See CAM-006; separate safety/privacy/hardware qualification before any hook is enabled.",
+      "approval_gate": "Owner LIDA hardware/AI/safety/privacy qualification; blocked in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3m2_status_note": "hooks remain blocked/disabled; blocker documented"
     },
     {
       "id": "CAL-009",
@@ -3460,19 +3500,21 @@
         "PHASE3I",
         "PHASE3H",
         "CAND-QT",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "live installed-file hash snapshot vs repo source/overlay manifest comparison.",
-      "observed_result": "Source/build drift remains fixed; Phase 3M.1 adds rootfs Klipper compat marker and verification. Live device was intentionally not contacted in Phase 3M.1; live still runs the older Phase 3K overlay until owner deployment.",
+      "observed_result": "Source/build drift fix remains. Phase 3M.2 installers/loaders now copy, verify and load the M2 Klipper/Moonraker compatibility files before RC7 overlay manifest generation; live device was not contacted and overlay/source hash validation on live remains pending.",
       "severity": "P2",
-      "remediation": "Deploy and verify live hashes; no live deployment authorized in 3M.1.",
+      "remediation": "Owner-approved deployment and live hash/drift verification.",
       "approval_gate": "Owner-approved live deployment",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "build/source consistent; live deployment pending"
+      "phase3m1_status_note": "build/source consistent; live deployment pending",
+      "phase3m2_status_note": "M2 install/loader paths verified offline; live pending"
     },
     {
       "id": "SYSTEM-020",
@@ -3497,19 +3539,21 @@
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "PHASE3M1"
+        "PHASE3M1",
+        "PHASE3M2"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock/release artifact inventory and current source/live comparison; no RC8 build.",
-      "observed_result": "No RC8/SWU/IMG package was built (explicit Phase 3M.1 stop boundary). Build integration for Phase 3M.1 is tested; packaging and full release audit remain the next owner gate.",
+      "observed_result": "No RC8/SWU/IMG package was built (explicit Phase 3M.2 stop boundary). All new M2 source/installer paths are present and tested offline; reproducible packaging and live release audit remain the next owner gate.",
       "severity": "P1",
-      "remediation": "Owner review then separate authorized RC8 packaging phase; do not reinstall historical defective RC7 packages.",
+      "remediation": "Owner review then separate authorized RC8 packaging phase; never reinstall historical defective RC7 packages.",
       "approval_gate": "Owner review + explicit RC8 packaging approval; not performed",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m1_status_note": "still open by stop boundary"
+      "phase3m1_status_note": "still open by stop boundary",
+      "phase3m2_status_note": "still open by stop boundary"
     }
   ],
   "engineering_baseline_commit": "448ff928e1fe39c9004a9fdeb60172fd4740715e",
@@ -3517,10 +3561,10 @@
   "audit_timestamp_utc": "2026-12-27T22:00:00Z",
   "status_totals": {
     "candidate_status": {
-      "FAIL": 5,
+      "FAIL": 4,
       "INTENTIONALLY_DISABLED": 1,
       "N/A": 1,
-      "PARTIAL": 79,
+      "PARTIAL": 80,
       "PASS": 11,
       "UNSUPPORTED": 1,
       "UNTESTED": 15
@@ -3534,9 +3578,9 @@
       "NONE": 11,
       "P0": 3,
       "P1": 16,
-      "P2": 22,
+      "P2": 24,
       "P3": 3,
-      "UNTRIAGED": 58
+      "UNTRIAGED": 56
     },
     "evidence_level": {
       "LIVE_API": 20,
@@ -3546,5 +3590,7 @@
     }
   },
   "phase3m1_update_utc": "2026-12-29T12:00:00Z",
-  "phase3m1_report": "docs/PHASE3M1_SAFETY_INTEGRATION_REVIEW.md"
+  "phase3m1_report": "docs/PHASE3M1_SAFETY_INTEGRATION_REVIEW.md",
+  "phase3m2_update_utc": "2026-12-29T20:35:00Z",
+  "phase3m2_report": "docs/PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md"
 }

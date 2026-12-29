@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-29T20:02:30Z",
+  "files": {
+    "revival/tools/phase3k_moonraker_sitecustomize.py": {
+      "bytes": 3421,
+      "sha256": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239"
+    },
+    "revival/tools/phase3k_multiprinter_hotfix.py": {
+      "bytes": 19527,
+      "sha256": "f40b497e911e44e5e88ec9ae366232fe223782950e59c0a8b0d8f7c19c78dfff"
+    },
+    "revival/tools/phase3m2_klipper_compat.py": {
+      "bytes": 23116,
+      "sha256": "7242d3cd5fb6053e86ba06aedda97cc41d78f9363e6d443653b1368145985888"
+    },
+    "revival/tools/phase3m2_moonraker_compat.py": {
+      "bytes": 11424,
+      "sha256": "7b384bd7e74e3f6bda9657dcfb89a71bc39ff873806f751d5a340e499bcefa0b"
+    },
+    "revival/tools/phase3m2_tool.py": {
+      "bytes": 9995,
+      "sha256": "1489645c066171c87903cb6e3a3dc57dc70febee128b38b8b07797ecd1b42412"
+    },
+    "revival/tools/phase3m_compat_hotfix.py": {
+      "bytes": 7312,
+      "sha256": "1393c964e13ed4d8793e220d1f15f0909a43f6de9bc7b98753322cd44b1d72ef"
+    },
+    "revival/tools/phase3m_klipper_compat.py": {
+      "bytes": 75642,
+      "sha256": "19e58dabebb6fceede62fb4f3531735b33160241c2a23491c3d38ab3d2276c14"
+    },
+    "revival/tools/phase3m_klipper_sitecustomize.py": {
+      "bytes": 2157,
+      "sha256": "338daafe72563ee5d93a948c5e01497eea431da69e626ca3aa15df71eb3ff71c"
+    },
+    "revival/tools/test_phase3k_multiprinter.py": {
+      "bytes": 31063,
+      "sha256": "c4bbf3fa696cc30303f072e8532d1852e2ea2400cd227b2b4e1f1eca4fda8651"
+    },
+    "revival/tools/test_phase3m2_parity.py": {
+      "bytes": 38346,
+      "sha256": "6497ab8c66a169c0fa8326b88dd5c7cc3c00d0a6013324c48e61ff61ad3fbeed"
+    }
+  },
+  "schema": "sonicpad-phase3m2-source-hashes/1"
+}

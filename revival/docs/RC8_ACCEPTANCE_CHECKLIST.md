@@ -32,6 +32,26 @@ blocks healthy/trial. See
 [PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md).
 Physical acceptance requires separate approval and the §8 protocol.
 
+**Phase 3M.2 local feature parity (2026-12-29):** local lifecycle/diagnostic
+event bridge, bounded per-slot spool and mock-only transport, stock
+`extras.tool`/`compress_key701` compatibility, Moonraker
+`/server/history/list_objs`/full-window count and derived per-slot
+`printerN_totaltime`, recursive config include-closure checkpoint identity, and
+a fix for Moonraker `saveFramesZip` `NameError` are implemented and tested
+offline. Offline tests: 240 tools tests OK (skipped=1), 24 proxy OK, 19 new
+Phase 3M.2 tests, 49 catalog loads OK. Camera/SLR/LIDA motion/AI and external
+cloud reporting remain unavailable/blocked or disabled; no live/device/network/
+camera/physical action or RC8 packaging occurred. See
+[PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md](PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md).
+
+**Next owner-gated milestone (Phase 3N — not authorized here):** deploy an
+approved candidate and execute the physical acceptance protocol with explicit
+per-step owner approval: camera/LIDA/SLR availability and privacy gates,
+physical power-loss/filament/print/pause/thermal/motion/multi-MCU checks,
+live history/total-time and overlay/hash verification. Keep automatic recovery
+disabled until model qualification; keep external cloud disabled until owner
+privacy approval.
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
