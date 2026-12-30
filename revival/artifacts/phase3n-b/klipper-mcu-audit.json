@@ -1,0 +1,25 @@
+{
+  "schema": "sonicpad-phase3n-b-klipper-mcu-audit/1",
+  "serial_devices": {
+    "usb_serial_2": "/dev/ttyUSB0",
+    "ttyUSB0_present": true
+  },
+  "processes": {
+    "klipper_mcu_running": true,
+    "klippy_py_running": false,
+    "moonraker_running": false,
+    "klipper_uds_present": false,
+    "moonraker_7126_reachable": false
+  },
+  "last_rc8_trial_log": {
+    "klipper_log": "/mnt/UDISK/printer_logs2/klippy.log",
+    "mcu_loaded": true,
+    "mcu_commands": 155,
+    "mcu_version": "v0.14.0+c9559fa-20261224_215947-spad-d399",
+    "mcu_config_configured": true,
+    "moonraker_log_ready": "Klippy ready at 2026-12-31 00:05:32 local (23:05:32Z)",
+    "note": "These are historical trial logs; current Klipper/MCU connectivity is not established because Klipper/Moonraker were stopped during failed rollback restart."
+  },
+  "current_connectivity": false,
+  "conclusion": "FAIL - physical USB MCU link (/dev/serial/by-id/usb_serial_2 -> ttyUSB0) and host klipper_mcu process exist, and the RC8 trial briefly loaded the MCU, but no Klipper process/UDS or Moonraker instance is running now; live Klipper/MCU connectivity cannot be verified."
+}

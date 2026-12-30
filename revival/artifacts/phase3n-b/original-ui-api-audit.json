@@ -1,0 +1,103 @@
+{
+  "schema": "sonicpad-phase3n-b-original-ui-api-audit/1",
+  "via_original_nginx_port_80": {
+    "root_page": {
+      "ok": true,
+      "status": 200
+    },
+    "machine_multi_machine": {
+      "ok": false,
+      "status": 502
+    },
+    "machine_get_machine_info": {
+      "ok": false,
+      "status": 502
+    },
+    "settings_multi_printer_info": {
+      "ok": false,
+      "status": 502
+    },
+    "settings_current_printer": {
+      "ok": false,
+      "status": 502
+    },
+    "settings_printer_category": {
+      "ok": false,
+      "status": 502
+    },
+    "settings_machine_info": {
+      "ok": false,
+      "status": 502
+    },
+    "settings_brain_info": {
+      "ok": false,
+      "status": 502
+    },
+    "settings_usb_status": {
+      "ok": false,
+      "status": 502
+    }
+  },
+  "direct_backend_port_8004": {
+    "machine_info": {
+      "ok": true,
+      "status": 200,
+      "code": "0000",
+      "msg": "success",
+      "data_summary": {
+        "machine_version": "V1.0.6.54.28",
+        "printer_type": "Ender-3 S1 Plus",
+        "machine_name": {
+          "machine_name": "Creality Sonic Pad"
+        },
+        "printer_name": "Ender-3 S1 Plus",
+        "chip_type": "",
+        "local_size": "1.4G/8.0G",
+        "machine_size": " 300x300x300\n",
+        "use_time": "37m",
+        "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png",
+        "shapre_calibrate_type": 0
+      }
+    },
+    "multi_printer_info": {
+      "ok": true,
+      "status": 200,
+      "code": "0000",
+      "msg": "success",
+      "data_summary": [
+        {
+          "printer_id": 2,
+          "machine_name": "Ender-3 S1 Plus",
+          "machine_type": "Ender-3 S1 Plus",
+          "moonraker_port": 7126,
+          "status": 0,
+          "status_reason": null
+        }
+      ]
+    },
+    "current_printer": {
+      "ok": true,
+      "status": 200,
+      "code": "0000",
+      "msg": "success",
+      "data_summary": {
+        "machine_type": "Ender-3 S1 Plus",
+        "printer_id": 2,
+        "name": "Ender-3 S1 Plus",
+        "status": 0,
+        "moonraker_port": 7126,
+        "printer_image_path": "http://192.168.178.70:9005/klipper-brain_printer_config/png/Ender-3S1Plus.png"
+      }
+    },
+    "printer_category": {
+      "ok": true,
+      "status": 200,
+      "code": "0000",
+      "msg": "success"
+    }
+  },
+  "nginx_static_ui": {
+    "root_page_http_200_all_31_stability_samples": true
+  },
+  "verdict": "FAIL for original UI API acceptance - nginx serves the static root page (HTTP 200) but every original UI/API route through nginx returns HTTP 502; direct backend :8004 answers some vendor GETs but reports registered printer 2 status 0 (disconnected) and cannot provide Moonraker/Fluidd endpoints."
+}

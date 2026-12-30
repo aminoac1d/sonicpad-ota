@@ -1,0 +1,19 @@
+{
+  "all_current_rc8": false,
+  "all_health_true": false,
+  "all_ports_up": false,
+  "any_port_up_count": 0,
+  "any_restart_pending": true,
+  "duration_s": 911.05,
+  "end_epoch": 1798673351.53,
+  "interval_s": 30.0,
+  "min_udisk_free_bytes": 4618534912,
+  "planned_duration_s": 900.0,
+  "sample_count": 31,
+  "samples_path": "stability-samples.jsonl",
+  "schema": "sonicpad-phase3n-b-postflash-stability/1",
+  "start_epoch": 1798672440.48,
+  "target": "192.168.178.70",
+  "ui_multi_machine_ok_count": 0,
+  "ui_root_ok_count": 31
+}

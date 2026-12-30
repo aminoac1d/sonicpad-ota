@@ -1,0 +1,67 @@
+{
+  "schema": "sonicpad-phase3n-b-moonraker-history-audit/1",
+  "instances": {
+    "7125": {
+      "running": false,
+      "http_info_ok": false,
+      "http_error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "history_list_objs_ok": false
+    },
+    "7126": {
+      "running": false,
+      "http_info_ok": false,
+      "http_error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "history_list_objs_ok": false
+    },
+    "7127": {
+      "running": false,
+      "http_info_ok": false,
+      "http_error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "history_list_objs_ok": false
+    },
+    "7128": {
+      "running": false,
+      "http_info_ok": false,
+      "http_error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "history_list_objs_ok": false
+    }
+  },
+  "processes": {
+    "moonraker_py_count": 0,
+    "klippy_py_count": 0,
+    "builder_count": 0,
+    "routing_proxy_count": 0,
+    "klipper_mcu_count": 1,
+    "health_count": 1,
+    "multiprinter_count": 1,
+    "nginx_count": 2,
+    "django_runserver_count": 3,
+    "gunicorn_count": 1
+  },
+  "history": {
+    "api_reachable": false,
+    "databases": {
+      "1": {
+        "path": "/mnt/UDISK/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+        "job_history_rows": 5,
+        "ok": true
+      },
+      "2": {
+        "path": "/mnt/UDISK/.sonicpad_moonraker/slot2/database/moonraker-sql.db",
+        "job_history_rows": 5,
+        "ok": true
+      },
+      "3": {
+        "path": "/mnt/UDISK/.sonicpad_moonraker/slot3/database/moonraker-sql.db",
+        "job_history_rows": 0,
+        "ok": true
+      },
+      "4": {
+        "path": "/mnt/UDISK/.sonicpad_moonraker/slot4/database/moonraker-sql.db",
+        "job_history_rows": 0,
+        "ok": true
+      }
+    }
+  },
+  "conclusion": "FAIL - all four Moonraker HTTP endpoints are unreachable (connection refused) in every check and every 30-second stability sample; no moonraker.py processes exist. History databases remain present (5/5/0/0 rows) but history APIs cannot be verified live."
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "sonicpad-phase3n-b-overlay-audit/1",
+  "collection_note": "Read-only live comparison of RC8 lower rootfs, upper overlay and merged effective files.",
+  "lower_manifest_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+  "merged_manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+  "upper_manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+  "upper_manifest_matches_rc7_not_rc8": true,
+  "rc8_lower_manifest_hidden_by_upper_rc7": true,
+  "live_merged_manifest": {
+    "schema": "sonicpad-overlay-managed/1",
+    "release_version": "rc7",
+    "rootfs_version": "1.0.6.54.27-rc7",
+    "runtime_version": "rc7",
+    "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798"
+  },
+  "overlay_ledger": {
+    "status": "applied",
+    "changed": 0,
+    "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+    "rootfs_version": "1.0.6.54.27-rc7",
+    "runtime_version": "rc7",
+    "started_utc": "2026-12-27T13:28:35Z",
+    "completed_utc": "2026-12-27T13:28:36Z",
+    "files_actions": {
+      "already-current": 18
+    }
+  },
+  "managed_effective": [
+    {
+      "rel": "etc/init.d/klipper_service",
+      "lower_rc8_sha256": "1002b83e5ecf046acffe7b6571fb7cf972f155c1bfa2931e042020286606b79c",
+      "upper_sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+      "merged_effective_sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+      "rc8_desired_sha256": "718c1abf28b56f8b7b8db77015371bed91c533d4c6d975512bfc55d7c66ab673",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/klipper_service.2",
+      "lower_rc8_sha256": "f34d12aabdf0a791a532de809cfd0b01e73d744c1ebe9d9ad894ff0e411d5967",
+      "upper_sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+      "merged_effective_sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+      "rc8_desired_sha256": "4bce1b558a254975bd5fc9e0612814dd649ffa36cc463b73d5b4ef817c2ac0a7",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/klipper_service.3",
+      "lower_rc8_sha256": "e053937fcddf6c5ee1a4fc4edc3f7b3ba16b13a8b93cef7ae3665ba97bed2cc6",
+      "upper_sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+      "merged_effective_sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+      "rc8_desired_sha256": "c1ad6097e5303456ca9dc7a21f471d8d72dc4c6b5148ccfb0cf2fee188134879",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/klipper_service.4",
+      "lower_rc8_sha256": "0c9583efcdf56695a26813f0c6b2e5dd777e44a3ea3882293724aa9714f10183",
+      "upper_sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+      "merged_effective_sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+      "rc8_desired_sha256": "ec962c33d89a54aa21bcac5da4cbd552f5da18a1e44611fd96d90fff556d0f78",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/moonraker_service",
+      "lower_rc8_sha256": "16f48c1a2bdb4960fb2e4ad10f6839937440421d98b611e451bac12cef8f4caf",
+      "upper_sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+      "merged_effective_sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+      "rc8_desired_sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/moonraker_service.2",
+      "lower_rc8_sha256": "85f8f57627493ad2749488e7284e331aa5e4d608e1efd582a9bc5c2eb9a4067c",
+      "upper_sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+      "merged_effective_sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+      "rc8_desired_sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/moonraker_service.3",
+      "lower_rc8_sha256": "79f7d78ec0d4aa4f705811f5385f11d15a1188539ea3889fa8e7cb78df869f21",
+      "upper_sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+      "merged_effective_sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+      "rc8_desired_sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/moonraker_service.4",
+      "lower_rc8_sha256": "d7e48c0dc48f6d4684a686ff86f43cd6c9a6a47b71e88bf5bd54c8cfced8a213",
+      "upper_sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+      "merged_effective_sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+      "rc8_desired_sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/sonicpad-builder",
+      "lower_rc8_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+      "upper_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+      "merged_effective_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+      "rc8_desired_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/sonicpad-health",
+      "lower_rc8_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+      "upper_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+      "merged_effective_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+      "rc8_desired_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "etc/init.d/sonicpad-routing-proxy",
+      "lower_rc8_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+      "upper_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+      "merged_effective_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+      "rc8_desired_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/lib/sonicpad/health_supervisor.py",
+      "lower_rc8_sha256": "ea36cff579987381943bb75361101c02c2b384d4c43cb646e9c17f72ee050c15",
+      "upper_sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+      "merged_effective_sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+      "rc8_desired_sha256": "ea36cff579987381943bb75361101c02c2b384d4c43cb646e9c17f72ee050c15",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py",
+      "lower_rc8_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+      "upper_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+      "merged_effective_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+      "rc8_desired_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+      "lower_rc8_sha256": "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70",
+      "upper_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+      "merged_effective_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+      "rc8_desired_sha256": "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+      "lower_rc8_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+      "upper_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+      "merged_effective_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+      "rc8_desired_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/lib/sonicpad/runtime_boot.sh",
+      "lower_rc8_sha256": "5b5f081f5a02bfd2ddb45acb6b87d0549ce4fd5726120125b006c044d146f706",
+      "upper_sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+      "merged_effective_sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+      "rc8_desired_sha256": "5b5f081f5a02bfd2ddb45acb6b87d0549ce4fd5726120125b006c044d146f706",
+      "effective_matches_rc8_desired": false,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+      "lower_rc8_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+      "upper_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+      "merged_effective_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+      "rc8_desired_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    },
+    {
+      "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg",
+      "lower_rc8_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+      "upper_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+      "merged_effective_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+      "rc8_desired_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+      "effective_matches_rc8_desired": true,
+      "rc8_known_shadow": true
+    }
+  ],
+  "effective_managed_matches_rc8_desired": 11,
+  "effective_managed_mismatches": [
+    "etc/init.d/klipper_service",
+    "etc/init.d/klipper_service.2",
+    "etc/init.d/klipper_service.3",
+    "etc/init.d/klipper_service.4",
+    "usr/lib/sonicpad/health_supervisor.py",
+    "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+    "usr/lib/sonicpad/runtime_boot.sh"
+  ],
+  "rc8_migration_applied": false,
+  "conclusion": "FAIL - the old RC7 upper manifest/payload shadows the RC8 lower manifest; the RC8 migrator treated the old ledger as already-applied. Effective merged files include old RC7/Phase3K versions (7 of 18 managed files differ from RC8 desired; plus non-managed compat shadows documented separately)."
+}

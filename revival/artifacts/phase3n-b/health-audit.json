@@ -1,0 +1,123 @@
+{
+  "schema": "sonicpad-phase3n-b-health-audit/1",
+  "health_at_start": {
+    "current": "rc7",
+    "healthy": false,
+    "failure_streak": 107,
+    "sample_count": 107,
+    "last_sample_utc": "2026-12-30T23:11:29Z",
+    "trial": null,
+    "trial_result": "restart_pending",
+    "restart_pending": true,
+    "restart_retry_result": "deferred",
+    "last_error": "slot 2: Klipper not ready: klippy_state=None klippy_connected=None; no fresh active-release process for moonraker_slot_1; no fresh active-release process for klipper_slot_2; no fresh active-release process for moonraker_slot_2; no fresh active-release process for moonraker_slot_3; no fresh active-release process for moonraker_slot_4; no fresh active-release process for builder; no fresh active-release process for proxy; slot 1: Moonraker port 7125 unreachable; slot 2: Klipper process/UDS missing; slot 3: Moonraker port 7127 unreachable; slot 4: Moonraker port 7128 unreachable; MCU builder identity/readiness failed; routing proxy identity/readiness failed"
+  },
+  "health_at_end": {
+    "current": "rc7",
+    "healthy": false,
+    "failure_streak": 437,
+    "sample_count": 437,
+    "last_sample_utc": "2026-12-30T23:38:59Z",
+    "trial": null,
+    "trial_result": "restart_pending",
+    "restart_pending": true,
+    "restart_retry_result": "deferred",
+    "last_error": "slot 2: Klipper not ready: klippy_state=None klippy_connected=None; no fresh active-release process for moonraker_slot_1; no fresh active-release process for klipper_slot_2; no fresh active-release process for moonraker_slot_2; no fresh active-release process for moonraker_slot_3; no fresh active-release process for moonraker_slot_4; no fresh active-release process for builder; no fresh active-release process for proxy; slot 1: Moonraker port 7125 unreachable; slot 2: Klipper process/UDS missing; slot 3: Moonraker port 7127 unreachable; slot 4: Moonraker port 7128 unreachable; MCU builder identity/readiness failed; routing proxy identity/readiness failed"
+  },
+  "final_details": {
+    "busy_slots": [],
+    "unknown_slots": [
+      2
+    ],
+    "failed_slots": [],
+    "configured_slots": [
+      2
+    ],
+    "unused_slots": [
+      1,
+      3,
+      4
+    ],
+    "moonraker": false,
+    "builder": false,
+    "proxy": false,
+    "freshness": {
+      "builder": 0,
+      "klipper_slot_2": 0,
+      "moonraker_slot_1": 0,
+      "moonraker_slot_2": 0,
+      "moonraker_slot_3": 0,
+      "moonraker_slot_4": 0,
+      "proxy": 0
+    },
+    "errors": [
+      "slot 2: Klipper not ready: klippy_state=None klippy_connected=None",
+      "no fresh active-release process for moonraker_slot_1",
+      "no fresh active-release process for klipper_slot_2",
+      "no fresh active-release process for moonraker_slot_2",
+      "no fresh active-release process for moonraker_slot_3",
+      "no fresh active-release process for moonraker_slot_4",
+      "no fresh active-release process for builder",
+      "no fresh active-release process for proxy",
+      "slot 1: Moonraker port 7125 unreachable",
+      "slot 2: Klipper process/UDS missing",
+      "slot 3: Moonraker port 7127 unreachable",
+      "slot 4: Moonraker port 7128 unreachable",
+      "MCU builder identity/readiness failed",
+      "routing proxy identity/readiness failed"
+    ]
+  },
+  "service_control_last": {
+    "started_utc": "2026-12-30T23:05:52Z",
+    "finished_utc": null,
+    "ok": false,
+    "errors": [
+      "services did not stop within 20s"
+    ],
+    "actions": [
+      {
+        "action": "stop",
+        "name": "sonicpad-routing-proxy",
+        "output": "",
+        "rc": 0
+      },
+      {
+        "action": "stop",
+        "name": "sonicpad-builder",
+        "output": "",
+        "rc": 0
+      },
+      {
+        "action": "stop",
+        "name": "moonraker_service.4",
+        "output": "",
+        "rc": 0
+      },
+      {
+        "action": "stop",
+        "name": "moonraker_service.3",
+        "output": "",
+        "rc": 0
+      },
+      {
+        "action": "stop",
+        "name": "moonraker_service.2",
+        "output": "",
+        "rc": 0
+      },
+      {
+        "action": "stop",
+        "name": "moonraker_service",
+        "output": "",
+        "rc": 0
+      },
+      {
+        "action": "stop",
+        "name": "klipper_service.2",
+        "output": "",
+        "rc": 0
+      }
+    ]
+  },
+  "conclusion": "FAIL - health is unhealthy with failure_streak increasing from 107 at audit start to 437 at audit end; unknown_slots=[2], safe_to_restart=false, all service freshness counts zero, trial_result=restart_pending and restart_retry_result=deferred."
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "sonicpad-phase3n-b-post-flash-acceptance-audit/1",
+  "date_utc": "2026-12-30/2026-12-31",
+  "base_commit": "bbe766869a285cf62833e908c56325de9d9d866c",
+  "target": {
+    "hostname": "spad-d399",
+    "address": "192.168.178.70"
+  },
+  "mode": "READ_ONLY post-flash acceptance audit; no write, flash, restart, service control, POST or config change performed",
+  "overall_verdict": "NO-GO",
+  "overall_reason": "Active slot A contains RC8 rootfs, but RC8 runtime activation failed: the rc8 trial was rejected/rolled back to rc7, the RC8 overlay manifest was never migrated (old RC7 upper manifest/payload shadows the lower RC8 manifest), effective compatibility modules/init scripts are stale/old upper copies, all Moonraker instances and Klipper/builder/routing-proxy are down, health is unhealthy with restart_pending deferred, history/UI APIs are unavailable through nginx, and the failure persisted for the entire 15-minute stability window.",
+  "checks": {
+    "active_slot_A": {
+      "status": "PASS",
+      "summary": "root=/dev/mmcblk0p7 (slot A); fw_printenv bootA/rootfsA/systemAB_next=A/swu_version=1.0.6.54.28; /etc/sonicpad-release rc8; slot A SquashFS valid; slot B retains valid RC7 SquashFS.",
+      "evidence": "slot-audit.json"
+    },
+    "rc8_runtime_activation": {
+      "status": "FAIL",
+      "summary": "current=releases/rc7; rc8 trial rejected at 2026-12-30T23:05:52Z; restart_pending restart_failed:1; runtime-ready seed_version=rc8 but release=releases/rc7. RC8 release tree itself verifies OK.",
+      "evidence": "runtime-activation-audit.json"
+    },
+    "overlay_migration": {
+      "status": "FAIL",
+      "summary": "lower RC8 manifest 866b3c71\u2026 is hidden by upper RC7 manifest 9d165457\u2026; live ledger remains RC7 applied changed=0; 7/18 managed effective files differ from RC8 desired plus extra Phase3K upper shadows.",
+      "evidence": "overlay-audit.json"
+    },
+    "health": {
+      "status": "FAIL",
+      "summary": "healthy=false; failure_streak 107\u2192437; unknown_slots=[2]; safe_to_restart=false; trial_result=restart_pending; restart_retry_result=deferred; all freshness counts 0.",
+      "evidence": "health-audit.json"
+    },
+    "all_four_moonraker_instances": {
+      "status": "FAIL",
+      "summary": "7125/7126/7127/7128 connection refused in all checks and all 31 stability samples; no moonraker.py processes.",
+      "evidence": "moonraker-history-audit.json, stability/stability-samples.jsonl"
+    },
+    "klipper_mcu_connectivity": {
+      "status": "FAIL",
+      "summary": "USB serial link usb_serial_2 -> ttyUSB0 and klipper_mcu -r exist; last RC8 trial loaded/configured MCU (155 commands), but no klippy.py/UDS or Moonraker is running now, so current connectivity is unavailable.",
+      "evidence": "klipper-mcu-audit.json"
+    },
+    "ota_isolation": {
+      "status": "FAIL_RUNTIME / PASS_STATIC",
+      "summary": "marker/hosts/init/module/release-proxy hashes match RC8 manifest; routing-proxy and builder are not running; ports 8005/8070 refused; live fail-closed enforcement unavailable.",
+      "evidence": "ota-isolation-audit.json"
+    },
+    "history": {
+      "status": "FAIL",
+      "summary": "history APIs unreachable because all Moonraker instances down; SQLite DBs retained: slot1=5, slot2=5, slot3=0, slot4=0 job_history rows.",
+      "evidence": "moonraker-history-audit.json"
+    },
+    "compatibility_modules": {
+      "status": "FAIL",
+      "summary": "effective health/Qt/runtime_boot/Phase3K modules shadowed by old upper copies; klipper init scripts omit /usr/lib/sonicpad/klipper_compat; no klipper-compat status files; phase3m log lines 0.",
+      "evidence": "compatibility-audit.json, overlay-audit.json"
+    },
+    "original_ui_apis": {
+      "status": "FAIL",
+      "summary": "nginx static root HTTP 200 in 31/31 samples, but /machine/* and /settings/* via nginx return HTTP 502; direct backend :8004 answers some vendor GETs with code 0000 and reports printer 2 status 0 (disconnected).",
+      "evidence": "original-ui-api-audit.json, stability/stability-samples.jsonl"
+    },
+    "stability_15_minutes": {
+      "status": "FAIL",
+      "summary": "31 samples over 900 s (2026-12-30T23:14:01Z\u201323:29:01Z): 0/31 rc8 active, 0/31 health true, 0/31 Moonraker ports up, 31/31 restart_pending, UI root 200 31/31, UI multi_machine 0/31; failure_streak 137\u2192317; UDISK free >=4,618,534,912 bytes.",
+      "evidence": "stability/stability-summary.json, stability/stability-samples.jsonl"
+    }
+  },
+  "root_cause_findings": [
+    "Overlay migration fail: /overlay/upper/usr/lib/sonicpad/overlay-managed/current/manifest.json is still the RC7 manifest (9d165457\u2026) and shadows the RC8 lower manifest (866b3c71\u2026); the migrator reads the merged path, sees its old ledger as already applied (changed=0), and never installs the RC8 payload or RC8 desired managed files.",
+    "Effective compatibility drift: old upper copies of klipper_service* init scripts omit the klipper_compat PYTHONPATH prefix; health_supervisor, phase3f_qt_bridge_compat, runtime_boot, phase3k_multiprinter.py and moonraker_compat/sitecustomize.py are older upper versions; no klipper-compat-slot*.json exists and Phase3M log lines are absent.",
+    "Runtime trial failure: RC8 release verified and trial activated, but the trial was rejected at 23:05:52Z and rolled back to rc7; rollback restart timed out in service_control watchdog \"services did not stop within 20s\", returned before starting services, and left restart_pending (restart_failed:1). Health retries are deferred because slot 2 is unknown and services are down.",
+    "Live outage persisted for the full 15-minute monitor without recovery; no active print or updater was observed. Only nginx (2), Django runserver (3), gunicorn (1), health (1), multiprinter (1), klipper_mcu (1) and passive swupdate-progress remained."
+  ],
+  "no_write_flash_performed": true,
+  "stop_state": "NO-GO. Do not repeat flashing or restart services without owner review/approval. Preserve device state and evidence; recovery/rollback or a corrected candidate requires a separately approved phase.",
+  "evidence_files": [
+    "compatibility-audit.json",
+    "evidence-index.json",
+    "health-audit.json",
+    "klipper-mcu-audit.json",
+    "moonraker-history-audit.json",
+    "original-ui-api-audit.json",
+    "ota-isolation-audit.json",
+    "overlay-audit.json",
+    "post-flash-audit.json",
+    "runtime-activation-audit.json",
+    "slot-audit.json",
+    "stability/stability-samples.jsonl",
+    "stability/stability-summary.json"
+  ]
+}

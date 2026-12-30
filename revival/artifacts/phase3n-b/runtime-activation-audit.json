@@ -1,0 +1,44 @@
+{
+  "schema": "sonicpad-phase3n-b-runtime-activation-audit/1",
+  "rootfs_marker": {
+    "rootfs": "1.0.6.54.28-rc8",
+    "runtime": "rc8",
+    "base": "1.0.6.54.20"
+  },
+  "current": "releases/rc7",
+  "previous": "releases/rc4",
+  "runtime_ready": {
+    "release": "releases/rc7",
+    "seed_version": "rc8",
+    "time": "2026-12-30T23:05:52Z"
+  },
+  "trial_exists": false,
+  "pending_pointer_exists": false,
+  "activation_rejected": {
+    "fallback": "rc7",
+    "manifest_sha256": "cbcc2c3141e5909568b0480ba7ffe6964bdbc70ce3c8763949368b87df7e09d2",
+    "reason": "runtime trial rolled back",
+    "rejected_utc": "2026-12-30T23:05:52Z",
+    "release": "rc8",
+    "schema": "sonicpad-runtime-activation-rejected/1"
+  },
+  "restart_pending": {
+    "current": "rc7",
+    "reason": "restart_failed:1",
+    "requested_utc": "2026-12-30T23:06:13Z"
+  },
+  "release_verification": {
+    "rc8": "OK",
+    "rc7": "OK",
+    "rc4": "OK",
+    "rc6": "OK"
+  },
+  "activation_evidence": [
+    "runtime_boot.log: seed/verify rc8 OK; action=activated-trial active=rc8 previous=rc7 trial=true manifest_sha256=cbcc2c3141e5\u2026",
+    "runtime_boot.log: runtime release ready: releases/rc8",
+    "health_supervisor: trial rejected/rolled back at 2026-12-30T23:05:52Z; current now releases/rc7",
+    "service_control: restart failed (services did not stop within 20s); restart_failed:1"
+  ],
+  "rc8_runtime_active": false,
+  "conclusion": "FAIL - RC8 rootfs booted and RC8 release verified, but the runtime trial for rc8 was rejected and rolled back to rc7; rollback service restart failed and left restart_pending."
+}

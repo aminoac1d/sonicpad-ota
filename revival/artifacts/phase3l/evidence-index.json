@@ -817,6 +817,100 @@
           "sha256": "ec192a5e90f0fe7aa28f6fffb112153103adff7ee88b563b11dd7bf9db16811b"
         }
       ]
+    },
+    {
+      "id": "PHASE3N_B",
+      "kind": "phase3n-b-rc8-post-flash-acceptance",
+      "evidence_level": "LIVE_API",
+      "description": "Read-only RC8 post-flash acceptance audit (NO-GO): slot A RC8 rootfs active but runtime rolled back to rc7; overlay migration did not adopt RC8 manifest; all Moonraker/Klipper/builder/proxy down; health restart_pending; history/UI APIs unavailable; 15-minute monitor confirms persistent failure.",
+      "limitations": "Read-only audit only; no recovery/restart/write/flash performed. Incident root-cause fixes and owner-authorized recovery are required before retry. Evidence sanitized: no serial numbers, MAC addresses, user G-code names or raw device logs.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3N_B_RC8_POST_FLASH_ACCEPTANCE.md",
+          "bytes": 15486,
+          "sha256": "052885e59a6e947371ba85d77161969c22ecc5e0047874519eab1477ba760cf8"
+        },
+        {
+          "path": "revival/docs/RC8_ACCEPTANCE_CHECKLIST.md",
+          "bytes": 11372,
+          "sha256": "39d836d9e2fa3086bb5795d45d6809393a9bc2cf71a6d140933d83f3f2a4cced"
+        },
+        {
+          "path": "revival/docs/PROJECT_STATE.md",
+          "bytes": 39175,
+          "sha256": "5b5c67de5709e9a56695321dc178e03b09ad1bb8600c492d0ceb4d91e3f31333"
+        },
+        {
+          "path": "revival/docs/REMEDIATION_ROADMAP.md",
+          "bytes": 11124,
+          "sha256": "a5244e1bd42dd2a9df8bf719039b5523d6f888e456918a85bc7d8b47a1f2e90b"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/compatibility-audit.json",
+          "bytes": 5339,
+          "sha256": "eefcccbb7a856786d8e6a68cdbde0be9f835f4b8b90650eda86cd46d4f804431"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/evidence-index.json",
+          "bytes": 2751,
+          "sha256": "c5d4c5b7b1954d5dba5074ae405573cd624ce5ae58dd448e7eefb8c4d3af4a58"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/health-audit.json",
+          "bytes": 4591,
+          "sha256": "96d249a3a5bbc850ef8139fb3a3e29e32a7ed00d008dd13ab3da75b50cbd2118"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/klipper-mcu-audit.json",
+          "bytes": 1148,
+          "sha256": "7986cfdeb940f982d446baad26b5c01b56132de915abcd6f9bda54d8925fa8ef"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/moonraker-history-audit.json",
+          "bytes": 2339,
+          "sha256": "b12998ae29688168520512faaa047641c65c1cccc4045300dc2c7ac7ba54b514"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/original-ui-api-audit.json",
+          "bytes": 2768,
+          "sha256": "b2e7159d6133c3a92102c1c7c6ee606972df8cbdeadb54e80a1258bf44d2c944"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/ota-isolation-audit.json",
+          "bytes": 1559,
+          "sha256": "9e0cfe3242a128b9a4e3718b9ec38405d2c56316a73fd922ed99e02c5301c9de"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/overlay-audit.json",
+          "bytes": 11337,
+          "sha256": "1700cdbb62ca3d01f3e7a0098f00a6fca7d8b12e1e6f4ca73d14b436a72a6c03"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/post-flash-audit.json",
+          "bytes": 6584,
+          "sha256": "eb2f926effd4cea0a3d50cb287e39ff42225ca7baf4f251e4ac35e0884cc8aff"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/runtime-activation-audit.json",
+          "bytes": 1598,
+          "sha256": "1512da7a75a943d40c62b56adbb75de66e2ebf3097d9446beea9710a900f8023"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/slot-audit.json",
+          "bytes": 1320,
+          "sha256": "51f11c2c87f80bc59bbcc1ed9ac97d7a8fc01b24d0855c9ff7c042a8916fe30f"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/stability/stability-samples.jsonl",
+          "bytes": 188281,
+          "sha256": "915e6fdacaaeebcbeb8f301718aa9693643467014b0447cb7d7c189ba9d20f80"
+        },
+        {
+          "path": "revival/artifacts/phase3n-b/stability/stability-summary.json",
+          "bytes": 531,
+          "sha256": "5773a253fc9712de7ad0e4e7dd192275e623a1bbedb959f35091a065083d5e3e"
+        }
+      ]
     }
   ],
   "evidence_level_legend": {

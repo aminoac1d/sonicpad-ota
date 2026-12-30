@@ -1,0 +1,42 @@
+{
+  "schema": "sonicpad-phase3n-b-slot-audit/1",
+  "collection_utc": "2026-12-30T23:35:57Z",
+  "root_cmdline": "/dev/mmcblk0p7",
+  "bootreason": "button",
+  "active_slot": "A",
+  "active_rootfs": "rootfsA/mmcblk0p7",
+  "fw_printenv": {
+    "boot_partition": "bootA",
+    "root_partition": "rootfsA",
+    "systemAB_next": "A",
+    "swu_version": "1.0.6.54.28"
+  },
+  "active_rootfs_marker": {
+    "rootfs": "1.0.6.54.28-rc8",
+    "runtime": "rc8",
+    "base": "1.0.6.54.20"
+  },
+  "partition_superblocks": {
+    "rootfsA_mmcblk0p7": {
+      "block_size": 262144,
+      "bytes_used": 490519000,
+      "compression": 1,
+      "fragment_count": 1104,
+      "inode_count": 26538,
+      "magic": "hsqs",
+      "mkfs_time": 1798607652
+    },
+    "rootfsB_mmcblk0p8": {
+      "block_size": 262144,
+      "bytes_used": 490404003,
+      "compression": 1,
+      "fragment_count": 1102,
+      "inode_count": 26519,
+      "magic": "hsqs",
+      "mkfs_time": 1798247003
+    }
+  },
+  "slot_A_contents": "RC8 1.0.6.54.28-rc8 (valid SquashFS, physical SWU install active)",
+  "slot_B_contents": "previous valid RC7 SquashFS retained (alternate slot)",
+  "conclusion": "PASS - active slot A with RC8 rootfs; boot env and rootfs marker agree. Slot B is a valid previous slot, though runtime activation fell back to rc7 on shared UDISK."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "sonicpad-phase3n-b-ota-isolation-audit/1",
+  "static_files": {
+    "marker_sha256": "ac05284201b570fb84379a5d2f91c42d8cf8508d249f8f4a9915dee3c39c7529",
+    "marker_matches_expected": true,
+    "hosts_sha256": "448aaab2b009ae839c8c5ad230a28512168a7a585d29cc458b60eb502657e763",
+    "hosts_matches_expected": true,
+    "routing_proxy_init_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+    "routing_proxy_init_matches_expected": true,
+    "modules": {
+      "master_cxthingsboard.cpython-37.so": "3ca9da0847f3f0c00793bf61c6f3e4a3a95e50ceb3ffabc13bc9ca914096804e",
+      "multi_cxthingsboard.cpython-37.so": "4e47e9f6996d40c2b21cb60ecd93f2bfb76fbaedeb7d2d0a7648b9cba2378cdd",
+      "cxthingsboard.cpython-37.so": "2a70a30d75b8ab4f5eec368878d5902c3863874d9fd7ff4c92d9fc70972d5843"
+    },
+    "modules_match_expected": true,
+    "release_routing_proxy_sha256": "55b115cdca126f4a4f33427576d4f310a86bb00acbcd0a7c461b67f96712bda8",
+    "ota_isolation_flag_in_release_proxy": true,
+    "ota_isolation_flag_count_in_init": 2
+  },
+  "runtime": {
+    "routing_proxy_process_running": false,
+    "builder_process_running": false,
+    "proxy_health_port_8005_reachable": false,
+    "builder_health_port_8070_reachable": false,
+    "enforcement_active": false
+  },
+  "verdict": "FAIL for live acceptance - static OTA isolation policy files/hashes are present and match the RC8 manifest, but routing-proxy and builder are not running (health flags false, ports 8005/8070 refused), so fail-closed OTA enforcement is not active."
+}

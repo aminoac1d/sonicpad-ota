@@ -60,6 +60,23 @@ not contacted. See
 exact candidate, then approve and execute the physical acceptance protocol
 with explicit per-step approval. Physical gates below remain unchecked.
 
+**Phase 3N-B RC8 post-flash acceptance audit (2026-12-30/31 UTC, read-only):
+NO-GO.** RC8 rootfs is active on **slot A** (`root=/dev/mmcblk0p7`,
+`bootA`/`rootfsA`, `swu_version=1.0.6.54.28`), but the RC8 runtime trial was
+rejected and rolled back to `releases/rc7`; the RC8 overlay migration never
+ran (upper RC7 manifest `9d165457…` shadows lower RC8 manifest `866b3c71…`;
+ledger still RC7 `applied`, `changed=0`); effective compatibility/init files
+are stale upper copies; all four Moonraker instances and
+Klipper/builder/routing-proxy are down; health is `healthy=false` with
+`unknown_slots=[2]`, failure streak 107→437, `trial_result=restart_pending`;
+history APIs are unreachable; original UI APIs return HTTP 502 via nginx.
+15-minute monitor (31 samples, `23:14:01Z–23:29:01Z`) showed 0/31 rc8 active,
+0/31 healthy, 0/31 Moonraker ports up, 31/31 `restart_pending`. **Do not repeat
+flashing or restart services without owner approval; owner-authorized recovery
+and corrective release are required.** See
+[PHASE3N_B_RC8_POST_FLASH_ACCEPTANCE.md](PHASE3N_B_RC8_POST_FLASH_ACCEPTANCE.md)
+and `artifacts/phase3n-b/`.
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
@@ -95,7 +112,9 @@ and recovery remain owner-gated and untested.
 ## D. Release
 - [ ] Reconcile final proofs with exact artifact hashes, publish compatibility and restrictions honestly. No public release or merge without owner approval; keep raw vendor-containing artifacts private pending distribution/licensing review.
 
-**Phase 3N stop state:** all Section C physical gates and the Section D release
-decision remain unchecked. No device contact, USB media write, flash, reboot,
-cloud enablement, automatic recovery enablement or public release occurred.
-Owner review of the exact private RC8 candidate is required before Phase 3N-B.
+**Phase 3N-B stop state:** the physical acceptance attempt was audited
+read-only and returned **NO-GO**; all Section C physical gates and the Section
+D release decision remain unchecked. No write, recovery, service restart,
+USB media write, reboot, cloud enablement, automatic recovery enablement or
+public release was performed by this audit. Owner-authorized recovery and a
+corrected overlay/restart fix are required before any retry.
