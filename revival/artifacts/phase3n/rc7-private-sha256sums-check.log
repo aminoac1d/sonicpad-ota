@@ -1,0 +1,14 @@
+./evidence/img-rc7-manifest.json: OK
+./evidence/rc7-final-audit.json: OK
+./evidence/rc7-release-scan.json: OK
+./evidence/rc7-release-scan.log: OK
+./evidence/rootfs-rc7-manifest.json: OK
+./evidence/swu-rc7-manifest.json: OK
+./evidence/swu-rc7-minimal-manifest.json: OK
+./full/config.ini: OK
+./full/t800-sonic_lcd-ab_1.0.6.54.27.swu: OK
+./img/t800-sonic_lcd_uart0-1.0.6.54.27.img: OK
+./minimal/config.ini: OK
+./minimal/t800-sonic_lcd-ab_1.0.6.54.27.swu: OK
+./rootfs/rc7.sqsh: OK
+./rootfs/release-rc7.tar.gz: OK

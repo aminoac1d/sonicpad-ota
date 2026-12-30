@@ -170,7 +170,9 @@ def main(argv=None):
                 "expected two awuboot image entries in official descriptor")
         desc_text = AWUBOOT_ENTRY.sub("", desc_text)
         require("awuboot" not in desc_text, "awuboot entry still present")
-    if version.endswith(".27"):
+    if version.endswith(".28"):
+        label, schema = "RC8", "sonicpad-phase3n-swu/1"
+    elif version.endswith(".27"):
         label, schema = "RC7", "sonicpad-phase3i-swu/1"
     elif version.endswith(".26"):
         label, schema = "RC6", "sonicpad-phase3h-swu/1"

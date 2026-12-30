@@ -822,9 +822,44 @@ def _rollback_trial_locked(root):
     restore(root, root / ".phase3-pending")
     trial.unlink()
     sync_dir(root)
+    sync_runtime_ready(root)
     _mark_rejected(root, failed_release, failed_manifest, fallback,
                    data.get("last_error") or "runtime trial rolled back")
     return data.get("old_current")
+
+
+def sync_runtime_ready(root):
+    """Refresh the diagnostic runtime-ready release after a pointer rollback.
+
+    runtime_boot.sh writes this marker at boot.  When health or an explicit
+    rollback switches current without rebooting, keep the marker content
+    truthful instead of leaving the failed release name until the next boot.
+    The seed_version line and time field are rewritten atomically; the marker
+    remains a diagnostic file, not the pointer of record.
+    """
+    root = Path(root)
+    marker = root / "state/runtime-ready"
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    try:
+        seed = ""
+        for line in marker.read_text(encoding="utf-8").splitlines():
+            if line.startswith("seed_version="):
+                seed = line + "\n"
+                break
+        current = raw_link_value(root, "current")
+        if not current:
+            return False
+        body = "release=releases/%s\n%stime=%s\n" % (
+            current, seed, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        tmp = marker.parent / (".runtime-ready.%d" % os.getpid())
+        tmp.write_text(body, encoding="utf-8")
+        os.chmod(str(tmp), 0o644)
+        os.replace(str(tmp), str(marker))
+        sync_dir(marker.parent)
+        return True
+    except Exception:
+        return False
 
 
 def rollback_trial(root, allow_device=False):
@@ -862,6 +897,7 @@ def rollback(root, allow_device=False):
               checked=current_valid)
         (root / ".phase3-pending").unlink()
         sync_dir(root)
+        sync_runtime_ready(root)
         _mark_rejected(root, current, failed_manifest, previous,
                        "explicit rollback to previous release")
         return previous

@@ -1,0 +1,35 @@
+{
+  "defective_historical_rc7_reused": false,
+  "historical_packages_modified": false,
+  "historical_private_bundle": "H:\\Ai projects\\SonicPad\\artifacts\\phase3c\\private\\rc7",
+  "historical_rc7_hashes": {
+    "full_swu_sha256": "8e191c101201de3d9336fdecc70233fae50328907572643ffb97db662395963b",
+    "minimal_swu_sha256": "cf47a1013187820a7190a76025f3fe6dd49b41d9b285266433fcfbf217e7212f",
+    "phoenix_img_sha256": "8e85f62d53b9f09dfd9471ae34fa4b7a354403b2da6e2ee6b52edbce98d3b56e",
+    "release_archive_sha256": "f2d2e65f3d04b2f20c7045c9adb1494ed6f7c617401e871ef12c6ef793d8e660",
+    "rootfs_sha256": "a439ed6a656e745c4ce6900c7d94db95036d49caa0e0718f86eecf75a2dbf666"
+  },
+  "overlay_hash_reconciliation": {
+    "added_known_shadow_hashes": {
+      "usr/lib/sonicpad/health_supervisor.py": [
+        "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb"
+      ],
+      "usr/lib/sonicpad/runtime_boot.sh": [
+        "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df",
+        "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636"
+      ]
+    },
+    "live_ledger_manifest_sha256": "5445b3d08352b9c73a675ce9839ab5a717404dc5395616653235e8833c820d41",
+    "live_manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+    "phase3k_live_managed_hashes_accepted_by_rc8": "18/18",
+    "rc7_packaged_payload_hashes_accepted_by_rc8": "18/18",
+    "reason": "RC7 packaged runtime_boot and Phase3J live health/runtime_boot hashes were documented but missing from RC8 known-shadow lists; without them a real RC7 upgrade conflicts on those files. Added and regression-tested."
+  },
+  "reexecuted_sha256sums": {
+    "entries_ok": 14,
+    "entries_total": 14,
+    "log": "revival/artifacts/phase3n/rc7-private-sha256sums-check.log",
+    "ok": true
+  },
+  "schema": "sonicpad-phase3n-rc7-reconciliation/1"
+}

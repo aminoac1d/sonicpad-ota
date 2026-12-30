@@ -128,6 +128,8 @@ KNOWN_SHADOWS = {
     ],
     "usr/lib/sonicpad/health_supervisor.py": [
         "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
+        # Phase 3J live BootGuide compatibility hotfix (health_supervisor).
+        "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
     ],
     "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": [
         "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
@@ -140,6 +142,10 @@ KNOWN_SHADOWS = {
     ],
     "usr/lib/sonicpad/runtime_boot.sh": [
         "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e",
+        # Packaged RC7 desired runtime_boot.sh (transactional activation block).
+        "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df",
+        # Phase 3J live BootGuide compatibility hotfix (runtime_boot.sh).
+        "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
     ],
     "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": [
         "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",

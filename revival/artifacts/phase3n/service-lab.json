@@ -1,0 +1,246 @@
+{
+  "files_list": {
+    "json": {
+      "result": [
+        {
+          "modified": 1798608058.8736417,
+          "path": "rc8-lab-dwell.gcode",
+          "permissions": "rw",
+          "size": 1200000
+        }
+      ]
+    },
+    "ok": true,
+    "seconds": 0.022,
+    "status": 200
+  },
+  "history_list": {
+    "json": {
+      "result": {
+        "count": 0,
+        "jobs": []
+      }
+    },
+    "ok": true,
+    "seconds": 0.017,
+    "status": 200
+  },
+  "history_list_objs": {
+    "json": {
+      "result": {
+        "count": 0,
+        "jobs": []
+      }
+    },
+    "ok": true,
+    "seconds": 0.036,
+    "status": 200
+  },
+  "history_totals": {
+    "json": {
+      "result": {
+        "auxiliary_totals": [],
+        "job_totals": {
+          "longest_job": 0.0,
+          "longest_print": 0.0,
+          "total_filament_used": 0.0,
+          "total_jobs": 0.0,
+          "total_print_time": 0.0,
+          "total_time": 0.0
+        }
+      }
+    },
+    "ok": true,
+    "seconds": 0.01,
+    "status": 200
+  },
+  "kind": "isolated-arm64-service-lab",
+  "klipper_uds_ready": true,
+  "launch": {
+    "host_mcu": {
+      "alive": true,
+      "pty_link": "/dev/pts/0"
+    }
+  },
+  "logs": {
+    "host_mcu": "",
+    "klipper": "",
+    "moonraker": "thon/bin/python3.12 /opt/phase3n-release/moonraker/moonraker/moonraker.py -d /mnt/UDISK/.sonicpad_moonraker/slot1 -c /mnt/UDISK/printer_config/moonraker.conf -l /mnt/UDISK/printer_logs/moonraker.log\nmsgspec_enabled: False\nuvloop_enabled: False\n[confighelper.py:read_file()] - Configuration File '/mnt/UDISK/printer_config/moonraker.conf' parsed, total size: 419 B\n[server.py:add_log_rollover_item()] - \n#################### Moonraker Configuration ####################\n\n[server]\nhost = 127.0.0.1\nport = 7125\nklippy_uds_address = /tmp/klippy_uds\n\n[authorization]\ntrusted_clients = \n\t127.0.0.1\n\t::1\ncors_domains = \n\thttp://127.0.0.1:8000\n\n[file_manager]\nconfig_path = /mnt/UDISK/printer_config\nlog_path = /mnt/UDISK/printer_logs\n\n[data_store]\ntemperature_store_size = 600\ngcode_store_size = 1000\n\n[machine]\nprovider = none\nvalidate_service = False\nvalidate_config = False\n\n[history]\n\n[octoprint_compat]\n\n#################################################################\nAll Configuration Files:\n/mnt/UDISK/printer_config/moonraker.conf\n#################################################################\n[server.py:load_component()] - Component (secrets) loaded\n[server.py:load_component()] - Component (template) loaded\n[server.py:load_component()] - Component (klippy_connection) loaded\n[application.py:__init__()] - Detected Tornado Version 6.5.8\n[server.py:load_component()] - Component (application) loaded\n[server.py:load_component()] - Component (websockets) loaded\n[server.py:add_log_rollover_item()] - Loading Sqlite database provider. Sqlite Version: 3.55.0\n[server.py:add_log_rollover_item()] - Created default SQL table namespace_store\n[server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 0\n[server.py:load_component()] - Component (database) loaded\n[server.py:load_component()] - Component (dbus_manager) loaded\n[file_manager.py:__init__()] - Using File System Observer: inotify\n[server.py:add_warning()] - [file_manager]: Option 'config_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/\n[server.py:add_warning()] - [file_manager]: Option 'log_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/\n[server.py:load_component()] - Component (file_manager) loaded\n[database.py:register_table()] - Creating table authorized_users...\n[authorization.py:__init__()] - Authorization Configuration Loaded\nTrusted Clients:\n127.0.0.1\n::1\nCORS Domains:\nhttp://127\\.0\\.0\\.1:8000\n[server.py:load_component()] - Component (authorization) loaded\n[server.py:load_component()] - Component (klippy_apis) loaded\n[server.py:add_log_rollover_item()] - \nSystem Info:\n\n***python***\n  version: (3, 12, 16, 'final', 0)\n  version_string: 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]\n\n***cpu_info***\n  cpu_count: 36\n  bits: 64bit\n  processor: aarch64\n  cpu_desc: ARMv8 Processor rev 0 (v8l)\n  serial_number: \n  hardware_desc: \n  model: \n  total_memory: 8126336\n  memory_units: kB\n\n***sd_info***\n\n***distribution***\n  name: Embedded Linux 1.0 (alive)\n  id: openwrt\n  version: 1.0\n  version_parts: {'major': '1', 'minor': '0', 'build_number': ''}\n  like: \n  codename: alive\n  release_info: {'name': 'Embedded Linux', 'version_id': '1.0', 'codename': 'alive', 'id': 'openwrt'}\n  kernel_version: 6.18.40.1-microsoft-standard-WSL2\n\n***virtualization***\n  virt_type: none\n  virt_identifier: none\n\n***network***\n\n***canbus***\n\n***Allowed Services***\n  klipper_mcu\n  webcamd\n  MoonCord\n  KlipperScreen\n  moonraker-telegram-bot\n  moonraker-obico\n  sonar\n  crowsnest\n  octoeverywhere\n  ratos-configurator\n[server.py:load_component()] - Component (shell_command) loaded\n[machine.py:__init__()] - Using System Provider: none\n[server.py:add_log_rollover_item()] - Module libcamera unavailable, import failed\n[phase3k_moonraker_compat.py:patched_init()] - phase3k: Creality multi-printer Moonraker endpoints restored\n[server.py:load_component()] - Component (machine) loaded\n[server.py:load_component()] - Component (data_store) loaded\n[proc_stats.py:__init__()] - Unable to find 'vcgencmd', throttle checking disabled\n[proc_stats.py:_get_cpu_thermal_file()] - Monitoring temperature using default thermal zone\n[server.py:load_component()] - Component (proc_stats) loaded\n[server.py:load_component()] - Component (job_state) loaded\n[server.py:load_component()] - Component (job_queue) loaded\n[database.py:register_table()] - Creating table job_history...\n[database.py:register_table()] - Creating table job_totals...\n[history.py:migrate()] - Migrating history totals from moonraker namespace...\n[server.py:load_component()] - Component (history) loaded\n[server.py:load_component()] - Component (http_client) loaded\n[server.py:load_component()] - Component (announcements) loaded\n[server.py:load_component()] - Component (webcam) loaded\n[server.py:load_component()] - Component (extensions) loaded\n[server.py:load_component()] - Component (octoprint_compat) loaded\n[server.py:_initialize_component()] - Performing Component Post Init: [database]\n[server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]\n[dbus_manager.py:component_init()] - Unable to Connect to D-Bus\n[server.py:_initialize_component()] - Performing Component Post Init: [authorization]\n[server.py:_initialize_component()] - Performing Component Post Init: [machine]\n[machine.py:update_usb_ids()] - Fetching latest usb.ids file...\n[machine.py:validation_init()] - Installation version in database up to date\n[machine.py:update_usb_ids()] - Failed to retrieve usb.ids file\n[server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]\n[server.py:_initialize_component()] - Performing Component Post Init: [history]\n[server.py:_initialize_component()] - Performing Component Post Init: [announcements]\n[server.py:_initialize_component()] - Performing Component Post Init: [webcam]\n[server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]\n[extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/mnt/UDISK/.sonicpad_moonraker/slot1/comms/moonraker.sock'\n[server.py:start_server()] - Starting Moonraker on (127.0.0.1, 7125), Hostname: <lab-host>\n[application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup\n[authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1\n[klippy_connection.py:_do_connect()] - Klippy Connection Established\n[server.py:add_log_rollover_item()] - Klipper Version: v0.14.0+c9559fa\n[klippy_connection.py:_save_path_info()] - Updated Stored Klipper Source Path: /opt/phase3n-release/klipper\n[klippy_connection.py:_save_path_info()] - Updated Stored Klipper Python Path: /opt/phase3n-release/python/bin/python3.12\n[klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed\n[klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed\n[job_state.py:_handle_started()] - Job state initialized: standby\n[klippy_connection.py:_check_ready()] - Klippy ready\n[file_manager.py:get_file_list()] - Updating File List <gcodes>...\n[klippy_apis.py:start_print()] - Requesting Job Start, filename = rc8-lab-dwell.gcode\n[announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': [Errno -2] Name or service not known\n[data_store.py:_init_sensors()] - No sensors found\n[klippy_apis.py:pause_print()] - Requesting job pause...\n[announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': [Errno -2] Name or service not known\n[shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled\n\n[shell_command.py:_check_proc_success()] - Command (/opt/phase3n-release/python/bin/python3.12 /opt/phase3n-release/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-l14fa440.json) successfully finished\n[klippy_apis.py:resume_print()] - Requesting job resume...\n[klippy_apis.py:cancel_print()] - Requesting job cancel...\n"
+  },
+  "network_isolation": "unshare -n network namespace with loopback only; no external interface",
+  "objects_query": {
+    "json": {
+      "result": {
+        "eventtime": 35563.8946848,
+        "status": {
+          "display_status": {
+            "message": null,
+            "progress": 0.0
+          },
+          "print_stats": {
+            "filament_used": 0.0,
+            "filename": "",
+            "info": {
+              "current_layer": null,
+              "total_layer": null
+            },
+            "message": "",
+            "print_duration": 0.0,
+            "state": "standby",
+            "total_duration": 0.0
+          },
+          "virtual_sdcard": {
+            "file_path": null,
+            "file_position": 0,
+            "file_size": 0,
+            "is_active": false,
+            "progress": 0.0
+          }
+        }
+      }
+    },
+    "ok": true,
+    "seconds": 0.064,
+    "status": 200
+  },
+  "ok": true,
+  "print_control": {
+    "cancel": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 1.415,
+      "status": 200
+    },
+    "pause": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 1.361,
+      "status": 200
+    },
+    "resume": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.022,
+      "status": 200
+    },
+    "start": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.037,
+      "status": 200
+    },
+    "state_after_cancel": "cancelled",
+    "state_after_pause": "paused",
+    "state_after_resume": "printing",
+    "state_after_start": "printing",
+    "states": [
+      {
+        "state": "printing",
+        "t": 1798608091.465
+      },
+      {
+        "state": "paused",
+        "t": 1798608093.07
+      },
+      {
+        "state": "printing",
+        "t": 1798608095.88
+      },
+      {
+        "state": "cancelled",
+        "t": 1798608097.532
+      }
+    ]
+  },
+  "processes_alive": {
+    "host_mcu": true,
+    "klipper": true,
+    "moonraker": true
+  },
+  "schema": "sonicpad-phase3n-rc8-service-lab/1",
+  "server_info": {
+    "json": {
+      "result": {
+        "api_version": [
+          1,
+          5,
+          0
+        ],
+        "api_version_string": "1.5.0",
+        "components": [
+          "secrets",
+          "template",
+          "klippy_connection",
+          "jsonrpc",
+          "internal_transport",
+          "application",
+          "websockets",
+          "database",
+          "dbus_manager",
+          "file_manager",
+          "authorization",
+          "klippy_apis",
+          "shell_command",
+          "machine",
+          "data_store",
+          "proc_stats",
+          "job_state",
+          "job_queue",
+          "history",
+          "http_client",
+          "announcements",
+          "webcam",
+          "extensions",
+          "octoprint_compat"
+        ],
+        "failed_components": [],
+        "klippy_connected": true,
+        "klippy_state": "ready",
+        "missing_klippy_requirements": [],
+        "moonraker_version": "v0.11.0+985c1d0",
+        "registered_directories": [
+          "config",
+          "logs",
+          "gcodes",
+          "config_examples",
+          "docs"
+        ],
+        "warnings": [
+          "[file_manager]: Option 'config_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/",
+          "[file_manager]: Option 'log_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/"
+        ],
+        "websocket_count": 0
+      }
+    },
+    "ok": true,
+    "seconds": 0.013,
+    "status": 200
+  },
+  "service_logs": {
+    "klipper": "Starting Klippy...\nArgs: ['/opt/phase3n-release/klipper/klippy/klippy.py', '/mnt/UDISK/printer_config/printer.cfg', '-d', '/opt/phase3n-release/dict/klipper.dict', '-o', '/mnt/UDISK/printer_logs/klipper.devicestate', '-a', '/tmp/klippy_uds', '-I', '/tmp/klippy_input', '-l', '/mnt/UDISK/printer_logs/klipper.log']\nGit version: 'v0.14.0+c9559fa'\nBranch: ?\nRemote: ?\nTracked URL: ?\nCPU: 36 core ARMv8 Processor rev 0 (v8l)\nDevice: ?\nLinux: Linux version 6.18.40.1-microsoft-standard-WSL2 (root@71c659030f6c) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Fri Jul 31 22:12:15 UTC 2026\nPython: '3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]'\nStart printer at Wed Dec 30 05:21:05 2026 (1798608065.9 35541.2)\n===== Config file =====\n[mcu]\nserial = /tmp/klipper_host_mcu\n\n[printer]\nkinematics = none\nmax_velocity = 300\nmax_accel = 3000\n\n[virtual_sdcard]\npath = /mnt/UDISK/.crealityprint/upload\n\n[pause_resume]\n\n[display_status]\n=======================\nLoaded MCU 'mcu' 149 commands (?-20261219_115737-<lab-host> / gcc: (Ubuntu 15.2.0-16ubuntu1) 15.2.0 binutils: (GNU Binutils for Ubuntu) 2.46)\nMCU 'mcu' config: ADC_MAX=4095 CLOCK_FREQ=50000000 MCU=linux PCA9685_MAX=4096 PWM_MAX=32768 STATS_SUMSQ_BASE=256 STEPPER_STEP_BOTH_EDGE=1\nMCU 'mcu' kconfig: 'CONFIG_MACH_LINUX=y\\n'\nSending MCU 'mcu' printer configuration...\nConfigured MCU 'mcu' (500 moves)\nwebhooks client 132290943056976: New connection\nwebhooks client 132290943056976: Client info {'program': 'Moonraker', 'version': 'v0.11.0+985c1d0'}\nwebhooks: registering remote method 'shutdown_machine' for connection id: 132290943056976\nwebhooks: registering remote method 'reboot_machine' for connection id: 132290943056976\nwebhooks: registering remote method 'pause_job_queue' for connection id: 132290943056976\nwebhooks: registering remote method 'start_job_queue' for connection id: 132290943056976\nStarting SD card print (position 0)\nReactor 35565.427 busy for 1.374 with:\n- '_phase3m_work_handler (phase3m_klipper_compat.py:1545)'\nReactor 35566.796 busy for 1.363 with:\n- '_phase3m_work_handler (phase3m_klipper_compat.py:1545)'\nReactor 35568.150 busy for 1.348 with:\n- '_phase3m_work_handler (phase3m_klipper_compat.py:1545)'\nExiting SD card print (position 24576)\nStarting SD card print (position 24576)\nReactor 35569.834 busy for 1.396 with:\n- '_phase3m_work_handler (phase3m_klipper_compat.py:1545)'\nReactor 35571.212 busy for 1.372 with:\n- '_phase3m_work_handler (phase3m_klipper_compat.py:1545)'\nReactor 35572.613 busy for 1.397 with:\n- '_phase3m_work_handler (phase3m_klipper_compat.py:1545)'\nExiting SD card print (position 49152)\n",
+    "moonraker": "d default SQL table namespace_store\n2026-12-30 05:21:23,884 [server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 0\n2026-12-30 05:21:23,899 [server.py:load_component()] - Component (database) loaded\n2026-12-30 05:21:24,900 [server.py:load_component()] - Component (dbus_manager) loaded\n2026-12-30 05:21:25,779 [file_manager.py:__init__()] - Using File System Observer: inotify\n2026-12-30 05:21:25,850 [server.py:add_warning()] - [file_manager]: Option 'config_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/\n2026-12-30 05:21:25,858 [server.py:add_warning()] - [file_manager]: Option 'log_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/\n2026-12-30 05:21:25,872 [server.py:load_component()] - Component (file_manager) loaded\n2026-12-30 05:21:26,214 [database.py:register_table()] - Creating table authorized_users...\n2026-12-30 05:21:26,231 [authorization.py:__init__()] - Authorization Configuration Loaded\nTrusted Clients:\n127.0.0.1\n::1\nCORS Domains:\nhttp://127\\.0\\.0\\.1:8000\n2026-12-30 05:21:26,249 [server.py:load_component()] - Component (authorization) loaded\n2026-12-30 05:21:26,270 [server.py:load_component()] - Component (klippy_apis) loaded\n2026-12-30 05:21:26,815 [server.py:add_log_rollover_item()] - \nSystem Info:\n\n***python***\n  version: (3, 12, 16, 'final', 0)\n  version_string: 3.12.16 (main, Dec 15 2026, 20:41:41) [Clang 23.1.3 ]\n\n***cpu_info***\n  cpu_count: 36\n  bits: 64bit\n  processor: aarch64\n  cpu_desc: ARMv8 Processor rev 0 (v8l)\n  serial_number: \n  hardware_desc: \n  model: \n  total_memory: 8126336\n  memory_units: kB\n\n***sd_info***\n\n***distribution***\n  name: Embedded Linux 1.0 (alive)\n  id: openwrt\n  version: 1.0\n  version_parts: {'major': '1', 'minor': '0', 'build_number': ''}\n  like: \n  codename: alive\n  release_info: {'name': 'Embedded Linux', 'version_id': '1.0', 'codename': 'alive', 'id': 'openwrt'}\n  kernel_version: 6.18.40.1-microsoft-standard-WSL2\n\n***virtualization***\n  virt_type: none\n  virt_identifier: none\n\n***network***\n\n***canbus***\n\n***Allowed Services***\n  klipper_mcu\n  webcamd\n  MoonCord\n  KlipperScreen\n  moonraker-telegram-bot\n  moonraker-obico\n  sonar\n  crowsnest\n  octoeverywhere\n  ratos-configurator\n2026-12-30 05:21:26,823 [server.py:load_component()] - Component (shell_command) loaded\n2026-12-30 05:21:26,824 [machine.py:__init__()] - Using System Provider: none\n2026-12-30 05:21:26,860 [server.py:add_log_rollover_item()] - Module libcamera unavailable, import failed\n2026-12-30 05:21:26,865 [phase3k_moonraker_compat.py:patched_init()] - phase3k: Creality multi-printer Moonraker endpoints restored\n2026-12-30 05:21:26,866 [server.py:load_component()] - Component (machine) loaded\n2026-12-30 05:21:26,877 [server.py:load_component()] - Component (data_store) loaded\n2026-12-30 05:21:26,884 [proc_stats.py:__init__()] - Unable to find 'vcgencmd', throttle checking disabled\n2026-12-30 05:21:26,887 [proc_stats.py:_get_cpu_thermal_file()] - Monitoring temperature using default thermal zone\n2026-12-30 05:21:26,890 [server.py:load_component()] - Component (proc_stats) loaded\n2026-12-30 05:21:26,897 [server.py:load_component()] - Component (job_state) loaded\n2026-12-30 05:21:26,914 [server.py:load_component()] - Component (job_queue) loaded\n2026-12-30 05:21:26,923 [database.py:register_table()] - Creating table job_history...\n2026-12-30 05:21:26,928 [database.py:register_table()] - Creating table job_totals...\n2026-12-30 05:21:26,931 [history.py:migrate()] - Migrating history totals from moonraker namespace...\n2026-12-30 05:21:26,946 [server.py:load_component()] - Component (history) loaded\n2026-12-30 05:21:27,092 [server.py:load_component()] - Component (http_client) loaded\n2026-12-30 05:21:27,114 [server.py:load_component()] - Component (announcements) loaded\n2026-12-30 05:21:27,127 [server.py:load_component()] - Component (webcam) loaded\n2026-12-30 05:21:27,138 [server.py:load_component()] - Component (extensions) loaded\n2026-12-30 05:21:27,164 [server.py:load_component()] - Component (octoprint_compat) loaded\n2026-12-30 05:21:27,171 [server.py:_initialize_component()] - Performing Component Post Init: [database]\n2026-12-30 05:21:27,199 [server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]\n2026-12-30 05:21:27,214 [dbus_manager.py:component_init()] - Unable to Connect to D-Bus\n2026-12-30 05:21:27,214 [server.py:_initialize_component()] - Performing Component Post Init: [authorization]\n2026-12-30 05:21:27,221 [server.py:_initialize_component()] - Performing Component Post Init: [machine]\n2026-12-30 05:21:27,229 [machine.py:update_usb_ids()] - Fetching latest usb.ids file...\n2026-12-30 05:21:27,246 [machine.py:validation_init()] - Installation version in database up to date\n2026-12-30 05:21:27,297 [machine.py:update_usb_ids()] - Failed to retrieve usb.ids file\n2026-12-30 05:21:27,325 [server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]\n2026-12-30 05:21:27,325 [server.py:_initialize_component()] - Performing Component Post Init: [history]\n2026-12-30 05:21:27,398 [server.py:_initialize_component()] - Performing Component Post Init: [announcements]\n2026-12-30 05:21:27,415 [server.py:_initialize_component()] - Performing Component Post Init: [webcam]\n2026-12-30 05:21:27,425 [server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]\n2026-12-30 05:21:27,439 [extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/mnt/UDISK/.sonicpad_moonraker/slot1/comms/moonraker.sock'\n2026-12-30 05:21:27,444 [server.py:start_server()] - Starting Moonraker on (127.0.0.1, 7125), Hostname: <lab-host>\n2026-12-30 05:21:27,453 [application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup\n2026-12-30 05:21:27,482 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1\n2026-12-30 05:21:27,710 [klippy_connection.py:_do_connect()] - Klippy Connection Established\n2026-12-30 05:21:27,975 [server.py:add_log_rollover_item()] - Klipper Version: v0.14.0+c9559fa\n2026-12-30 05:21:27,977 [klippy_connection.py:_save_path_info()] - Updated Stored Klipper Source Path: /opt/phase3n-release/klipper\n2026-12-30 05:21:27,978 [klippy_connection.py:_save_path_info()] - Updated Stored Klipper Python Path: /opt/phase3n-release/python/bin/python3.12\n2026-12-30 05:21:28,057 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed\n2026-12-30 05:21:28,062 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed\n2026-12-30 05:21:28,308 [job_state.py:_handle_started()] - Job state initialized: standby\n2026-12-30 05:21:28,591 [klippy_connection.py:_check_ready()] - Klippy ready\n2026-12-30 05:21:28,652 [file_manager.py:get_file_list()] - Updating File List <gcodes>...\n2026-12-30 05:21:28,674 [klippy_apis.py:start_print()] - Requesting Job Start, filename = rc8-lab-dwell.gcode\n2026-12-30 05:21:29,584 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': [Errno -2] Name or service not known\n2026-12-30 05:21:30,095 [data_store.py:_init_sensors()] - No sensors found\n2026-12-30 05:21:31,473 [klippy_apis.py:pause_print()] - Requesting job pause...\n2026-12-30 05:21:31,624 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': [Errno -2] Name or service not known\n2026-12-30 05:21:32,093 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled\n\n2026-12-30 05:21:32,312 [shell_command.py:_check_proc_success()] - Command (/opt/phase3n-release/python/bin/python3.12 /opt/phase3n-release/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-l14fa440.json) successfully finished\n2026-12-30 05:21:33,079 [klippy_apis.py:resume_print()] - Requesting job resume...\n2026-12-30 05:21:35,888 [klippy_apis.py:cancel_print()] - Requesting job cancel...\n"
+  },
+  "storage": {
+    "free_bytes": 2146189312,
+    "total_bytes": 2147483648,
+    "used_bytes": 1294336
+  },
+  "webcams_list": {
+    "json": {
+      "result": {
+        "webcams": []
+      }
+    },
+    "ok": true,
+    "seconds": 0.01,
+    "status": 200
+  }
+}

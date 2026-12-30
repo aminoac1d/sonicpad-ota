@@ -1,6 +1,8 @@
 # RC8 acceptance checklist — draft gates (not approval)
 
-All unchecked until linked to exact evidence. Phase 3L does not build RC8 or perform physical operations.
+Checked boxes below are limited to the offline evidence linked in Phase 3N
+(or named historical phase). Physical gates and final release remain unchecked
+and require separate owner approval.
 
 **Phase 3L audit (2026-12-28):** audit executed and published in
 [PHASE3L_AUDIT_REPORT.md](PHASE3L_AUDIT_REPORT.md); 113-row matrix at
@@ -44,34 +46,42 @@ cloud reporting remain unavailable/blocked or disabled; no live/device/network/
 camera/physical action or RC8 packaging occurred. See
 [PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md](PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md).
 
-**Next owner-gated milestone (Phase 3N — not authorized here):** deploy an
-approved candidate and execute the physical acceptance protocol with explicit
-per-step owner approval: camera/LIDA/SLR availability and privacy gates,
-physical power-loss/filament/print/pause/thermal/motion/multi-MCU checks,
-live history/total-time and overlay/hash verification. Keep automatic recovery
-disabled until model qualification; keep external cloud disabled until owner
-privacy approval.
+**Phase 3N RC8 private candidate (2026-12-30, offline only):** private RC8
+`1.0.6.54.28` built, audited and rehearsed in disposable ARM64 chroots; **NOT
+released, installed or flashed**. Rootfs/SWUs/IMG/release plus manifests and
+SHA256SUMS are in `H:\Ai projects\SonicPad\artifacts\phase3c\private\rc8`.
+Offline checks: 247 tools tests OK (skipped=1), 24 proxy OK, 49/49 real
+Klipper catalog OK; audit ok; release scan 0 unresolved; 6/6 overlay and 3/3
+runtime rehearsal cases OK; loopback-only Klipper/Moonraker service lab ready
+with simulated print pause/resume/cancel. The repaired live RC7 device was
+not contacted. See
+[PHASE3N_RC8_CANDIDATE_REPORT.md](PHASE3N_RC8_CANDIDATE_REPORT.md) and
+`artifacts/phase3n/`. **Next owner-gated milestone (Phase 3N-B):** review the
+exact candidate, then approve and execute the physical acceptance protocol
+with explicit per-step approval. Physical gates below remain unchecked.
 
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
 - [ ] Investigate and disposition every P2/P3 and stock feature gap; record any scope exceptions explicitly with owner.
-- [ ] Confirm latest repaired RC7 source and live signatures, incorporate all fixes including 9020557, 7f9d22f, 448ff928 or verified successors into a reproducible candidate. **Partly evidenced:** 190b64f synced/pushed; live hashes mostly match, but `phase3f_qt_bridge_compat.py` live is stale (`1538e6a1…` vs source `01f2075b…`); no rebuilt candidate exists (SYSTEM-019/020).
-- [ ] Approved remediation and full offline regression suite with real component tests, negative paths, direct init execution and realistic overlay/rollback rehearsal. Recreate missing test fixtures; document exclusions.
-- [ ] Original UI preserved; complete stock feature matrix revalidated, including onboarding, firmware tools, multi-printer, printing, calibration, cameras, data, system and recovery.
+- [x] Confirm latest repaired RC7 source and live signatures, incorporate all fixes including 9020557, 7f9d22f, 448ff928 or verified successors into a reproducible candidate. **Offline candidate only:** RC8 built from `b0eae4a` + Phase 3N changes; packages current Qt adapter `01f2075b…`; live Phase 3K and RC7 packaged overlay hashes accepted 18/18; live device unchanged (SYSTEM-019/020 PARTIAL).
+- [x] Approved remediation and full offline regression suite with real component tests, negative paths, direct init execution and realistic overlay/rollback rehearsal. Recreate missing test fixtures; document exclusions. **Offline only:** 247 tools tests OK (skipped=1), 24 proxy OK, 49/49 real Klipper catalog OK, 7 new Phase 3N tests; overlay/runtime chroot rehearsals and isolated ARM64 service lab passed; fixture/limitations documented in Phase 3N report.
+- [ ] Original UI preserved; complete stock feature matrix revalidated, including onboarding, firmware tools, multi-printer, printing, calibration, cameras, data, system and recovery. **Static matrix packed/audited in RC8; original vendor UI browser flow and physical hardware checks remain owner gates.**
 
 Phase 3L baseline evidence (not a release pass): 193 tools tests OK
 (skipped=1), 24 routing-proxy tests OK, real pinned Klipper loader 49/49 ready
 or migrated catalog configs OK; live read-only snapshot reported rc7 active,
-overlay applied, health true, one registered slot2 on USB2/7126. Physical
-printing, heating, motion, cables, cameras, multi-MCU, batch printing, power
-loss, factory reset and recovery remain owner-gated and untested in 3L.
+overlay applied, health true, one registered slot2 on USB2/7126. Phase 3N
+offline candidate elevated the regression baseline to 247 tools tests OK
+(skipped=1), 24 proxy OK, 49/49 catalog OK. Physical printing, heating,
+motion, cables, cameras, multi-MCU, batch printing, power loss, factory reset
+and recovery remain owner-gated and untested.
 
 ## B. Package and offline acceptance (future approval)
-- [ ] Versioned release manifest, pinned runtime/source/MCU toolchains, all audited hotfixes, clean seed and full managed overlay hashes; no private data.
-- [ ] Produce full USB SWU + matching config.ini, conditional minimal SWU, PC/FEL PhoenixSuit IMAGEWTY IMG (both rootfs slots); verify SHA-256, stock validation, config manifest roundtrip, immutable payloads, env CRC, V checksums, partition capacity, payload identity.
-- [ ] Rehearse installations on disposable copies for stock clean state, prior RC6/RC7, stale/shared overlay, failed activation, interrupted migration, actual native init invocation and runtime fallback. Prove no other user files altered.
-- [ ] State exact slot effects, no automatic A/B fallback, IMG overwrites both slots; preserve stock recovery and encrypted backups. Do not reinstall defective historical RC7 package.
+- [x] Versioned release manifest, pinned runtime/source/MCU toolchains, all audited hotfixes, clean seed and full managed overlay hashes; no private data. **Offline evidence:** RC8 rootfs/tree/release/SWU/IMG manifests, build-inputs/source-hashes, audit and release scan 0 unresolved; private vendor files remain outside Git.
+- [x] Produce full USB SWU + matching config.ini, conditional minimal SWU, PC/FEL PhoenixSuit IMAGEWTY IMG (both rootfs slots); verify SHA-256, stock validation, config manifest roundtrip, immutable payloads, env CRC, V checksums, partition capacity, payload identity. **Offline evidence:** both SWUs passed stock `swupdate --check`; IMG audit verified 8 V-checksums, 2 env CRCs, 26 immutable segments, both rootfs payloads, 46,350,336 B headroom. Physical burn/install remains unchecked.
+- [x] Rehearse installations on disposable copies for stock clean state, prior RC6/RC7, stale/shared overlay, failed activation, interrupted migration, actual native init invocation and runtime fallback. Prove no other user files altered. **Offline evidence:** 6/6 overlay cases, 3/3 runtime cases (clean/rc7/rc4), actual `/etc/init.d/sonicpad-runtime start` dispatch, unknown-hash conflict fail-closed, rollback/rejected-once/no-retry, user/legacy sentinels unchanged; existing interrupted-transaction tests pass.
+- [x] State exact slot effects, no automatic A/B fallback, IMG overwrites both slots; preserve stock recovery and encrypted backups. Do not reinstall defective historical RC7 package. **Offline evidence:** `rc8-slot-effects.json` and manifests; historical RC7 bundle rechecked 14/14 and untouched; no physical slot write.
 
 ## C. Physical gates (separate owner approval per destructive operation)
 - [ ] Verify device idle/all slots known, current data backup needed and verified, recovery resources and FEL entry, exact approved artifact/USB identity/hash. No blind flashing.
@@ -84,3 +94,8 @@ loss, factory reset and recovery remain owner-gated and untested in 3L.
 
 ## D. Release
 - [ ] Reconcile final proofs with exact artifact hashes, publish compatibility and restrictions honestly. No public release or merge without owner approval; keep raw vendor-containing artifacts private pending distribution/licensing review.
+
+**Phase 3N stop state:** all Section C physical gates and the Section D release
+decision remain unchecked. No device contact, USB media write, flash, reboot,
+cloud enablement, automatic recovery enablement or public release occurred.
+Owner review of the exact private RC8 candidate is required before Phase 3N-B.

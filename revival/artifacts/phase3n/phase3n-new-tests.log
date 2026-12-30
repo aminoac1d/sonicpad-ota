@@ -1,0 +1,13 @@
+test_rc8_installer_writes_rc8_markers_and_schema (test_phase3n_rc8.RC8BootArchitecture.test_rc8_installer_writes_rc8_markers_and_schema) ... ok
+test_versioned_markers_and_unsupported_release (test_phase3n_rc8.RC8BootArchitecture.test_versioned_markers_and_unsupported_release) ... ok
+test_wrapper_requires_recovery_template (test_phase3n_rc8.RC8BuildDefaults.test_wrapper_requires_recovery_template) ... phase3_build_rc8.py: --recovery-template is required for the RC8 IMG
+ok
+test_wrapper_sets_rc8_version_schemas_and_architecture (test_phase3n_rc8.RC8BuildDefaults.test_wrapper_sets_rc8_version_schemas_and_architecture) ... ok
+test_documented_phase3k_live_managed_hashes_are_accepted_or_current (test_phase3n_rc8.RC8OverlayLivePatterns.test_documented_phase3k_live_managed_hashes_are_accepted_or_current) ... ok
+test_rc7_packaged_and_phase3j_live_hashes_are_known_shadows (test_phase3n_rc8.RC8OverlayLivePatterns.test_rc7_packaged_and_phase3j_live_hashes_are_known_shadows) ... ok
+test_trial_rollback_updates_runtime_ready_release_atomically (test_phase3n_rc8.RC8RollbackMarker.test_trial_rollback_updates_runtime_ready_release_atomically) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.576s
+
+OK

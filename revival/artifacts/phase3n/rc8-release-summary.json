@@ -1,0 +1,203 @@
+{
+  "artifacts": {
+    "full/config.ini": {
+      "bytes": 195,
+      "sha256": "37503350d8ef35a3eb7eecf92a4b838f39ed809d15cb6c2c6de108db34b8c88c"
+    },
+    "full/t800-sonic_lcd-ab_1.0.6.54.28.swu": {
+      "bytes": 502510080,
+      "md5": "10ed977e11ff83589ad4fc462f9bb049",
+      "sha256": "f9b15224569821295153d0720014a5390e82f74963c2040c7ebeae3ac2f90d5b"
+    },
+    "img/t800-sonic_lcd_uart0-1.0.6.54.28.img": {
+      "bytes": 1010450432,
+      "sha256": "21d952bca18cf0de06115ccdc8ed71b4cfe47289521bf60253e3f35c7002ee56"
+    },
+    "minimal/config.ini": {
+      "bytes": 195,
+      "sha256": "23c0eead5ea233aadc76cc84e526d1659e420f963618a08be0e4c66024e9b125"
+    },
+    "minimal/t800-sonic_lcd-ab_1.0.6.54.28.swu": {
+      "bytes": 501493760,
+      "md5": "05f5a2cbdf24be7371e6fabea7570b5b",
+      "sha256": "16c420fb90fd3168b1b006f53df6da722a755a5a846decaedec0459fd2ff7343"
+    },
+    "rootfs/rc8.sqsh": {
+      "bytes": 490520576,
+      "sha256": "091e492950fd361679b1c8eb5327fb893ece4f3838c00d348394dd6064cc45b6"
+    },
+    "rootfs/release-rc8.tar.gz": {
+      "bytes": 103284312,
+      "sha256": "e1faec8c4214aacd327486ac84ef9584bb80665d9758618924e4e700e80eac06"
+    }
+  },
+  "base_commit": "b0eae4a",
+  "build_inputs": {
+    "base_commit": "b0eae4a",
+    "bootguide_assets": {
+      "asset_files": 20,
+      "directory_assets": 2,
+      "models": 50
+    },
+    "bootguide_manifest_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+    "candidate_commit_note": "Phase 3N candidate tooling/evidence commit on branch phase2d/native-builder-corrections; see git log",
+    "official_swu_extraction": {
+      "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+      "sw_description_sha256": "fc0d1a75b772dcb45abc92b8812085502a9f48d230f9233c2e32b55df3d76f86",
+      "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+    },
+    "private_bundle_location": "H:\\Ai projects\\SonicPad\\artifacts\\phase3c\\private\\rc8",
+    "recovery_template_sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7",
+    "runtime_bundle_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+    "runtime_pins": {
+      "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "python_sha256": "3f586c9162b48998394204cd1f95c5fcdcedc5aa0a250130691779804a39d202",
+      "runtime_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+      "source_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03"
+    },
+    "schema": "sonicpad-phase3n-rc8-build-inputs/1",
+    "stock_reference": {
+      "archive_bytes": 407166234,
+      "archive_sha256": "c3fe60aba85ce73b6cfcd98380608097932cafa54b8819fa40366fe21ab41293",
+      "label": "Official Creality Sonic Pad V1.0.6.54.20",
+      "reference": "revival/artifacts/phase3l/evidence/stock-reference-freeze.json"
+    },
+    "toolchain": {
+      "build_tool": "revival/tools/phase3_build_rc8.py -> phase3_build_rc4.py -> rootfs/swu/img builders",
+      "host": "WSL Ubuntu Linux x86_64; Python 3.14.4 for build/rehearsal orchestration",
+      "stock_validation": "stock swupdate v2019.11.0 --check passed both SWUs; config.ini plugin roundtrip verified by builder",
+      "target": "ARM64/aarch64 chroot with vendor Python 3.7.8 and staged Python 3.12.16 runtime"
+    }
+  },
+  "candidate_status": "PRIVATE ACCEPTANCE CANDIDATE - OFFLINE GO for owner review/physical validation; NOT RELEASED/FLASHED",
+  "created_utc": "2026-12-30T06:50:00Z",
+  "limitations": [
+    "offline-only candidate audit; physical install/boot/print/camera/recovery not performed",
+    "CAM-006/007/008 LIDA/SLR/AI motion hooks remain blocked/disabled",
+    "standard local camera/timelapse source paths remain; hardware not exercised",
+    "external cloud reporting disabled; local diagnostic bridge only",
+    "automatic power-loss recovery policy not shipped/qualified",
+    "one previous project release rollback + alternate slot only; legacy V1.11.04 not retained"
+  ],
+  "offline_validation": {
+    "audit_ok": true,
+    "new_phase3n_tests": "7 OK",
+    "overlay_rehearsals": "6/6 cases OK",
+    "real_klipper_catalog": "49/49 OK with pinned Klipper helper",
+    "release_scan_ok": true,
+    "routing_proxy_tests": "24 OK",
+    "runtime_rehearsals": "3/3 cases OK",
+    "service_lab": "ready; loopback-only; print printing->paused->printing->cancelled",
+    "tools_tests": "247 OK (skipped=1)"
+  },
+  "package_slot_effects": {
+    "full": {
+      "automatic_boot_fallback": false,
+      "from_boot": {
+        "A": {
+          "active_root_after": "mmcblk0p8",
+          "boot_partition_after": "bootB",
+          "branch": "now_A_next_B",
+          "note": "overwrites slot B with the new release; slot A retains the prior release",
+          "previous_project_release_slot": "A",
+          "root_partition_after": "rootfsB",
+          "systemAB_next_after": "B",
+          "target_slot": "B",
+          "untouched_slot": "A",
+          "writes_boot": "/dev/by-name/bootB",
+          "writes_rootfs": "/dev/by-name/rootfsB",
+          "writes_uboot": true
+        },
+        "B": {
+          "active_root_after": "mmcblk0p7",
+          "boot_partition_after": "bootA",
+          "branch": "now_B_next_A",
+          "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+          "previous_project_release_slot": "B",
+          "root_partition_after": "rootfsA",
+          "systemAB_next_after": "A",
+          "target_slot": "A",
+          "untouched_slot": "B",
+          "writes_boot": "/dev/by-name/bootA",
+          "writes_rootfs": "/dev/by-name/rootfsA",
+          "writes_uboot": true
+        }
+      },
+      "legacy_slot_a_preserved_from_bootB": false,
+      "schema": "sonicpad-swu-slot-effects/1",
+      "source": "generated sw-description branches and bootenv values"
+    },
+    "minimal": {
+      "automatic_boot_fallback": false,
+      "from_boot": {
+        "A": {
+          "active_root_after": "mmcblk0p8",
+          "boot_partition_after": "bootB",
+          "branch": "now_A_next_B",
+          "note": "overwrites slot B with the new release; slot A retains the prior release",
+          "previous_project_release_slot": "A",
+          "root_partition_after": "rootfsB",
+          "systemAB_next_after": "B",
+          "target_slot": "B",
+          "untouched_slot": "A",
+          "writes_boot": "/dev/by-name/bootB",
+          "writes_rootfs": "/dev/by-name/rootfsB",
+          "writes_uboot": false
+        },
+        "B": {
+          "active_root_after": "mmcblk0p7",
+          "boot_partition_after": "bootA",
+          "branch": "now_B_next_A",
+          "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+          "previous_project_release_slot": "B",
+          "root_partition_after": "rootfsA",
+          "systemAB_next_after": "A",
+          "target_slot": "A",
+          "untouched_slot": "B",
+          "writes_boot": "/dev/by-name/bootA",
+          "writes_rootfs": "/dev/by-name/rootfsA",
+          "writes_uboot": false
+        }
+      },
+      "legacy_slot_a_preserved_from_bootB": false,
+      "schema": "sonicpad-swu-slot-effects/1",
+      "source": "generated sw-description branches and bootenv values"
+    },
+    "phoenix_img": {
+      "active_root_after": "mmcblk0p7",
+      "automatic_boot_fallback": false,
+      "boots_slot": "A",
+      "note": "standalone factory/recovery image; overwrites both slots and boots slot A. It is not a rollback-preserving update and does not retain legacy V1.11.04.",
+      "overwrites": [
+        "both boot.fex",
+        "both rootfs.fex",
+        "boot_package.fex",
+        "both env.fex"
+      ],
+      "overwrites_slots": [
+        "A",
+        "B"
+      ],
+      "preserves_previous_project_release_slot": false,
+      "rollback_slot": null,
+      "schema": "sonicpad-phoenix-img-slot-effects/1"
+    }
+  },
+  "private_bundle": "H:\\Ai projects\\SonicPad\\artifacts\\phase3c\\private\\rc8",
+  "private_sha256sums": "SHA256SUMS (covers full/minimal pairs, IMG, rootfs, release archive and evidence)",
+  "release": "rc8",
+  "rootfs_headroom_bytes": 46350336,
+  "rootfs_partition_limit_bytes": 536870912,
+  "rootfs_version": "1.0.6.54.28-rc8",
+  "sanitized_evidence": "revival/artifacts/phase3n/",
+  "schema": "sonicpad-phase3n-rc8-release-summary/1",
+  "slot_effects": {
+    "automatic_boot_fallback": false,
+    "legacy_v11104": "not retained by RC8 USB SWU or PhoenixSuit IMG",
+    "overlay": "shared persistent overlay requires version-aware migration; unknown/user files are preserved or fail closed",
+    "ownership": "USB SWU writes inactive slot only; IMG overwrites both slots and boots A; no physical write was performed",
+    "recovery_policy": "automatic power-loss recovery policy is not shipped or qualified; stays disabled",
+    "rollback_contract": "one previous project runtime release via current/previous on shared UDISK plus the untouched alternate slot; not legacy V1.11.04"
+  },
+  "version": "1.0.6.54.28"
+}

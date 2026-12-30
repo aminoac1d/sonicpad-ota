@@ -1,0 +1,63 @@
+{
+  "base_commit": "b0eae4a",
+  "created_utc": "2026-12-30T06:50:00Z",
+  "files": {
+    "revival/tools/phase3_build_rc4.py": {
+      "bytes": 5997,
+      "sha256": "35f9d524b42f8d15eebb6d7aca69d8de7c2d453fba1a746a6deae63f2295e268"
+    },
+    "revival/tools/phase3_build_rc8.py": {
+      "bytes": 1600,
+      "sha256": "484781cfe0a1450e99b43d6790858c84b2e88e0c1719da9bc31be98d3e3d7ac3"
+    },
+    "revival/tools/phase3_release.py": {
+      "bytes": 39344,
+      "sha256": "5043f2e257c882d83edf1970de2b15a3bafd7b1bba03e27b636148ef48252f1b"
+    },
+    "revival/tools/phase3_rootfs.py": {
+      "bytes": 41570,
+      "sha256": "e2206f2a4c6f3fcc48fdbae68f65fc68de157c3d7695c7f7ee1e07e042d6a9e3"
+    },
+    "revival/tools/phase3_swu.py": {
+      "bytes": 13667,
+      "sha256": "54432831b159c67ae8563f1a7b40b46805f9014728a6a7fbdee421cfe9546769"
+    },
+    "revival/tools/phase3d_release_scan.py": {
+      "bytes": 4760,
+      "sha256": "d188dd08bd350f773ebf0db04a02d61862f8e23d21bf0640859ae188fe218623"
+    },
+    "revival/tools/phase3h_overlay_migration.py": {
+      "bytes": 29016,
+      "sha256": "d402136dcdaf79f4656efefba77f63fb442688c12cbe3e27708c94c6b08e3bd9"
+    },
+    "revival/tools/phase3h_phoenix_img.py": {
+      "bytes": 27511,
+      "sha256": "9dac3069153ab78dcd6c4d2494dde76a26984c28253797024a357a4fb24ea425"
+    },
+    "revival/tools/phase3h_rc7_boot.py": {
+      "bytes": 11778,
+      "sha256": "1e83052b61ae1f4f475a9a9804d9f0cad4c34c4a7b21d6acfb1e1118ac85b497"
+    },
+    "revival/tools/phase3j_bootguide_hotfix.py": {
+      "bytes": 17643,
+      "sha256": "ca6b0f0d4cbe9d01f4bca33ea396f379b6e837e1ee30150827e2c9e869012f74"
+    },
+    "revival/tools/phase3n_rc8_audit.py": {
+      "bytes": 27231,
+      "sha256": "dfc063862f9d96792b2482f12bb983674e1c1858f3dd6a5541d1728bfb1ec618"
+    },
+    "revival/tools/phase3n_rc8_rehearsals.py": {
+      "bytes": 29380,
+      "sha256": "9df9499be76c41729736dd6bb2c454ed144ef6d1603e63146a6072a6fe1c5a3b"
+    },
+    "revival/tools/phase3n_rc8_service_lab.py": {
+      "bytes": 14715,
+      "sha256": "18f515b6514590745588068eabdbbb85c2a3e16ef4c94c79f217034c0a4496a3"
+    },
+    "revival/tools/test_phase3n_rc8.py": {
+      "bytes": 7413,
+      "sha256": "80f76c5b572cbaae2f192448c50beacdeaf9357d8b076c1b79c776b4a28359c7"
+    }
+  },
+  "schema": "sonicpad-phase3n-source-hashes/1"
+}

@@ -1,9 +1,9 @@
 {
   "schema": "sonicpad-phase3l-feature-inventory/2",
-  "stage": "AUDIT_EXECUTED_OWNER_REVIEW_PENDING",
+  "stage": "OFFLINE_RC8_CANDIDATE_BUILT_OWNER_REVIEW_PENDING",
   "baseline_commit": "190b64fadc29ca33bb94b9e2dceaeddae45a2390",
   "stock_version": "1.0.6.54.20",
-  "candidate": "Live repaired RC7 (rootfs 1.0.6.54.27-rc7, runtime rc7) read-only snapshot 2026-12-27T21:00Z; source baseline 190b64f; one registered printer on USB2/7126 at snapshot",
+  "candidate": "Private RC8 acceptance candidate 1.0.6.54.28-rc8 (offline build/audit only; live device remains repaired RC7 snapshot 2026-12-27T21:00Z)",
   "note": "Audit executed against actual stock source and safe live read-only snapshot. Candidate statuses are scoped: PASS only where the stated evidence and contract are satisfied; PARTIAL/UNTESTED/FAIL are not passes. No fixes or RC8 build were performed. Historical physical evidence is labelled and not treated as a current physical pass.",
   "features": [
     {
@@ -993,7 +993,8 @@
         "PHASE3K",
         "CAND-PROBE",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -1003,7 +1004,7 @@
       ],
       "dependencies": [],
       "test_method": "phase3l_audit_checks.py offline probes on current health_supervisor.py code (identical hash e9f718c7... live); no device state changed.",
-      "observed_result": "Phase 3M/3M.1 expected-offline vs real-error semantics remain intact and were revalidated in the Phase 3M.2 full suite (240 tools tests). healthy stays false for expected offline, infrastructure_ok/trial eligibility stay separate, and real errors/busy/unknown/missing compat still fail safe. Live candidate trial rehearsal remains the owner-approved deployment gate.",
+      "observed_result": "Phase 3M/3M.1 expected-offline vs real-error semantics remain green in the 247-test Phase 3N suite; candidate chroot rehearsal activated rc8 from rc7/rc4, rejected only the failed trial and refreshed runtime-ready on rollback. healthy stays false for expected offline, infrastructure_ok/trial eligibility stay separate, and busy/unknown/real-error gates remain fail-safe. Live candidate trial rehearsal remains an owner gate.",
       "severity": "NONE",
       "remediation": "Owner-approved live candidate trial/rollback rehearsal; do not force healthy=true.",
       "approval_gate": "Owner-approved live candidate rehearsal; no live deployment in M2",
@@ -1011,7 +1012,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "regression revalidated with compat integration; live rehearsal pending",
-      "phase3m2_status_note": "regression revalidated; live rehearsal pending"
+      "phase3m2_status_note": "regression revalidated; live rehearsal pending",
+      "phase3n_status_note": "semantics revalidated in 247-test suite + runtime rehearsals; physical trial pending"
     },
     {
       "id": "PRINT-001",
@@ -1180,12 +1182,13 @@
         "STOCK-KLIPPER",
         "STOCK-SRC",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "static stock UI + stock/RC7 Klipper symbol comparison; no G-code sent.",
-      "observed_result": "Phase 3M.1 corrected UI trace and optional M600/PAUSE compatibility remain; Phase 3M.2 covers local lifecycle/diagnostic events for pause, resume, cancel, runout and print summary without contact with cloud or vendor HTTP. Physical filament park/swap/pinch test remains pending.",
+      "observed_result": "Phase 3M.1 corrected UI trace and optional M600/PAUSE compatibility remain green in the 247-test suite and are packaged in RC8; Phase 3M.2 local lifecycle/diagnostic events remain local-only with cloud disabled. Physical filament park/swap/pinch test remains pending.",
       "severity": "P1",
       "remediation": "Supervised physical filament/material-break test; no live deployment.",
       "approval_gate": "Owner-approved supervised physical filament test",
@@ -1193,7 +1196,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "corrected UI trace; optional M600 conditional; physical test pending",
-      "phase3m2_status_note": "local pause/cancel/runout events covered offline; physical gate remains"
+      "phase3m2_status_note": "local pause/cancel/runout events covered offline; physical gate remains",
+      "phase3n_status_note": "candidate includes offline fixes; physical filament test pending"
     },
     {
       "id": "PRINT-007",
@@ -1306,12 +1310,13 @@
         "STOCK-KLIPPER",
         "STOCK-SRC",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "stock UI flow extraction + stock/RC7 Klipper symbol comparison; no runout print test.",
-      "observed_result": "PAUSE/RESUME material-break recovery remains; M2 adds local key605 runout event capture on the canonical filament sensor hook and keeps cloud/vendor upload disabled. Physical runout/filament recovery and sensor hardware tests remain pending.",
+      "observed_result": "PAUSE/RESUME material-break recovery and M2 local key605 runout event capture remain green and are packaged in RC8 with cloud/vendor upload disabled. Physical runout/filament recovery and sensor hardware tests remain pending.",
       "severity": "P1",
       "remediation": "Physical runout/material-break test; keep cloud reporting scope decision separate.",
       "approval_gate": "Owner-approved physical runout/filament test",
@@ -1319,7 +1324,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "offline workflow covered; physical runout gate remains",
-      "phase3m2_status_note": "local runout event hook tested; physical gate remains"
+      "phase3m2_status_note": "local runout event hook tested; physical gate remains",
+      "phase3n_status_note": "candidate includes offline fixes; physical runout test pending"
     },
     {
       "id": "PRINT-011",
@@ -1341,12 +1347,13 @@
         "STOCK-KLIPPER",
         "STOCK-SRC",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "stock source locations + RC7 symbol absence; live read-only flag check; no power loss induced.",
-      "observed_result": "Phase 3M.1 transactional recovery remains default-disabled and is preserved. Phase 3M.2 extends checkpoint config identity with the full recursive include closure (macros, homing, mesh/geometry files); tests reject changed included files, missing/recursive includes and conflicting kinematics/MCU values. No model qualification or physical recovery was performed.",
+      "observed_result": "Phase 3M.1 transactional recovery remains default-disabled and is packaged without any auto-recovery policy; audit confirms no qualified recovery policy is shipped. Phase 3M.2 recursive include-closure identity remains green in the 247-test suite. Physical power-loss recovery remains untested.",
       "severity": "P1",
       "remediation": "Owner-approved model policy (safe_z/clearance) and supervised physical recovery acceptance; keep automatic recovery disabled until then.",
       "approval_gate": "Owner policy + supervised physical power-loss test",
@@ -1354,7 +1361,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "offline transaction/policy safety implemented; physical gate remains",
-      "phase3m2_status_note": "config closure identity added/tested; recovery remains disabled by default"
+      "phase3m2_status_note": "config closure identity added/tested; recovery remains disabled by default",
+      "phase3n_status_note": "candidate ships no auto-recovery policy; physical power-loss test pending"
     },
     {
       "id": "PRINT-012",
@@ -2063,19 +2071,21 @@
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "AI detection/print control remains blocked and is not enabled. Stock LIDA hooks require /dev/ttyLaser and a vendor AI/laser stack; the preserved rootfs is missing plugins.ai_app_laser, plugins.ai_test_flow_detect, plugins.laser_xy_cal and plugins.orbbec, and no AI service/hardware was available. M2 capability status reports unavailable/blocked explicitly with auto_pause_enabled=false; no fake AI output or print-state change.",
+      "observed_result": "AI detection/print control remains blocked and is not enabled in RC8. Stock LIDA hooks require /dev/ttyLaser and missing vendor plugins (ai_app_laser, ai_test_flow_detect, laser_xy_cal, orbbec); RC8 audit confirms no AI/recovery policy or cloud path adds control. M2 capability status stays unavailable/blocked with auto_pause_enabled=false; no fake AI output or print-state change.",
       "severity": "P2",
       "remediation": "Separate owner-approved LIDA qualification: obtain complete vendor plugins/AI contract and hardware, perform safety/privacy review; never auto-pause from unvalidated AI.",
       "approval_gate": "Owner LIDA hardware/AI/safety/privacy qualification; blocked in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m2_status_note": "exact missing-plugin/hardware blocker recorded; disabled"
+      "phase3m2_status_note": "exact missing-plugin/hardware blocker recorded; disabled",
+      "phase3n_status_note": "RC8 keeps AI/LIDA blocked; hardware/vendor stack remains absent"
     },
     {
       "id": "NET-001",
@@ -2393,7 +2403,8 @@
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "PHASE3K"
+        "PHASE3K",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2403,13 +2414,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Current live is running rc7 with healthy supervisor (sample_count 4690) and active compatibility processes; Phase 3K previously verified a full reboot/startup. 3L did not reboot/start/stop services (prohibited).",
+      "observed_result": "RC8 candidate chroot boot via direct /etc/init.d/sonicpad-runtime start (real shebang/rc.common), overlay migration, seed, fallback and reboot passed. Isolated ARM64 Klipper/Moonraker with stock host-MCU simulator reached klippy ready and local print/pause/resume/cancel. Stock procd/PID1, GPIO/PWM/serial hardware and a physical cold boot were not exercised.",
       "severity": "UNTRIAGED",
       "remediation": "Owner-approved full cold boot of next candidate.",
       "approval_gate": "Owner-approved reboot/service test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline chroot boot + isolated Klipper/Moonraker/API lab; physical cold boot/procd gate remains"
     },
     {
       "id": "SYSTEM-004",
@@ -2428,18 +2440,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Read-only process/state snapshot shows expected compatibility processes and clean current health; logs were not exhaustively read and no service restart/crash-recovery test was run in 3L.",
+      "observed_result": "RC8 isolated ARM64 service lab started pinned Klipper and Moonraker and served loopback APIs; logs were bounded and no unexpected child exited. Stock service restart/crash recovery, full four-printer stack and physical log/hardware behavior were not re-run on final image.",
       "severity": "UNTRIAGED",
       "remediation": "Owner-approved log/crash/restart test on next candidate.",
       "approval_gate": "Owner-approved service restart test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "single-instance isolated service startup/API evidence only; restart/crash and physical gates remain"
     },
     {
       "id": "SYSTEM-005",
@@ -2459,7 +2473,8 @@
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "PHASE3K"
+        "PHASE3K",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2469,13 +2484,14 @@
       ],
       "dependencies": [],
       "test_method": "live read-only overlay ledger/manifest; baseline Phase 3I tests.",
-      "observed_result": "Live overlay ledger is applied (changed=0), manifest SHA-256 9d165457... matches the current manifest, and Phase 3I overlay migration/crash/unknown-hash tests pass in baseline. 3L made no overlay writes; prior live full reboot after refresh reported no migration warning.",
+      "observed_result": "Phase 3I live overlay evidence remains historical. RC8 offline overlay rehearsals passed for clean upper (0 changes), RC7 packaged and Phase3K live repaired overlays (12 changes each), RC6 (4 changes), RC4 routing-proxy shadow (1 change), rollback restoration and unknown-hash fail-closed conflict; user/legacy sentinels stayed unchanged.",
       "severity": "NONE",
       "remediation": "",
       "approval_gate": "",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "RC8 overlay rehearsals 6/6 OK on disposable overlayfs; live device unchanged"
     },
     {
       "id": "SYSTEM-006",
@@ -2495,7 +2511,8 @@
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "CAND-PROBE"
+        "CAND-PROBE",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2505,13 +2522,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Phase 3I tests cover seed activation/commit/fallback/rejected trial and RC7 live current pointer; no trial/activation was performed in 3L. The MULTI-009 offline-printer trial-rollback defect is a separate open P1.",
+      "observed_result": "RC8 real-vendor-Python chroot rehearsals passed for empty-UDISK factory seed (direct active rc8, stale ready replaced, reboot stable), rc7 and rc4 prior releases (trial rc8 activated), rollback to prior release with rejected-once marker, runtime-ready refresh and reboot staying on prior release. Health expected-offline/real-error/busy/unknown gates pass in the 247-test suite; no physical trial was run.",
       "severity": "UNTRIAGED",
-      "remediation": "Fix/review health/trial semantics (MULTI-009) before using a trial for RC8; owner-approved activation rehearsal on disposable copy.",
-      "approval_gate": "Owner-approved install/rollback rehearsal",
+      "remediation": "Owner-approved physical install/trial/rollback rehearsal; keep rejected manifest non-retry behavior.",
+      "approval_gate": "Owner-approved physical install/rollback rehearsal; no flash in 3N",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "factory seed, rc7/rc4 trial/rollback/rejected/reboot rehearsals passed offline"
     },
     {
       "id": "SYSTEM-007",
@@ -2554,25 +2572,27 @@
         "STOCK-DELTA",
         "PHASE3I"
       ],
-      "candidate_status": "UNTESTED",
+      "candidate_status": "PARTIAL",
       "evidence_level": "OFFLINE",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
-      "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock factory reset/reseed scripts are preserved and Phase 3I offline policy/tests exist; factory reset and offline runtime reseed were not performed (destructive/prohibited in 3L).",
+      "test_method": "offline chroot rehearsal with empty UDISK tmpfs, stale runtime-ready marker and fresh RC8 seed; physical factory reset/reseed prohibited.",
+      "observed_result": "Offline factory-reset empty-UDISK rehearsal seeded RC8 via the real vendor runtime manager, replaced a stale runtime-ready marker, reported releases/rc8 and stayed stable over a second boot. Physical factory reset, stock reset tooling and PC/FEL reseed remain untested and separately gated.",
       "severity": "P1",
-      "remediation": "Separate owner approval with verified backups, exact reset scope and recovery resources.",
-      "approval_gate": "Explicit owner approval for destructive factory reset/reseed",
+      "remediation": "Separate owner approval with verified backups, exact reset scope and recovery resources; keep physical factory reset gated.",
+      "approval_gate": "Explicit owner approval for destructive physical factory reset/reseed (not performed)",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline empty-UDISK reseed rehearsal passed; physical factory reset still gated"
     },
     {
       "id": "SYSTEM-009",
@@ -2621,7 +2641,8 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2631,13 +2652,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "RC7 OTA isolation is test-covered in baseline (deny/commands/hosts/ThingsBoard port patch/manual SWU allowlist) and live routing proxy process is running with the policy flag; no OTA method was invoked in 3L because real cloud contact/upgrade activation is prohibited. Manual SWU was not reinstalled.",
+      "observed_result": "RC8 audit verifies OTA isolation enabled in the final rootfs and overlay payload, with the fail-closed routing-proxy flag and stock manual USB allowlist preserved. The isolated service lab used a loopback-only network namespace and did not invoke OTA; real cloud/host behavior and TLS/OTA live probes remain physical owner gates.",
       "severity": "UNTRIAGED",
       "remediation": "Mock-only running-proxy capability probe or separately approved offline test; keep policy fail-closed.",
       "approval_gate": "No real OTA/cloud contact; owner approval for any update test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "OTA isolation verified in final candidate offline; no live OTA/cloud/TLS network probe"
     },
     {
       "id": "SYSTEM-011",
@@ -2656,7 +2678,8 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2666,13 +2689,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock manual USB full SWU/config.ini packaging and allowlist are preserved; RC7 packages exist in prior artifacts but no USB install or boot was performed in 3L; historical RC7 packages are defective and must not be reinstalled.",
+      "observed_result": "RC8 private candidate provides versioned full USB SWU + config.ini, conditional minimal SWU and IMG with offline stock/audit validation. No USB media was written, no device was contacted and no installation or boot was performed; historical defective RC7 packages remain preserved but unused.",
       "severity": "P1",
-      "remediation": "Build fresh approved candidate packages, then separate owner-approved single USB install on a backed-up device.",
-      "approval_gate": "Explicit owner approval; never reinstall defective historical RC7; no install in 3L",
+      "remediation": "Owner review and separately approved single physical USB install from the verified RC8 full package on a backed-up device; minimal SWU requires separate approval; never reinstall historical defective RC7.",
+      "approval_gate": "Explicit owner approval for physical USB install; no USB/flash in 3N",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "candidate packages built/audited offline; physical USB installation untested"
     },
     {
       "id": "SYSTEM-012",
@@ -2722,7 +2746,8 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2732,13 +2757,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "SWU descriptor manifests show A/B slot effects (inactive slot write; no automatic boot fallback) and previous pointer rc4 exists; no bootenv/A/B write was performed in 3L. IMG would overwrite both slots (not run).",
+      "observed_result": "RC8 SWU slot-effect manifests show inactive-slot writes for full and minimal packages, no automatic boot fallback, and preserved prior project release only in the untouched alternate slot; IMG slot effects show both slots overwritten and boot A. Offline audit verified both SWUs/IMG and rootfs identity; no bootenv/partition write was performed.",
       "severity": "UNTRIAGED",
       "remediation": "Owner-approved A/B install/fallback rehearsal on disposable device/slots only.",
       "approval_gate": "Explicit owner approval; no partition writes in 3L",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline slot-effect and package audit; physical A/B boot and recovery pending"
     },
     {
       "id": "SYSTEM-014",
@@ -2757,7 +2783,8 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [
         {
@@ -2767,13 +2794,14 @@
       ],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock recovery resources and PhoenixSuit/FEL guidance are preserved; PhoenixSuit/FEL detection is not proof of a successful burn and no PC/cable/FEL burn was attempted in 3L.",
+      "observed_result": "RC8 standalone PhoenixSuit IMAGEWTY v3 IMG built offline from the official recovery template; audit verified entry integrity, 8 V-checksums, env CRCs, 26 immutable segments, both rootfs payloads and partition fit. No PC/FEL burn, recovery tooling run or media write was performed.",
       "severity": "UNTRIAGED",
       "remediation": "Owner-approved PC/FEL burn and recovery test on a recovery unit; exact artifact hashes and backup first.",
       "approval_gate": "Explicit owner approval for destructive PC/FEL recovery test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline IMG build/audit only; physical PC/FEL burn/recovery pending"
     },
     {
       "id": "SYSTEM-015",
@@ -2793,18 +2821,20 @@
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "PHASE3K"
+        "PHASE3K",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Prior verified backups/restoration records exist and offline rollback/overlay tests pass; no failed/interrupted flash or restore was physically performed in 3L. Recovery capability remains a physical gate, not a tested pass.",
+      "observed_result": "RC8 overlay rehearsals covered unknown custom-hash fail-closed conflict, rollback restoration, interrupted-transaction regression tests and rejected runtime trials; no interrupted flash or physical restore was performed. Stock recovery resources and backup guidance remain preserved.",
       "severity": "P0",
       "remediation": "Owner-approved interrupted-flash/restore drill with verified stock recovery resources; do not risk the only repaired pad.",
       "approval_gate": "Explicit owner approval; physical recovery test separately gated",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline migration/rollback/rejection rehearsals; physical interrupted-flash restore pending"
     },
     {
       "id": "SYSTEM-016",
@@ -2824,18 +2854,20 @@
         "CAND-CROSSWALK",
         "PHASE3I",
         "PHASE3H",
-        "PHASE3K"
+        "PHASE3K",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "RC6/RC7 release artifacts and offline audit manifests exist; current source has later Phase 3I/J/K fixes and the live device is repaired via overlays, not a rebuilt package. No RC8 build was performed in 3L.The old published RC7 images are explicitly defective and must not be reinstalled.",
+      "observed_result": "RC8 private candidate built as rootfs 1.0.6.54.28-rc8, release archive, full and minimal SWUs with config.ini, and IMG. Audit verified identical rootfs payload hashes, stock swupdate --check (both SWUs), IMG checksums/CRCs/immutable payloads, rootfs 490,520,576 B with 46,350,336 B headroom, and consistent manifests. Physical install/final release acceptance remains pending.",
       "severity": "P1",
-      "remediation": "After owner review/approval, rebuild a clean release candidate from current source including all audited fixes and rerun package/offline gates.",
-      "approval_gate": "Owner review before any RC8 build",
+      "remediation": "Owner review of exact candidate and physical acceptance; final release is a separate decision.",
+      "approval_gate": "Owner review of offline candidate + separately approved physical acceptance",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "RC8 package built and audited offline; physical/final release gates remain"
     },
     {
       "id": "SYSTEM-017",
@@ -2854,18 +2886,20 @@
         "CAND-TESTS",
         "CAND-CROSSWALK",
         "PHASE3I",
-        "PHASE3H"
+        "PHASE3H",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Live read-only snapshot confirms owner registry state and current configs remain present; the 3L audit made no device writes. Upload/history/calibration/user data were not enumerated or restored in 3L.",
+      "observed_result": "RC8 overlay rehearsals and runtime boots preserved user-marker/printer sentinel files and legacy-A fallback scripts unchanged while migrating firmware-managed files. Physical install data/backups/calibration/user files were not enumerated or restored on a device.",
       "severity": "UNTRIAGED",
       "remediation": "Owner-approved before/after data preservation check during next install.",
       "approval_gate": "Owner-approved install/data check",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline user/legacy sentinel preservation; physical data preservation check pending"
     },
     {
       "id": "SYSTEM-018",
@@ -2886,18 +2920,20 @@
         "PHASE3I",
         "PHASE3H",
         "STOCK-REF",
-        "STOCK-DELTA"
+        "STOCK-DELTA",
+        "PHASE3N"
       ],
       "historical_leads": [],
       "dependencies": [],
       "test_method": "Discover stock contract; compare implementation; select safe test under plan.",
-      "observed_result": "Stock resources are mostly preserved (UI trees identical; rootfs delta limited); clock guard tests pass; current live uptime is only several hours, not a long soak. No long-run stability test in 3L.",
+      "observed_result": "Stock resource/clock-guard regressions remain green in the 247-test suite; RC8 rootfs fits the 512 MiB partition with 46,350,336 B headroom and the isolated lab used bounded tmpfs storage. No long soak, thermal or physical resource test was run in 3N.",
       "severity": "UNTRIAGED",
       "remediation": "Owner-approved long soak on next candidate; retain clock guard regression tests.",
       "approval_gate": "Owner-approved soak test",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
-      "audit_timestamp_utc": "2026-12-27T22:00:00Z"
+      "audit_timestamp_utc": "2026-12-27T22:00:00Z",
+      "phase3n_status_note": "offline headroom/clock-guard suite; long soak and physical resources pending"
     },
     {
       "id": "SAFETY-001",
@@ -3197,7 +3233,8 @@
         "PHASE3J",
         "CAND-QT",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [
@@ -3205,7 +3242,7 @@
         "PHASE3J"
       ],
       "test_method": "phase3l_qt_adapter_probe.py imported both adapters with the identical F103 request.",
-      "observed_result": "Source/build Qt adapter drift fix and old live hash migration remain. M2 installers now also copy and verify the Phase 3M.2 Klipper/Moonraker compat files; live device was not contacted and still runs the older overlay until owner-approved deployment.",
+      "observed_result": "RC8 candidate rootfs contains the current Qt adapter 01f2075b43eb... and audit verifies it; old live hash 1538e6a1... remains accepted for migration. Live device still runs the older deployed overlay and F103 64 KiB physical Generate/Export was not exercised in 3N.",
       "severity": "P2",
       "remediation": "Owner-approved deployment and F103 64 KiB physical Generate/Export test.",
       "approval_gate": "Owner-approved deployment + physical F103 64 KiB test",
@@ -3213,7 +3250,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "source/build path verified; live unchanged",
-      "phase3m2_status_note": "installer/source path revalidated; live unchanged"
+      "phase3m2_status_note": "installer/source path revalidated; live unchanged",
+      "phase3n_status_note": "candidate packages current adapter; physical F103 Generate/Export pending"
     },
     {
       "id": "MULTI-010",
@@ -3238,7 +3276,8 @@
         "CAND-CROSSWALK",
         "PHASE3K",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [
@@ -3246,7 +3285,7 @@
         "PHASE3J"
       ],
       "test_method": "live read-only vendor vs Fluidd endpoint comparison; slot2 config inspection.",
-      "observed_result": "SAVE_CONFIG #*# z_offset parser fix remains and is covered by the suite; M2 did not change touch_status. Live vendor/Fluidd parity still requires owner-approved deployment.",
+      "observed_result": "RC8 candidate includes the SAVE_CONFIG #*# z_offset parser fix and audit packages the current compatibility files; physical live vendor/Fluidd touch_status parity remains pending deployment.",
       "severity": "P3",
       "remediation": "Deploy approved candidate and verify live vendor/Fluidd touch_status.",
       "approval_gate": "Owner-approved deployment/recheck",
@@ -3254,7 +3293,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "source fix retained; live pending",
-      "phase3m2_status_note": "source fix retained; live pending"
+      "phase3m2_status_note": "source fix retained; live pending",
+      "phase3n_status_note": "candidate includes parser; physical live parity pending"
     },
     {
       "id": "PRINT-017",
@@ -3281,12 +3321,13 @@
         "STOCK-KLIPPER",
         "STOCK-SRC",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock UI flow extraction + stock/RC7 Klipper AST symbol comparison; no G-code sent.",
-      "observed_result": "Corrected UI trace (PAUSE/RESUME macros; M600 console text is display only) and optional M600->SWAP_RESUME exactly-once compatibility remain green in the full suite. M2 has no new motion path; physical swap test remains pending.",
+      "observed_result": "Corrected UI trace and optional exactly-once M600/SWAP_RESUME compatibility remain green in the 247-test suite and are packaged in RC8; no physical motion/swap test was performed.",
       "severity": "P1",
       "remediation": "Supervised physical filament swap test; no live deployment.",
       "approval_gate": "Owner-approved supervised physical filament test",
@@ -3294,7 +3335,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "exactly-once optional M600/SWAP_RESUME fixed; physical test pending",
-      "phase3m2_status_note": "optional M600 path revalidated; physical gate remains"
+      "phase3m2_status_note": "optional M600 path revalidated; physical gate remains",
+      "phase3n_status_note": "candidate includes offline fixes; physical swap test pending"
     },
     {
       "id": "PRINT-018",
@@ -3392,19 +3434,21 @@
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "stock source references + RC7 symbol absence; no camera action.",
-      "observed_result": "Stock SLR/gphoto Klipper hooks remain absent/blocked: stock VirtualSD injects hardcoded X5 Y150 retract/lift/park motion, blocks the reactor with sleeps/subprocesses, spawns unjoined threads and ignores capture return codes; no SLR hardware exists offline. M2 added no motion or gphoto execution; only the separate Moonraker saveFramesZip defect was fixed.",
+      "observed_result": "Stock SLR/gphoto Klipper motion/capture hooks remain absent/blocked in RC8; audit preserves standard local camera/timelapse paths and the separate saveFramesZip fix, without enabling unsafe stock motion. No camera hardware was present or exercised.",
       "severity": "P2",
       "remediation": "Owner hardware/motion safety qualification or explicit scope exemption; do not port stock hooks as-is.",
       "approval_gate": "Owner SLR hardware + motion safety qualification; blocked in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m2_status_note": "motion/capture blocked; exact hazards documented"
+      "phase3m2_status_note": "motion/capture blocked; exact hazards documented",
+      "phase3n_status_note": "RC8 keeps unsafe SLR hooks blocked; camera hardware untested"
     },
     {
       "id": "CAM-008",
@@ -3428,19 +3472,21 @@
         "CAND-CROSSWALK",
         "STOCK-KLIPPER",
         "STOCK-SRC",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "static symbol/source extraction; no camera or cloud action.",
-      "observed_result": "Stock LIDA first-layer/flow Klipper triggers remain absent/blocked; stock logic waits indefinitely for /tmp markers, can re-run G28 and can issue PAUSE from an unvalidated AI result, with one-shot status2 state. Preserved backend plugins and /dev/ttyLaser are missing. M2 does not enable any AI-driven G28/PAUSE/motion/flow change.",
+      "observed_result": "Stock LIDA first-layer/flow Klipper triggers remain absent/blocked in RC8; no AI-driven G28/PAUSE/motion/flow change or recovery policy is shipped. Missing vendor plugins, /dev/ttyLaser and hardware keep this a separate owner qualification.",
       "severity": "P2",
       "remediation": "See CAM-006; separate safety/privacy/hardware qualification before any hook is enabled.",
       "approval_gate": "Owner LIDA hardware/AI/safety/privacy qualification; blocked in M2",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
-      "phase3m2_status_note": "hooks remain blocked/disabled; blocker documented"
+      "phase3m2_status_note": "hooks remain blocked/disabled; blocker documented",
+      "phase3n_status_note": "RC8 keeps LIDA flow/AI triggers blocked; hardware/vendor stack absent"
     },
     {
       "id": "CAL-009",
@@ -3501,12 +3547,13 @@
         "PHASE3H",
         "CAND-QT",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
       "test_method": "live installed-file hash snapshot vs repo source/overlay manifest comparison.",
-      "observed_result": "Source/build drift fix remains. Phase 3M.2 installers/loaders now copy, verify and load the M2 Klipper/Moonraker compatibility files before RC7 overlay manifest generation; live device was not contacted and overlay/source hash validation on live remains pending.",
+      "observed_result": "RC8 candidate packages the current Qt adapter (01f2075b), all Phase 3I/J/K/M/M.1/M.2 hotfixes and an overlay manifest accepting 18/18 live Phase3K hashes and 18/18 RC7 packaged hashes; audit verified internal consistency. Live device was not updated and live hash/drift verification remains pending.",
       "severity": "P2",
       "remediation": "Owner-approved deployment and live hash/drift verification.",
       "approval_gate": "Owner-approved live deployment",
@@ -3514,7 +3561,8 @@
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "build/source consistent; live deployment pending",
-      "phase3m2_status_note": "M2 install/loader paths verified offline; live pending"
+      "phase3m2_status_note": "M2 install/loader paths verified offline; live pending",
+      "phase3n_status_note": "candidate source includes current fixes and accepts live hashes; live device unchanged"
     },
     {
       "id": "SYSTEM-020",
@@ -3532,7 +3580,7 @@
         "SYSTEM-016",
         "SYSTEM-019"
       ],
-      "candidate_status": "FAIL",
+      "candidate_status": "PARTIAL",
       "candidate_evidence": [
         "CAND-LIVE",
         "CAND-TESTS",
@@ -3540,20 +3588,22 @@
         "PHASE3I",
         "PHASE3H",
         "PHASE3M1",
-        "PHASE3M2"
+        "PHASE3M2",
+        "PHASE3N"
       ],
       "evidence_level": "OFFLINE",
       "historical_leads": [],
-      "test_method": "stock/release artifact inventory and current source/live comparison; no RC8 build.",
-      "observed_result": "No RC8/SWU/IMG package was built (explicit Phase 3M.2 stop boundary). All new M2 source/installer paths are present and tested offline; reproducible packaging and live release audit remain the next owner gate.",
+      "test_method": "RC8 offline build via phase3_build_rc8.py, extracted-rootfs/package audit, overlay/runtime chroot rehearsals and isolated ARM64 service lab; no device/USB/flash.",
+      "observed_result": "Private RC8 candidate 1.0.6.54.28 built and audited offline with rootfs, release archive, full/minimal SWUs and IMG; audit ok and release scan 0 unresolved. Overlay migration accepted RC7/live/RC6/RC4 patterns, runtime trials/rollback/fallback and loopback Klipper/Moonraker print control passed. Candidate remains unflashed; physical acceptance and final release are separate owner decisions.",
       "severity": "P1",
-      "remediation": "Owner review then separate authorized RC8 packaging phase; never reinstall historical defective RC7 packages.",
-      "approval_gate": "Owner review + explicit RC8 packaging approval; not performed",
+      "remediation": "Owner review of exact private candidate; separately approve physical acceptance. Never reinstall historical defective RC7 packages.",
+      "approval_gate": "Owner review + separately approved physical acceptance (not performed)",
       "owner_reported": "",
       "stock_evidence_level": "STATIC",
       "audit_timestamp_utc": "2026-12-27T22:00:00Z",
       "phase3m1_status_note": "still open by stop boundary",
-      "phase3m2_status_note": "still open by stop boundary"
+      "phase3m2_status_note": "still open by stop boundary",
+      "phase3n_status_note": "offline candidate built/audited; physical acceptance pending, not released"
     }
   ],
   "engineering_baseline_commit": "448ff928e1fe39c9004a9fdeb60172fd4740715e",
@@ -3561,13 +3611,13 @@
   "audit_timestamp_utc": "2026-12-27T22:00:00Z",
   "status_totals": {
     "candidate_status": {
-      "FAIL": 4,
+      "FAIL": 3,
       "INTENTIONALLY_DISABLED": 1,
       "N/A": 1,
-      "PARTIAL": 80,
+      "PARTIAL": 82,
       "PASS": 11,
       "UNSUPPORTED": 1,
-      "UNTESTED": 15
+      "UNTESTED": 14
     },
     "stock_status": {
       "CONFIRMED": 108,
@@ -3592,5 +3642,8 @@
   "phase3m1_update_utc": "2026-12-29T12:00:00Z",
   "phase3m1_report": "docs/PHASE3M1_SAFETY_INTEGRATION_REVIEW.md",
   "phase3m2_update_utc": "2026-12-29T20:35:00Z",
-  "phase3m2_report": "docs/PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md"
+  "phase3m2_report": "docs/PHASE3M2_LOCAL_FEATURE_PARITY_REPORT.md",
+  "phase3n_update_utc": "2026-12-30T06:55:00Z",
+  "phase3n_report": "docs/PHASE3N_RC8_CANDIDATE_REPORT.md",
+  "phase3n_candidate_status": "PRIVATE OFFLINE CANDIDATE - owner review and separately approved physical acceptance required"
 }

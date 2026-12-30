@@ -736,7 +736,9 @@ KEY_FILES = (
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
     manifest = {
-        "schema": ("sonicpad-phase3i-rc7-rootfs/1"
+        "schema": ("sonicpad-phase3n-rc8-rootfs/1"
+                   if str(getattr(args, "rootfs_version", "")).endswith("-rc8")
+                   else ("sonicpad-phase3i-rc7-rootfs/1"
                    if str(getattr(args, "rootfs_version", "")).endswith("-rc7")
                    else ("sonicpad-phase3h-rc6-rootfs/1"
                    if str(getattr(args, "rootfs_version", "")).endswith("-rc6")
@@ -744,7 +746,7 @@ def build_manifest(tree, args, seed_sha, release_sha, release_version):
                    if str(getattr(args, "rootfs_version", "")).endswith("-rc5")
                    else ("sonicpad-phase3e-rc3-rootfs/1"
                          if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
-                         else "sonicpad-phase3d-rc2-rootfs/1")))),
+                         else "sonicpad-phase3d-rc2-rootfs/1"))))),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
@@ -807,8 +809,9 @@ def main(argv=None):
                     help="enable RC6 online-OTA isolation (manual USB/factory paths preserved)")
     ap.add_argument("--validated-hotfixes", action="store_true",
                     help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
-    ap.add_argument("--rc7-architecture", action="store_true",
-                    help="install RC7 transactional boot activation and versioned overlay migration")
+    ap.add_argument("--rc7-architecture", "--rc8-architecture",
+                    dest="rc7_architecture", action="store_true",
+                    help="install transactional boot activation and versioned overlay migration")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     archive = args.release_archive.resolve()
@@ -837,8 +840,9 @@ def main(argv=None):
     if args.rc7_architecture:
         require(args.validated_hotfixes,
                 "--rc7-architecture requires --validated-hotfixes")
-        require(args.release_version == "rc7" and args.rootfs_version.endswith("-rc7"),
-                "--rc7-architecture requires rc7 release/rootfs labels")
+        require(args.release_version in ("rc7", "rc8") and
+                args.rootfs_version.endswith("-" + args.release_version),
+                "transactional architecture requires rc7/rc8 release + matching rootfs labels")
         rc7_result = phase3h_rc7_boot.install(
             args.tree, args.release_version, args.rootfs_version)
         import phase3j_bootguide_hotfix
@@ -853,7 +857,10 @@ def main(argv=None):
     if hotfix_result is not None:
         manifest["validated_hotfixes"] = hotfix_result
     if rc7_result is not None:
-        manifest["rc7_architecture"] = rc7_result
+        if args.release_version == "rc8":
+            manifest["rc8_architecture"] = rc7_result
+        else:
+            manifest["rc7_architecture"] = rc7_result
     manifest["tree"] = str(args.tree)
     if args.squashfs:
         out = args.squashfs.resolve()

@@ -1,0 +1,246 @@
+{
+  "baseline_commit": "b0eae4a",
+  "candidate_summary": {
+    "artifacts": {
+      "full/config.ini": {
+        "bytes": 195,
+        "sha256": "37503350d8ef35a3eb7eecf92a4b838f39ed809d15cb6c2c6de108db34b8c88c"
+      },
+      "full/t800-sonic_lcd-ab_1.0.6.54.28.swu": {
+        "bytes": 502510080,
+        "md5": "10ed977e11ff83589ad4fc462f9bb049",
+        "sha256": "f9b15224569821295153d0720014a5390e82f74963c2040c7ebeae3ac2f90d5b"
+      },
+      "img/t800-sonic_lcd_uart0-1.0.6.54.28.img": {
+        "bytes": 1010450432,
+        "sha256": "21d952bca18cf0de06115ccdc8ed71b4cfe47289521bf60253e3f35c7002ee56"
+      },
+      "minimal/config.ini": {
+        "bytes": 195,
+        "sha256": "23c0eead5ea233aadc76cc84e526d1659e420f963618a08be0e4c66024e9b125"
+      },
+      "minimal/t800-sonic_lcd-ab_1.0.6.54.28.swu": {
+        "bytes": 501493760,
+        "md5": "05f5a2cbdf24be7371e6fabea7570b5b",
+        "sha256": "16c420fb90fd3168b1b006f53df6da722a755a5a846decaedec0459fd2ff7343"
+      },
+      "rootfs/rc8.sqsh": {
+        "bytes": 490520576,
+        "sha256": "091e492950fd361679b1c8eb5327fb893ece4f3838c00d348394dd6064cc45b6"
+      },
+      "rootfs/release-rc8.tar.gz": {
+        "bytes": 103284312,
+        "sha256": "e1faec8c4214aacd327486ac84ef9584bb80665d9758618924e4e700e80eac06"
+      }
+    },
+    "audit_ok": true,
+    "audit_schema": "sonicpad-phase3n-rc8-final-audit/1",
+    "audit_verdict": "OFFLINE GO for owner review and separately-approved physical validation only. This is a private acceptance candidate and does not declare full original feature parity or authorize flashing.",
+    "overlay_managed_files": 18,
+    "overlay_manifest_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+    "release": "rc8",
+    "release_scan": {
+      "scanned_files": 21719,
+      "skipped_large": 45,
+      "total_files": 21764,
+      "unresolved_hit_counts": {
+        "build_workspace_path": 0,
+        "deepseek_key_or_host": 0,
+        "dotenv_or_token": 0,
+        "host_user_or_machine": 0,
+        "lab_fixture_serial": 0,
+        "private_key": 0
+      }
+    },
+    "release_scan_ok": true,
+    "rootfs_headroom_bytes": 46350336,
+    "rootfs_partition_limit_bytes": 536870912,
+    "rootfs_version": "1.0.6.54.28-rc8",
+    "version": "1.0.6.54.28"
+  },
+  "created_utc": "2026-12-30T06:50:00Z",
+  "limits_and_observed_limitations": [
+    "private candidate only; OFFLINE GO for owner review and separately approved physical validation, not a release approval",
+    "CAM-006/007/008 remain blocked; external cloud reporting stays disabled; automatic recovery policy not shipped",
+    "service lab exercised one simulated host-MCU instance, not all four physical slots",
+    "runtime-ready content is refreshed on rollback by the release manager; reboot regenerates it identically"
+  ],
+  "mocked_vs_real": {
+    "controlled_fixtures_or_mocks": [
+      "disposable overlayfs/chroot cases with tmpfs UDISK; no physical device",
+      "synthetic minimal printer config with host MCU, virtual_sdcard, pause_resume and display_status; no heaters/steppers/physical pins",
+      "loopback-only network namespace (unshare -n) for service lab; external egress impossible",
+      "Moonraker announcements DNS attempts failed inside the namespace; no external connection succeeded",
+      "unit tests use controlled mocks for health safety states and hardware effects"
+    ],
+    "not_tested": [
+      "physical acceptance, USB install, cold boot, print/pause/resume on hardware, camera/multi-printer with equipment",
+      "automatic recovery policy (not shipped; disabled)",
+      "external cloud reporting and AI/LIDA/SLR motion hooks (blocked/disabled)",
+      "legacy V1.11.04 fallback (not retained)",
+      "multi-printer four-port service lab on final image (four-instance historical harness not re-run; vendor API fixture/static evidence retained)",
+      "F103 64 KiB Generate/Export in original UI on hardware (adapter hash/source evidence only; no live UI run)"
+    ],
+    "real_pinned_components": [
+      "final RC8 rootfs squeeze/extracted tree and staged RC8 release archive",
+      "stock ARM64 host MCU simulator /usr/bin/klipper_mcu -r in chroot",
+      "pinned Klipper v0.14.0+c9559fa and Moonraker v0.11.0+985c1d0 from staged RC8 release",
+      "real vendor Python 3.7.8 for runtime manager/seed/rollback in overlay chroot",
+      "real RC4, RC6, RC7 and Phase3J/K live overlay payloads/hashes (8 legacy-A files for rehearsal came from official stock init bytes; their live backup bytes were not published; migration gates only on existence and preserves them unchanged)"
+    ],
+    "static_or_review_only": [
+      "stock vendor Django/nginx/Qt UI, browser flows, cameras, SLR/gphoto, LIDA/AI and cloud backend",
+      "physical MCU/GPIO/PWM/SPI/I2C/ADC and printer motion/heating/thermal/calibration",
+      "actual USB/SD media write, flash, boot slot switch, cold boot, factory reset and PC/FEL burn",
+      "live network/TLS/OTA behavior on the device"
+    ]
+  },
+  "rehearsals": {
+    "evidence_files": [
+      "revival/artifacts/phase3n/overlay-rehearsals.json",
+      "revival/artifacts/phase3n/rehearsal-factory-reset.json",
+      "revival/artifacts/phase3n/rehearsal-rc7-live.json",
+      "revival/artifacts/phase3n/rehearsal-rc4-fallback.json",
+      "revival/artifacts/phase3n/service-lab.json"
+    ],
+    "factory_reset": {
+      "boot_seconds": 303.007,
+      "current": "releases/rc8",
+      "ok": true,
+      "reboot_seconds": 161.623,
+      "stale_ready_replaced": true,
+      "trial": null
+    },
+    "overlay_cases": [
+      {
+        "case": "clean_empty_upper",
+        "changed": 0,
+        "legacy_files_unchanged": true,
+        "ok": true,
+        "rollback_restored_old_hashes": null,
+        "sentinels_unchanged": true,
+        "status": "verified-no-changes"
+      },
+      {
+        "case": "rc7_packaged_overlay",
+        "changed": 12,
+        "legacy_files_unchanged": true,
+        "ok": true,
+        "rollback_restored_old_hashes": true,
+        "sentinels_unchanged": true,
+        "status": "applied"
+      },
+      {
+        "case": "phase3k_live_overlay",
+        "changed": 12,
+        "legacy_files_unchanged": true,
+        "ok": true,
+        "rollback_restored_old_hashes": null,
+        "sentinels_unchanged": true,
+        "status": "applied"
+      },
+      {
+        "case": "rc6_packaged_overlay",
+        "changed": 4,
+        "legacy_files_unchanged": true,
+        "ok": true,
+        "rollback_restored_old_hashes": null,
+        "sentinels_unchanged": true,
+        "status": "applied"
+      },
+      {
+        "case": "rc4_live_routing_proxy",
+        "changed": 1,
+        "legacy_files_unchanged": true,
+        "ok": true,
+        "rollback_restored_old_hashes": null,
+        "sentinels_unchanged": true,
+        "status": "applied"
+      },
+      {
+        "case": "unknown_custom_upper",
+        "changed": null,
+        "legacy_files_unchanged": true,
+        "ok": true,
+        "rollback_restored_old_hashes": null,
+        "sentinels_unchanged": true,
+        "status": null
+      }
+    ],
+    "rc4_fallback": {
+      "boot_current": "releases/rc8",
+      "boot_seconds": 387.343,
+      "ok": true,
+      "previous": "releases/rc4",
+      "reboot_current": "releases/rc4",
+      "reboot_seconds": 210.905,
+      "rejected_release": "rc8",
+      "rollback_to": "rc4",
+      "runtime_ready_after_rollback": "release=releases/rc4",
+      "trial_current": "rc8"
+    },
+    "rc7_upgrade": {
+      "boot_current": "releases/rc8",
+      "boot_seconds": 385.435,
+      "ok": true,
+      "previous": "releases/rc7",
+      "reboot_current": "releases/rc7",
+      "reboot_seconds": 211.195,
+      "rejected_release": "rc8",
+      "rollback_to": "rc7",
+      "runtime_ready_after_rollback": "release=releases/rc7",
+      "trial_current": "rc8"
+    },
+    "service_lab": {
+      "history_list_objs_count_field": true,
+      "history_totals_ok": true,
+      "klipper_state": "ready",
+      "klipper_version": "v0.14.0+c9559fa",
+      "klippy_connected": true,
+      "moonraker_version": "v0.11.0+985c1d0",
+      "network_isolation": "unshare -n network namespace with loopback only; no external interface",
+      "ok": true,
+      "print_states": [
+        "printing",
+        "paused",
+        "printing",
+        "cancelled"
+      ],
+      "storage_free_bytes": 2146189312,
+      "storage_total_bytes": 2147483648,
+      "webcams_count": 0
+    }
+  },
+  "schema": "sonicpad-phase3n-offline-validation/1",
+  "scope": "offline RC8 private acceptance-candidate build, audit, overlay/runtime rehearsals and isolated ARM64 service lab; no device contact, USB write, flash, reboot, cloud, physical printer/camera/AI hardware or recovery-policy enablement",
+  "test_runs": {
+    "phase3n_new_tests": {
+      "log": "revival/artifacts/phase3n/phase3n-new-tests.log",
+      "ok": true,
+      "ran": 7,
+      "seconds": 0.576,
+      "skipped": 0
+    },
+    "real_klipper_catalog": {
+      "configs_checked": 49,
+      "log": "revival/artifacts/phase3n/phase3n-real-klipper-catalog.log",
+      "ok": true,
+      "ran": 1,
+      "seconds": 20.725,
+      "source": "pinned Klipper v0.14.0+c9559fa via host-built x86 helper and pinned deps"
+    },
+    "routing_proxy": {
+      "log": "revival/artifacts/phase3n/phase3n-routing-proxy.log",
+      "ok": true,
+      "ran": 24,
+      "seconds": 3.97
+    },
+    "tools_suite": {
+      "log": "revival/artifacts/phase3n/phase3n-full-suite-tools.log",
+      "ok": true,
+      "ran": 247,
+      "seconds": 49.196,
+      "skipped": 1
+    }
+  }
+}

@@ -648,6 +648,175 @@
           "sha256": "c4bbf3fa696cc30303f072e8532d1852e2ea2400cd227b2b4e1f1eca4fda8651"
         }
       ]
+    },
+    {
+      "id": "PHASE3N",
+      "kind": "phase3n-rc8-private-acceptance-candidate",
+      "evidence_level": "OFFLINE",
+      "description": "Private RC8 1.0.6.54.28-rc8 candidate build/audit/rehearsal evidence (offline only): versioned rootfs/release/SWUs/IMG with hashes, overlay and runtime chroot rehearsals, loopback-only ARM64 Klipper/Moonraker service lab, 247-test regression suite, 49/49 real Klipper catalog and 113-row matrix reconciliation. Candidate remains unflashed and unreleased.",
+      "limitations": "Offline candidate only: no physical device contact, USB write, flash, reboot, procd/PID1, GPIO/MCU hardware, heating/motion/calibration/print, camera/SLR/LIDA/AI, multi-MCU, cloud/OTA network, factory reset, PC/FEL or final release. Service lab used one simulated host-MCU instance and a loopback-only namespace; legacy-A rehearsal bytes were official stock init fixtures. CAM-006/007/008 remain blocked; automatic recovery policy not shipped; external cloud reporting disabled.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3N_RC8_CANDIDATE_PLAN.md",
+          "bytes": 7101,
+          "sha256": "6911bdf9ea58bb881a836431afb72a095bcdbfe810a52dd162fc89852de13e00"
+        },
+        {
+          "path": "revival/docs/PHASE3N_RC8_CANDIDATE_REPORT.md",
+          "bytes": 21017,
+          "sha256": "9d437e21af21ba5da5bf820bfb6bf0b5d220cd056dcca6a228babfbdee4124c3"
+        },
+        {
+          "path": "revival/docs/RC8_ACCEPTANCE_CHECKLIST.md",
+          "bytes": 10120,
+          "sha256": "a995bc64869268462650700aa2e2501704ee9b17dc6f249996840b5ad6580ec0"
+        },
+        {
+          "path": "revival/docs/PROJECT_STATE.md",
+          "bytes": 37274,
+          "sha256": "abff06668d5464c6afd1982f8c751a9c0f3b16e607891181a15ea854fabd7ef8"
+        },
+        {
+          "path": "revival/docs/REMEDIATION_ROADMAP.md",
+          "bytes": 10227,
+          "sha256": "5cb1404829fdc10501d9e502aba4162021d4474a53a0e30c01c3bf27553003ca"
+        },
+        {
+          "path": "revival/artifacts/phase3n/offline-validation.json",
+          "bytes": 9572,
+          "sha256": "5033d76a8d8f07bc138397678087b84372312a034b67349775fd45a55992cc62"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-release-summary.json",
+          "bytes": 9086,
+          "sha256": "fc1b304f9807386cacd37415b0647c2e9478bbbe74ab2e6fba701454be909569"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-artifact-checksums.sha256",
+          "bytes": 661,
+          "sha256": "056d4fd9f94e424ddf0c56969577cd9efa6e9d5dac107c35eae0b8f3fb0913ca"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-slot-effects.json",
+          "bytes": 4092,
+          "sha256": "c6c0a4ed566c86b7be19b8008ef6f5996dac4707e62e1cbd54fca789007d9aa2"
+        },
+        {
+          "path": "revival/artifacts/phase3n/build-inputs.json",
+          "bytes": 2079,
+          "sha256": "d7f1b2d3c4aece1f6abc59a2f8b5239d5d0c09271265f9de84198cc71efb14c2"
+        },
+        {
+          "path": "revival/artifacts/phase3n/source-hashes.json",
+          "bytes": 2330,
+          "sha256": "39ce2b630ab3d1c96996113489c0d6314da0f241224383dbc75a3ee34af28ecd"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-final-audit.json",
+          "bytes": 26316,
+          "sha256": "f594837485ad5391f3812b9cd59a6c3790f2accfa9d300e32fb4b839d59c7df8"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-release-scan.json",
+          "bytes": 2672,
+          "sha256": "92285eaf22d52368daf86a1a4266344a5d3bfa9c35df8ba2766c6fa5aad62bd6"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-release-scan.log",
+          "bytes": 2672,
+          "sha256": "92285eaf22d52368daf86a1a4266344a5d3bfa9c35df8ba2766c6fa5aad62bd6"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-overlay-manifest.json",
+          "bytes": 10752,
+          "sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68"
+        },
+        {
+          "path": "revival/artifacts/phase3n/overlay-rehearsals.json",
+          "bytes": 136461,
+          "sha256": "5a785dabe9ec480ca199e10517a49e6a6ab807c8bc12d1b4238ba0d8f5515bc2"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rehearsal-factory-reset.json",
+          "bytes": 29880,
+          "sha256": "cb2397bd47252bec8635bb66611fa96ae52daa1a6d975c3c7cba8fc5f80abaa5"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rehearsal-rc7-live.json",
+          "bytes": 39072,
+          "sha256": "386a7989ffd30b4ac756a18d10a3ec7edae9e22739644e458b64109a4037315f"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rehearsal-rc4-fallback.json",
+          "bytes": 39068,
+          "sha256": "1910548df602fddd34a1764388809f70976799ce0d4d5f04e9fa16b736adfb50"
+        },
+        {
+          "path": "revival/artifacts/phase3n/service-lab.json",
+          "bytes": 24237,
+          "sha256": "cf00a9c06b6e63510a96a7a49250b9fe7bb64c31973c92fa9eaf5001378b8ff8"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc7-reconciliation.json",
+          "bytes": 1870,
+          "sha256": "349c1a95df6046cf8296ac73adc0cc4ba94f0ee308920bb83460fdb631828c50"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc7-private-sha256sums-check.log",
+          "bytes": 509,
+          "sha256": "caf63d9841f079c6d9342c4b514581c530f110b02f26e82d80a6b99fa863f714"
+        },
+        {
+          "path": "revival/artifacts/phase3n/matrix-reconciliation.json",
+          "bytes": 58402,
+          "sha256": "9071f56903d1baaebe7c32da5cd9021edf625d188c4ddd911c1eee202cc0ab2c"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-private-SHA256SUMS.txt",
+          "bytes": 1681,
+          "sha256": "e89a2dad8f262d5f2cf3224aa39bd1b7c94b997b3f5ce946db39897804835b04"
+        },
+        {
+          "path": "revival/artifacts/phase3n/rc8-build.log",
+          "bytes": 10664,
+          "sha256": "5a530bd295490284cb5ca2da5cd13841df508988e686e928a1add9060aee36f6"
+        },
+        {
+          "path": "revival/artifacts/phase3n/phase3n-full-suite-tools.log",
+          "bytes": 51097,
+          "sha256": "4b9ec4e580e4638277d85480d1b27c26d333b34c2b7c5104d8ac78ae0ecfc973"
+        },
+        {
+          "path": "revival/artifacts/phase3n/phase3n-routing-proxy.log",
+          "bytes": 3836,
+          "sha256": "62f1821a1a90f597260ac4cb852d54590647ac1f8e28284ed20059d621904dfa"
+        },
+        {
+          "path": "revival/artifacts/phase3n/phase3n-real-klipper-catalog.log",
+          "bytes": 301,
+          "sha256": "a39d660e1c9cc3508687028deb7f4fb7375863469e6317381847ba5c13e745db"
+        },
+        {
+          "path": "revival/artifacts/phase3n/phase3n-new-tests.log",
+          "bytes": 1247,
+          "sha256": "aed0e5082b387c955de1c24e86ae11bcc8f3e99b94a6c4788676e9817960a494"
+        },
+        {
+          "path": "revival/artifacts/phase3n/output-file-notes.md",
+          "bytes": 2674,
+          "sha256": "bca80870e7d3f1b6e5352ffc121caabedd6bb94f681c4d086f8301bd493bd696"
+        },
+        {
+          "path": "revival/artifacts/phase3l/feature-parity-matrix.csv",
+          "bytes": 85602,
+          "sha256": "aae950c85c5405ca3bbf2c0f76a9da21992fb807a2a2a993d6982ddeb4bcac95"
+        },
+        {
+          "path": "revival/artifacts/phase3l/feature-inventory.json",
+          "bytes": 154967,
+          "sha256": "ec192a5e90f0fe7aa28f6fffb112153103adff7ee88b563b11dd7bf9db16811b"
+        }
+      ]
     }
   ],
   "evidence_level_legend": {

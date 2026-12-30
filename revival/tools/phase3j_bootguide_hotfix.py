@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import sys
@@ -194,8 +195,12 @@ def apply(root, stage, backup_root=None, allow_unverified_target=False):
     stage = Path(stage)
     if not allow_unverified_target:
         rel = _target(root, "etc/sonicpad-release")
-        if not rel.is_file() or "runtime=rc7" not in rel.read_text(encoding="utf-8", errors="replace"):
-            raise ValueError("refusing BootGuide compatibility hotfix: target is not RC7 runtime")
+        runtime_text = (rel.read_text(encoding="utf-8", errors="replace")
+                        if rel.is_file() else "")
+        if not rel.is_file() or not re.search(
+                r"(?m)^runtime=rc(?:7|8)\s*$", runtime_text):
+            raise ValueError(
+                "refusing BootGuide compatibility hotfix: target is not rc7/rc8 runtime")
     if backup_root is None:
         backup_root = _target(root, "mnt/UDISK/sonicpad/recovery-backups") / (
             "bootguide-compat-" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))

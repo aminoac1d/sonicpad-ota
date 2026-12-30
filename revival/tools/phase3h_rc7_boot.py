@@ -29,6 +29,7 @@ OLD_RC6_BOOT_SHA256 = (
     "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e")
 BOOT_START = "# rc7-transactional-activation:start"
 BOOT_END = "# rc7-transactional-activation:end"
+SUPPORTED_RELEASES = ("rc7", "rc8")
 
 INIT_TEXT = """#!/bin/sh /etc/rc.common
 # Stable release bootstrap. Runs before Klipper/Moonraker (START 54).
@@ -92,6 +93,23 @@ fi
 """
 
 
+def boot_markers(release_version):
+    if release_version not in SUPPORTED_RELEASES:
+        raise ValueError("unsupported transactional boot release: %r" %
+                         (release_version,))
+    if release_version == "rc7":
+        return BOOT_START, BOOT_END
+    return ("# %s-transactional-activation:start" % release_version,
+            "# %s-transactional-activation:end" % release_version)
+
+
+def boot_block(release_version):
+    if release_version == "rc7":
+        return BOOT_BLOCK
+    start, end = boot_markers(release_version)
+    return BOOT_BLOCK.replace(BOOT_START, start).replace(BOOT_END, end)
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -105,18 +123,23 @@ def sha_file(path):
     return h.hexdigest()
 
 
-def patch_boot(text):
-    if BOOT_START in text or BOOT_END in text:
-        require(text.count(BOOT_START) == 1 and text.count(BOOT_END) == 1 and
-                text.count(BOOT_BLOCK) == 1, "partial RC7 runtime_boot activation block")
+def patch_boot(text, release_version="rc7"):
+    start, end = boot_markers(release_version)
+    block = boot_block(release_version)
+    if start in text or end in text:
+        require(text.count(start) == 1 and text.count(end) == 1 and
+                text.count(block) == 1,
+                "partial %s runtime_boot activation block" % release_version)
         return text, False
     anchor = "# Resolve modern Moonraker config warnings in existing user configs with\n"
-    require(text.count(anchor) == 1, "runtime_boot RC7 insertion anchor missing")
-    return text.replace(anchor, BOOT_BLOCK + anchor, 1), True
+    require(text.count(anchor) == 1,
+            "runtime_boot %s insertion anchor missing" % release_version)
+    return text.replace(anchor, block + anchor, 1), True
 
 
-def verify(tree, strict_old_hash=True):
+def verify(tree, strict_old_hash=True, release_version="rc7"):
     tree = Path(tree)
+    start, end = boot_markers(release_version)
     rows = {}
     ok = True
     for rel, label in ((INIT_REL, "init"), (BOOT_REL, "boot"), (MIGRATOR_REL, "migrator")):
@@ -135,7 +158,7 @@ def verify(tree, strict_old_hash=True):
                              text.index("/usr/lib/sonicpad/runtime_boot.sh"))
             elif label == "boot":
                 text = p.read_text("utf-8")
-                row["ok"] = (text.count(BOOT_START) == 1 and text.count(BOOT_END) == 1 and
+                row["ok"] = (text.count(start) == 1 and text.count(end) == 1 and
                              "boot-activate --root \"$ROOT\" --version \"$SEED_VERSION\"" in text and
                              "BOOT_ACTIVE_VERSION=${BOOT_ACTIVE#releases/}" in text)
             else:
@@ -181,15 +204,18 @@ def verify(tree, strict_old_hash=True):
 
 def install(tree, release_version, rootfs_version):
     tree = Path(tree)
-    require(release_version == "rc7", "RC7 boot installer requires release rc7")
-    require(rootfs_version.endswith("-rc7"), "RC7 boot installer requires -rc7 rootfs marker")
+    require(release_version in SUPPORTED_RELEASES,
+            "unsupported boot installer release: %r" % (release_version,))
+    require(rootfs_version.endswith("-" + release_version),
+            "boot installer requires -%s rootfs marker" % release_version)
     boot = tree / BOOT_REL
     require(boot.is_file() and not boot.is_symlink(), "runtime_boot missing")
     old_sha = sha_file(boot)
     require(old_sha == OLD_RC6_BOOT_SHA256,
             "RC7 boot installer must run after validated RC6 hotfix embedding")
-    text, changed = patch_boot(boot.read_text("utf-8"))
-    require(changed, "RC7 runtime_boot already present before install")
+    text, changed = patch_boot(boot.read_text("utf-8"), release_version)
+    require(changed, "%s runtime_boot already present before install" %
+            release_version)
     # RC7 also installs the universal BootGuide preset reconciliation hook;
     # the hook is part of the managed lower payload and runs before services
     # start on every boot.
@@ -208,18 +234,22 @@ def install(tree, release_version, rootfs_version):
     # BEFORE write_manifest so the patched Moonraker init scripts become the
     # desired overlay payload and the live ledger stays verifiable after reboot.
     multiprinter_info = multiprinter_hotfix.install_rootfs(tree)
-    require(multiprinter_info.get("ok"), "RC7 multi-printer compatibility verification failed")
+    require(multiprinter_info.get("ok"),
+            "%s multi-printer compatibility verification failed" % release_version)
     # Phase 3M restored Klipper parity workflows (power-loss resume, M600/
     # SWAP_RESUME) and pins the current Qt adapter in the tree.  Must also run
     # before write_manifest so the patched Klipper inits become desired
     # overlay payload and the old adapter upper is migratable.
     phase3m_info = phase3m_hotfix.install_rootfs(tree, runtime=release_version)
-    require(phase3m_info.get("ok"), "RC7 Phase 3M Klipper compatibility verification failed")
+    require(phase3m_info.get("ok"),
+            "%s Phase 3M Klipper compatibility verification failed" % release_version)
     overlay_info = overlay.write_manifest(tree, release_version, rootfs_version)
-    check = verify(tree)
-    require(check["ok"], "RC7 boot architecture verification failed")
+    check = verify(tree, release_version=release_version)
+    require(check["ok"], "%s boot architecture verification failed" % release_version)
+    schema = ("sonicpad-phase3i-rc7-boot/1" if release_version == "rc7"
+              else "sonicpad-phase3n-rc8-boot/1")
     return {
-        "schema": "sonicpad-phase3i-rc7-boot/1",
+        "schema": schema,
         "release_version": release_version,
         "rootfs_version": rootfs_version,
         "init": {"rel": INIT_REL, "bytes": init.stat().st_size, "sha256": sha_file(init), "mode": "0755"},

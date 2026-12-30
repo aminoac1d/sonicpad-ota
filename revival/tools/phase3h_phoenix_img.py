@@ -569,8 +569,10 @@ def build_image(template_path, kernel_path, uboot_path, rootfs_path, out_path,
         out_path, template_info, kernel_path, uboot_path, rootfs_path, new_env,
         version)
     manifest = {
-        "schema": ("sonicpad-phase3i-phoenix-img/1" if version.endswith(".27")
-                   else "sonicpad-phase3h-phoenix-img/1"),
+        "schema": ("sonicpad-phase3n-phoenix-img/1" if version.endswith(".28")
+                   else ("sonicpad-phase3i-phoenix-img/1"
+                         if version.endswith(".27")
+                         else "sonicpad-phase3h-phoenix-img/1")),
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "version": version,
         "scope": "offline standalone PhoenixSuit/IMAGEWTY v3 recovery image; not physically flashed",

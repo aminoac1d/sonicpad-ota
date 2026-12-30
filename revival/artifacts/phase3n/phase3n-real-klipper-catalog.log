@@ -1,0 +1,6 @@
+test_all_49_ready_and_migrated_catalog_configs_load_with_real_klipper (test_phase3j_bootguide_compat.RealKlipperCatalogTests.test_all_49_ready_and_migrated_catalog_configs_load_with_real_klipper) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 20.725s
+
+OK

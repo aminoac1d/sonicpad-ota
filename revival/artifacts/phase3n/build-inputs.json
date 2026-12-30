@@ -1,0 +1,37 @@
+{
+  "base_commit": "b0eae4a",
+  "bootguide_assets": {
+    "asset_files": 20,
+    "directory_assets": 2,
+    "models": 50
+  },
+  "bootguide_manifest_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+  "candidate_commit_note": "Phase 3N candidate tooling/evidence commit on branch phase2d/native-builder-corrections; see git log",
+  "official_swu_extraction": {
+    "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+    "sw_description_sha256": "fc0d1a75b772dcb45abc92b8812085502a9f48d230f9233c2e32b55df3d76f86",
+    "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "private_bundle_location": "H:\\Ai projects\\SonicPad\\artifacts\\phase3c\\private\\rc8",
+  "recovery_template_sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7",
+  "runtime_bundle_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+  "runtime_pins": {
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "python_sha256": "3f586c9162b48998394204cd1f95c5fcdcedc5aa0a250130691779804a39d202",
+    "runtime_sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11",
+    "source_sha256": "ab4d61a91d81803d06921c4168769cc1673dad0a5aa7345e447e1063932b1d03"
+  },
+  "schema": "sonicpad-phase3n-rc8-build-inputs/1",
+  "stock_reference": {
+    "archive_bytes": 407166234,
+    "archive_sha256": "c3fe60aba85ce73b6cfcd98380608097932cafa54b8819fa40366fe21ab41293",
+    "label": "Official Creality Sonic Pad V1.0.6.54.20",
+    "reference": "revival/artifacts/phase3l/evidence/stock-reference-freeze.json"
+  },
+  "toolchain": {
+    "build_tool": "revival/tools/phase3_build_rc8.py -> phase3_build_rc4.py -> rootfs/swu/img builders",
+    "host": "WSL Ubuntu Linux x86_64; Python 3.14.4 for build/rehearsal orchestration",
+    "stock_validation": "stock swupdate v2019.11.0 --check passed both SWUs; config.ini plugin roundtrip verified by builder",
+    "target": "ARM64/aarch64 chroot with vendor Python 3.7.8 and staged Python 3.12.16 runtime"
+  }
+}
