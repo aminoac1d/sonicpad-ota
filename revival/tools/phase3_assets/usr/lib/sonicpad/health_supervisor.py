@@ -24,6 +24,8 @@ import phase3_release as rel
 import printer_state as ps
 import service_control as sc
 
+DEFAULT_TRIAL_TIMEOUT = 180.0
+
 
 def utc_now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -500,7 +502,11 @@ def attempt_rollback(root, trial, restart_script=None, allow_expected_offline=Tr
                 if p.returncode != 0:
                     return "restart_failed:%s" % p.returncode, safety2
                 return "rolled_back", safety2
-            code, result = sc.restart(root, allow_unknown=False, force=False)
+            if sc.stack_is_stopped(safety2):
+                code, result = sc.restart(root, allow_unknown=False,
+                                          force=False, recover_stopped=True)
+            else:
+                code, result = sc.restart(root, allow_unknown=False, force=False)
             if code == 0:
                 return "rolled_back", result
             # Rollback pointer is restored but services may be stopped; persist
@@ -537,7 +543,16 @@ def retry_restart_pending(root, state):
             if safety.get("busy_slots") or safety.get("unknown_slots"):
                 state["restart_retry_result"] = "deferred"
                 return
-            code, result = sc.restart(root, allow_unknown=False, force=False)
+            # A failed rollback restart can leave a stopped stack.  Recover it
+            # only after proving no owned service process/listener remains;
+            # otherwise perform the normal stop/start transaction.
+            if sc.stack_is_stopped(safety):
+                code, result = sc.restart(root, allow_unknown=False,
+                                          force=False, recover_stopped=True)
+                state["restart_retry_mode"] = "proven-stopped"
+            else:
+                code, result = sc.restart(root, allow_unknown=False, force=False)
+                state["restart_retry_mode"] = "normal"
             if code == 0:
                 pending.unlink()
                 state["restart_retry_result"] = "restarted"
@@ -566,7 +581,12 @@ def main(argv=None):
     ap.add_argument("--root", default="/mnt/UDISK/sonicpad")
     ap.add_argument("--interval", type=float, default=5.0)
     ap.add_argument("--trial-samples", type=int, default=3)
-    ap.add_argument("--trial-timeout", type=float, default=60.0)
+    # Cold service startup (four Moonraker instances, Klipper/MCU and the
+    # compatibility loader) can legitimately take tens of seconds.  A 60 s
+    # window from activation rolled back a healthy RC8 while Klipper was still
+    # becoming ready; keep the trial bounded at 180 s.
+    ap.add_argument("--trial-timeout", type=float,
+                    default=DEFAULT_TRIAL_TIMEOUT)
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--state-file")
     ap.add_argument("--restart-script",

@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import stat
 import sys
 
 USERDATA = Path(os.environ.get("SONICPAD_UDISK", "/mnt/UDISK"))
@@ -177,6 +178,37 @@ def uds_exists(uds):
     return os.path.exists(uds)
 
 
+def uds_is_socket(uds):
+    try:
+        return stat.S_ISSOCK(os.lstat(uds).st_mode)
+    except OSError:
+        return False
+
+
+def uds_is_live(uds, timeout=0.5):
+    """Return True only when a live process is accepting on this UDS."""
+    if not uds_is_socket(uds):
+        return False
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    try:
+        s.connect(uds)
+        return True
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
+def uds_is_stale(uds):
+    """A stale Klipper socket has no owner/process and refuses connections."""
+    if not os.path.exists(uds):
+        return False
+    if not uds_is_socket(uds):
+        return False
+    return not uds_is_live(uds)
+
+
 def inspect_slot(slot, userdata=None, stock=None, rootfs="/",
                  timeout=2.0):
     userdata = USERDATA if userdata is None else userdata
@@ -185,6 +217,7 @@ def inspect_slot(slot, userdata=None, stock=None, rootfs="/",
     probe = probe_moonraker(info["port"], timeout)
     kcount = klipper_process_count(info["uds"])
     uexists = uds_exists(info["uds"])
+    stale_uds = bool(kcount == 0 and uexists and uds_is_stale(info["uds"]))
     configured = info["configured"]
     print_state = probe["print_state"]
     out = dict(info)
@@ -194,6 +227,7 @@ def inspect_slot(slot, userdata=None, stock=None, rootfs="/",
         "klipper_error": bool(probe.get("klipper_error")),
         "klipper_processes": kcount,
         "uds_exists": uexists,
+        "stale_uds": stale_uds,
         "moonraker_reachable": probe["reachable"],
         "klipper_expected": bool(configured and info["service_enabled"]),
         "moonraker_expected": bool(info["service_enabled"]),
@@ -205,19 +239,23 @@ def inspect_slot(slot, userdata=None, stock=None, rootfs="/",
             if print_state in KNOWN_IDLE_STATES:
                 if probe["klippy_connected"] is True:
                     state = "idle"
-                elif kcount == 0 and not uexists:
+                elif kcount == 0 and (not uexists or stale_uds):
                     state = "failed"
                 else:
                     state = "unknown"
             else:
                 state = "unknown"
         else:
-            if kcount > 0 or uexists:
+            if kcount > 0:
+                state = "unknown"
+            elif stale_uds:
+                state = "failed"
+            elif uexists:
                 state = "unknown"
             else:
                 state = "failed"
     else:
-        if kcount > 0 or uexists:
+        if kcount > 0 or (uexists and not stale_uds):
             state = "unknown"
         elif print_state in BUSY_STATES:
             state = "busy"
@@ -243,6 +281,7 @@ def inspect_all(userdata=None, stock=None, rootfs="/", timeout=2.0):
     busy = [s for s in slots if s["state"] == "busy"]
     unknown = [s for s in configured if s["state"] == "unknown"]
     failed = [s for s in configured if s["state"] == "failed"]
+    stale_uds = [s["slot"] for s in slots if s.get("stale_uds")]
     return {
         "schema": "sonicpad-printer-state/1",
         "userdata": str(userdata),
@@ -252,6 +291,7 @@ def inspect_all(userdata=None, stock=None, rootfs="/", timeout=2.0):
         "busy_slots": [s["slot"] for s in busy],
         "unknown_slots": [s["slot"] for s in unknown],
         "failed_slots": [s["slot"] for s in failed],
+        "stale_uds_slots": stale_uds,
         "safe_to_restart": not busy and not unknown,
         "success": not busy and not unknown and not failed,
     }

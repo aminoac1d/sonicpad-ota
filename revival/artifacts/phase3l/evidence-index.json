@@ -911,6 +911,95 @@
           "sha256": "5773a253fc9712de7ad0e4e7dd192275e623a1bbedb959f35091a065083d5e3e"
         }
       ]
+    },
+    {
+      "id": "PHASE3N_C",
+      "kind": "phase3n-c-rc8-live-recovery",
+      "evidence_level": "LIVE_API",
+      "description": "Phase 3N-C RC8 live recovery: trusted /rom overlay bootstrap/helper repair (17 changes), stale-UDS-safe service lifecycle and bounded proven-stopped recovery restored the rc7 service stack; RC8 runtime activation was not attempted because the physical USB MCU serial adapter disconnected.",
+      "limitations": "Partial recovery only: rc7 runtime/services restored, RC8 runtime not activated because MCU USB link is absent; no reflash/SWU/bootenv/partition/MCU flash; final physical acceptance not claimed. Evidence sanitized: no serial numbers, MAC addresses, user G-code filenames or raw private backups.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3N_C_RC8_RECOVERY_REPORT.md",
+          "bytes": 12175,
+          "sha256": "e04777af39514ffb36116978b9f51eacf51807a6ae7db847887df30e3466cf30"
+        },
+        {
+          "path": "revival/docs/PROJECT_STATE.md",
+          "bytes": 41411,
+          "sha256": "e9ad9cbb2a2edaf70d23f76c75f3fe76cb278733985437111cddffda525210dc"
+        },
+        {
+          "path": "revival/docs/RC8_ACCEPTANCE_CHECKLIST.md",
+          "bytes": 13076,
+          "sha256": "80b7294a1dce3216974f0fda420326f17e2396023bae4f99fa8c4a8e2e18d289"
+        },
+        {
+          "path": "revival/docs/REMEDIATION_ROADMAP.md",
+          "bytes": 12164,
+          "sha256": "ac18229dda828d10ecee4b064942cad3db655be2be68ba9324ec31b822d473c4"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/evidence-index.json",
+          "bytes": 2104,
+          "sha256": "27d275d8149e0844ef1164c93921e3353d522f92f323d20995ae76815f51abdf"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/full-suite-tools.log",
+          "bytes": 51448,
+          "sha256": "44693a37624dd9b6fe3de92ede7575c55f296a46251b74fc13c8d534f644f6df"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/live-prewrite.json",
+          "bytes": 19925,
+          "sha256": "25d443a474eacb1a33e32da678564caa39fa3cb71be2802404176ae73cbb027e"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/live-rc7-service-recovery.json",
+          "bytes": 10424,
+          "sha256": "2e2213698998627bf53006146fb40e5dedabf6a608324bb9476920f7e94973db"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/live-repair-rehearsal.log",
+          "bytes": 189,
+          "sha256": "d659bd04ad7d5db94723e35a3dd9b8d315eea34d7fadf181fad5bc586ca05683"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/live-repair-result.json",
+          "bytes": 28762,
+          "sha256": "b98509ff5d5e0195f02e2cd364c61ed647fa5b8e2d50de76b6295ae2ede84668"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/live-repair-run.log",
+          "bytes": 189,
+          "sha256": "0237aa089ad685c83af6985feb7d01bf7e2f261abf55d7a99bb98ebef5418b11"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/overlay-rehearsal.json",
+          "bytes": 49455,
+          "sha256": "41fcc038ab17d05c8e758207f9237c4d3cc6549d7eda10e9e6040714a6651d68"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/post-recovery-audit.json",
+          "bytes": 7264,
+          "sha256": "a8d2081e11c2ab7c7fb62ad393b15b97a6dda97cf18a05f163622ef53c526cd1"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/real-klipper-catalog.log",
+          "bytes": 301,
+          "sha256": "b1e3fba8bb154d80f5c8fcf96117df31e5cf920cc25056025def5e3b5243f577"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/routing-proxy.log",
+          "bytes": 3836,
+          "sha256": "538af1ec5493342bbab67d369cd7c1d19daec20e3b4e262b8f93250fbbdc1ba9"
+        },
+        {
+          "path": "revival/artifacts/phase3n-c/slot-b-sha256.txt",
+          "bytes": 192,
+          "sha256": "95abec1644cb53787a483bbdd3b4c24b341543de653af8a1992df71025b78c43"
+        }
+      ]
     }
   ],
   "evidence_level_legend": {

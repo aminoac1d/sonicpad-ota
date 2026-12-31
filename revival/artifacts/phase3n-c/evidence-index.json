@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 51448,
+      "path": "revival/artifacts/phase3n-c/full-suite-tools.log",
+      "sha256": "44693a37624dd9b6fe3de92ede7575c55f296a46251b74fc13c8d534f644f6df"
+    },
+    {
+      "bytes": 19925,
+      "path": "revival/artifacts/phase3n-c/live-prewrite.json",
+      "sha256": "25d443a474eacb1a33e32da678564caa39fa3cb71be2802404176ae73cbb027e"
+    },
+    {
+      "bytes": 10424,
+      "path": "revival/artifacts/phase3n-c/live-rc7-service-recovery.json",
+      "sha256": "2e2213698998627bf53006146fb40e5dedabf6a608324bb9476920f7e94973db"
+    },
+    {
+      "bytes": 189,
+      "path": "revival/artifacts/phase3n-c/live-repair-rehearsal.log",
+      "sha256": "d659bd04ad7d5db94723e35a3dd9b8d315eea34d7fadf181fad5bc586ca05683"
+    },
+    {
+      "bytes": 28762,
+      "path": "revival/artifacts/phase3n-c/live-repair-result.json",
+      "sha256": "b98509ff5d5e0195f02e2cd364c61ed647fa5b8e2d50de76b6295ae2ede84668"
+    },
+    {
+      "bytes": 189,
+      "path": "revival/artifacts/phase3n-c/live-repair-run.log",
+      "sha256": "0237aa089ad685c83af6985feb7d01bf7e2f261abf55d7a99bb98ebef5418b11"
+    },
+    {
+      "bytes": 49455,
+      "path": "revival/artifacts/phase3n-c/overlay-rehearsal.json",
+      "sha256": "41fcc038ab17d05c8e758207f9237c4d3cc6549d7eda10e9e6040714a6651d68"
+    },
+    {
+      "bytes": 7264,
+      "path": "revival/artifacts/phase3n-c/post-recovery-audit.json",
+      "sha256": "a8d2081e11c2ab7c7fb62ad393b15b97a6dda97cf18a05f163622ef53c526cd1"
+    },
+    {
+      "bytes": 301,
+      "path": "revival/artifacts/phase3n-c/real-klipper-catalog.log",
+      "sha256": "b1e3fba8bb154d80f5c8fcf96117df31e5cf920cc25056025def5e3b5243f577"
+    },
+    {
+      "bytes": 3836,
+      "path": "revival/artifacts/phase3n-c/routing-proxy.log",
+      "sha256": "538af1ec5493342bbab67d369cd7c1d19daec20e3b4e262b8f93250fbbdc1ba9"
+    },
+    {
+      "bytes": 192,
+      "path": "revival/artifacts/phase3n-c/slot-b-sha256.txt",
+      "sha256": "95abec1644cb53787a483bbdd3b4c24b341543de653af8a1992df71025b78c43"
+    }
+  ],
+  "schema": "sonicpad-phase3n-c-evidence-index/1"
+}

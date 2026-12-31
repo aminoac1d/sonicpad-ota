@@ -1,0 +1,30 @@
+test_config_install_passes_through_unverified (tests.phase2b.test_routing_proxy.BootGuideGuardTests.test_config_install_passes_through_unverified) ... ok
+test_manifest_asset_is_copied_and_actual_bytes_verified (tests.phase2b.test_routing_proxy.BootGuideGuardTests.test_manifest_asset_is_copied_and_actual_bytes_verified) ... ok
+test_quarantine_source_is_blocked (tests.phase2b.test_routing_proxy.BootGuideGuardTests.test_quarantine_source_is_blocked) ... ok
+test_reported_success_without_expected_bytes_becomes_explicit_error (tests.phase2b.test_routing_proxy.BootGuideGuardTests.test_reported_success_without_expected_bytes_becomes_explicit_error) ... ok
+test_traversal_target_is_refused (tests.phase2b.test_routing_proxy.BootGuideGuardTests.test_traversal_target_is_refused) ... ok
+test_unknown_firmware_is_blocked_before_vendor (tests.phase2b.test_routing_proxy.BootGuideGuardTests.test_unknown_firmware_is_blocked_before_vendor) ... ok
+test_overload_returns_503_instead_of_unbounded_threads (tests.phase2b.test_routing_proxy.BoundedQueueTests.test_overload_returns_503_instead_of_unbounded_threads) ... ok
+test_dynamic_host_origin (tests.phase2b.test_routing_proxy.DynamicOriginTests.test_dynamic_host_origin) ... ok
+test_firmware_upgrade_endpoint_is_fully_denied (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_firmware_upgrade_endpoint_is_fully_denied) ... ok
+test_form_encoded_manual_method_passes_through (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_form_encoded_manual_method_passes_through) ... ok
+test_get_info_returns_synthetic_no_update_without_upstream (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_get_info_returns_synthetic_no_update_without_upstream) ... ok
+test_health_reports_ota_isolation_enabled (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_health_reports_ota_isolation_enabled) ... ok
+test_json_body_info_is_synthetic_and_does_not_reach_upstream (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_json_body_info_is_synthetic_and_does_not_reach_upstream) ... ok
+test_manual_usb_factory_and_cancel_methods_pass_through (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_manual_usb_factory_and_cancel_methods_pass_through) ... ok
+test_missing_malformed_or_conflicting_methods_fail_closed (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_missing_malformed_or_conflicting_methods_fail_closed) ... ok
+test_normalized_path_variants_are_still_guarded (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_normalized_path_variants_are_still_guarded) ... ok
+test_online_actions_are_denied_before_upstream (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_online_actions_are_denied_before_upstream) ... ok
+test_unrelated_settings_and_options_pass_through (tests.phase2b.test_routing_proxy.OtaIsolationProxyTests.test_unrelated_settings_and_options_pass_through) ... ok
+test_cors_headers_pass_through (tests.phase2b.test_routing_proxy.ProxyTests.test_cors_headers_pass_through) ... ok
+test_get_query_rewrite (tests.phase2b.test_routing_proxy.ProxyTests.test_get_query_rewrite) ... ok
+test_get_server_url_post_is_rewritten (tests.phase2b.test_routing_proxy.ProxyTests.test_get_server_url_post_is_rewritten) ... ok
+test_health_reports_bounded_worker_pool (tests.phase2b.test_routing_proxy.ProxyTests.test_health_reports_bounded_worker_pool) ... ok
+test_http11_keepalive_client_is_closed_after_response (tests.phase2b.test_routing_proxy.ProxyTests.test_http11_keepalive_client_is_closed_after_response)
+A keepalive client must not pin a pooled worker thread forever. ... ok
+test_other_methods_pass_through_unchanged (tests.phase2b.test_routing_proxy.ProxyTests.test_other_methods_pass_through_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.992s
+
+OK

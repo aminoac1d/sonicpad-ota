@@ -77,6 +77,29 @@ and corrective release are required.** See
 [PHASE3N_B_RC8_POST_FLASH_ACCEPTANCE.md](PHASE3N_B_RC8_POST_FLASH_ACCEPTANCE.md)
 and `artifacts/phase3n-b/`.
 
+**Phase 3N-C RC8 live recovery (2026-12-31 UTC): PARTIAL RECOVERY / RC8
+runtime not activated.** The old upper bootstrap (`9d165457…`), payload,
+stale ledger and two helper shadows were repaired transactionally from
+immutable `/rom` (`866b3c71…`): **17 changes**, backup/rollback verified,
+second apply idempotent, fixed migrator/service-control/printer-state
+installed. Stale `/tmp/klippy_uds2` was removed; `service_control.py restart
+--recover-stopped` restored Klipper slot 2, four Moonraker instances,
+builder and routing proxy on **rc7** and cleared `restart_pending` honestly.
+UI/nginx 200, original multi-machine API 200, history API/DBs 5/5/0/0,
+OTA isolation and builder local health OK. **RC8 activation was not
+attempted** because the physical CH341 USB MCU adapter disconnected
+(`/dev/serial/by-id/usb_serial_2` absent; Klipper `Unable to connect`);
+health correctly reports `healthy=false`, `expected_offline_slots=[2]`,
+`infrastructure_ok=true`, `trial_result=null`, no pending/trial. Slot B
+SHA-256 and 281-file user-data checksums unchanged; no reflash/SWU/bootenv/
+partition/MCU flash. Offline: **258 tools tests OK (skipped=1), 24 proxy OK,
+49/49 catalog OK, 11 new Phase 3N-C tests, 15/15 layered overlay rehearsal
+checks, live-repair chroot rehearsal ok**. See
+[PHASE3N_C_RC8_RECOVERY_REPORT.md](PHASE3N_C_RC8_RECOVERY_REPORT.md) and
+`artifacts/phase3n-c/`. **Next owner action:** reconnect the USB MCU adapter,
+then run audited RC8 activation with the 180 s trial window; do not reflash
+or reinstall the defective historical package.
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
@@ -112,9 +135,11 @@ and recovery remain owner-gated and untested.
 ## D. Release
 - [ ] Reconcile final proofs with exact artifact hashes, publish compatibility and restrictions honestly. No public release or merge without owner approval; keep raw vendor-containing artifacts private pending distribution/licensing review.
 
-**Phase 3N-B stop state:** the physical acceptance attempt was audited
-read-only and returned **NO-GO**; all Section C physical gates and the Section
-D release decision remain unchecked. No write, recovery, service restart,
-USB media write, reboot, cloud enablement, automatic recovery enablement or
-public release was performed by this audit. Owner-authorized recovery and a
-corrected overlay/restart fix are required before any retry.
+**Phase 3N-C stop state:** overlay/restart defects are fixed in source and the
+live rc7 stack is restored and monitored; all Section C physical gates and
+the Section D release decision remain unchecked because RC8 runtime
+activation and MCU readiness are blocked by the disconnected physical USB
+serial adapter. No reflash, USB media write, partition/bootenv change, MCU
+flash, reboot, cloud enablement, automatic recovery enablement or public
+release occurred. A fresh version may be proposed after owner review of the
+corrected recovery; no new package was built in Phase 3N-C.

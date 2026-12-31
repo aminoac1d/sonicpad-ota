@@ -1,0 +1,2 @@
+before_repair  8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2  /dev/mmcblk0p8
+after_repair   8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2  /dev/mmcblk0p8

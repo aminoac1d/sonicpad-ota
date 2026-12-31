@@ -1,0 +1,508 @@
+{
+  "affected": {
+    "etc/init.d/klipper_service": {
+      "bytes": 2302,
+      "mode": "0755",
+      "sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38"
+    },
+    "etc/init.d/klipper_service.2": {
+      "bytes": 1990,
+      "mode": "0755",
+      "sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812"
+    },
+    "etc/init.d/klipper_service.3": {
+      "bytes": 1990,
+      "mode": "0755",
+      "sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf"
+    },
+    "etc/init.d/klipper_service.4": {
+      "bytes": 1990,
+      "mode": "0755",
+      "sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83"
+    },
+    "etc/init.d/moonraker_service": {
+      "bytes": 2508,
+      "mode": "0755",
+      "sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e"
+    },
+    "etc/init.d/moonraker_service.2": {
+      "bytes": 2513,
+      "mode": "0755",
+      "sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8"
+    },
+    "etc/init.d/moonraker_service.3": {
+      "bytes": 2513,
+      "mode": "0755",
+      "sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923"
+    },
+    "etc/init.d/moonraker_service.4": {
+      "bytes": 2513,
+      "mode": "0755",
+      "sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279"
+    },
+    "etc/init.d/sonicpad-builder": {
+      "bytes": 1711,
+      "mode": "0755",
+      "sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+    },
+    "etc/init.d/sonicpad-health": {
+      "bytes": 675,
+      "mode": "0755",
+      "sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac"
+    },
+    "etc/init.d/sonicpad-routing-proxy": {
+      "bytes": 1285,
+      "mode": "0755",
+      "sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c"
+    },
+    "usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 22644,
+      "mode": "0755",
+      "sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb"
+    },
+    "usr/lib/sonicpad/mcu_builder.service_compat.py": {
+      "bytes": 4235,
+      "mode": "0755",
+      "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+    },
+    "usr/lib/sonicpad/moonraker_compat/sitecustomize.py": {
+      "bytes": 3138,
+      "mode": "0644",
+      "sha256": "123304d83f1f2425ea9526119eb4137d8d28b56d4d1b0fa1391904a7ebef1c87"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service": {
+      "bytes": 2302,
+      "mode": "0755",
+      "sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service.2": {
+      "bytes": 1990,
+      "mode": "0755",
+      "sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service.3": {
+      "bytes": 1990,
+      "mode": "0755",
+      "sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/klipper_service.4": {
+      "bytes": 1990,
+      "mode": "0755",
+      "sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service": {
+      "bytes": 2508,
+      "mode": "0755",
+      "sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service.2": {
+      "bytes": 2513,
+      "mode": "0755",
+      "sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service.3": {
+      "bytes": 2513,
+      "mode": "0755",
+      "sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/moonraker_service.4": {
+      "bytes": 2513,
+      "mode": "0755",
+      "sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/sonicpad-builder": {
+      "bytes": 1711,
+      "mode": "0755",
+      "sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/sonicpad-health": {
+      "bytes": 675,
+      "mode": "0755",
+      "sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/etc/init.d/sonicpad-routing-proxy": {
+      "bytes": 1285,
+      "mode": "0755",
+      "sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/manifest.json": {
+      "bytes": 10399,
+      "mode": "0644",
+      "sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/health_supervisor.py": {
+      "bytes": 22644,
+      "mode": "0755",
+      "sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/mcu_builder.service_compat.py": {
+      "bytes": 4235,
+      "mode": "0755",
+      "sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/phase3f_qt_bridge_compat.py": {
+      "bytes": 13607,
+      "mode": "0644",
+      "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": {
+      "bytes": 13495,
+      "mode": "0755",
+      "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/runtime_boot.sh": {
+      "bytes": 8062,
+      "mode": "0755",
+      "sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": {
+      "bytes": 101872,
+      "mode": "0751",
+      "sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+    },
+    "usr/lib/sonicpad/overlay-managed/current/usr/share/klipper-brain/printer_config/config/cx_printer.cfg": {
+      "bytes": 55,
+      "mode": "0751",
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    },
+    "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": {
+      "bytes": 13607,
+      "mode": "0644",
+      "sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d"
+    },
+    "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": {
+      "bytes": 13495,
+      "mode": "0755",
+      "sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+    },
+    "usr/lib/sonicpad/phase3h_overlay_migration.py": {
+      "bytes": 29016,
+      "mode": "0755",
+      "sha256": "d402136dcdaf79f4656efefba77f63fb442688c12cbe3e27708c94c6b08e3bd9"
+    },
+    "usr/lib/sonicpad/phase3k_multiprinter.py": {
+      "bytes": 24796,
+      "mode": "0644",
+      "sha256": "6594ac9a6b67fdf8f8e626fcc14583e5a30312e8fefaa785ee65dc1fed69cdc0"
+    },
+    "usr/lib/sonicpad/printer_state.py": {
+      "bytes": 10667,
+      "mode": "0644",
+      "sha256": "14cce0fd0133db11058fdb7b94ce2dd294759851be27125d4bb4d8ad5c7aea4c"
+    },
+    "usr/lib/sonicpad/runtime_boot.sh": {
+      "bytes": 8062,
+      "mode": "0755",
+      "sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636"
+    },
+    "usr/lib/sonicpad/service_control.py": {
+      "bytes": 13556,
+      "mode": "0644",
+      "sha256": "e977b359858441d1c88e9f14121014cc8ec6e9fee1b732c3b840996ed88b00c3"
+    },
+    "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": {
+      "bytes": 101872,
+      "mode": "0751",
+      "sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+    },
+    "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": {
+      "bytes": 55,
+      "mode": "0751",
+      "sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+    }
+  },
+  "current": "releases/rc7",
+  "ledger": {
+    "backup_dir": null,
+    "changed": 0,
+    "completed_utc": "2026-12-27T13:28:36Z",
+    "files": [
+      {
+        "action": "already-current",
+        "canonical_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "desired_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "old_mode": "0755",
+        "old_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "rel": "etc/init.d/sonicpad-builder"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "desired_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "old_mode": "0755",
+        "old_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "rel": "etc/init.d/sonicpad-health"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "e3dcc7175ee5476ac9c4502031ce4101ef0930ab6d7fb3e484d33e79902796c2",
+        "desired_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+        "old_mode": "0755",
+        "old_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+        "rel": "etc/init.d/sonicpad-routing-proxy"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "d32577ccac3d56024332df9094791b769f665ddd2ffa750e60c72a601f601f89",
+        "desired_sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+        "old_mode": "0755",
+        "old_sha256": "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+        "rel": "etc/init.d/klipper_service"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "dd891ed599962f3362d8d996167ebecd47c813807f52b50d1617b34fa303697f",
+        "desired_sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+        "old_mode": "0755",
+        "old_sha256": "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+        "rel": "etc/init.d/klipper_service.2"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "b54097274c61f5f9989caf30d04320db0e58d7f51e1fe13c6a93cffe00e56f55",
+        "desired_sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+        "old_mode": "0755",
+        "old_sha256": "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+        "rel": "etc/init.d/klipper_service.3"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "cd77771d7c25168017f46e00e3666af5f8f0bb9245a60f244c55fef201ac3167",
+        "desired_sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+        "old_mode": "0755",
+        "old_sha256": "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+        "rel": "etc/init.d/klipper_service.4"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "7a1495cbd49c8e2b52ee120659382aa71e513d447fd461a7079987a4edcfc6ca",
+        "desired_sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+        "old_mode": "0755",
+        "old_sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+        "rel": "etc/init.d/moonraker_service"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "8b496b2b1d85b1eaf52fe33cb70d736fe7bd0713013eb06a6b4426c2140f1303",
+        "desired_sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+        "old_mode": "0755",
+        "old_sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+        "rel": "etc/init.d/moonraker_service.2"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "2199d17ea9000e846d90ff3ff6ec39916bff83c5123584e4c1edd794a5ee250d",
+        "desired_sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+        "old_mode": "0755",
+        "old_sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+        "rel": "etc/init.d/moonraker_service.3"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "da6e54f24c4f0f3d4944dc5a66a91fcd3a518549b5c4842ec70f38a0c144181a",
+        "desired_sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+        "old_mode": "0755",
+        "old_sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+        "rel": "etc/init.d/moonraker_service.4"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
+        "desired_sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+        "old_mode": "0755",
+        "old_sha256": "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+        "rel": "usr/lib/sonicpad/health_supervisor.py"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+        "desired_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+        "old_mode": "0644",
+        "old_sha256": "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+        "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "desired_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "old_mode": "0755",
+        "old_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "desired_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "old_mode": "0755",
+        "old_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df",
+        "desired_sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+        "old_mode": "0755",
+        "old_sha256": "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+        "rel": "usr/lib/sonicpad/runtime_boot.sh"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "desired_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "old_mode": "0751",
+        "old_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js"
+      },
+      {
+        "action": "already-current",
+        "canonical_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "desired_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "old_mode": "0751",
+        "old_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg"
+      }
+    ],
+    "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+    "rootfs_version": "1.0.6.54.27-rc7",
+    "runtime_version": "rc7",
+    "schema": "sonicpad-overlay-migration-ledger/1",
+    "started_utc": "2026-12-27T13:28:35Z",
+    "status": "applied",
+    "verification": {
+      "files": [
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/sonicpad-builder",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/sonicpad-health",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/sonicpad-routing-proxy",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/klipper_service",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/klipper_service.2",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/klipper_service.3",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/klipper_service.4",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/moonraker_service",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/moonraker_service.2",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/moonraker_service.3",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "etc/init.d/moonraker_service.4",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/lib/sonicpad/health_supervisor.py",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/lib/sonicpad/mcu_builder.service_compat.py",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/lib/sonicpad/runtime_boot.sh",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+          "upper_present": true
+        },
+        {
+          "ok": true,
+          "reason": null,
+          "rel": "usr/share/klipper-brain/printer_config/config/cx_printer.cfg",
+          "upper_present": true
+        }
+      ],
+      "manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+      "ok": true,
+      "rootfs_version": "1.0.6.54.27-rc7"
+    }
+  },
+  "previous": "releases/rc4",
+  "rejected": {
+    "fallback": "rc7",
+    "manifest_sha256": "cbcc2c3141e5909568b0480ba7ffe6964bdbc70ce3c8763949368b87df7e09d2",
+    "reason": "runtime trial rolled back",
+    "rejected_utc": "2026-12-30T23:05:52Z",
+    "release": "rc8",
+    "schema": "sonicpad-runtime-activation-rejected/1"
+  },
+  "restart_pending": {
+    "current": "rc7",
+    "reason": "restart_failed:1",
+    "requested_utc": "2026-12-30T23:06:13Z"
+  },
+  "schema": "sonicpad-phase3n-c-prewrite/1",
+  "slots": {},
+  "time_utc": "2026-12-31T04:55:50Z",
+  "user_data_checksums": {
+    "files": 281,
+    "manifest_sha256": "c954806f52c7b56465968158a08fcca08f6af63b32535aa5a8e5e5ef7cb23799"
+  }
+}

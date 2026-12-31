@@ -46,7 +46,7 @@ start() {
         mig_ok=0
         while [ "$i" -lt 3 ]; do
             /usr/bin/python3.7 -B "$MIGRATOR" apply --root / \\
-                --upper /overlay/upper --state-dir "$STATE" \\
+                --lower /rom --upper /overlay/upper --state-dir "$STATE" \\
                 >> "$STATE/overlay-migration.log" 2>&1 && { mig_ok=1; break; }
             i=$((i + 1))
             sleep 2

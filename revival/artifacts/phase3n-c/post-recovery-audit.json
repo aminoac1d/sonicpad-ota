@@ -1,0 +1,179 @@
+{
+  "base_commit": "02d666e",
+  "next_step": {
+    "after_reconnect": [
+      "Verify /dev/serial/by-id/usb_serial_2 exists and Klipper slot2 reaches ready/idle.",
+      "Start the RC8 health supervisor with a bounded 180 s trial timeout (the packaged RC8 in-rootfs health default is 60 s; the corrected source default is 180 s).",
+      "Run /usr/bin/python3.7 -B /usr/lib/sonicpad/phase3_runtime_manager.py activate --root /mnt/UDISK/sonicpad --version rc8.",
+      "Require trial commit (current=releases/rc8, no .phase3-trial, no rejection marker, health healthy, 4 Moonraker ports, Klipper/MCU ready, compat status present), then restart health through native init.",
+      "If activation fails, allow the fixed service controller to restore rc7 and report honestly."
+    ],
+    "blocked_on": "owner reconnecting USB MCU serial adapter",
+    "do_not": "Do not reflash, change bootenv/partitions, build/reinstall the defective historical RC8 package, or erase rejection markers manually.",
+    "next_version": "Source fixes are ready for a fresh version after owner review; no package was built in Phase 3N-C."
+  },
+  "overall_result": "PARTIAL_RECOVERY_RC8_NOT_ACTIVATED",
+  "overlay": {
+    "after_manifest_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+    "backup_dir": "/mnt/UDISK/sonicpad/overlay-backups/phase3n-c-backup-20261231T045539Z-19611",
+    "before_manifest_sha256": "9d16545745cb818d7bb41ec0a4fe83224a7ccc51f27a4b395ff153c346f40798",
+    "changed": 17,
+    "changes": {
+      "bootstrap_manifest_replace": 1,
+      "bootstrap_payload_replace": 7,
+      "helper_replace": 2,
+      "managed_replace": 7
+    },
+    "fixed_tools": {
+      "phase3h_overlay_migration.py": "07f70c506ebb348876b5a589c478f79ba54260a8e2eec40e394ffe7de8dad7bc",
+      "printer_state.py": "d2659b5ba22471598c5438681205201f624444ce88719018f3b949188118e35d",
+      "service_control.py": "85831d0decbb90db4ddb0a87d4b1da05ebd64d0af33f5a62033e306be5bebd4a"
+    },
+    "helpers": {
+      "usr/lib/sonicpad/moonraker_compat/sitecustomize.py": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239",
+      "usr/lib/sonicpad/phase3k_multiprinter.py": "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa"
+    },
+    "idempotent_second_apply": "already-applied",
+    "ledger_status": "applied",
+    "lower_source": "/rom (squashfs read-only, rootfs=1.0.6.54.28-rc8)",
+    "overlay_apply_backup_dir": "/mnt/UDISK/sonicpad/overlay-backups/phase3n-c-overlay-apply-20261231T045550Z",
+    "prewrite_sha256": "25d443a474eacb1a33e32da678564caa39fa3cb71be2802404176ae73cbb027e",
+    "verification_ok": true
+  },
+  "physical_blocker": {
+    "component": "USB MCU serial adapter (ch341, usb 1-1.1)",
+    "effect": "configured slot 2 Klipper cannot connect to MCU; RC8 trial eligibility requires Klipper/compat readiness and was therefore not forced",
+    "observed": "kernel USB disconnect at uptime 9577.8s (~2026-12-31T01:40:56Z, before recovery); only USB2.0 hub remains; /dev/serial/by-id and /dev/ttyUSB0 absent",
+    "owner_action": "Reconnect/reseat the Ender-3 S1 Plus USB serial connection; verify /dev/serial/by-id/usb_serial_2 appears, then run the audited rc8 activation step."
+  },
+  "preservation": {
+    "historical_packages_touched": false,
+    "no_bootenv_change": true,
+    "no_reflash": true,
+    "no_swu": true,
+    "no_user_config_removal": true,
+    "slot_b_unchanged": true,
+    "user_data_checksum_files": 281,
+    "user_data_manifest_sha256_after": "c954806f52c7b56465968158a08fcca08f6af63b32535aa5a8e5e5ef7cb23799",
+    "user_data_manifest_sha256_before": "c954806f52c7b56465968158a08fcca08f6af63b32535aa5a8e5e5ef7cb23799",
+    "user_data_unchanged": true
+  },
+  "runtime": {
+    "current": "releases/rc7",
+    "pending_exists": false,
+    "previous": "releases/rc4",
+    "rc8_activation_attempted": false,
+    "rc8_rootfs_active": true,
+    "rc8_runtime_active": false,
+    "rejection_marker_preserved": true,
+    "rejection_marker_reason": "baseline failed trial retained honestly",
+    "restart_pending_exists": false,
+    "runtime_ready": "release=releases/rc7\nseed_version=rc8\ntime=2026-12-30T23:05:52Z\n",
+    "trial_exists": false
+  },
+  "schema": "sonicpad-phase3n-c-post-recovery-audit/1",
+  "services": {
+    "backend_direct_http": 200,
+    "builder_local_health_ok": true,
+    "expected_offline_slots": [
+      2
+    ],
+    "failure_streak_at_audit": 15,
+    "healthy": false,
+    "history_api_http": 200,
+    "history_api_slot1_count": 5,
+    "history_db_job_history_rows": {
+      "1": 5,
+      "2": 5,
+      "3": 0,
+      "4": 0
+    },
+    "infrastructure_ok": true,
+    "klipper_slot2_message": "mcu 'mcu': Unable to connect",
+    "klipper_slot2_state": "error",
+    "moonraker_http_200": [
+      7125,
+      7126,
+      7127,
+      7128
+    ],
+    "moonraker_ports_up": [
+      7125,
+      7126,
+      7127,
+      7128
+    ],
+    "nginx_multi_machine_http": 200,
+    "nginx_static_root_http": 200,
+    "ota_isolation_runtime": {
+      "bootguide_guard": true,
+      "dynamic_origin": true,
+      "enabled": true,
+      "hosts_sink": "0.0.0.0 upgrade-pkg-yjy.creality.com",
+      "ota_isolation": true
+    },
+    "recovered_runtime": "rc7",
+    "restart_pending_cleared": true,
+    "restart_retry_result": null,
+    "routing_proxy_local_health_ok": true,
+    "service_control_recovery_mode": "proven-stopped",
+    "service_controller_verify_ok": true,
+    "stale_uds_removed": [
+      "/tmp/klippy_uds2"
+    ],
+    "trial_result": null,
+    "ui_multi_printer_status": {
+      "moonraker_port": 7126,
+      "printer_id": 2,
+      "status": 0,
+      "status_reason": null
+    }
+  },
+  "slot_state": {
+    "active_slot": "A",
+    "bootenv_changed": false,
+    "fw_printenv": {
+      "boot_partition": "bootA",
+      "root_partition": "rootfsA",
+      "swu_version": "1.0.6.54.28",
+      "systemAB_next": "A"
+    },
+    "kernel_root": "/dev/mmcblk0p7",
+    "reflash_performed": false,
+    "rootfs_marker": {
+      "base": "1.0.6.54.20",
+      "rootfs": "1.0.6.54.28-rc8",
+      "runtime": "rc8"
+    },
+    "slot_b_preserved": true,
+    "slot_b_sha256_after": "8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2",
+    "slot_b_sha256_before": "8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2",
+    "slot_b_unchanged": true
+  },
+  "summary": "Overlay bootstrap/helper repair and quiescent service recovery succeeded on the current rc7 runtime. RC8 runtime activation was intentionally not attempted because the physical USB MCU serial adapter disconnected and Klipper/compat readiness cannot pass.",
+  "target": {
+    "address": "192.168.178.70",
+    "hostname": "spad-d399"
+  },
+  "tests": {
+    "live_repair_rehearsal": "ok in chroot with Python 3.7; log live-repair-rehearsal.log",
+    "new_phase3n_c_tests": 11,
+    "overlay_rehearsal": {
+      "evidence": "overlay-rehearsal.json",
+      "result": "15/15 checks OK"
+    },
+    "real_klipper_catalog": {
+      "log": "real-klipper-catalog.log",
+      "result": "49/49 OK"
+    },
+    "routing_proxy": {
+      "log": "routing-proxy.log",
+      "result": "24 OK"
+    },
+    "tools_suite": {
+      "log": "full-suite-tools.log",
+      "result": "258 tests OK (skipped=1)"
+    }
+  },
+  "time_utc": "2026-12-31T05:04Z"
+}
