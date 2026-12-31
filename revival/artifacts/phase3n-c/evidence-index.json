@@ -1,9 +1,34 @@
 {
   "files": [
     {
-      "bytes": 51448,
+      "bytes": 600,
+      "path": "revival/artifacts/phase3n-c/activation-native-health.txt",
+      "sha256": "10a5453b744a66c22d5f4dfa5adf4e960272ff3e8e1a3c6ce459fdc7d77c9693"
+    },
+    {
+      "bytes": 13430,
+      "path": "revival/artifacts/phase3n-c/activation-run.json",
+      "sha256": "9d9fc57172fa25b3b9e4958045e0bab8823a27264e3279b498ce59c1c591eaa2"
+    },
+    {
+      "bytes": 502,
+      "path": "revival/artifacts/phase3n-c/activation-trial-watch.log",
+      "sha256": "55a675da6c3bb5922d8c40628bd6e0b146cb2a09718ec855e515d58350b32889"
+    },
+    {
+      "bytes": 2013,
+      "path": "revival/artifacts/phase3n-c/compatibility-validation.json",
+      "sha256": "2df684c2e1e10ebe83a4f89b96291f3b40169bdc1a4ae57f9fcfc52a954d63d8"
+    },
+    {
+      "bytes": 7196,
+      "path": "revival/artifacts/phase3n-c/final-validation.json",
+      "sha256": "a2254071aef6f857ea4febe89ef3ba6df2772e0dfbb90b61b7787077646ea56a"
+    },
+    {
+      "bytes": 51624,
       "path": "revival/artifacts/phase3n-c/full-suite-tools.log",
-      "sha256": "44693a37624dd9b6fe3de92ede7575c55f296a46251b74fc13c8d534f644f6df"
+      "sha256": "2eebc0b8f31daf0c948f96480e302ded9d812f73d0bd9c06bbb1394bc6e3fd28"
     },
     {
       "bytes": 19925,
@@ -36,24 +61,64 @@
       "sha256": "41fcc038ab17d05c8e758207f9237c4d3cc6549d7eda10e9e6040714a6651d68"
     },
     {
+      "bytes": 16096,
+      "path": "revival/artifacts/phase3n-c/post-activation-audit.json",
+      "sha256": "d93293b393abedf33a58e1b062e231aefcaca895c97713e9982ed998aeae6766"
+    },
+    {
       "bytes": 7264,
       "path": "revival/artifacts/phase3n-c/post-recovery-audit.json",
       "sha256": "a8d2081e11c2ab7c7fb62ad393b15b97a6dda97cf18a05f163622ef53c526cd1"
     },
     {
+      "bytes": 1503,
+      "path": "revival/artifacts/phase3n-c/rc8-post-activation-http.json",
+      "sha256": "fe0b815155562e3af8e1ac87d0543bdb4f4e410cc73211365e4030db45775b67"
+    },
+    {
       "bytes": 301,
       "path": "revival/artifacts/phase3n-c/real-klipper-catalog.log",
-      "sha256": "b1e3fba8bb154d80f5c8fcf96117df31e5cf920cc25056025def5e3b5243f577"
+      "sha256": "3127bda2c919e7f361dde028d80201117decf0342106dfe656233a7157b913bd"
     },
     {
       "bytes": 3836,
       "path": "revival/artifacts/phase3n-c/routing-proxy.log",
-      "sha256": "538af1ec5493342bbab67d369cd7c1d19daec20e3b4e262b8f93250fbbdc1ba9"
+      "sha256": "a63767d32c6ba0755837375ed082e41a9870a0b571d2358eb4fc600403c48aac"
     },
     {
-      "bytes": 192,
+      "bytes": 160,
+      "path": "revival/artifacts/phase3n-c/runtime-ready-sync.txt",
+      "sha256": "37a6594e5845bd320002f3d5a9c170b6171485ff137943bcd32cb85b521b0c7e"
+    },
+    {
+      "bytes": 291,
       "path": "revival/artifacts/phase3n-c/slot-b-sha256.txt",
-      "sha256": "95abec1644cb53787a483bbdd3b4c24b341543de653af8a1992df71025b78c43"
+      "sha256": "1290a87250572232c4c2f54a5ef01793b853706b137d62313a669b6ed4bdd760"
+    },
+    {
+      "bytes": 1289,
+      "path": "revival/artifacts/phase3n-c/stability-transient-summary.json",
+      "sha256": "677d2c013752684f9ac7216d2506573dcdf4867b5d87058f80b0699c498262d8"
+    },
+    {
+      "bytes": 127040,
+      "path": "revival/artifacts/phase3n-c/stability-window1/stability-samples.jsonl",
+      "sha256": "64804c1289c793def147d2e8e604c50c528cf0c305de20047b99ea13198db8ce"
+    },
+    {
+      "bytes": 7109,
+      "path": "revival/artifacts/phase3n-c/stability-window1/stability-summary.json",
+      "sha256": "5d03af4c573fd0b05ce2c8c6e2ac244a36bd28f2a459e084121e10a22817a85f"
+    },
+    {
+      "bytes": 127015,
+      "path": "revival/artifacts/phase3n-c/stability-window2/stability-samples.jsonl",
+      "sha256": "a97bf9cc13dfd489c75e9979edc38208b47195331b8bd192f513a84bb0ed7d2e"
+    },
+    {
+      "bytes": 7101,
+      "path": "revival/artifacts/phase3n-c/stability-window2/stability-summary.json",
+      "sha256": "8f46969dfe1e4150ae7b363737efeae4afdba09ddc6124d44b878b7e02db05d6"
     }
   ],
   "schema": "sonicpad-phase3n-c-evidence-index/1"

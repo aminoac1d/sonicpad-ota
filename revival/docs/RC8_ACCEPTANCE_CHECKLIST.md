@@ -100,6 +100,31 @@ checks, live-repair chroot rehearsal ok**. See
 then run audited RC8 activation with the 180 s trial window; do not reflash
 or reinstall the defective historical package.
 
+**Phase 3N-C continuation (2026-12-31 UTC, after USB MCU reconnect):
+RC8 activated and committed; MCU/compat validated; stability revalidated.**
+`usb_serial_2 -> ttyUSB1` re-enumerated; Klipper became `ready` and slot 2
+`standby` with heater targets 0. Health was started detached with
+`--trial-timeout 180`; the audited `activate --version rc8` transaction
+completed (`previous=releases/rc7`) and trial committed at `05:46:52Z`
+(`current=releases/rc8`, health true, failure_streak 0, compat
+`expected=true/ok=true`, all trial/rejection/pending markers absent). Native
+procd health was restored at 05:47Z; `runtime-ready` was atomically refreshed
+to `release=releases/rc8`. Final validation: four Moonraker ports 200;
+Klipper `ready` with MCU 155 commands/1024 moves; Klipper compat patches
+gcode_move/pause_resume/virtual_sdcard and commands M600/SWAP_RESUME
+registered; Phase 3M.2 bridge and Moonraker phase3m2/machine compat loaded;
+UI/backend 200; OTA isolation/builder local health OK; history rows
+5/5/0/0; overlay manifest `866b3c71…` applied; slot B SHA-256 unchanged
+`8f39f97d…`; printer configs/G-code unchanged. **Stability:** window1
+(31 samples, 05:57–06:12Z) had one unexplained ~12 s slot-2 Klipper/Moonraker
+restart at 06:11:40Z that self-recovered; strict window1=false despite
+current/health/compat remaining green. Window2 (31 samples, 06:29–06:44Z)
+passed **all 18 strict checks** with no recurrence. Offline suite now
+**259 tools tests OK (skipped=1), 24 proxy OK, 49/49 catalog OK**. No
+reflash/SWU/bootenv/partition/MCU flash/heating/movement; final physical
+printing acceptance remains owner-gated. See
+[PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md](PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md).
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
@@ -135,11 +160,14 @@ and recovery remain owner-gated and untested.
 ## D. Release
 - [ ] Reconcile final proofs with exact artifact hashes, publish compatibility and restrictions honestly. No public release or merge without owner approval; keep raw vendor-containing artifacts private pending distribution/licensing review.
 
-**Phase 3N-C stop state:** overlay/restart defects are fixed in source and the
-live rc7 stack is restored and monitored; all Section C physical gates and
-the Section D release decision remain unchecked because RC8 runtime
-activation and MCU readiness are blocked by the disconnected physical USB
-serial adapter. No reflash, USB media write, partition/bootenv change, MCU
-flash, reboot, cloud enablement, automatic recovery enablement or public
-release occurred. A fresh version may be proposed after owner review of the
-corrected recovery; no new package was built in Phase 3N-C.
+**Phase 3N-C continuation stop state:** RC8 runtime is committed and operating
+with MCU/Klipper compatibility ready; all Section C physical gates and the
+Section D release decision remain unchecked because heating/motion/printing,
+calibration, cameras, multi-MCU/batch, factory-reset/FEL and the full
+owner-supervised acceptance protocol were not performed. One brief slot-2
+Klipper/Moonraker restart in stability window1 remains an open vendor/stock
+observation; window2 was clean. No reflash, USB media write,
+partition/bootenv change, MCU flash, reboot, cloud enablement, automatic
+recovery enablement or public release occurred. A fresh version may be
+proposed after owner review of the corrected recovery; no new package was
+built in Phase 3N-C.

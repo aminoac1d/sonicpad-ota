@@ -1,0 +1,8 @@
+T=2026-12-31T05:46:52Z current=releases/rc8
+health {"current": "rc8", "expected_offline_slots": [], "failure_streak": 0, "healthy": true, "infrastructure_ok": true, "last_sample_utc": "2026-12-31T05:46:51Z", "restart_pending": false, "sample_count": 18, "trial": null, "trial_healthy_samples": 0, "trial_result": "committed", "unexpected_klipper_errors": []}
+errors []
+compat {"errors": [], "expected": true, "ok": true}
+markers trial=no rejected=no pending=no restart=no compat=yes
+COMMITTED
+
+STDERR:

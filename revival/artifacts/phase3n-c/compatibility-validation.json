@@ -1,0 +1,88 @@
+{
+  "klipper_compat": {
+    "commands": {
+      "M600": "registered",
+      "SWAP_RESUME": "registered"
+    },
+    "errors": [],
+    "health_gate": {
+      "errors": [],
+      "expected": true,
+      "ok": true,
+      "slots": {
+        "2": {
+          "ok": true,
+          "slot": 2
+        }
+      }
+    },
+    "klipper_log_lines": [
+      "installed import hook; guard executed",
+      "installed Phase 3M.2 local event bridge"
+    ],
+    "ok": true,
+    "patches": {
+      "gcode_move": true,
+      "pause_resume": true,
+      "virtual_sdcard": true
+    },
+    "pid": 22768,
+    "runtime": "Ender-3 S1 Plus",
+    "schema": "sonicpad-klipper-compat-status/1",
+    "serial_link": "usb_serial_2",
+    "slot": 2,
+    "status_file": "state/klipper-compat-slot2.json",
+    "updated_utc": "2026-12-31T06:11:47Z"
+  },
+  "klipper_m2": {
+    "capabilities": {
+      "camera": "unavailable",
+      "cloud_external_transport": "disabled",
+      "lida": "unavailable",
+      "slr": "blocked",
+      "timelapse_motion_injection": false
+    },
+    "errors": [],
+    "external_network": false,
+    "local_only": true,
+    "patches": [
+      "bed_mesh",
+      "filament_switch_sensor",
+      "gcode",
+      "print_stats",
+      "probe",
+      "tool"
+    ],
+    "pid": 22768,
+    "schema": "sonicpad-klipper-m2-status/1",
+    "slot": 2,
+    "tool_external_transport": "disabled",
+    "tool_local_only": true
+  },
+  "moonraker_compat": {
+    "history_api": {
+      "list_count": 5,
+      "list_objs_count": 5,
+      "list_objs_status": 200,
+      "list_status": 200
+    },
+    "log": "state/moonraker-compat.log",
+    "post_activation_entries": {
+      "latest_slot2_restart_pid": 22747,
+      "machine_compat_loaded_ok_pids": [
+        9988,
+        10033,
+        10019,
+        22747
+      ],
+      "phase3m2_history_timelapse_installed_pids": [
+        9988,
+        10033,
+        10019,
+        22747
+      ]
+    }
+  },
+  "schema": "sonicpad-phase3n-c-compatibility-validation/1",
+  "time_utc": "2026-12-31T06:46:26Z"
+}

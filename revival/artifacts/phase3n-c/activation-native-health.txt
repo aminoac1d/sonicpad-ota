@@ -1,0 +1,12 @@
+===PROCS===
+10709 root     21600 R    /usr/bin/python3.7 /usr/lib/sonicpad/health_supervisor.py --root /mnt/UDISK/sonicpad --interval 5
+===HEALTH===
+{"current": "rc8", "expected_offline_slots": [], "failure_streak": 0, "healthy": true, "infrastructure_ok": true, "last_sample_utc": "2026-12-31T05:47:27Z", "restart_pending": false, "sample_count": 1, "trial": null, "trial_healthy_samples": 0, "trial_result": null, "unexpected_klipper_errors": []}
+details_errors []
+===MARKERS===
+.phase3-trial absent
+.phase3-pending absent
+.phase3-restart-pending absent
+.phase3-activation-rejected absent
+
+STDERR:

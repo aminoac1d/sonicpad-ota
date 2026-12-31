@@ -1,0 +1,11 @@
+BEFORE
+release=releases/rc7
+seed_version=rc8
+time=2026-12-30T23:05:52Z
+sync True
+AFTER
+release=releases/rc8
+seed_version=rc8
+time=2026-12-31T05:52:10Z
+
+STDERR:

@@ -201,7 +201,7 @@ test_policy_missing_disables_auto_recovery_and_blocks_stale_artifacts (test_phas
 ok
 test_power_loss_during_checkpoint_write_leaves_rejectable_state (test_phase3m1_safety.CheckpointSafetyTests.test_power_loss_during_checkpoint_write_leaves_rejectable_state) ... ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
 ok
-test_torn_legacy_cross_slot_config_file_and_policy_rejected (test_phase3m1_safety.CheckpointSafetyTests.test_torn_legacy_cross_slot_config_file_and_policy_rejected) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp4_ug_7vg/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+test_torn_legacy_cross_slot_config_file_and_policy_rejected (test_phase3m1_safety.CheckpointSafetyTests.test_torn_legacy_cross_slot_config_file_and_policy_rejected) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpq_jodr6v/UDISK/.crealityprint/upload/part_fixture' mode='r' encoding='utf-8'>
   self.vsd.current_file = io.open(str(self.gcode_path), "r",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -229,7 +229,7 @@ test_main_commits_trial_with_expected_offline_printer (test_phase3m1_safety.Heal
         "moonraker"
       ],
       "slot": 1,
-      "source": "/tmp/tmp6449cyrm/udisk/printer_data/database/moonraker-sql.db",
+      "source": "/tmp/tmpb1bldc6m/udisk/printer_data/database/moonraker-sql.db",
       "source_bytes": 16384,
       "source_kind": "sqlite",
       "source_sha256": "27f449c5a7d92119e953d5fa5b62057a6798ab86a3e37b2ec3b641b60d00d41a",
@@ -239,7 +239,7 @@ test_main_commits_trial_with_expected_offline_printer (test_phase3m1_safety.Heal
         "authorized_users",
         "namespace_store"
       ],
-      "target": "/tmp/tmp6449cyrm/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+      "target": "/tmp/tmpb1bldc6m/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
       "target_bytes": 16384,
       "target_sha256": "eeed1810fc70fe5620ed22372bc0e511702fa4eb30d54a899dd166d7750085e7",
       "user_version": 4
@@ -325,12 +325,12 @@ ok
 test_standard_pause_and_cancel (test_phase3m1_safety.PauseResumeWorkflowTests.test_standard_pause_and_cancel) ... ok
 test_standard_pause_resume_preserves_state_and_manual_resume_flag (test_phase3m1_safety.PauseResumeWorkflowTests.test_standard_pause_resume_preserves_state_and_manual_resume_flag) ... ok
 test_vendor_ui_trace_and_preset_macros (test_phase3m1_safety.PauseResumeWorkflowTests.test_vendor_ui_trace_and_preset_macros) ... ok
-test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands (test_phase3m1_safety.RecoveryTransactionTests.test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmph5zokzr5/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands (test_phase3m1_safety.RecoveryTransactionTests.test_abort_before_preheat_on_invalid_checkpoint_runs_no_commands) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpjqj1ov_j/UDISK/.crealityprint/upload/part_fixture' mode='r' encoding='utf-8'>
   self.vsd.current_file = io.open(str(self.gcode_path), "r",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
 ok
-test_fault_at_every_recovery_stage_aborts_without_file_gcode (test_phase3m1_safety.RecoveryTransactionTests.test_fault_at_every_recovery_stage_aborts_without_file_gcode) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0xa5tq80/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+test_fault_at_every_recovery_stage_aborts_without_file_gcode (test_phase3m1_safety.RecoveryTransactionTests.test_fault_at_every_recovery_stage_aborts_without_file_gcode) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpva7rykzg/UDISK/.crealityprint/upload/part_fixture' mode='r' encoding='utf-8'>
   self.vsd.current_file = io.open(str(self.gcode_path), "r",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ERROR:root:phase3m recovery transaction failed
@@ -428,7 +428,7 @@ Traceback (most recent call last):
 test_phase3m1_safety.FakeError: injected failure: G0
 ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
 ok
-test_valid_recovery_uses_real_g28_then_continues_once (test_phase3m1_safety.RecoveryTransactionTests.test_valid_recovery_uses_real_g28_then_continues_once) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5thq_z8/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+test_valid_recovery_uses_real_g28_then_continues_once (test_phase3m1_safety.RecoveryTransactionTests.test_valid_recovery_uses_real_g28_then_continues_once) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp8yo3oyg9/UDISK/.crealityprint/upload/part_fixture' mode='r' encoding='utf-8'>
   self.vsd.current_file = io.open(str(self.gcode_path), "r",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -439,7 +439,7 @@ test_extras_tool_import_alias_uses_local_module (test_phase3m2_parity.Integratio
 test_installers_and_sitecustomize_wire_phase3m2 (test_phase3m2_parity.IntegrationWiringTests.test_installers_and_sitecustomize_wire_phase3m2) ... ok
 test_config_closure_change_rejects_recovery (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_config_closure_change_rejects_recovery) ... ok
 test_config_closure_rejects_recursive_or_conflicting_config (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_config_closure_rejects_recursive_or_conflicting_config) ... ok
-test_pinned_klipper_work_handler_emits_start_and_complete_once (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_pinned_klipper_work_handler_emits_start_and_complete_once) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp1rkxqi9e/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+test_pinned_klipper_work_handler_emits_start_and_complete_once (test_phase3m2_parity.KlipperLifecycleIntegrationTests.test_pinned_klipper_work_handler_emits_start_and_complete_once) ... revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpbjdesxsg/UDISK/.crealityprint/upload/part_fixture' mode='r' encoding='utf-8'>
   self.vsd.current_file = io.open(str(self.gcode_path), "r",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -453,7 +453,7 @@ Traceback (most recent call last):
     os.makedirs(self.out_dir, exist_ok=True)
     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<frozen os>", line 236, in makedirs
-FileExistsError: [Errno 17] File exists: '/tmp/tmpudskpypf/not_a_dir'
+FileExistsError: [Errno 17] File exists: '/tmp/tmpalqm5wzm/not_a_dir'
 ok
 test_stock_backend_history_and_camera_assets_preserved (test_phase3m2_parity.StockContractEvidenceTests.test_stock_backend_history_and_camera_assets_preserved) ... ok
 test_stock_ui_contracts_and_moonraker_timelapse_identity (test_phase3m2_parity.StockContractEvidenceTests.test_stock_ui_contracts_and_moonraker_timelapse_identity) ... ok
@@ -479,9 +479,10 @@ ok
 test_wrapper_sets_rc8_version_schemas_and_architecture (test_phase3n_rc8.RC8BuildDefaults.test_wrapper_sets_rc8_version_schemas_and_architecture) ... ok
 test_documented_phase3k_live_managed_hashes_are_accepted_or_current (test_phase3n_rc8.RC8OverlayLivePatterns.test_documented_phase3k_live_managed_hashes_are_accepted_or_current) ... ok
 test_rc7_packaged_and_phase3j_live_hashes_are_known_shadows (test_phase3n_rc8.RC8OverlayLivePatterns.test_rc7_packaged_and_phase3j_live_hashes_are_known_shadows) ... ok
+test_trial_commit_refreshes_runtime_ready_release_atomically (test_phase3n_rc8.RC8RollbackMarker.test_trial_commit_refreshes_runtime_ready_release_atomically) ... ok
 test_trial_rollback_updates_runtime_ready_release_atomically (test_phase3n_rc8.RC8RollbackMarker.test_trial_rollback_updates_runtime_ready_release_atomically) ... ok
 
 ----------------------------------------------------------------------
-Ran 258 tests in 49.681s
+Ran 259 tests in 50.104s
 
 OK (skipped=1)

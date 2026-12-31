@@ -128,6 +128,34 @@ class RC8OverlayLivePatterns(unittest.TestCase):
 
 
 class RC8RollbackMarker(unittest.TestCase):
+    def test_trial_commit_refreshes_runtime_ready_release_atomically(self):
+        case = release_fixture.Tests()
+        case.setUp()
+        self.addCleanup(case.doCleanups)
+        self.addCleanup(case.tearDown)
+        base = Path(tempfile.mkdtemp(prefix="rc8-commit-marker-"))
+        self.addCleanup(lambda: shutil.rmtree(str(base), ignore_errors=True))
+        device = base / "device"
+        for version in ("rc7", "rc8"):
+            case.stage(version)
+            archive = base / (version + ".tar.gz")
+            rel.pack_release(case.root, version, archive)
+            rel.install_archive(device, archive, version=version)
+        rel.activate_release(device, "rc7")
+        rel.commit_trial(device)
+        manager.boot_activate(device, "rc8", require_device_path=False)
+        (device / "state").mkdir(parents=True)
+        marker = device / "state/runtime-ready"
+        marker.write_text(
+            "release=releases/rc7\nseed_version=rc8\n"
+            "time=2026-01-01T00:00:00Z\n", encoding="utf-8")
+        rel.commit_trial(device)
+        text = marker.read_text(encoding="utf-8")
+        self.assertIn("release=releases/rc8\n", text)
+        self.assertIn("seed_version=rc8\n", text)
+        self.assertNotIn("release=releases/rc7", text)
+        self.assertFalse((device / ".phase3-trial").exists())
+
     def test_trial_rollback_updates_runtime_ready_release_atomically(self):
         case = release_fixture.Tests()
         case.setUp()

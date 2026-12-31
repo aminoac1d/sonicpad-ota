@@ -6,6 +6,13 @@
 
 **Target:** SonicPad `spad-d399` (`192.168.178.70`)
 
+> **Continuation (2026-12-31, later):** after the USB MCU cable was
+> reconnected and the adapter re-enumerated, the audited RC8 activation was
+> completed at `05:46Z` with the 180 s trial window, MCU and compatibility
+> modules validated, and two 15-minute stability windows run. See
+> [PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md](PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md).
+> The status below is the historical first-stage recovery status.
+
 ## Status: **live repair complete on rc7; RC8 runtime activation blocked by physical USB MCU disconnect**
 
 The overlay bootstrap/helper defects and the restart deadlock are fixed in

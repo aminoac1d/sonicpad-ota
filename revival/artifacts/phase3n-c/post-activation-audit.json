@@ -1,0 +1,481 @@
+{
+  "activation": {
+    "current": "releases/rc8",
+    "health_started_with_trial_timeout": true,
+    "markers_after": {
+      "activation_rejected": false,
+      "pending": false,
+      "restart_pending": false,
+      "trial": false
+    },
+    "native_health_restored_utc": "2026-12-31T05:47:27Z",
+    "ok": true,
+    "previous": "releases/rc7",
+    "restart_code": 0,
+    "restart_finished_utc": "2026-12-31T05:46:22Z",
+    "runtime_ready_refreshed_utc": "2026-12-31T05:52:10Z",
+    "started_utc": "2026-12-31T05:46:03Z",
+    "trial_committed_utc": "2026-12-31T05:46:52Z",
+    "trial_timeout_s": 180
+  },
+  "base_commit": "3ae1bf1cf61a0f1928c2c41f6e2717862e9189d5",
+  "compatibility": {
+    "klipper_compat": {
+      "commands": {
+        "M600": "registered",
+        "SWAP_RESUME": "registered"
+      },
+      "errors": [],
+      "health_gate": {
+        "errors": [],
+        "expected": true,
+        "ok": true,
+        "slots": {
+          "2": {
+            "ok": true,
+            "slot": 2
+          }
+        }
+      },
+      "klipper_log_lines": [
+        "installed import hook; guard executed",
+        "installed Phase 3M.2 local event bridge"
+      ],
+      "ok": true,
+      "patches": {
+        "gcode_move": true,
+        "pause_resume": true,
+        "virtual_sdcard": true
+      },
+      "pid": 22768,
+      "runtime": "Ender-3 S1 Plus",
+      "schema": "sonicpad-klipper-compat-status/1",
+      "serial_link": "usb_serial_2",
+      "slot": 2,
+      "status_file": "state/klipper-compat-slot2.json",
+      "updated_utc": "2026-12-31T06:11:47Z"
+    },
+    "klipper_m2": {
+      "capabilities": {
+        "camera": "unavailable",
+        "cloud_external_transport": "disabled",
+        "lida": "unavailable",
+        "slr": "blocked",
+        "timelapse_motion_injection": false
+      },
+      "errors": [],
+      "external_network": false,
+      "local_only": true,
+      "patches": [
+        "bed_mesh",
+        "filament_switch_sensor",
+        "gcode",
+        "print_stats",
+        "probe",
+        "tool"
+      ],
+      "pid": 22768,
+      "schema": "sonicpad-klipper-m2-status/1",
+      "slot": 2,
+      "tool_external_transport": "disabled",
+      "tool_local_only": true
+    },
+    "moonraker_compat": {
+      "history_api": {
+        "list_count": 5,
+        "list_objs_count": 5,
+        "list_objs_status": 200,
+        "list_status": 200
+      },
+      "log": "state/moonraker-compat.log",
+      "post_activation_entries": {
+        "latest_slot2_restart_pid": 22747,
+        "machine_compat_loaded_ok_pids": [
+          9988,
+          10033,
+          10019,
+          22747
+        ],
+        "phase3m2_history_timelapse_installed_pids": [
+          9988,
+          10033,
+          10019,
+          22747
+        ]
+      }
+    },
+    "schema": "sonicpad-phase3n-c-compatibility-validation/1",
+    "time_utc": "2026-12-31T06:46:26Z"
+  },
+  "date_utc": "2026-12-31",
+  "final_physical_acceptance_claimed": false,
+  "next_actions": [
+    "Watch for recurrence of the single unexplained slot-2 Klipper/Moonraker restart during owner use.",
+    "Owner review of the Phase 3N-C fixes; separately approve a fresh candidate before building/packaging.",
+    "Run full Section C physical acceptance when approved (heating/motion/test print, calibration, power-loss, cameras, multi-MCU/batch, factory-reset/FEL)."
+  ],
+  "no_package_built": true,
+  "no_reflash": true,
+  "overall_result": "RC8_ACTIVATED_COMMITTED_OPERATIONAL_WINDOW2_CLEAN_ONE_SELF_RECOVERED_WINDOW1_TRANSIENT",
+  "preservation": {
+    "no_bootenv_change": true,
+    "no_heating_or_movement_commands_sent": true,
+    "no_heating_or_movement_performed": true,
+    "no_mcu_flash": true,
+    "no_reflash": true,
+    "no_swu": true,
+    "slot_b_sha256_after": "8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2",
+    "slot_b_sha256_before": "8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2",
+    "slot_b_unchanged": true,
+    "user_data": {
+      "after_file_count": 284,
+      "after_manifest_sha256": "bb4bb688e1822d07a80f369082d7c5d7b78729bce7d23572a95b6e8f2bad8bb8",
+      "changed_or_added": [
+        "printer1_totaltime",
+        "printer3_totaltime",
+        "printer4_totaltime",
+        "printer2_totaltime",
+        "printer2_stat",
+        "total_time.yaml",
+        "crealityprint_client.log",
+        "moonraker-sql.db (slots 1-4, row counts unchanged)"
+      ],
+      "job_history_rows_unchanged": true,
+      "pre_file_count": 281,
+      "pre_manifest_sha256": "c954806f52c7b56465968158a08fcca08f6af63b32535aa5a8e5e5ef7cb23799",
+      "printer_config_dirs_unchanged": true
+    }
+  },
+  "schema": "sonicpad-phase3n-c-activation-stability-audit/1",
+  "source_changes": [
+    "phase3_release.py: sync_runtime_ready on commit_trial",
+    "test_phase3n_rc8.py: commit marker regression",
+    "phase3n_c_stability_monitor.py: read-only monitor",
+    "docs/evidence updates"
+  ],
+  "stability": {
+    "conclusion": "RC8 operational and MCU/compat ready. Window1 had one brief slot-2 Klipper/Moonraker restart (~12 s, recovered) of undetermined stock/vendor origin; window2 passed all 18 strict checks with no recurrence. Final physical printing acceptance not claimed.",
+    "final_state": "current=releases/rc8; healthy=true; failure_streak=0; all 4 Moonraker ports OK; no markers",
+    "final_state_utc": "2026-12-31T06:47:32Z",
+    "window1": {
+      "all_compat_ok": true,
+      "all_current_rc8": true,
+      "all_health_true": true,
+      "duration_s": 906.06,
+      "end_utc": "2026-12-31T06:12:47Z",
+      "samples": 31,
+      "start_utc": "2026-12-31T05:57:41Z",
+      "strict_ok": false,
+      "transient": {
+        "assessment": "One brief slot-2 Klipper/Moonraker restart (~12 s) occurred during window1; cause was not identified in available firmware logs. No Phase 3N-C control path or USB/kernel event preceded it. Health remained true at sampled points and all services self-recovered. No recurrence occurred in window2 (31 samples, all strict checks passed).",
+        "detected_utc": "2026-12-31T06:11:41Z",
+        "elapsed_s": 840.0,
+        "health_samples_utc": [
+          "2026-12-31T06:11:37Z",
+          "2026-12-31T06:12:07Z"
+        ],
+        "not_observed": [
+          "USB disconnect/re-enumeration in kernel log",
+          "service_control.log restart entry",
+          "health trial/pending/rejected markers",
+          "health failure_streak increase at sampled health.json points",
+          "overlay manifest/ledger change"
+        ],
+        "observed": {
+          "klipper_loaded_mcu_count_before_after": [
+            7,
+            8
+          ],
+          "klipper_processes": 1,
+          "klipper_restart_log_time_utc": "2026-12-31T06:11:42Z",
+          "klipper_state_unknown": true,
+          "moonraker_7126_reachable": false,
+          "moonraker_slot2_restart_log_times_utc": [
+            "2026-12-31T06:11:40Z",
+            "2026-12-31T06:11:50Z"
+          ],
+          "recovered_by_utc": "2026-12-31T06:11:52Z"
+        },
+        "sample_index": 28,
+        "schema": "sonicpad-phase3n-c-stability-transient/1",
+        "window": "window1"
+      }
+    },
+    "window2": {
+      "all_checks": {
+        "all_compat_ok": true,
+        "all_current_rc8": true,
+        "all_health_current_rc8": true,
+        "all_health_true": true,
+        "all_heaters_target_zero": true,
+        "all_klipper_ready": true,
+        "all_overlay_trusted": true,
+        "all_ports_up": true,
+        "all_printer_idle": true,
+        "all_serial_present": true,
+        "all_service_verify_ok": true,
+        "all_slot2_identity_ok": true,
+        "all_ui_ok": true,
+        "history_counts_unchanged": true,
+        "no_klipper_communication_loss": true,
+        "no_sample_errors": true,
+        "no_trial_pending_rejected_markers": true,
+        "runtime_ready_active_rc8": true,
+        "slot_superblocks_unchanged": true
+      },
+      "duration_s": 906.15,
+      "end_utc": "2026-12-31T06:44:32Z",
+      "samples": 31,
+      "start_utc": "2026-12-31T06:29:26Z",
+      "strict_ok": true
+    }
+  },
+  "target": {
+    "address": "192.168.178.70",
+    "hostname": "spad-d399"
+  },
+  "tests": {
+    "monitor_smoke": "pass",
+    "new_phase3n_c_tests": 11,
+    "real_klipper_catalog": "49/49 OK",
+    "routing_proxy": "24 OK",
+    "stability_window2": "31/31 samples, all strict checks true",
+    "tools_suite": "259 tests OK (skipped=1)"
+  },
+  "validation": {
+    "health": {
+      "current": "rc8",
+      "errors": [],
+      "expected_offline_slots": [],
+      "failure_streak": 0,
+      "freshness": {
+        "builder": 1,
+        "klipper_slot_2": 1,
+        "moonraker_slot_1": 1,
+        "moonraker_slot_2": 1,
+        "moonraker_slot_3": 1,
+        "moonraker_slot_4": 1,
+        "proxy": 1
+      },
+      "health_process": "native /etc/init.d/sonicpad-health procd instance (pid 10709)",
+      "healthy": true,
+      "infrastructure_ok": true,
+      "last_sample_utc": "2026-12-31T06:46:22Z",
+      "restart_pending": false,
+      "sample_count": 708,
+      "trial": null,
+      "trial_result": null,
+      "unexpected_klipper_errors": []
+    },
+    "overlay": {
+      "changed": 17,
+      "fixed_tools": {
+        "phase3h_overlay_migration.py": "07f70c506ebb348876b5a589c478f79ba54260a8e2eec40e394ffe7de8dad7bc",
+        "printer_state.py": "d2659b5ba22471598c5438681205201f624444ce88719018f3b949188118e35d",
+        "service_control.py": "85831d0decbb90db4ddb0a87d4b1da05ebd64d0af33f5a62033e306be5bebd4a"
+      },
+      "helpers": {
+        "phase3k_multiprinter.py": "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa",
+        "sitecustomize.py": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239"
+      },
+      "ledger_status": "applied",
+      "manifest_merged_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+      "manifest_upper_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+      "trusted_lower": true
+    },
+    "preservation": {
+      "no_bootenv_change": true,
+      "no_heating_or_movement_commands_sent": true,
+      "no_heating_or_movement_performed": true,
+      "no_mcu_flash": true,
+      "no_reflash": true,
+      "no_swu": true,
+      "slot_b_sha256_after": "8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2",
+      "slot_b_sha256_before": "8f39f97d4249b791a74edade992c5ce7aeda3ea9c2ea6f7f5d1d50372a3e47b2",
+      "slot_b_unchanged": true,
+      "user_data": {
+        "after_file_count": 284,
+        "after_manifest_sha256": "bb4bb688e1822d07a80f369082d7c5d7b78729bce7d23572a95b6e8f2bad8bb8",
+        "changed_or_added": [
+          "printer1_totaltime",
+          "printer3_totaltime",
+          "printer4_totaltime",
+          "printer2_totaltime",
+          "printer2_stat",
+          "total_time.yaml",
+          "crealityprint_client.log",
+          "moonraker-sql.db (slots 1-4, row counts unchanged)"
+        ],
+        "job_history_rows_unchanged": true,
+        "pre_file_count": 281,
+        "pre_manifest_sha256": "c954806f52c7b56465968158a08fcca08f6af63b32535aa5a8e5e5ef7cb23799",
+        "printer_config_dirs_unchanged": true
+      }
+    },
+    "runtime": {
+      "current": "releases/rc8",
+      "fw_printenv": {
+        "boot_partition": "bootA",
+        "root_partition": "rootfsA",
+        "swu_version": "1.0.6.54.28",
+        "systemAB_next": "A"
+      },
+      "pending_exists": false,
+      "previous": "releases/rc7",
+      "rc8_runtime_committed": true,
+      "rejected_marker_exists": false,
+      "restart_pending_exists": false,
+      "runtime_ready": "release=releases/rc8\nseed_version=rc8\ntime=2026-12-31T05:52:10Z",
+      "slot_a_kernel_root": "/dev/mmcblk0p7",
+      "slot_a_rootfs_marker": "rootfs=1.0.6.54.28-rc8\nruntime=rc8\nbase=1.0.6.54.20",
+      "trial_exists": false
+    },
+    "schema": "sonicpad-phase3n-c-final-validation/1",
+    "services": {
+      "builder": {
+        "service": "sonicpad-mcu-builder",
+        "source_commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+        "status": "ok"
+      },
+      "history": {
+        "api_slot1_count": 5,
+        "db_job_history_rows": {
+          "1": 5,
+          "2": 5,
+          "3": 0,
+          "4": 0
+        }
+      },
+      "klipper_slot2": {
+        "configured_moves": 1024,
+        "heater_targets": {
+          "extruder": 0,
+          "heater_bed": 0
+        },
+        "mcu_loaded": true,
+        "print_state": "standby",
+        "software_version": "v0.14.0+c9559fa",
+        "state": "ready"
+      },
+      "moonraker_ports_up": [
+        7125,
+        7126,
+        7127,
+        7128
+      ],
+      "routing_proxy": {
+        "bootguide_guard": true,
+        "dynamic_origin": true,
+        "ota_isolation": true,
+        "service": "sonicpad-routing-proxy",
+        "status": "ok"
+      },
+      "serial_link": "/dev/serial/by-id/usb_serial_2 -> ../../ttyUSB1",
+      "service_control_verify": {
+        "builder": true,
+        "errors": [],
+        "ok": true,
+        "proxy": true,
+        "slots": [
+          {
+            "configured": false,
+            "klipper_processes": 0,
+            "ready": true,
+            "reason": "ok",
+            "slot": 1,
+            "state": "unused",
+            "uds_exists": false
+          },
+          {
+            "configured": true,
+            "klipper_processes": 1,
+            "ready": true,
+            "reason": "ok",
+            "slot": 2,
+            "state": "idle",
+            "uds_exists": true
+          },
+          {
+            "configured": false,
+            "klipper_processes": 0,
+            "ready": true,
+            "reason": "ok",
+            "slot": 3,
+            "state": "unused",
+            "uds_exists": false
+          },
+          {
+            "configured": false,
+            "klipper_processes": 0,
+            "ready": true,
+            "reason": "ok",
+            "slot": 4,
+            "state": "unused",
+            "uds_exists": false
+          }
+        ]
+      },
+      "ui": {
+        "backend_machine_status": 200,
+        "backend_multi_status": 200,
+        "nginx_multi_machine_status": 200,
+        "nginx_root_status": 200,
+        "ui_multi_printer_count": 1
+      }
+    },
+    "stability": {
+      "window1": {
+        "all_compat_ok": true,
+        "all_current_rc8": true,
+        "all_health_true": true,
+        "duration_s": 906.06,
+        "end_utc": "2026-12-31T06:12:47Z",
+        "samples": 31,
+        "start_utc": "2026-12-31T05:57:41Z",
+        "strict_ok": false,
+        "transient": "slot-2 Klipper/Moonraker restart at 06:11:40Z, recovered 06:11:52Z"
+      },
+      "window2": {
+        "all_compat_ok": true,
+        "all_current_rc8": true,
+        "all_health_true": true,
+        "checks": {
+          "all_compat_ok": true,
+          "all_current_rc8": true,
+          "all_health_current_rc8": true,
+          "all_health_true": true,
+          "all_heaters_target_zero": true,
+          "all_klipper_ready": true,
+          "all_overlay_trusted": true,
+          "all_ports_up": true,
+          "all_printer_idle": true,
+          "all_serial_present": true,
+          "all_service_verify_ok": true,
+          "all_slot2_identity_ok": true,
+          "all_ui_ok": true,
+          "history_counts_unchanged": true,
+          "no_klipper_communication_loss": true,
+          "no_sample_errors": true,
+          "no_trial_pending_rejected_markers": true,
+          "runtime_ready_active_rc8": true,
+          "slot_superblocks_unchanged": true
+        },
+        "duration_s": 906.15,
+        "end_utc": "2026-12-31T06:44:32Z",
+        "samples": 31,
+        "start_utc": "2026-12-31T06:29:26Z",
+        "strict_ok": true
+      }
+    },
+    "tests": {
+      "monitor_smoke": "pass",
+      "new_phase3n_c_tests": 11,
+      "real_klipper_catalog": "49/49 OK",
+      "routing_proxy": "24 OK",
+      "stability_window1": "31 samples; one transient slot-2 restart; strict check false",
+      "stability_window2": "31 samples; all strict checks true",
+      "tools_suite": "259 tests OK (skipped=1)"
+    },
+    "time_utc": "2026-12-31T06:46:26Z"
+  }
+}

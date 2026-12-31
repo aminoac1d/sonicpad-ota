@@ -25,6 +25,6 @@ A keepalive client must not pin a pooled worker thread forever. ... ok
 test_other_methods_pass_through_unchanged (tests.phase2b.test_routing_proxy.ProxyTests.test_other_methods_pass_through_unchanged) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 3.992s
+Ran 24 tests in 3.997s
 
 OK

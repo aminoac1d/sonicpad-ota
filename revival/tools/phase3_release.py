@@ -759,6 +759,10 @@ def commit_trial(root, allow_device=False):
         if rejected.is_file() and not rejected.is_symlink() and \
                 (rejected_activation(root) or {}).get("release") == current:
             rejected.unlink()
+        # An explicit `activate` trial is committed while services keep
+        # running; keep the diagnostic boot marker truthful without waiting
+        # for the next reboot.
+        sync_runtime_ready(root)
         sync_dir(root)
         return True
 

@@ -1,0 +1,289 @@
+{
+  "actual_duration_s": 906.15,
+  "checks": {
+    "all_compat_ok": true,
+    "all_current_rc8": true,
+    "all_health_current_rc8": true,
+    "all_health_true": true,
+    "all_heaters_target_zero": true,
+    "all_klipper_ready": true,
+    "all_overlay_trusted": true,
+    "all_ports_up": true,
+    "all_printer_idle": true,
+    "all_serial_present": true,
+    "all_service_verify_ok": true,
+    "all_slot2_identity_ok": true,
+    "all_ui_ok": true,
+    "history_counts_unchanged": true,
+    "no_klipper_communication_loss": true,
+    "no_sample_errors": true,
+    "no_trial_pending_rejected_markers": true,
+    "runtime_ready_active_rc8": true,
+    "slot_superblocks_unchanged": true
+  },
+  "end_epoch": 1798699472.52,
+  "first": {
+    "builder": {
+      "health": "ok",
+      "service": "sonicpad-mcu-builder",
+      "source_commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+      "status": 200
+    },
+    "compat_slot2": {
+      "commands": {
+        "M600": "registered",
+        "SWAP_RESUME": "registered"
+      },
+      "errors": [],
+      "ok": true,
+      "patches": {
+        "gcode_move": true,
+        "pause_resume": true,
+        "virtual_sdcard": true
+      },
+      "pid": 22768,
+      "present": true,
+      "schema": "sonicpad-klipper-compat-status/1",
+      "slot": 2,
+      "updated_utc": "2026-12-31T06:11:47Z"
+    },
+    "current": "releases/rc8",
+    "health": {
+      "compat": {
+        "errors": [],
+        "expected": true,
+        "ok": true,
+        "slots": {
+          "2": {
+            "ok": true,
+            "slot": 2
+          }
+        }
+      },
+      "current": "rc8",
+      "errors": [],
+      "expected_offline_slots": [],
+      "failure_streak": 0,
+      "freshness": {
+        "builder": 1,
+        "klipper_slot_2": 1,
+        "moonraker_slot_1": 1,
+        "moonraker_slot_2": 1,
+        "moonraker_slot_3": 1,
+        "moonraker_slot_4": 1,
+        "proxy": 1
+      },
+      "healthy": true,
+      "infrastructure_ok": true,
+      "last_sample_utc": "2026-12-31T06:29:22Z",
+      "restart_pending": false,
+      "restart_retry_result": null,
+      "sample_count": 504,
+      "trial": null,
+      "trial_result": null,
+      "unexpected_klipper_errors": []
+    },
+    "history_api": {
+      "count": 5,
+      "jobs_len": 5,
+      "status": 200
+    },
+    "history_db_rows": {
+      "1": 5,
+      "2": 5,
+      "3": 0,
+      "4": 0
+    },
+    "moonraker_ports": {
+      "7125": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "status": 200
+      },
+      "7126": {
+        "klippy_connected": true,
+        "klippy_state": "ready",
+        "status": 200
+      },
+      "7127": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "status": 200
+      },
+      "7128": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "status": 200
+      }
+    },
+    "overlay": {
+      "changed": 17,
+      "ledger_status": "applied",
+      "manifest_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+      "trusted_lower": true
+    },
+    "printer": {
+      "extruder_target": 0.0,
+      "extruder_temp": 14.33,
+      "heater_bed_target": 0.0,
+      "heater_bed_temp": 14.06,
+      "print_state": "standby",
+      "query_status": 200
+    },
+    "proxy": {
+      "bootguide_guard": true,
+      "health": "ok",
+      "ota_isolation": true,
+      "service": "sonicpad-routing-proxy",
+      "status": 200
+    },
+    "runtime_ready": "release=releases/rc8\nseed_version=rc8\ntime=2026-12-31T05:52:10Z",
+    "serial": {
+      "by_id_exists": true,
+      "tty": "ttyUSB1"
+    },
+    "slot2_printer": {
+      "software_version": "v0.14.0+c9559fa",
+      "state": "ready",
+      "status": 200
+    },
+    "slot_superblocks": {
+      "mmcblk0p7": {
+        "bytes_used": 490519000,
+        "inode_count": 26538,
+        "magic": "hsqs",
+        "mkfs_time": 1798607652
+      },
+      "mmcblk0p8": {
+        "bytes_used": 490404003,
+        "inode_count": 26519,
+        "magic": "hsqs",
+        "mkfs_time": 1798247003
+      }
+    },
+    "ui": {
+      "backend_machine_status": 200,
+      "backend_multi_status": 200,
+      "multi_machine_status": 200,
+      "root_status": 200
+    }
+  },
+  "interval_s": 30.0,
+  "last": {
+    "compat_slot2": {
+      "commands": {
+        "M600": "registered",
+        "SWAP_RESUME": "registered"
+      },
+      "errors": [],
+      "ok": true,
+      "patches": {
+        "gcode_move": true,
+        "pause_resume": true,
+        "virtual_sdcard": true
+      },
+      "pid": 22768,
+      "present": true,
+      "schema": "sonicpad-klipper-compat-status/1",
+      "slot": 2,
+      "updated_utc": "2026-12-31T06:11:47Z"
+    },
+    "current": "releases/rc8",
+    "health": {
+      "compat": {
+        "errors": [],
+        "expected": true,
+        "ok": true,
+        "slots": {
+          "2": {
+            "ok": true,
+            "slot": 2
+          }
+        }
+      },
+      "current": "rc8",
+      "errors": [],
+      "expected_offline_slots": [],
+      "failure_streak": 0,
+      "freshness": {
+        "builder": 1,
+        "klipper_slot_2": 1,
+        "moonraker_slot_1": 1,
+        "moonraker_slot_2": 1,
+        "moonraker_slot_3": 1,
+        "moonraker_slot_4": 1,
+        "proxy": 1
+      },
+      "healthy": true,
+      "infrastructure_ok": true,
+      "last_sample_utc": "2026-12-31T06:44:22Z",
+      "restart_pending": false,
+      "restart_retry_result": null,
+      "sample_count": 684,
+      "trial": null,
+      "trial_result": null,
+      "unexpected_klipper_errors": []
+    },
+    "history_db_rows": {
+      "1": 5,
+      "2": 5,
+      "3": 0,
+      "4": 0
+    },
+    "klippy_log": {
+      "loaded_mcu": 8,
+      "lost_communication": 2,
+      "printer_ready": 0,
+      "shutdown": 1
+    },
+    "moonraker_ports": {
+      "7125": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "status": 200
+      },
+      "7126": {
+        "klippy_connected": true,
+        "klippy_state": "ready",
+        "status": 200
+      },
+      "7127": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "status": 200
+      },
+      "7128": {
+        "klippy_connected": false,
+        "klippy_state": "disconnected",
+        "status": 200
+      }
+    },
+    "printer": {
+      "extruder_target": 0.0,
+      "extruder_temp": 14.42,
+      "heater_bed_target": 0.0,
+      "heater_bed_temp": 14.1,
+      "print_state": "standby",
+      "query_status": 200
+    },
+    "runtime_ready": "release=releases/rc8\nseed_version=rc8\ntime=2026-12-31T05:52:10Z",
+    "serial": {
+      "by_id_exists": true,
+      "tty": "ttyUSB1"
+    },
+    "slot2_printer": {
+      "software_version": "v0.14.0+c9559fa",
+      "state": "ready",
+      "status": 200
+    }
+  },
+  "min_overlay_free_bytes": 257644544,
+  "min_udisk_free_bytes": 4600164352,
+  "ok": true,
+  "planned_duration_s": 900.0,
+  "sample_count": 31,
+  "samples_path": "stability-samples.jsonl",
+  "schema": "sonicpad-phase3n-c-stability/1",
+  "start_epoch": 1798698566.37,
+  "target": "root@192.168.178.70"
+}

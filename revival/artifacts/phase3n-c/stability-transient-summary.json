@@ -1,0 +1,34 @@
+{
+  "assessment": "One brief slot-2 Klipper/Moonraker restart (~12 s) occurred during window1; cause was not identified in available firmware logs. No Phase 3N-C control path or USB/kernel event preceded it. Health remained true at sampled points and all services self-recovered. No recurrence occurred in window2 (31 samples, all strict checks passed).",
+  "detected_utc": "2026-12-31T06:11:41Z",
+  "elapsed_s": 840.0,
+  "health_samples_utc": [
+    "2026-12-31T06:11:37Z",
+    "2026-12-31T06:12:07Z"
+  ],
+  "not_observed": [
+    "USB disconnect/re-enumeration in kernel log",
+    "service_control.log restart entry",
+    "health trial/pending/rejected markers",
+    "health failure_streak increase at sampled health.json points",
+    "overlay manifest/ledger change"
+  ],
+  "observed": {
+    "klipper_loaded_mcu_count_before_after": [
+      7,
+      8
+    ],
+    "klipper_processes": 1,
+    "klipper_restart_log_time_utc": "2026-12-31T06:11:42Z",
+    "klipper_state_unknown": true,
+    "moonraker_7126_reachable": false,
+    "moonraker_slot2_restart_log_times_utc": [
+      "2026-12-31T06:11:40Z",
+      "2026-12-31T06:11:50Z"
+    ],
+    "recovered_by_utc": "2026-12-31T06:11:52Z"
+  },
+  "sample_index": 28,
+  "schema": "sonicpad-phase3n-c-stability-transient/1",
+  "window": "window1"
+}

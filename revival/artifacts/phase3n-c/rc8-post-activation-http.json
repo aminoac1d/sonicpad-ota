@@ -1,0 +1,86 @@
+{
+  "backend_machine": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "code": "0000"
+    },
+    "text_len": 611
+  },
+  "backend_multi": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "code": "0000",
+      "data_len": 1
+    },
+    "text_len": 343
+  },
+  "history_slot1": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "count": 5,
+      "jobs_len": 5
+    },
+    "text_len": 4046
+  },
+  "moonraker_7125": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected"
+    },
+    "text_len": 657
+  },
+  "moonraker_7126": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "klippy_connected": true,
+      "klippy_state": "ready"
+    },
+    "text_len": 657
+  },
+  "moonraker_7127": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected"
+    },
+    "text_len": 640
+  },
+  "moonraker_7128": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "klippy_connected": false,
+      "klippy_state": "disconnected"
+    },
+    "text_len": 640
+  },
+  "slot2_printer_info": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "software_version": "v0.14.0+c9559fa",
+      "state": "ready"
+    },
+    "text_len": 444
+  },
+  "ui_multi_machine": {
+    "ok": true,
+    "status": 200,
+    "summary": {
+      "multi_count": 1
+    },
+    "text_len": 431
+  },
+  "ui_root": {
+    "ok": true,
+    "status": 200,
+    "text_len": 2808
+  }
+}
