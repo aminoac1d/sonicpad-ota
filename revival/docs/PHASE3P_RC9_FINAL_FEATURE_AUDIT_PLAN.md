@@ -6,6 +6,12 @@ Baseline: `648f0567547a72cbc149b86e8efbd0867c5df82c` or reviewed successor on `p
 
 The owner reports that RC9 was installed successfully via USB, a real print ran and completed successfully, and requests a complete review of defects and missing original Creality functions. This is owner-observed evidence, not an instrumented RC9 acceptance pass. Do not assume the runtime is RC9 solely because the rootfs marker changed. RC9 cold reboot, factory reset and PhoenixSuit are not yet physically confirmed. The purpose is to establish an honest stable-release gap list and a practical remediation order, not to build RC10 or implement new features.
 
+## Priority owner-reported regression — Wi-Fi upload does not auto-start printing
+
+The owner reports that sending a print job over Wi-Fi transfers the file successfully and makes it visible in the printer file list, but it no longer starts automatically as it did before. Track under PRINT-002 and any related file/upload/routing rows. Treat as a P1 suspected regression; exact slicer, action selected and wire contract remain to be established. Do not equate upload success with print-start success.
+
+Prioritize root-cause analysis: identify actual slicer and selected action (upload only versus upload and print); inspect existing client/host logs or captured request fields if available, Moonraker logs and job history for the owner's failed attempt; trace stock vs RC9 upload/start handling, including multipart print=true where applicable, filename/root/path encoding, separate print-start requests, response fields/errors, nginx/proxy/vendor API routing, four-instance selection, selected printer readiness and queue/guard decisions. Distinguish dropped print intent from client configuration, wrong slot, failed start, or expected offline/busy rejection. Reproduce in a disposable mock/simulated environment only, preserving the original contract. Never make upload-only requests implicitly start printing, disable guards, or launch real prints. Record precise evidence, minimal proposed correction and targeted regression tests; an owner-approved real upload-and-print test after remediation is separate. If the slicer/action is unknown, ask the owner rather than assuming it.
+
 ## Step 1 — live read-only audit
 
 Use the existing host workspace and authorized Sonic Pad at 192.168.178.70. Confirm idle state and identity, do not change anything on the device. If a print is running again, restrict checks to lightweight observation. Compare with exact RC9 private artifacts and manifests, not historical RC8:
