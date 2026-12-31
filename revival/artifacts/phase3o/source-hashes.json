@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "26d4e34dc4852d184d7baa8d9952ee4d81093445",
+  "files": {
+    "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py": "5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c",
+    "revival/tools/phase3_build_rc4.py": "b64e5be72fabb07a43a370a1e0ecfa413b0fbc4acabc64db3254b07d2b6a9a8a",
+    "revival/tools/phase3_build_rc8.py": "484781cfe0a1450e99b43d6790858c84b2e88e0c1719da9bc31be98d3e3d7ac3",
+    "revival/tools/phase3_build_rc9.py": "7b35a467dd44091ef889e0379392908796dc303085b80db108476f396c04a0e7",
+    "revival/tools/phase3_release.py": "b5b0143ca66ea689bacfce03ecd71d0e766389b46b8568e9f4a372c2335ff2ed",
+    "revival/tools/phase3_rootfs.py": "5d113c7d37fd263d68e04f418ed800f25a3607a6087d44aee478fd05ec23632e",
+    "revival/tools/phase3_swu.py": "849397be25cda0f32f9126ff55b7f3bb95a1c610c5b9f13c8f69cfe9f738987a",
+    "revival/tools/phase3h_overlay_migration.py": "d2a542649600d17796466df04aa8be9d14520ff933dfd1b02c02d75f727a792b",
+    "revival/tools/phase3h_phoenix_img.py": "f1fb72c4519ccd8a7863e56e781724a5fdf4971843acf58f8c2dbc1554e6d33e",
+    "revival/tools/phase3h_rc6_hotfixes.py": "aa734572a36372593310840ba6969f98fc89669c3979b53fab07ad22bb4f1283",
+    "revival/tools/phase3h_rc7_boot.py": "31772d2ab0c384af2f8a3358c80b139ec8d20d07986471230330272291727590",
+    "revival/tools/phase3j_bootguide_hotfix.py": "e66bc2ee27c8c71fc79ce196ae3b3eab744b66785324c5128ba2296d8f27641f",
+    "revival/tools/phase3k_multiprinter_hotfix.py": "f40b497e911e44e5e88ec9ae366232fe223782950e59c0a8b0d8f7c19c78dfff",
+    "revival/tools/phase3m_compat_hotfix.py": "8c842e559209dc06d9bcb900c1b8fd8ff227cb37b1ba9edfd00d1c9eeb10d381",
+    "revival/tools/phase3n_c_stability_monitor.py": "4364f58ce02a9ec229006e74f28abdcd7457e7e3ed03c1b82695bb4d4416d7dc",
+    "revival/tools/phase3o_rc9_audit.py": "024aeb1ba6350460c88f07fd42fd93478979f81d1ca8cacf7a8d9efa377e255a",
+    "revival/tools/phase3o_rc9_rehearsals.py": "c9a565acf5f6d9c3f8506b9d5a4847ab73a913293ec3392daa5d19f3ccea6282",
+    "revival/tools/phase3o_rc9_service_lab.py": "f1dd1c51409e1ce01220138f9c78a46aaa00f076497b942694c1d8a86de90057",
+    "revival/tools/printer_state.py": "d2659b5ba22471598c5438681205201f624444ce88719018f3b949188118e35d",
+    "revival/tools/service_control.py": "85831d0decbb90db4ddb0a87d4b1da05ebd64d0af33f5a62033e306be5bebd4a",
+    "revival/tools/test_phase3n_rc8.py": "f1059834f3a841efb6b65f51ab1f863a1f9b2f5a315b0c7aa7ff2f40695eabce",
+    "revival/tools/test_phase3o_rc9.py": "825901c6aa7c7dba90597c2e06ddea12a503eac3650b519de423d81a9d1c3561"
+  },
+  "schema": "sonicpad-phase3o-rc9-source-hashes/1"
+}

@@ -1,0 +1,189 @@
+{
+  "artifacts": {
+    "full_config_ini": {
+      "bytes": 195,
+      "sha256": "1ccde591b4511e524d3987052e55ae2abe99570d51992272ac72c4dbf37bd418"
+    },
+    "full_swu": {
+      "bytes": 502518272,
+      "md5": "c19818406031ae3be94d8c48641773e8",
+      "sha256": "1d14e831a37dd6800b1b70ae8a378faba04f221f9b619786a9e022571bd9b6da"
+    },
+    "minimal_config_ini": {
+      "bytes": 195,
+      "sha256": "90cbc22c995bd08f25f88053dceff5729f70ca6e195e5a7638f1ad56190991d6"
+    },
+    "minimal_swu": {
+      "bytes": 501501952,
+      "md5": "9075d1986b45b02a4663a0ff565090b1",
+      "sha256": "4b7790f6aa8a04d0d63de3e3855ac2c3f87c7ad5a29dc1df35bda6656acb96c8"
+    },
+    "phoenix_img": {
+      "bytes": 1010466816,
+      "sha256": "91f0363056dfedd3a747fc5dcd48a05d0ad0037f6685651ba4c19c43e041aa06"
+    },
+    "release_archive": {
+      "bytes": 103284691,
+      "sha256": "efd24f8121cecd049efbe987da449bf7ae1b0d0a37304ec71569182e658205c6"
+    },
+    "rootfs": {
+      "bytes": 490528768,
+      "sha256": "b4af7691778e8e13d020653bc38403d5f4ee391b8c8c9769b7eb1668a0209c07"
+    }
+  },
+  "date_utc": "2026-12-31",
+  "limitations": [
+    "No physical RC9 install/reboot/print test performed; private candidate only.",
+    "Isolated lab did not exercise vendor backend/nginx/original UI browser or builder Generate/Export; those remain static-audited and owner/physical-gated.",
+    "Owner RC8 print/reboot confirmation is an owner report, not a fully instrumented acceptance test.",
+    "RC8 original artifact remains defective historical; do not reinstall.",
+    "No automatic power-loss recovery, SLR/LIDA/AI motion, V3 SE/KE support or legacy V1.11.04 rollback introduced."
+  ],
+  "offline_verification": {
+    "final_audit_ok": true,
+    "final_audit_schema": "sonicpad-phase3o-rc9-final-audit/1",
+    "release_scan_skipped_large": 45,
+    "release_scan_total_files": 21764,
+    "release_scan_unresolved": {
+      "build_workspace_path": 0,
+      "deepseek_key_or_host": 0,
+      "dotenv_or_token": 0,
+      "host_user_or_machine": 0,
+      "lab_fixture_serial": 0,
+      "private_key": 0
+    },
+    "stock_swupdate_check": {
+      "full": 0,
+      "minimal": 0
+    }
+  },
+  "owner_evidence_received": [
+    "Owner confirmed successful real printing on repaired RC8 (not a fully instrumented acceptance test).",
+    "Owner confirmed successful reboot on repaired RC8."
+  ],
+  "private_bundle": "H:\\Ai projects\\SonicPad\\artifacts\\phase3c\\private\\rc9",
+  "rehearsals": {
+    "overlay": {
+      "cases": "6/6 OK",
+      "repaired_rc8_to_rc9": "OK, changed 5, idempotent, verify OK",
+      "trusted_lower_shadowed_bootstrap": "15/15 checks OK"
+    },
+    "runtime": {
+      "factory_empty": "boot 294.174s, reboot 159.967s, OK",
+      "rc4_to_rc9_rollback_reboot": "boot 370.350s, reboot 214.214s, OK",
+      "rc7_to_rc9_rollback_reboot": "boot 373.007s, reboot 215.936s, OK",
+      "rc8_to_rc9_rollback_reboot": "boot 381.934s, reboot 212.065s, OK; rollback to rc8 with rejected-once marker"
+    },
+    "service_lab": {
+      "result": "OK; one simulated Klipper/host-MCU + all four Moonraker instances (ports 7125-7128), history/list_objs, pause/resume/cancel in isolated loopback namespace"
+    }
+  },
+  "release": "rc9",
+  "rootfs_version": "1.0.6.54.29-rc9",
+  "schema": "sonicpad-phase3o-rc9-release-summary/1",
+  "slot_effects": {
+    "full": {
+      "automatic_boot_fallback": false,
+      "from_boot": {
+        "A": {
+          "active_root_after": "mmcblk0p8",
+          "boot_partition_after": "bootB",
+          "branch": "now_A_next_B",
+          "note": "overwrites slot B with the new release; slot A retains the prior release",
+          "previous_project_release_slot": "A",
+          "root_partition_after": "rootfsB",
+          "systemAB_next_after": "B",
+          "target_slot": "B",
+          "untouched_slot": "A",
+          "writes_boot": "/dev/by-name/bootB",
+          "writes_rootfs": "/dev/by-name/rootfsB",
+          "writes_uboot": true
+        },
+        "B": {
+          "active_root_after": "mmcblk0p7",
+          "boot_partition_after": "bootA",
+          "branch": "now_B_next_A",
+          "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+          "previous_project_release_slot": "B",
+          "root_partition_after": "rootfsA",
+          "systemAB_next_after": "A",
+          "target_slot": "A",
+          "untouched_slot": "B",
+          "writes_boot": "/dev/by-name/bootA",
+          "writes_rootfs": "/dev/by-name/rootfsA",
+          "writes_uboot": true
+        }
+      },
+      "legacy_slot_a_preserved_from_bootB": false,
+      "schema": "sonicpad-swu-slot-effects/1",
+      "source": "generated sw-description branches and bootenv values"
+    },
+    "minimal": {
+      "automatic_boot_fallback": false,
+      "from_boot": {
+        "A": {
+          "active_root_after": "mmcblk0p8",
+          "boot_partition_after": "bootB",
+          "branch": "now_A_next_B",
+          "note": "overwrites slot B with the new release; slot A retains the prior release",
+          "previous_project_release_slot": "A",
+          "root_partition_after": "rootfsB",
+          "systemAB_next_after": "B",
+          "target_slot": "B",
+          "untouched_slot": "A",
+          "writes_boot": "/dev/by-name/bootB",
+          "writes_rootfs": "/dev/by-name/rootfsB",
+          "writes_uboot": false
+        },
+        "B": {
+          "active_root_after": "mmcblk0p7",
+          "boot_partition_after": "bootA",
+          "branch": "now_B_next_A",
+          "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+          "previous_project_release_slot": "B",
+          "root_partition_after": "rootfsA",
+          "systemAB_next_after": "A",
+          "target_slot": "A",
+          "untouched_slot": "B",
+          "writes_boot": "/dev/by-name/bootA",
+          "writes_rootfs": "/dev/by-name/rootfsA",
+          "writes_uboot": false
+        }
+      },
+      "legacy_slot_a_preserved_from_bootB": false,
+      "schema": "sonicpad-swu-slot-effects/1",
+      "source": "generated sw-description branches and bootenv values"
+    },
+    "note": "Full stock USB SWU writes inactive slot and U-Boot; minimal omits U-Boot write only; both switch slots. IMG overwrites both slots and boots A. Shared overlay is not independently preserved by A/B. No automatic boot-slot fallback.",
+    "phoenix_img": {
+      "active_root_after": "mmcblk0p7",
+      "automatic_boot_fallback": false,
+      "boots_slot": "A",
+      "note": "standalone factory/recovery image; overwrites both slots and boots slot A. It is not a rollback-preserving update and does not retain legacy V1.11.04.",
+      "overwrites": [
+        "both boot.fex",
+        "both rootfs.fex",
+        "boot_package.fex",
+        "both env.fex"
+      ],
+      "overwrites_slots": [
+        "A",
+        "B"
+      ],
+      "preserves_previous_project_release_slot": false,
+      "rollback_slot": null,
+      "schema": "sonicpad-phoenix-img-slot-effects/1"
+    },
+    "schema": "sonicpad-phase3o-slot-effects/1",
+    "version": "1.0.6.54.29"
+  },
+  "source_baseline_commit": "26d4e34dc4852d184d7baa8d9952ee4d81093445",
+  "tests": {
+    "new_rc9_tests": 4,
+    "real_klipper_catalog": "49/49 OK",
+    "routing_proxy": "24 OK",
+    "tools_suite": "263 tests OK (skipped=1)"
+  },
+  "verdict": "PRIVATE RC9 CANDIDATE READY FOR OWNER REVIEW AND INSTALLATION; NOT RELEASED, NOT FLASHED, NO PHYSICAL RC9 TEST PERFORMED",
+  "version": "1.0.6.54.29"
+}

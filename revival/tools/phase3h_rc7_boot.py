@@ -29,7 +29,7 @@ OLD_RC6_BOOT_SHA256 = (
     "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e")
 BOOT_START = "# rc7-transactional-activation:start"
 BOOT_END = "# rc7-transactional-activation:end"
-SUPPORTED_RELEASES = ("rc7", "rc8")
+SUPPORTED_RELEASES = ("rc7", "rc8", "rc9")
 
 INIT_TEXT = """#!/bin/sh /etc/rc.common
 # Stable release bootstrap. Runs before Klipper/Moonraker (START 54).
@@ -247,7 +247,8 @@ def install(tree, release_version, rootfs_version):
     check = verify(tree, release_version=release_version)
     require(check["ok"], "%s boot architecture verification failed" % release_version)
     schema = ("sonicpad-phase3i-rc7-boot/1" if release_version == "rc7"
-              else "sonicpad-phase3n-rc8-boot/1")
+              else ("sonicpad-phase3n-rc8-boot/1" if release_version == "rc8"
+                    else "sonicpad-phase3o-rc9-boot/1"))
     return {
         "schema": schema,
         "release_version": release_version,

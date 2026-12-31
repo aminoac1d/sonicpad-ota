@@ -1,0 +1,676 @@
+{
+  "rc9_manifest": {
+    "auxiliary": {
+      "usr/lib/sonicpad/moonraker_compat/sitecustomize.py": {
+        "canonical_bytes": 3421,
+        "canonical_sha256": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239",
+        "desired_bytes": 3421,
+        "desired_sha256": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239",
+        "known_shadow_sha256": [
+          "123304d83f1f2425ea9526119eb4137d8d28b56d4d1b0fa1391904a7ebef1c87",
+          "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239"
+        ],
+        "mode": "0644"
+      },
+      "usr/lib/sonicpad/phase3k_multiprinter.py": {
+        "canonical_bytes": 25555,
+        "canonical_sha256": "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa",
+        "desired_bytes": 25555,
+        "desired_sha256": "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa",
+        "known_shadow_sha256": [
+          "6594ac9a6b67fdf8f8e626fcc14583e5a30312e8fefaa785ee65dc1fed69cdc0",
+          "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa"
+        ],
+        "mode": "0644"
+      }
+    },
+    "created_utc": "2026-12-31T08:39:45Z",
+    "files": {
+      "etc/init.d/klipper_service": {
+        "canonical_bytes": 2062,
+        "canonical_sha256": "1002b83e5ecf046acffe7b6571fb7cf972f155c1bfa2931e042020286606b79c",
+        "desired_bytes": 2335,
+        "desired_sha256": "718c1abf28b56f8b7b8db77015371bed91c533d4c6d975512bfc55d7c66ab673",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "8bdccab9f17b2f36dbc0107d97858eadcd203e672bc280cc0467ef95bea71f38",
+          "a3143f58f8d57f90b675b74aa8dbef6107a40bdb1e881a3b896e70ab09428b56",
+          "718c1abf28b56f8b7b8db77015371bed91c533d4c6d975512bfc55d7c66ab673"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/klipper_service.2": {
+        "canonical_bytes": 1748,
+        "canonical_sha256": "f34d12aabdf0a791a532de809cfd0b01e73d744c1ebe9d9ad894ff0e411d5967",
+        "desired_bytes": 2023,
+        "desired_sha256": "4bce1b558a254975bd5fc9e0612814dd649ffa36cc463b73d5b4ef817c2ac0a7",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "6733cbbfef563ad111c3f74f8fa3a6e25ceeb99d418b8d02fc0d275f72ef9812",
+          "51062e0cd41649cecf4fc7b0781cbd44cb7aebdf484e6cf06f3df78a73ae729c",
+          "4bce1b558a254975bd5fc9e0612814dd649ffa36cc463b73d5b4ef817c2ac0a7"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/klipper_service.3": {
+        "canonical_bytes": 1748,
+        "canonical_sha256": "e053937fcddf6c5ee1a4fc4edc3f7b3ba16b13a8b93cef7ae3665ba97bed2cc6",
+        "desired_bytes": 2023,
+        "desired_sha256": "c1ad6097e5303456ca9dc7a21f471d8d72dc4c6b5148ccfb0cf2fee188134879",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "f706462027a0a5a1d34a04c0229c8a1868176ebe891ddf0c6d562a393240c7cf",
+          "1050c5bb613b4ec7d5882d8397a8601ff321d188a1e4f950776f1c115439aeaf",
+          "c1ad6097e5303456ca9dc7a21f471d8d72dc4c6b5148ccfb0cf2fee188134879"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/klipper_service.4": {
+        "canonical_bytes": 1748,
+        "canonical_sha256": "0c9583efcdf56695a26813f0c6b2e5dd777e44a3ea3882293724aa9714f10183",
+        "desired_bytes": 2023,
+        "desired_sha256": "ec962c33d89a54aa21bcac5da4cbd552f5da18a1e44611fd96d90fff556d0f78",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "da603d2343c9f697266dfe6e74dd6ddb0bfde7db7269648d17c42b16bb970e83",
+          "a292619116e5edd7e1e77dc3bbeab81f6aac3924dca1680150c631261c1577e6",
+          "ec962c33d89a54aa21bcac5da4cbd552f5da18a1e44611fd96d90fff556d0f78"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/moonraker_service": {
+        "canonical_bytes": 2233,
+        "canonical_sha256": "16f48c1a2bdb4960fb2e4ad10f6839937440421d98b611e451bac12cef8f4caf",
+        "desired_bytes": 2508,
+        "desired_sha256": "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "9407e810a29abd496025ce78b8500d4d59d4e0c5374e31e9542aa3c3e73097b6",
+          "3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f",
+          "16d5be44920cc09f0e8a28ce6f48493f5ad4e01132a3e3022a91ae3ca62c5e91",
+          "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/moonraker_service.2": {
+        "canonical_bytes": 2236,
+        "canonical_sha256": "85f8f57627493ad2749488e7284e331aa5e4d608e1efd582a9bc5c2eb9a4067c",
+        "desired_bytes": 2513,
+        "desired_sha256": "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "5050edf9e9ebf3f112e52a624c47bf5c180f687c675881d9cc13cb633e28b49e",
+          "65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b",
+          "6017e28d26529018e308af6123eb5f9a8a42772f2f78944f21d707f4558baccc",
+          "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/moonraker_service.3": {
+        "canonical_bytes": 2236,
+        "canonical_sha256": "79f7d78ec0d4aa4f705811f5385f11d15a1188539ea3889fa8e7cb78df869f21",
+        "desired_bytes": 2513,
+        "desired_sha256": "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "01539ca1358f271f21f4112ea3105668f053a67e6ca8a032b086196e3195142c",
+          "f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412",
+          "1d43c4a3bc5204e59c173384b320aba596e116371b7bf9f6f94bcba2e32d1a24",
+          "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/moonraker_service.4": {
+        "canonical_bytes": 2236,
+        "canonical_sha256": "d7e48c0dc48f6d4684a686ff86f43cd6c9a6a47b71e88bf5bd54c8cfced8a213",
+        "desired_bytes": 2513,
+        "desired_sha256": "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279",
+        "guarded_slot_a": true,
+        "known_shadow_sha256": [
+          "ae4cc27549aada4b8f7188091520210bee5484b410db7a94d5ca5a8e99ef8602",
+          "63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3",
+          "e954db61a41b32273517b2da2a4f5373253a8989f689374b27a983e98c9e1569",
+          "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/sonicpad-builder": {
+        "canonical_bytes": 1711,
+        "canonical_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "desired_bytes": 1711,
+        "desired_sha256": "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/sonicpad-health": {
+        "canonical_bytes": 675,
+        "canonical_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "desired_bytes": 675,
+        "desired_sha256": "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac"
+        ],
+        "mode": "0755"
+      },
+      "etc/init.d/sonicpad-routing-proxy": {
+        "canonical_bytes": 1285,
+        "canonical_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+        "desired_bytes": 1285,
+        "desired_sha256": "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "11712d31a0874617add20dae63c15db224c8c6dbf2ef52ddf9e3efd161e5943d",
+          "e3dcc7175ee5476ac9c4502031ce4101ef0930ab6d7fb3e484d33e79902796c2",
+          "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c"
+        ],
+        "mode": "0755"
+      },
+      "usr/lib/sonicpad/health_supervisor.py": {
+        "canonical_bytes": 33514,
+        "canonical_sha256": "5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c",
+        "desired_bytes": 33514,
+        "desired_sha256": "5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "70491d9303355858467c6bf1e9d52d2c72b06ddd0a8480439d1da1defb60cabc",
+          "e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb",
+          "ea36cff579987381943bb75361101c02c2b384d4c43cb646e9c17f72ee050c15",
+          "5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c"
+        ],
+        "mode": "0755"
+      },
+      "usr/lib/sonicpad/mcu_builder.service_compat.py": {
+        "canonical_bytes": 4235,
+        "canonical_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "desired_bytes": 4235,
+        "desired_sha256": "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"
+        ],
+        "mode": "0755"
+      },
+      "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": {
+        "canonical_bytes": 13668,
+        "canonical_sha256": "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70",
+        "desired_bytes": 13668,
+        "desired_sha256": "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d",
+          "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70"
+        ],
+        "mode": "0644"
+      },
+      "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": {
+        "canonical_bytes": 13495,
+        "canonical_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "desired_bytes": 13495,
+        "desired_sha256": "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"
+        ],
+        "mode": "0755"
+      },
+      "usr/lib/sonicpad/runtime_boot.sh": {
+        "canonical_bytes": 8062,
+        "canonical_sha256": "5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86",
+        "desired_bytes": 8062,
+        "desired_sha256": "5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e",
+          "3388f195e5d53df172047ef0d37decaa0e948d7305e0748f19ffd2aa7ae607df",
+          "be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636",
+          "5b5f081f5a02bfd2ddb45acb6b87d0549ce4fd5726120125b006c044d146f706",
+          "5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86"
+        ],
+        "mode": "0755"
+      },
+      "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": {
+        "canonical_bytes": 101872,
+        "canonical_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "desired_bytes": 101872,
+        "desired_sha256": "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"
+        ],
+        "mode": "0751"
+      },
+      "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": {
+        "canonical_bytes": 55,
+        "canonical_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "desired_bytes": 55,
+        "desired_sha256": "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d",
+        "guarded_slot_a": false,
+        "known_shadow_sha256": [
+          "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"
+        ],
+        "mode": "0751"
+      }
+    },
+    "payload_dir": "usr/lib/sonicpad/overlay-managed/current",
+    "release_version": "rc9",
+    "rootfs_version": "1.0.6.54.29-rc9",
+    "runtime_version": "rc9",
+    "schema": "sonicpad-overlay-managed/1"
+  },
+  "results": [
+    {
+      "after_boot": {
+        "current": "releases/rc9",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "l\": \"etc/init.d/klipper_service.2\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"c1ad6097e5303456ca9dc7a21f471d8d72dc4c6b5148ccfb0cf2fee188134879\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/klipper_service.3\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"ec962c33d89a54aa21bcac5da4cbd552f5da18a1e44611fd96d90fff556d0f78\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/klipper_service.4\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"verified-no-changes\"\n}\n",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": null,
+        "release_dirs": [
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc9\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"already-active\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": null, \"trial\": false}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:01:02Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "runtime_ready": "release=releases/rc9\nseed_version=rc9\ntime=2026-12-31T09:01:02Z\n",
+        "trial": null
+      },
+      "after_reboot": {
+        "current": "releases/rc9",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "tion\": \"lower-canonical\",\n      \"desired_sha256\": \"ec962c33d89a54aa21bcac5da4cbd552f5da18a1e44611fd96d90fff556d0f78\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/klipper_service.4\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"verified-no-changes\"\n}\n{\n  \"backup_dir\": null,\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"already-applied\"\n}\n",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": null,
+        "release_dirs": [
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc9\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"already-active\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": null, \"trial\": false}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:01:02Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n{\"ok\": true, \"result\": {\"current\": \"rc9\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"already-active\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": null, \"trial\": false}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:04:39Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "runtime_ready": "release=releases/rc9\nseed_version=rc9\ntime=2026-12-31T09:04:39Z\n",
+        "trial": null
+      },
+      "before": {
+        "current": null,
+        "overlay_ledger_status": null,
+        "overlay_log_tail": "",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": null,
+        "release_dirs": [],
+        "runtime_boot_log_tail": "",
+        "runtime_ready": "release=releases/stale\nseed_version=stale\n",
+        "trial": null
+      },
+      "boot": {
+        "returncode": 0,
+        "seconds": 294.174,
+        "stderr": "sonicpad-runtime: legacy Moonraker migration completed\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "stdout": ""
+      },
+      "case": "factory_reset_stale_ready",
+      "kind": "runtime",
+      "ok": true,
+      "reboot": {
+        "returncode": 0,
+        "seconds": 159.967,
+        "stderr": "sonicpad-runtime: legacy Moonraker migration completed\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "stdout": ""
+      },
+      "verify_releases": {
+        "json": {
+          "rc4": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc7": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc8": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc9": {
+            "ok": true
+          },
+          "status": {
+            "current": "rc9",
+            "pending": false,
+            "previous": null,
+            "root": "/mnt/UDISK/sonicpad",
+            "trial": null
+          }
+        },
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "after_boot": {
+        "current": "releases/rc9",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "91b430abc74f1d8fdb9e\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f\",\n      \"rel\": \"etc/init.d/moonraker_service\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b\",\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412\",\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3\",\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb\",\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d\",\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636\",\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"applied\"\n}\n",
+        "pending_exists": false,
+        "previous": "releases/rc7",
+        "rejected": null,
+        "release_dirs": [
+          "rc7",
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc7\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"activated-trial\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": \"rc7\", \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": true}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:14:55Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "runtime_ready": "release=releases/rc9\nseed_version=rc9\ntime=2026-12-31T09:14:55Z\n",
+        "trial": {
+          "current": "rc9",
+          "healthy_samples": 0,
+          "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+          "old_current": "rc7",
+          "old_previous": null,
+          "started_uptime": 135938.22,
+          "started_utc": "2026-12-31T09:14:13Z"
+        }
+      },
+      "after_reboot": {
+        "current": "releases/rc7",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b\",\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412\",\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3\",\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb\",\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d\",\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636\",\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"applied\"\n}\n{\n  \"backup_dir\": \"/mnt/UDISK/sonicpad/overlay-backups/1.0.6.54.29-rc9-20261231T090846Z-17902\",\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"already-applied\"\n}\n",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": {
+          "fallback": "rc7",
+          "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+          "reason": "runtime trial rolled back",
+          "rejected_utc": "2026-12-31T09:17:19Z",
+          "release": "rc9",
+          "schema": "sonicpad-runtime-activation-rejected/1"
+        },
+        "release_dirs": [
+          "rc7",
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc7\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"activated-trial\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": \"rc7\", \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": true}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:14:55Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n{\"ok\": true, \"result\": {\"current\": \"rc7\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"stayed-on-rejected-fallback\", \"active\": \"rc7\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"rejected_reason\": \"runtime trial rolled back\", \"rejected_utc\": \"2026-12-31T09:17:19Z\", \"requested\": \"rc9\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc7\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:21:22Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc7\n",
+        "runtime_ready": "release=releases/rc7\nseed_version=rc9\ntime=2026-12-31T09:21:22Z\n",
+        "trial": null
+      },
+      "after_rollback": {
+        "current": "releases/rc7",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "91b430abc74f1d8fdb9e\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f\",\n      \"rel\": \"etc/init.d/moonraker_service\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b\",\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412\",\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3\",\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb\",\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d\",\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636\",\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"applied\"\n}\n",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": {
+          "fallback": "rc7",
+          "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+          "reason": "runtime trial rolled back",
+          "rejected_utc": "2026-12-31T09:17:19Z",
+          "release": "rc9",
+          "schema": "sonicpad-runtime-activation-rejected/1"
+        },
+        "release_dirs": [
+          "rc7",
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc7\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"activated-trial\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": \"rc7\", \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": true}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:14:55Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "runtime_ready": "release=releases/rc7\nseed_version=rc9\ntime=2026-12-31T09:17:19Z\n",
+        "trial": null
+      },
+      "before": {
+        "current": "releases/rc7",
+        "overlay_ledger_status": null,
+        "overlay_log_tail": "",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": null,
+        "release_dirs": [
+          "rc7"
+        ],
+        "runtime_boot_log_tail": "",
+        "runtime_ready": "",
+        "trial": null
+      },
+      "boot": {
+        "returncode": 0,
+        "seconds": 373.007,
+        "stderr": "sonicpad-runtime: legacy Moonraker migration completed\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "stdout": ""
+      },
+      "case": "rc7_live_overlay_to_rc9",
+      "kind": "runtime",
+      "ok": true,
+      "preinstall": {
+        "json": {
+          "current": "rc7",
+          "pending": false,
+          "previous": null,
+          "root": "/mnt/UDISK/sonicpad",
+          "trial": null
+        },
+        "returncode": 0,
+        "stderr": ""
+      },
+      "reboot": {
+        "returncode": 0,
+        "seconds": 215.936,
+        "stderr": "sonicpad-runtime: legacy Moonraker migration completed\nsonicpad-runtime: runtime release ready: releases/rc7\n",
+        "stdout": ""
+      },
+      "rollback": {
+        "json": {
+          "rolled_back_to": "rc7",
+          "status": {
+            "current": "rc7",
+            "pending": false,
+            "previous": null,
+            "root": "/mnt/UDISK/sonicpad",
+            "trial": null
+          }
+        },
+        "returncode": 0,
+        "stderr": ""
+      },
+      "verify_releases": {
+        "json": {
+          "rc4": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc7": {
+            "ok": true
+          },
+          "rc8": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc9": {
+            "ok": true
+          },
+          "status": {
+            "current": "rc9",
+            "pending": false,
+            "previous": "rc7",
+            "root": "/mnt/UDISK/sonicpad",
+            "trial": {
+              "current": "rc9",
+              "healthy_samples": 0,
+              "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+              "old_current": "rc7",
+              "old_previous": null,
+              "started_uptime": 135938.22,
+              "started_utc": "2026-12-31T09:14:13Z"
+            }
+          }
+        },
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "after_boot": {
+        "current": "releases/rc9",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "91b430abc74f1d8fdb9e\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f\",\n      \"rel\": \"etc/init.d/moonraker_service\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b\",\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412\",\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3\",\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb\",\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d\",\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636\",\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"applied\"\n}\n",
+        "pending_exists": false,
+        "previous": "releases/rc4",
+        "rejected": null,
+        "release_dirs": [
+          "rc4",
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc4\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"activated-trial\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": \"rc4\", \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": true}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:31:43Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "runtime_ready": "release=releases/rc9\nseed_version=rc9\ntime=2026-12-31T09:31:43Z\n",
+        "trial": {
+          "current": "rc9",
+          "healthy_samples": 0,
+          "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+          "old_current": "rc4",
+          "old_previous": null,
+          "started_uptime": 136946.0,
+          "started_utc": "2026-12-31T09:31:01Z"
+        }
+      },
+      "after_reboot": {
+        "current": "releases/rc4",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b\",\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412\",\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3\",\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb\",\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d\",\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636\",\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"applied\"\n}\n{\n  \"backup_dir\": \"/mnt/UDISK/sonicpad/overlay-backups/1.0.6.54.29-rc9-20261231T092536Z-19588\",\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"already-applied\"\n}\n",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": {
+          "fallback": "rc4",
+          "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+          "reason": "runtime trial rolled back",
+          "rejected_utc": "2026-12-31T09:34:11Z",
+          "release": "rc9",
+          "schema": "sonicpad-runtime-activation-rejected/1"
+        },
+        "release_dirs": [
+          "rc4",
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc4\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"activated-trial\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": \"rc4\", \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": true}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:31:43Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n{\"ok\": true, \"result\": {\"current\": \"rc4\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"stayed-on-rejected-fallback\", \"active\": \"rc4\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"rejected_reason\": \"runtime trial rolled back\", \"rejected_utc\": \"2026-12-31T09:34:11Z\", \"requested\": \"rc9\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc4\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:38:11Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc4\n",
+        "runtime_ready": "release=releases/rc4\nseed_version=rc9\ntime=2026-12-31T09:38:11Z\n",
+        "trial": null
+      },
+      "after_rollback": {
+        "current": "releases/rc4",
+        "overlay_ledger_status": "applied",
+        "overlay_log_tail": "91b430abc74f1d8fdb9e\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"3a9a9c8adaeef5004e5e204766abff160bbb7eeb38ddf6c059fe72ffdd34af4f\",\n      \"rel\": \"etc/init.d/moonraker_service\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"65d8e0b58b846d89ca81e6f98070ee97478b4552ca824c4872631780e75ffa1b\",\n      \"rel\": \"etc/init.d/moonraker_service.2\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"f9f74b5bd92383885728371c8de00db81abebcb2d92500463404ebce91b53412\",\n      \"rel\": \"etc/init.d/moonraker_service.3\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"63bafecd1eb29f1ddc061d739a1568d25422cb6560d41a222611fee9e3dd39a3\",\n      \"rel\": \"etc/init.d/moonraker_service.4\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"e9f718c757043cf45c661facb2f1498e8b3a577c53884e9dc74a8c39c93d2bfb\",\n      \"rel\": \"usr/lib/sonicpad/health_supervisor.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"1538e6a1a90d4279de93c2b4b818304bb7d05b2cfc5ab22ff961bcc36b34c69d\",\n      \"rel\": \"usr/lib/sonicpad/phase3f_qt_bridge_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f\",\n      \"rel\": \"usr/lib/sonicpad/mcu_builder.service_compat.py\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8\",\n      \"rel\": \"usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py\"\n    },\n    {\n      \"action\": \"replace\",\n      \"desired_sha256\": \"5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"be15e34c0d619917292771193175a1fb0c127809bcd7be07d1d272cc03a95636\",\n      \"rel\": \"usr/lib/sonicpad/runtime_boot.sh\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016\",\n      \"rel\": \"usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js\"\n    },\n    {\n      \"action\": \"already-current\",\n      \"desired_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"kind\": \"managed\",\n      \"old_sha256\": \"7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d\",\n      \"rel\": \"usr/share/klipper-brain/printer_config/config/cx_printer.cfg\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/moonraker_compat/sitecustomize.py\"\n    },\n    {\n      \"action\": \"lower-canonical\",\n      \"desired_sha256\": \"1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa\",\n      \"kind\": \"helper\",\n      \"old_sha256\": null,\n      \"rel\": \"usr/lib/sonicpad/phase3k_multiprinter.py\"\n    }\n  ],\n  \"manifest_sha256\": \"f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668\",\n  \"ok\": true,\n  \"rootfs_version\": \"1.0.6.54.29-rc9\",\n  \"runtime_version\": \"rc9\",\n  \"source\": {\n    \"lower\": \"/rom\",\n    \"trusted_lower\": true\n  },\n  \"status\": \"applied\"\n}\n",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": {
+          "fallback": "rc4",
+          "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+          "reason": "runtime trial rolled back",
+          "rejected_utc": "2026-12-31T09:34:11Z",
+          "release": "rc9",
+          "schema": "sonicpad-runtime-activation-rejected/1"
+        },
+        "release_dirs": [
+          "rc4",
+          "rc9"
+        ],
+        "runtime_boot_log_tail": "{\"ok\": true, \"result\": {\"current\": \"rc4\", \"pending\": false, \"previous\": null, \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": null}, \"root\": \"/mnt/UDISK/sonicpad\"}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\"action\": \"activated-trial\", \"active\": \"rc9\", \"manifest_sha256\": \"9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a\", \"ok\": true, \"previous\": \"rc4\", \"root\": \"/mnt/UDISK/sonicpad\", \"trial\": true}\n{\"ok\": true, \"release\": \"/mnt/UDISK/sonicpad/releases/rc9\"}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"path\": \"/mnt/UDISK/printer_config/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config2/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config3/moonraker.conf\",\n      \"status\": \"absent\"\n    },\n    {\n      \"path\": \"/mnt/UDISK/printer_config4/moonraker.conf\",\n      \"status\": \"absent\"\n    }\n  ]\n}\n{\n  \"errors\": [],\n  \"ok\": true,\n  \"results\": [\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 1,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 2,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 3,\n      \"status\": \"skipped\"\n    },\n    {\n      \"reason\": \"legacy source absent\",\n      \"slot\": 4,\n      \"status\": \"skipped\"\n    }\n  ]\n}\nsonicpad-runtime: legacy Moonraker migration completed\n{\n  \"ok\": true,\n  \"schema\": \"sonicpad-bootguide-reconcile-all/1\",\n  \"slots\": {\n    \"1\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config\"\n    },\n    \"2\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config2\"\n    },\n    \"3\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config3\"\n    },\n    \"4\": {\n      \"ok\": true,\n      \"reason\": \"slot not configured\",\n      \"skipped\": true,\n      \"slot_dir\": \"/mnt/UDISK/printer_config4\"\n    }\n  },\n  \"updated_utc\": \"2026-12-31T09:31:43Z\"\n}\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "runtime_ready": "release=releases/rc4\nseed_version=rc9\ntime=2026-12-31T09:34:11Z\n",
+        "trial": null
+      },
+      "before": {
+        "current": "releases/rc4",
+        "overlay_ledger_status": null,
+        "overlay_log_tail": "",
+        "pending_exists": false,
+        "previous": null,
+        "rejected": null,
+        "release_dirs": [
+          "rc4"
+        ],
+        "runtime_boot_log_tail": "",
+        "runtime_ready": "",
+        "trial": null
+      },
+      "boot": {
+        "returncode": 0,
+        "seconds": 370.35,
+        "stderr": "sonicpad-runtime: legacy Moonraker migration completed\nsonicpad-runtime: runtime release ready: releases/rc9\n",
+        "stdout": ""
+      },
+      "case": "rc4_fallback_to_rc9",
+      "kind": "runtime",
+      "ok": true,
+      "preinstall": {
+        "json": {
+          "current": "rc4",
+          "pending": false,
+          "previous": null,
+          "root": "/mnt/UDISK/sonicpad",
+          "trial": null
+        },
+        "returncode": 0,
+        "stderr": ""
+      },
+      "reboot": {
+        "returncode": 0,
+        "seconds": 214.214,
+        "stderr": "sonicpad-runtime: legacy Moonraker migration completed\nsonicpad-runtime: runtime release ready: releases/rc4\n",
+        "stdout": ""
+      },
+      "rollback": {
+        "json": {
+          "rolled_back_to": "rc4",
+          "status": {
+            "current": "rc4",
+            "pending": false,
+            "previous": null,
+            "root": "/mnt/UDISK/sonicpad",
+            "trial": null
+          }
+        },
+        "returncode": 0,
+        "stderr": ""
+      },
+      "verify_releases": {
+        "json": {
+          "rc4": {
+            "ok": true
+          },
+          "rc7": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc8": {
+            "error": "ValueError: unknown release",
+            "ok": false
+          },
+          "rc9": {
+            "ok": true
+          },
+          "status": {
+            "current": "rc9",
+            "pending": false,
+            "previous": "rc4",
+            "root": "/mnt/UDISK/sonicpad",
+            "trial": {
+              "current": "rc9",
+              "healthy_samples": 0,
+              "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a",
+              "old_current": "rc4",
+              "old_previous": null,
+              "started_uptime": 136946.0,
+              "started_utc": "2026-12-31T09:31:01Z"
+            }
+          }
+        },
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "case": "rc8_fallback_to_rc9",
+      "error": "TimeoutExpired: Command '['chroot', '<private-rehearsal>/cases-runtime/rc8_fallback_to_rc9/merged', '/usr/bin/python3.7', '-B', '-c', '\\nimport json, os, sys\\nsys.path.insert(0, \"/usr/lib/sonicpad\")\\nimport phase3_release as rel\\nroot = \"/mnt/UDISK/sonicpad\"\\nos.makedirs(root, exist_ok=True)\\nspec = json.loads(sys.argv[1])\\nfor item in spec[\"install\"]:\\n    rel.install_archive(root, item[\"archive\"], item[\"sha256\"], item[\"version\"],\\n                        allow_device=True)\\nbase = spec[\"activate\"]\\nrel.activate_release(root, base, allow_device=True)\\nrel.commit_trial(root, allow_device=True)\\nprint(json.dumps(rel.status(root, allow_device=True), sort_keys=True))\\n', '{\"install\": [{\"version\": \"rc7\", \"archive\": \"/opt/phase3n-inputs/release-rc7.tar.gz\", \"sha256\": \"f2d2e65f3d04b2f20c7045c9adb1494ed6f7c617401e871ef12c6ef793d8e660\"}, {\"version\": \"rc8\", \"archive\": \"/opt/phase3n-inputs/release-rc8.tar.gz\", \"sha256\": \"e1faec8c4214aacd327486ac84ef9584bb80665d9758618924e4e700e80eac06\"}], \"activate\": \"rc8\"}']' timed out after 300 seconds",
+      "kind": "runtime",
+      "ok": false
+    }
+  ],
+  "rootfs": "<private-rootfs>",
+  "rootfs_manifest_sha256": "f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668",
+  "schema": "sonicpad-phase3o-rc9-rehearsals/1"
+}

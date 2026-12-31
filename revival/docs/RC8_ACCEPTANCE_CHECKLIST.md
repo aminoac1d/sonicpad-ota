@@ -125,6 +125,29 @@ reflash/SWU/bootenv/partition/MCU flash/heating/movement; final physical
 printing acceptance remains owner-gated. See
 [PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md](PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md).
 
+**Phase 3O RC9 consolidation (2026-12-31 UTC, offline only): PRIVATE RC9
+CANDIDATE BUILT AND VERIFIED.** Version `1.0.6.54.29` / `rc9`
+(`1.0.6.54.29-rc9`) built from baseline `26d4e34` and official `1.0.6.54.20`
+rootfs/runtime with all proven Phase 3I/J/K/M/M.1/M.2/N-C fixes embedded.
+Owner reports successful real printing and successful reboot on repaired RC8
+(owner confirmation, not fully instrumented acceptance); original RC8 remains
+defective historical and is not reinstalled. Private bundle
+`H:\Ai projects\SonicPad\artifacts\phase3c\private\rc9` (outside Git) contains
+full/minimal SWUs + matching config.ini, standalone PhoenixSuit IMG, rootfs,
+release seed and `SHA256SUMS`: rootfs `b4af7691…`, release `efd24f81…`, full
+SWU `1d14e831…`, minimal SWU `4b7790f6…`, IMG `91f03630…`. Offline: **263
+tools tests OK (skipped=1), 24 proxy OK, 49/49 catalog OK, 4 new RC9 tests**;
+final audit **ok** (20 rootfs check groups); release scan **0 unresolved**;
+stock `swupdate --check` passed both SWUs; IMG 41 entries / 8 V-checksums /
+2 env CRCs / 26 immutable segments; **6/6 overlay cases, 15/15 trusted-lower
+checks, repaired-RC8→RC9 OK (5 changes), 4/4 runtime cases (factory, RC7, RC4,
+RC8 fallback) and isolated four-Moonraker/Klipper lab OK**. Rehearsals caught
+and fixed missing RC8 generated shadow hashes. No physical RC9 install, flash
+or release occurred. See
+[PHASE3O_RC9_CONSOLIDATION_REPORT.md](PHASE3O_RC9_CONSOLIDATION_REPORT.md),
+[PHASE3O_RC9_ACCEPTANCE_AND_RECOVERY_GUIDE.md](PHASE3O_RC9_ACCEPTANCE_AND_RECOVERY_GUIDE.md)
+and `artifacts/phase3o/`.
+
 ## A. Audit and engineering
 - [x] Stock feature inventory complete with UI/API/native reverse crosswalk, coverage counts, every unsupported/disabled behavior explicitly documented. **Executed in Phase 3L** — 113 rows, 100% mapping coverage for the 130 routes/142 methods/119 endpoint-events/123 Cython modules/7 QML methods/42 init scripts/230 stock-only Klipper symbols; mapping is heuristic and not behavioral test coverage. See report §3–§4 and evidence index.
 - [ ] Review each P0/P1 blocker with owner; no unresolved safety, recovery, core boot or printing regressions. **Owner review pending** — see PHASE3L findings F-01..F-06, especially PRINT-011, PRINT-017, MULTI-009 and SYSTEM-020. Do not implement until approved.
@@ -160,14 +183,11 @@ and recovery remain owner-gated and untested.
 ## D. Release
 - [ ] Reconcile final proofs with exact artifact hashes, publish compatibility and restrictions honestly. No public release or merge without owner approval; keep raw vendor-containing artifacts private pending distribution/licensing review.
 
-**Phase 3N-C continuation stop state:** RC8 runtime is committed and operating
-with MCU/Klipper compatibility ready; all Section C physical gates and the
-Section D release decision remain unchecked because heating/motion/printing,
-calibration, cameras, multi-MCU/batch, factory-reset/FEL and the full
-owner-supervised acceptance protocol were not performed. One brief slot-2
-Klipper/Moonraker restart in stability window1 remains an open vendor/stock
-observation; window2 was clean. No reflash, USB media write,
-partition/bootenv change, MCU flash, reboot, cloud enablement, automatic
-recovery enablement or public release occurred. A fresh version may be
-proposed after owner review of the corrected recovery; no new package was
-built in Phase 3N-C.
+**Phase 3O stop state:** verified private RC9 firmware is ready for owner
+review and separately approved installation; all Section C physical gates and
+the Section D release decision remain unchecked for RC9. No physical RC9
+install, USB media write, partition/bootenv change, MCU flash, reboot, cloud
+enablement, automatic recovery enablement or public release occurred in Phase
+3O. The owner's RC8 print/reboot confirmations are recorded as owner reports,
+not as RC9 or fully instrumented acceptance. The unexplained RC8 slot-2
+restart remains unresolved; no RC9 physical stability claim is made.

@@ -1,0 +1,44 @@
+{
+  "changed_files": [
+    [
+      "usr/lib/sonicpad/overlay-managed/current/manifest.json",
+      "bootstrap-manifest"
+    ],
+    [
+      "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/health_supervisor.py",
+      "bootstrap-payload"
+    ],
+    [
+      "usr/lib/sonicpad/overlay-managed/current/usr/lib/sonicpad/runtime_boot.sh",
+      "bootstrap-payload"
+    ],
+    [
+      "usr/lib/sonicpad/health_supervisor.py",
+      "managed"
+    ],
+    [
+      "usr/lib/sonicpad/runtime_boot.sh",
+      "managed"
+    ]
+  ],
+  "expected_changed": 5,
+  "ok": true,
+  "rc8_old_manifest_sha256": "866b3c71292d28c64185cbc5a3cade33c5c9d04ab5ae771fe3fb7899324a2d68",
+  "rc9_apply": {
+    "changed": 5,
+    "manifest_sha256": "f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668",
+    "status": "applied"
+  },
+  "rc9_second_apply": {
+    "status": "already-applied"
+  },
+  "rc9_verify": {
+    "errors": [],
+    "ok": true
+  },
+  "repair_rc8": {
+    "changed": 17,
+    "status": "applied"
+  },
+  "schema": "sonicpad-phase3o-repaired-rc8-to-rc9/1"
+}

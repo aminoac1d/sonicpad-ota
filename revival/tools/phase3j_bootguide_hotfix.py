@@ -198,9 +198,9 @@ def apply(root, stage, backup_root=None, allow_unverified_target=False):
         runtime_text = (rel.read_text(encoding="utf-8", errors="replace")
                         if rel.is_file() else "")
         if not rel.is_file() or not re.search(
-                r"(?m)^runtime=rc(?:7|8)\s*$", runtime_text):
+                r"(?m)^runtime=rc(?:7|8|9)\s*$", runtime_text):
             raise ValueError(
-                "refusing BootGuide compatibility hotfix: target is not rc7/rc8 runtime")
+                "refusing BootGuide compatibility hotfix: target is not rc7/rc8/rc9 runtime")
     if backup_root is None:
         backup_root = _target(root, "mnt/UDISK/sonicpad/recovery-backups") / (
             "bootguide-compat-" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))

@@ -1070,6 +1070,175 @@
           "sha256": "8f46969dfe1e4150ae7b363737efeae4afdba09ddc6124d44b878b7e02db05d6"
         }
       ]
+    },
+    {
+      "id": "PHASE3O",
+      "kind": "phase3o-rc9-consolidation",
+      "evidence_level": "OFFLINE_CANDIDATE",
+      "description": "Private RC9 1.0.6.54.29-rc9 consolidation built offline with full/minimal SWU, PhoenixSuit IMG, embedded Phase 3N-C fixes, audit, release scan, overlay/trusted-lower/repaired-RC8 rehearsals, 4-case runtime rehearsals, and four-Moonraker/Klipper isolated lab; ready for owner review/installation, not flashed.",
+      "limitations": "No physical RC9 install/boot/print; vendor backend/nginx/UI/browser and builder Generate/Export not exercised in isolated lab; owner RC8 print/reboot confirmation is an owner report, not instrumented; RC8 slot-2 restart transient unresolved; no public release.",
+      "files": [
+        {
+          "path": "revival/docs/PHASE3O_RC9_CONSOLIDATION_REPORT.md",
+          "bytes": 11336,
+          "sha256": "42871ff1f7f2fa467f42443d52cfe78d9b9457a007f97b8d0036b8ec28d64cb6"
+        },
+        {
+          "path": "revival/docs/PHASE3O_RC9_ACCEPTANCE_AND_RECOVERY_GUIDE.md",
+          "bytes": 5320,
+          "sha256": "93aececc0e84f04421ede9751be838f280458dae1be12c796cbc5dca09d15f7d"
+        },
+        {
+          "path": "revival/docs/PROJECT_STATE.md",
+          "bytes": 46497,
+          "sha256": "bb2636a0cd7e52672f47ccea29b6d5e5d84242b9725ea3478e566ec95a1a4bc9"
+        },
+        {
+          "path": "revival/docs/RC8_ACCEPTANCE_CHECKLIST.md",
+          "bytes": 16416,
+          "sha256": "435ab04b9c32e3e060c623ade831f8f406c5d84078c3f809c296fe283de63a7e"
+        },
+        {
+          "path": "revival/docs/REMEDIATION_ROADMAP.md",
+          "bytes": 14331,
+          "sha256": "dabc8f1ac4107f5fdc5fbe810d69d23482153c0886f71e2225ab44c5f1553418"
+        },
+        {
+          "path": "revival/artifacts/phase3l/feature-parity-matrix.csv",
+          "bytes": 86113,
+          "sha256": "073a5e123ee5959fad1e98b76539325fafd2196ac6f2accc4cf7fb8c8f412061"
+        },
+        {
+          "path": "revival/artifacts/phase3o/build-inputs.json",
+          "bytes": 2290,
+          "sha256": "8e8e1afb79e58f545b000f6d19a4aaf24c37ae2158093b08e52594c08550b978"
+        },
+        {
+          "path": "revival/artifacts/phase3o/evidence-index.json",
+          "bytes": 4682,
+          "sha256": "4c3470ffe5bea92ceafc322d0cc8860fe0c48d313fc5d3b0fd34ce4d57f14e73"
+        },
+        {
+          "path": "revival/artifacts/phase3o/full-suite-tools.log",
+          "bytes": 52223,
+          "sha256": "86a7b5a9e46945e640472ea971ba0ab4acf9a6f86c3719261226062e3e852845"
+        },
+        {
+          "path": "revival/artifacts/phase3o/img-rc9-manifest.json",
+          "bytes": 2842,
+          "sha256": "d4ff6bd2b47b56628dfcde1d4f9fa1cf385f8ab49eaafbc3bfaf8c8685a27d8f"
+        },
+        {
+          "path": "revival/artifacts/phase3o/overlay-rehearsals.json",
+          "bytes": 289635,
+          "sha256": "f41449a1051ccbeb2eec96f4366b7f7502bbac6f0d61e0413556b8d6fd074e5f"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-artifact-checksums.sha256",
+          "bytes": 675,
+          "sha256": "5f95a7f47ce5d0637b7e5598ea53c0aabfd3774feea7a0df2c145b1ebcb35da6"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-build.log",
+          "bytes": 10664,
+          "sha256": "58fadb1379bb96d6642638d888f5f5c7a3fa095428be9730b54711fe8ee0131d"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-final-audit.json",
+          "bytes": 28102,
+          "sha256": "e21fd7711d2af6f718cd641a1e79b14c41e36edbf553dab65544e645af71f998"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-overlay-manifest.json",
+          "bytes": 11967,
+          "sha256": "f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-private-SHA256SUMS.txt",
+          "bytes": 1872,
+          "sha256": "5a175bdbb4ab7bacfc96a8effe98122fd874dbb0b7ff35c380abff5f5a4b1646"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-release-scan.json",
+          "bytes": 2666,
+          "sha256": "8f8cddde00e883512e9e5de07ccc81cf410f07a9bac8b1b4043896e1412c203d"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-release-scan.log",
+          "bytes": 2666,
+          "sha256": "8f8cddde00e883512e9e5de07ccc81cf410f07a9bac8b1b4043896e1412c203d"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-release-summary.json",
+          "bytes": 7506,
+          "sha256": "bfd7aeb71b16248ca8bc78cb551254b7aa5e47fd2dfd546792c675be47835fd0"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rc9-slot-effects.json",
+          "bytes": 3588,
+          "sha256": "95d6855917b5e8a3f945a227a9f958e0267a61d99f38bbb48658e3105c66ae13"
+        },
+        {
+          "path": "revival/artifacts/phase3o/real-klipper-catalog.log",
+          "bytes": 301,
+          "sha256": "8813b66eb10e2d02bf9fe1d95569a26fa04152a5b27abe13c9229599a26ae90e"
+        },
+        {
+          "path": "revival/artifacts/phase3o/repaired-rc8-to-rc9.json",
+          "bytes": 1056,
+          "sha256": "258bd160d4d320872db9b016e19cb6570a61690d506ba91c1c6dc94387e4d912"
+        },
+        {
+          "path": "revival/artifacts/phase3o/rootfs-rc9-manifest.json",
+          "bytes": 25851,
+          "sha256": "bac8cda2794eaa26bdcd2998dc486b184bb287b7ddd62a7aebff09eca1021d88"
+        },
+        {
+          "path": "revival/artifacts/phase3o/routing-proxy.log",
+          "bytes": 3836,
+          "sha256": "fc90ef543648b4754b4bf1e2f37b8c1c1ddf899ff1c72b534222d310d8da7058"
+        },
+        {
+          "path": "revival/artifacts/phase3o/runtime-rc8-fallback.json",
+          "bytes": 40585,
+          "sha256": "72ac7a75a7b7c4a9b275d132a40d6ae76fe326eb0ed80fd6060a79a7865512aa"
+        },
+        {
+          "path": "revival/artifacts/phase3o/runtime-rehearsals-with-harness-timeout.json",
+          "bytes": 88302,
+          "sha256": "6ba0a6d6575ace4591b3758406f5d1b29fefad537184b50fb30059dbdeb5b96e"
+        },
+        {
+          "path": "revival/artifacts/phase3o/runtime-rehearsals.json",
+          "bytes": 115213,
+          "sha256": "b3bd80131f9e27a90e572543d53e6034c0fe0a83f9eb02f6636b2aece11cb677"
+        },
+        {
+          "path": "revival/artifacts/phase3o/service-lab.json",
+          "bytes": 49186,
+          "sha256": "ff4f05e42fa7df37429f38be88b5a4530cbb11a2e80d1a5c2e4dd607b7b7e28f"
+        },
+        {
+          "path": "revival/artifacts/phase3o/source-hashes.json",
+          "bytes": 2617,
+          "sha256": "3511e66d171de6c69456c986a95f819644be4b972bb91ab931a108eae1a3333b"
+        },
+        {
+          "path": "revival/artifacts/phase3o/swu-rc9-manifest.json",
+          "bytes": 4580,
+          "sha256": "1d3f9a18d0b14ec756238eb70668efafeaa81317aedc2473803f2493b1157961"
+        },
+        {
+          "path": "revival/artifacts/phase3o/swu-rc9-minimal-manifest.json",
+          "bytes": 4589,
+          "sha256": "fc8c76bc99d775ba41f4ec9db9cebfbdbbba4d7d9b352df732dab61377937bf4"
+        },
+        {
+          "path": "revival/artifacts/phase3o/trusted-lower-rehearsal.json",
+          "bytes": 49378,
+          "sha256": "90e96e5bcfc8d3d1c64c5b65ba9b610e0baec7d695bac325624561c5a3bf0c42"
+        }
+      ]
     }
   ],
   "evidence_level_legend": {

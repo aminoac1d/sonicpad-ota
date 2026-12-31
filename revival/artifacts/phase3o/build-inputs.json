@@ -1,0 +1,48 @@
+{
+  "bootguide_assets": {
+    "asset_files": 20,
+    "directory_assets": 2,
+    "manifest_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+    "models": 50
+  },
+  "bootguide_assets_manifest": {
+    "asset_files": 20,
+    "directory_assets": 2,
+    "manifest_path": "/usr/share/klipper-brain/bootguide-manifest.json",
+    "manifest_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+    "models": 50,
+    "status": "installed"
+  },
+  "candidate_version": "1.0.6.54.29",
+  "host": "WSL Ubuntu Linux x86_64; Python 3.14 orchestration; target ARM64 rootfs/chroot with vendor Python 3.7 and staged Python 3.12 runtime",
+  "official_rootfs": "Creality SonicPad 1.0.6.54.20 official extraction (tmp empty)",
+  "official_swu": {
+    "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+    "sw_description_sha256": "fc0d1a75b772dcb45abc92b8812085502a9f48d230f9233c2e32b55df3d76f86",
+    "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "owner_acceptance_context": "Owner confirmed successful real printing on repaired RC8 and successful reboot on repaired RC8 (owner report, not independently instrumented). RC8 original artifact remains defective historical and is not reinstalled.",
+  "recovery_template_sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7",
+  "release": "rc9",
+  "rootfs_version": "1.0.6.54.29-rc9",
+  "runtime_bundle": {
+    "commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310",
+    "path": "<private-input>/runtime-bundle-c3.tar.gz",
+    "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
+  },
+  "schema": "sonicpad-phase3o-rc9-build-inputs/1",
+  "source_baseline_commit": "26d4e34dc4852d184d7baa8d9952ee4d81093445",
+  "tools": [
+    "revival/tools/phase3_build_rc9.py",
+    "revival/tools/phase3_build_rc4.py",
+    "revival/tools/phase3_rootfs.py",
+    "revival/tools/phase3_release.py",
+    "revival/tools/phase3_swu.py",
+    "revival/tools/phase3h_phoenix_img.py",
+    "revival/tools/phase3h_rc7_boot.py",
+    "revival/tools/phase3h_overlay_migration.py",
+    "revival/tools/phase3o_rc9_audit.py",
+    "revival/tools/phase3o_rc9_rehearsals.py",
+    "revival/tools/phase3o_rc9_service_lab.py"
+  ]
+}
