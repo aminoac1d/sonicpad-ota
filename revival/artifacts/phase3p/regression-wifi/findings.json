@@ -1,0 +1,28 @@
+{
+  "schema": "sonicpad-phase3p-wifi-upload-finding/1",
+  "matrix_ids": ["PRINT-002", "PRINT-020", "FILES-008", "FILES-006"],
+  "priority": "P1",
+  "owner_report": "OrcaSlicer Wi-Fi upload transfers the file and shows it in the printer file list but no longer auto-starts printing.",
+  "status": "confirmed wrong-slot/default-port wiring path causing upload-201/no-start; exact owner action and client host/port unresolved",
+  "confirmed": [
+    "configured printer is slot 2 on Moonraker 7126; slot 1/7125 is unconfigured",
+    "OrcaSlicer HTTP access entries are in the port-80 nginx log",
+    "stock and RC9 nginx port-80 /api and /server map to upstream apiserver=127.0.0.1:7125",
+    "three OrcaSlicer POST /api/files/local uploads (14:37:42, 14:39:22, 14:44:12Z) returned 201 with no start logged",
+    "all four instances share /mnt/UDISK/.crealityprint/upload as gcodes root",
+    "Moonraker upload handler catches start_print errors and returns a successful upload with print_started=false"
+  ],
+  "not_establised": [
+    "exact OrcaSlicer version/action/host type/address/port for the failing attempt (UA/history show 2.5.4)",
+    "whether the 18:12:42Z upload auto-start came from OrcaSlicer direct-to-7126, a separate client action, or the touchscreen",
+    "stock behavioral equivalence for the owner's earlier working configuration"
+  ],
+  "evidence": [
+    "revival/artifacts/phase3p/live-audit.json",
+    "revival/artifacts/phase3p/feature-parity-matrix.csv rows PRINT-002, PRINT-020, FILES-008",
+    "stock /etc/nginx/nginx.conf and RC9 /etc/nginx/nginx.conf read-only map",
+    "private raw logs kept outside Git; published summary only"
+  ],
+  "minimal_fix": "Route or explicitly configure the selected slot; return print_started/errors and effective slot to the client; add per-slot isolation and upload/start contract tests. Preserve upload-only and busy guards.",
+  "live_mutations": "none"
+}

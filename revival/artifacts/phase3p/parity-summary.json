@@ -1,0 +1,37 @@
+{
+  "historical_rows": 113,
+  "historical_status_counts": {
+    "FAIL": 3,
+    "INTENTIONALLY_DISABLED": 1,
+    "N/A": 1,
+    "PARTIAL": 82,
+    "PASS": 11,
+    "UNSUPPORTED": 1,
+    "UNTESTED": 14
+  },
+  "new_rows": 7,
+  "note": "Original 18 columns are preserved for history. rc9_* columns are the current Phase 3P assessment; PASS/PARTIAL on offline/static rows is not a live RC9-runtime behavioral pass. Rows with historical LIVE_API evidence that were not revalidated are marked untested.",
+  "priority_counts": {
+    "P0": 5,
+    "P1": 29,
+    "P2": 83,
+    "P3": 3
+  },
+  "rc9_evidence_type_counts": {
+    "live_read_only": 28,
+    "offline": 37,
+    "static": 36,
+    "untested": 19
+  },
+  "rc9_status_counts": {
+    "FAIL": 11,
+    "INTENTIONALLY_DISABLED": 1,
+    "N/A": 2,
+    "PARTIAL": 85,
+    "PASS": 8,
+    "UNSUPPORTED": 1,
+    "UNTESTED": 12
+  },
+  "schema": "sonicpad-phase3p-rc9-parity-summary/1",
+  "total_rows": 120
+}

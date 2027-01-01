@@ -1,0 +1,1 @@
+{"conclusion": "M25 pauses virtual_sdcard without setting pause_resume.is_paused; Moonraker/touchscreen resume sends RESUME and Klipper aborts with 'Print is not paused, resume aborted'. M24 resumes directly; standard PAUSE followed by RESUME works.", "ok": true}

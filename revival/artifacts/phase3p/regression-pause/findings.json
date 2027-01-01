@@ -1,0 +1,36 @@
+{
+  "schema": "sonicpad-phase3p-pause-resume-finding/1",
+  "matrix_ids": ["PRINT-021", "PRINT-003", "PRINT-015", "PRINT-022"],
+  "priority": "P1",
+  "owner_report": "OrcaSlicer inserted pause works, but physical touchscreen Continue/Resume did not continue.",
+  "status": "confirmed root cause for M25 inserted pause with standard Moonraker/touchscreen RESUME; exact tap time and later MCU loss are separate facts",
+  "private_gcode": {
+    "sha256": "418440fe2094ff85700f9094f2993ddd69304f4a085742fc19bb82ee76809632",
+    "bytes": 1175742,
+    "offset": 444804,
+    "line": 15693,
+    "command": "M25",
+    "preceding_comment": ";PAUSE_PRINT",
+    "other_pause_commands_found": "none (no PAUSE/M600/M0)"
+  },
+  "root_cause": "M25 calls virtual_sdcard.do_pause only; pause_resume.is_paused remains false. Standard Moonraker resume sends RESUME, which aborts with 'Print is not paused, resume aborted'; HTTP resume still appears successful. M24 resumes directly in the lab.",
+  "live_job": {
+    "job_id": "000009",
+    "started_utc": "2026-12-31T18:12:46Z",
+    "klippy_shutdown_utc": "2026-12-31T18:54:27Z",
+    "state": "paused",
+    "history_status": "klippy_shutdown",
+    "print_duration_s": 444.24,
+    "total_duration_s": 2501.47,
+    "mcu_usb_disconnect_utc": "~2026-12-31T18:54:03Z",
+    "runtime": "rc8 fallback"
+  },
+  "lab": {
+    "schema": "sonicpad-phase3p-pause-resume-lab/1",
+    "ok": true,
+    "modules": "pinned RC9 Klipper v0.14.0+c9559fa / Moonraker v0.11.0+985c1d0, host-MCU simulator",
+    "result": "after M25 paused/is_paused=false; standard resume HTTP 200 but still paused and Klipper logged abort; M24 advanced and completed; see pause-resume-lab.json"
+  },
+  "minimal_fix": "Integrate M25 with pause_resume state/position restore, or safely route a verified virtual_sdcard pause to M24 continuation; propagate resume errors to UI; retain thermal/interlock safety and standard PAUSE/M600/cancel behavior.",
+  "live_mutations": "none; no live Resume, G-code, heating, motion, config write or reconnect"
+}

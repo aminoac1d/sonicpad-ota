@@ -1,4 +1,4 @@
-# Phase 3L/3M/3M.1/3M.2/3N/3O remediation roadmap — private RC9 candidate built and verified offline
+# Phase 3L/3M/3M.1/3M.2/3N/3O/3P remediation roadmap — RC9 installed rootfs, RC8 fallback runtime; NO-GO
 
 Audit milestone: 2026-12-28. Phase 3M offline implementation: 2026-12-29.
 Phase 3M.1 safety/integration review: 2026-12-29 (offline only).
@@ -14,6 +14,18 @@ window2 clean 15-minute stability; no reflash).
 Phase 3O RC9 consolidation: 2026-12-31 UTC (offline only; **private RC9
 1.0.6.54.29-rc9 built, audited, rehearsed and ready for owner-approved
 installation; not flashed**).
+Phase 3P RC9 final feature audit: 2027-01-01 UTC (read-only live audit,
+15-minute stability window, isolated M25 lab, parity/wiring reconciliation).
+**Owner-installed RC9 rootfs is on slot B but the effective runtime is RC8
+fallback after a boot-time trial rollback; stable release is NO-GO.** The
+configured printer is paused/klippy_shutdown with the CH341 USB MCU absent.
+Three owner regressions (OrcaSlicer Wi-Fi auto-start, Sprite extruder
+persistence, M25 inserted pause/Resume) have confirmed causes. No fixes,
+build, flash, restart or POST were performed. See
+[PHASE3P_RC9_FINAL_FEATURE_AUDIT_REPORT.md](PHASE3P_RC9_FINAL_FEATURE_AUDIT_REPORT.md),
+[RC9_ACCEPTANCE_CHECKLIST.md](RC9_ACCEPTANCE_CHECKLIST.md),
+[PHASE3P_RC9_REMEDIATION_ROADMAP.md](PHASE3P_RC9_REMEDIATION_ROADMAP.md) and
+`artifacts/phase3p/`.
 Sources: [PHASE3L_AUDIT_REPORT.md](PHASE3L_AUDIT_REPORT.md),
 [PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md](PHASE3M_P1_RESTORATION_AND_DRIFT_FIX_REPORT.md)
 (historical; safety-corrected), [PHASE3M1_SAFETY_INTEGRATION_REVIEW.md](PHASE3M1_SAFETY_INTEGRATION_REVIEW.md),
@@ -24,11 +36,18 @@ Sources: [PHASE3L_AUDIT_REPORT.md](PHASE3L_AUDIT_REPORT.md),
 [PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md](PHASE3N_C_RC8_ACTIVATION_AND_STABILITY_REPORT.md),
 [PHASE3O_RC9_CONSOLIDATION_REPORT.md](PHASE3O_RC9_CONSOLIDATION_REPORT.md),
 [PHASE3O_RC9_ACCEPTANCE_AND_RECOVERY_GUIDE.md](PHASE3O_RC9_ACCEPTANCE_AND_RECOVERY_GUIDE.md),
+[PHASE3P_RC9_FINAL_FEATURE_AUDIT_REPORT.md](PHASE3P_RC9_FINAL_FEATURE_AUDIT_REPORT.md),
+[RC9_ACCEPTANCE_CHECKLIST.md](RC9_ACCEPTANCE_CHECKLIST.md),
+[PHASE3P_RC9_REMEDIATION_ROADMAP.md](PHASE3P_RC9_REMEDIATION_ROADMAP.md),
 `artifacts/phase3m1/`, `artifacts/phase3m2/` and `artifacts/phase3l/`.
 `artifacts/phase3n/` holds the offline RC8 candidate evidence;
 `artifacts/phase3n-b/` holds the read-only post-flash audit evidence;
 `artifacts/phase3n-c/` holds the live recovery evidence;
 `artifacts/phase3o/` holds the RC9 consolidation evidence.
+`artifacts/phase3p/` holds the sanitized live audit/stability evidence,
+three regression investigations, 120-row parity matrix, wiring
+graph/coverage ledger and prioritized gaps. **Do not treat the installed
+RC9 rootfs marker as effective RC9 runtime.**
 **Phase 3N-C repaired the RC8 overlay bootstrap and restart deadlock, restored
 services on rc7, and preserved slot B/user data. RC8 runtime activation is
 blocked by a physical USB MCU adapter disconnect; do not reflash or force
@@ -46,6 +65,7 @@ activation until it re-enumerates.**
 | 3N-C — RC8 live recovery and durable bootstrap/restart correction | **Completed source fixes and live repair**: trusted `/rom` bootstrap/payload/helper reconciliation (17 changes), stale-UDS-safe stop/start and bounded proven-stopped recovery, idempotent ledger, tests, layered overlay rehearsal 15/15; services/UI/history/OTA restored; slot B/user data preserved. | **RC8 activation + MCU validation completed in continuation** |
 | 3N-C continuation — RC8 activation and stability | **RC8 activated/committed at 05:46:52Z** with 180 s trial window; MCU `usb_serial_2` ready, Klipper/Moonraker compat loaded, 4 ports/UI/OTA/builder/history OK; slot B `8f39f97d…` unchanged; source adds atomic `runtime-ready` refresh on commit. Stability: window1 (31 samples) one unexplained ~12 s slot-2 restart at 06:11:40Z, self-recovered; **window2 (31 samples) all 18 strict checks passed, no recurrence**; 259 tools tests/24 proxy/49 catalog OK | RC8 operational; physical printing/calibration/cameras/multi-MCU/factory-reset/FEL acceptance and the full Section C protocol remain owner-gated; watch the single slot-2 restart; fresh version only after owner review |
 | 3O — RC9 consolidation (offline) | **Private RC9 1.0.6.54.29-rc9 built and verified**: embedded all Phase 3I/J/K/M/M.1/M.2/N-C fixes; added accepted RC8 shadows after repaired-RC8 upgrade rehearsal; full/minimal SWU + config.ini and PhoenixSuit IMG; audit ok (20 rootfs groups), stock `swupdate --check` OK, release scan 0 unresolved; 263 tools/24 proxy/49 catalog tests; overlay 6/6, trusted-lower 15/15, repaired-RC8→RC9 OK, runtime 4/4 (factory/RC7/RC4/RC8), isolated four-Moonraker+Klipper lab OK. Owner reports successful RC8 real print and reboot (not instrumented acceptance). | **Private packages ready for owner review and separately approved installation**; no physical RC9 install/flash or release; full physical acceptance, factory-reset/FEL and vendor UI/builder lab remain gated |
+| 3P — RC9 final feature audit (read-only/lab) | **NO-GO for stable RC9 runtime.** Live: RC9 rootfs on slot B, but runtime trial rolled back to RC8 at 12:18:30Z (`trial_healthy_samples=0`) and rejection marker blocks retry; completed print ran on RC8 fallback. Configured printer is paused/klippy_shutdown with CH341 USB MCU absent since ~18:54:03Z. Three regressions have confirmed causes: port-80->slot1 upload routing/shared root/silent start failure; missing stock Klipper extruder endpoints + stale UI value; M25 pause leaves `pause_resume.is_paused=false` so touchscreen Resume aborts. 120-row matrix (113 IDs preserved + 7 new), wiring graph 722 nodes/2,367 edges, isolated real-module lab, 15-min stability. | **Audit complete; no fixes/build/flash/restart/POST.** Owner checks the MCU USB link and decides paused-job disposition; separately approve a corrective candidate, then apply [RC9_ACCEPTANCE_CHECKLIST.md](RC9_ACCEPTANCE_CHECKLIST.md) and [PHASE3P_RC9_REMEDIATION_ROADMAP.md](PHASE3P_RC9_REMEDIATION_ROADMAP.md). |
 | 3N — remaining scope decisions | Decide cloud transport/privacy (PRINT-018/NET-007), LIDA/SLR motion/AI qualification or scope exemption, V3 SE/KE/laser/small-flash profile scope; no unsupported board enablement | Recorded owner decisions; verified board profiles only; keep physical eligibility gate |
 | 3N — owner-approved supervised physical acceptance | Deploy approved candidate and run §8 of the Phase 3M.1 report (security/clearance, power-loss, material-break, print/pause, calibration/thermal, camera, multi-MCU, batch, factory reset/minimal SWU/FEL recovery) with explicit per-step approval, backups, idle machine and hardware identities | No new regressions; physical power-loss recovery policy enabled only after supervised clearance/homing tests; no unattended retry; genuinely untested/unsafe items stay explicitly untested |
 | RC8 packaging | **Completed offline (3N-A)**: fresh private USB SWU + config.ini, conditional minimal SWU and PhoenixSuit IMG built from `b0eae4a` + Phase 3N changes with every audited hotfix and updated overlay manifest | Offline package/audit/rehearsal gates passed; physical/install gates remain in 3N-B; never reinstall defective RC7 packages |

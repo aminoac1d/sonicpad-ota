@@ -1,0 +1,96 @@
+{
+  "audit_baseline": "f1519e1a7787d7fd06bab65ec4903a4d7e8b2388",
+  "files": [
+    {
+      "bytes": 127720,
+      "path": "revival/artifacts/phase3p/feature-parity-matrix.csv",
+      "sha256": "53d56c3cef76e92434f18ac9057a1c2ab588a065fad4cc73b16ff24a60f432db"
+    },
+    {
+      "bytes": 14137,
+      "path": "revival/artifacts/phase3p/live-audit.json",
+      "sha256": "eae27d2e143d6dd03a40daf8b8d25e9b71f0fa5104030947507238ab90ded451"
+    },
+    {
+      "bytes": 131206,
+      "path": "revival/artifacts/phase3p/live-stability-samples.jsonl",
+      "sha256": "f7a6c20dde836381ff80f34008326d8f1a2b1da294c11d1d0c1b6dad79dc1872"
+    },
+    {
+      "bytes": 7457,
+      "path": "revival/artifacts/phase3p/live-stability-summary.json",
+      "sha256": "9565e929176bc7bc15d5ee1ed413c953efe8cf3fa6bdbf10f6196536dda68ab1"
+    },
+    {
+      "bytes": 939,
+      "path": "revival/artifacts/phase3p/parity-summary.json",
+      "sha256": "8dd1c7e33ccdf3faff7996db303f09861003343b4213675b557fba42f3f92361"
+    },
+    {
+      "bytes": 7930,
+      "path": "revival/artifacts/phase3p/prioritized-gaps.csv",
+      "sha256": "147728aa72b1422f0ca492c27ee3e743b6eb8bf40920ea1c7071bdab5b421fb9"
+    },
+    {
+      "bytes": 2032,
+      "path": "revival/artifacts/phase3p/regression-pause/findings.json",
+      "sha256": "a04bb71430989b80c19f1316ca25b64b05f96d974a8a4ffe7019407eb4e86c7b"
+    },
+    {
+      "bytes": 4853,
+      "path": "revival/artifacts/phase3p/regression-pause/findings.md",
+      "sha256": "d1dc3e445ffb6e9cf3d726948a8e84fa103ffd9ce025130f818452a230ba5405"
+    },
+    {
+      "bytes": 2593,
+      "path": "revival/artifacts/phase3p/regression-pause/pause-resume-lab.json",
+      "sha256": "bef665ba2accd434046ee4781eef7cbc46b1d2bd84857601e05e39b6c2e3e9a0"
+    },
+    {
+      "bytes": 264,
+      "path": "revival/artifacts/phase3p/regression-pause/pause-resume-lab.log",
+      "sha256": "a66db250703f63e9da8f764cd9434b9def653f6dab522e31c820798d3b69df26"
+    },
+    {
+      "bytes": 1810,
+      "path": "revival/artifacts/phase3p/regression-sprite/findings.json",
+      "sha256": "cab14f5e54902dcfdc9bf3bfd0938c370d8c323e10b983311907f6f8dd41e691"
+    },
+    {
+      "bytes": 4089,
+      "path": "revival/artifacts/phase3p/regression-sprite/findings.md",
+      "sha256": "d50dbc8ab2e77f8f3c45837a32a0b38617f0ea2d276986bdbc8693642614ec9d"
+    },
+    {
+      "bytes": 1915,
+      "path": "revival/artifacts/phase3p/regression-wifi/findings.json",
+      "sha256": "b9d1bfebfddd8e0ba1cab26f2df07881fcff5bd94f1392ca8a108d919cdfd716"
+    },
+    {
+      "bytes": 5428,
+      "path": "revival/artifacts/phase3p/regression-wifi/findings.md",
+      "sha256": "eedb7812f6dd9779799a5ff8176722a4f0e372e8cc67fe16b63a1abc41cc8e67"
+    },
+    {
+      "bytes": 838154,
+      "path": "revival/artifacts/phase3p/wiring/coverage-ledger.csv",
+      "sha256": "08122d73830afa614f4b2ad45d68ff7440114974d219b853d6c33cd8f77b853d"
+    },
+    {
+      "bytes": 2479,
+      "path": "revival/artifacts/phase3p/wiring/coverage-summary.json",
+      "sha256": "4c44ebf3553580c0b532fb159266f184a465362e5f688c5f3652f98ac11b6c31"
+    },
+    {
+      "bytes": 4704,
+      "path": "revival/artifacts/phase3p/wiring/wiring-findings.md",
+      "sha256": "bf48497a05e5c91132c2a12084622e26c641aebe47dd2d17cd63766c14ec06ed"
+    },
+    {
+      "bytes": 1646415,
+      "path": "revival/artifacts/phase3p/wiring/wiring-graph.json",
+      "sha256": "3f4a6945f25a7ae0da0826ea8f8c0d6f0fb26e16b2b4e56503fa15f58ca9f0f7"
+    }
+  ],
+  "schema": "sonicpad-phase3p-evidence-index/1"
+}

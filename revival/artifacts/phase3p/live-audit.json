@@ -1,0 +1,179 @@
+{
+  "schema": "sonicpad-phase3p-live-read-only-audit/1",
+  "audit_date_utc": "2027-01-01",
+  "target": "<authorized SonicPad>",
+  "access": "root SSH read-only shell and localhost GETs; no POST, service action, configuration write, G-code, heating, motion, reset, flash or cloud request",
+  "identity": {
+    "kernel_root": "/dev/mmcblk0p8",
+    "active_slot": "B",
+    "rootfs_release": "1.0.6.54.29-rc9",
+    "rom_release": "1.0.6.54.29-rc9",
+    "effective_runtime": "releases/rc8",
+    "previous_release": "releases/rc7",
+    "runtime_ready": "release=releases/rc8; seed_version=rc9; time=2026-12-31T12:18:30Z",
+    "bootenv": {
+      "boot_partition": "bootB",
+      "root_partition": "rootfsB",
+      "systemAB_next": "B",
+      "swu_version": "1.0.6.54.29"
+    },
+    "slot_superblocks": {
+      "mmcblk0p7": {"magic": "hsqs", "bytes_used": 490519000, "inode_count": 26538, "mkfs_time_epoch": 1798607652},
+      "mmcblk0p8": {"magic": "hsqs", "bytes_used": 490528155, "inode_count": 26540, "mkfs_time_epoch": 1798706431}
+    },
+    "rejection_marker": {
+      "present": true,
+      "release": "rc9",
+      "fallback": "rc8",
+      "reason": "runtime trial rolled back",
+      "rejected_utc": "2026-12-31T12:18:30Z",
+      "manifest_sha256": "9ebc43768191165415965a25a00da060aba9cbe4bdb3b91ffb81396b016f3b5a"
+    },
+    "other_markers": {".phase3-trial": false, ".phase3-pending": false, ".phase3-restart-pending": false},
+    "backend_reported_machine_version": "V1.0.6.54.29",
+    "runtime_process_check": "Klipper, all four Moonraker instances, builder and proxy processes resolve /proc/<pid>/exe to /mnt/UDISK/sonicpad/releases/rc8/python/bin/python3.12; command lines still use the current symlink path."
+  },
+  "rc9_trial": {
+    "health_started_utc": "2026-12-31T12:13:23Z",
+    "trial_result": "rolled_back",
+    "trial": null,
+    "trial_healthy_samples": 0,
+    "rollback_started_utc": "2026-12-31T12:18:30Z",
+    "rollback_finished_utc": "2026-12-31T12:18:45Z",
+    "rollback_actions_all_rc_zero": true,
+    "rollback_verify_ok": true,
+    "rollback_verify_expected_release": "/mnt/UDISK/sonicpad/releases/rc8",
+    "rollback_before_safety": {
+      "safe_to_restart": true,
+      "configured_slots": [2],
+      "busy_slots": [],
+      "unknown_slots": [],
+      "klipper_state": "ready"
+    },
+    "boot_relative_evidence": {
+      "boot_epoch_utc": "2026-12-31T12:14:18Z",
+      "ntp_note": "Process start times come from /proc/<pid>/stat and boot epoch; pre-NTP wall-clock logs are shifted by about -67 s.",
+      "service_start_seconds_after_boot": {
+        "nginx": 6.22,
+        "qt_browser": 7.36,
+        "klipper_host_mcu": 10.92,
+        "health_supervisor": 11.71,
+        "vendor_backend": 12.88
+      },
+      "runtime_ready_published_utc": "2026-12-31T12:17:30Z (~192 s after boot)",
+      "trial_activation_derived_utc": "~2026-12-31T12:15:30Z (~72 s after boot; rollback at ~252 s minus 180 s default trial timeout)",
+      "interpretation": "Long-running services started 6-13 s after boot, before the trial activation and before runtime-ready was published. The service init scripts all wait for runtime-ready, so a stale marker from the previous boot/permissive ordering allowed them through. Health trial freshness requires processes started at or after trial activation (not_before_uptime); the early services could not count. trial_healthy_samples stayed 0; at the 180 s timeout the trial was ineligible and rolled back."
+    },
+    "root_cause_status": "High-confidence boot-order/stale runtime-ready race causing zero eligible trial samples; confirmed by boot-relative process starts, runtime-ready timing, health field trial_healthy_samples=0, and code path health_supervisor.py process_uses_release/not_before_uptime and trial timeout. Not reproduced on physical hardware in this audit."
+  },
+  "overlay_integrity": {
+    "merged_manifest_sha256": "f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668",
+    "upper_manifest_sha256": "f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668",
+    "rom_manifest_sha256": "f70109edbc45ad853310000d269c618e6578b6629eb39af8132da5a722763668",
+    "matches_rc9_artifact": true,
+    "ledger": {"status": "applied", "changed": 5, "trusted_lower": true, "lower_release": {"rootfs": "1.0.6.54.29-rc9", "runtime": "rc9", "base": "1.0.6.54.20"}},
+    "managed_files": {"total": 18, "desired_sha256_match": 18, "mismatch": 0, "unreadable": 0},
+    "helpers": {
+      "phase3k_multiprinter.py": "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa",
+      "moonraker_compat/sitecustomize.py": "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239"
+    },
+    "note": "The shared overlay and managed helpers are RC9 and verified; the active runtime release is RC8. Intact raw slot A was not mounted or hash-verified."
+  },
+  "services_and_identity": {
+    "procd_processes": {
+      "nginx_master": 1562,
+      "qt_browser": 1665,
+      "klipper_host_mcu": 2090,
+      "health_supervisor": 2193,
+      "vendor_backend_processes": 3,
+      "klipper_slot2": 5284,
+      "moonraker": 4,
+      "builder": 5353,
+      "routing_proxy": 5363
+    },
+    "moonraker_ports": {
+      "7125": {"http_server_info": 200, "klippy_connected": false, "klippy_state": "disconnected", "configured": false},
+      "7126": {"http_server_info": 200, "klippy_connected": true, "klippy_state": "shutdown", "configured": true, "slot": 2, "moonraker_version": "v0.11.0+985c1d0", "klipper_version": "v0.14.0+c9559fa"},
+      "7127": {"http_server_info": 200, "klippy_connected": false, "klippy_state": "disconnected", "configured": false},
+      "7128": {"http_server_info": 200, "klippy_connected": false, "klippy_state": "disconnected", "configured": false}
+    },
+    "configured_printer": {"slot": 2, "model": "Ender-3 S1 Plus", "moonraker_port": 7126, "status_reason": "USB serial link is absent: /dev/serial/by-id/usb_serial_2"},
+    "serial": {"by_id_present": false, "ttyUSB_present": false, "ch341_event": "disconnect at kernel uptime 24003.2s (~2026-12-31T18:54:03Z)"},
+    "klipper_slot2": {"state": "shutdown", "message": "Lost communication with MCU 'mcu'", "print_state": "paused", "extruder_target": 0.0, "heater_bed_target": 0.0, "compat_ok": true, "compat_pid": 5284, "patches": ["gcode_move", "pause_resume", "virtual_sdcard"], "commands": ["M600", "SWAP_RESUME"], "serial": "usb_serial_2"},
+    "health": {
+      "current": "rc8", "healthy": false, "trial_result": "rolled_back", "failure_streak": "increasing (about 7490 at 05:18Z; 7673 at 05:33Z)",
+      "infrastructure_ok": false, "restart_pending": false, "expected_offline_slots": [],
+      "unexpected_klipper_errors": [2], "last_error": "slot 2: Klipper not ready: Lost communication with MCU 'mcu'",
+      "compat": {"ok": true, "expected": false, "note": "active release 'rc8' differs from rootfs runtime 'rc9' (fallback exempt)"},
+      "freshness": {"builder": 1, "klipper_slot_2": 1, "moonraker_slot_1": 1, "moonraker_slot_2": 1, "moonraker_slot_3": 1, "moonraker_slot_4": 1, "proxy": 1}
+    },
+    "builder": {"status": 200, "health": "ok", "source_commit": "c9559fa04ec6b11fb1a9a1610903546319fcf310", "source_version": "v0.14.0", "profiles_listing": "available"},
+    "proxy": {"status": 200, "health": "ok", "ota_isolation": true, "bootguide_guard": true, "upstream": "http://127.0.0.1:8004"},
+    "ui_and_backend": {
+      "root_http": 200,
+      "machine_multi_machine_http": 200,
+      "backend_machine_info_http": 200,
+      "backend_multimachine_http": 200,
+      "backend_machine_info_code": "0000",
+      "backend_multimachine_returns_one_slot2_entry": true
+    },
+    "ota_and_tls": {
+      "ota_isolation_policy_file_present": true,
+      "ota_isolation_enabled": true,
+      "online_upgrade_methods_blocked": ["start_system_upgrade", "start_system_install", "download_system_upgrade_file", "get_upgrade_list", "get_firmware_upgrade_info", "download_firmware_upgrade_file"],
+      "upgrade_host_sink": "upgrade-pkg-yjy.creality.com -> 0.0.0.0",
+      "cloud_contacted": false,
+      "nginx_tls": "no active TLS listener/certificate; listen 80 plus local HTTP ports; TLS examples commented out",
+      "moonraker_ca_env": "SSL_CERT_FILE/REQUESTS_CA_BUNDLE point to release certifi bundle; not a UI server TLS configuration"
+    },
+    "listeners": {
+      "note": "LAN-visible HTTP/API listeners were observed with netstat; this is a read-only exposure review, not an exploit test.",
+      "public_ports_observed": [22, 80, 3000, 5037, 7001, 7002, 7003, 7125, 7126, 7127, 7128, 8000, 8001, 8003, 8004, 8012, 8013, 8014, 8819, 9005, 9006, 9007],
+      "loopback_only": ["8005", "8070", "9090"],
+      "software": ["nginx", "dropbear SSH", "adbd", "restore service", "four Moonraker instances", "vendor Django backend", "QtWebEngine 5.12.9"]
+    },
+    "storage": {"udisk_free_bytes": 4271550464, "udisk_total_bytes": 6137622528, "overlay_free_bytes": 257492992, "overlay_total_bytes": 296236032}
+  },
+  "print_history_and_failure": {
+    "history_rows": {"slot1": 5, "slot2": 9, "slot3": 0, "slot4": 0},
+    "completed_job": {"job_id": "000008", "started_utc": "2026-12-31T15:28:47Z", "ended_utc": "2026-12-31T17:37:28Z", "status": "completed", "print_duration_s": 7439.06, "total_duration_s": 7721.36, "runtime": "rc8 fallback", "slicer_evidence": "OrcaSlicer metadata; launch caller not proven", "owner_report": "Owner reports a real print completed successfully; not instrumented as RC9 acceptance."},
+    "previous_manual_pause_resume_job": {"job_id": "000007", "started_utc": "2026-12-31T12:21:54Z", "pause_utc": "2026-12-31T12:28:23Z", "resume_utc": "2026-12-31T12:29:20Z", "cancel_utc": "2026-12-31T12:32:25Z", "status": "cancelled", "runtime": "rc8 fallback", "note": "Standard PAUSE/RESUME worked; not an inserted M25 pause."},
+    "active_job": {"job_id": "000009", "started_utc": "2026-12-31T18:12:46Z", "klippy_shutdown_utc": "2026-12-31T18:54:27Z", "status": "klippy_shutdown", "print_stats_state": "paused", "print_duration_s": 444.24, "total_duration_s": 2501.47, "file_position": 444804, "file_size": 1175742, "progress": 0.3783, "runtime": "rc8 fallback", "slicer": "OrcaSlicer 2.5.4", "pause_context": "private G-code line 15692 comment ;PAUSE_PRINT, line 15693 M25; no PAUSE/M600/M0 found", "mcu_usb_disconnect_utc": "~2026-12-31T18:54:03Z", "current_state_note": "Heaters target 0; Klipper shutdown; MCU absent. Paused job has remained in this state >11h. No live Resume/cancel/reconnect was attempted."},
+    "orca_upload_access_log_summary": {
+      "traffic_log": "port-80 nginx fluidd-access.log",
+      "uploads_via_api_files_local": [
+        {"utc": "2026-12-31T14:37:42Z", "status": 201, "start_logged": false},
+        {"utc": "2026-12-31T14:39:22Z", "status": 201, "start_logged": false},
+        {"utc": "2026-12-31T14:44:12Z", "status": 201, "start_logged": false},
+        {"utc": "2026-12-31T18:12:42Z", "status": 201, "start_logged_on_slot2_at_18:12:46Z": true}
+      ],
+      "port80_api_upstream": "apiserver -> 127.0.0.1:7125 (slot 1, unconfigured)",
+      "shared_gcodes_path": "/mnt/UDISK/.crealityprint/upload (seen by all four instances)",
+      "port80_mapping_identical_to_stock": true,
+      "interpretation": "Confirmed wrong-slot/default-port path and shared-root visibility can produce upload-201/no-start. Exact OrcaSlicer host/type/port/action for the failing attempt and the 18:12Z start trigger remain unresolved; do not attribute the completed 15:28Z job to OrcaSlicer auto-start."
+    }
+  },
+  "stability_window": {
+    "planned_duration_s": 900, "actual_duration_s": 905.95, "interval_s": 30, "samples": 31,
+    "start_utc": "2027-01-01T05:18:55Z", "end_utc": "2027-01-01T05:34:01Z",
+    "observed": "All 4 Moonraker ports 200, UI/backend GETs 200, history 5/9/0/0 unchanged, heaters target 0, no new Klipper communication-loss/shutdown log counts, no sample/SSH errors, no service restart; health stayed false because MCU was already absent/shutdown; print stayed paused; rejected marker present.",
+    "checks_all_true": ["all_current_rc8", "all_health_current_rc8", "all_heaters_target_zero", "all_ports_up", "all_service_verify_ok", "all_ui_ok", "history_counts_unchanged", "no_klipper_communication_loss", "no_sample_errors", "runtime_ready_active_rc8", "slot_superblocks_unchanged"],
+    "checks_false_expected_or_contradicted": {"all_health_true": "false (real lost-MCU error; not a pass)", "all_klipper_ready": "false (shutdown)", "all_printer_idle": "false (paused)", "all_serial_present": "false", "all_slot2_identity_ok": "false", "all_overlay_trusted": "false because the RC8-era monitor expected an older overlay hash; the live manifest is the verified RC9 manifest f70109ed..."},
+    "overall_ok": false,
+    "interpretation": "No new restart/communication event occurred in this 15-minute window; the device is not healthy or idle. The prior RC8 slot-2 restart did not recur, but its root cause remains unresolved. No RC9-runtime stability claim is possible."
+  },
+  "preservation": {
+    "slot2_printer_cfg": {"sha256": "c36f945e9ceb54c8627ec3f0a3762261f38c3507f4b214eb18ea4b63906396d6", "matches_backup": true, "mtime_local": "2026-12-30 16:28", "bytes": 6945},
+    "gcode_files_count": 10,
+    "gcode_names_published": false,
+    "note": "No raw user G-code, history filenames, serial numbers, MAC addresses, access-log IPs or credentials were published. Raw audit outputs remain outside Git."
+  },
+  "limitations": [
+    "Read-only audit; no POST, service restart, reconnect, reboot, reset, flash, upload or print was performed.",
+    "The live runtime is RC8 fallback, so live runtime observations are not RC9-runtime acceptance evidence.",
+    "MCU/USB device is physically absent; heater/motion/thermal/serial hardware checks could not be exercised.",
+    "No raw slot-A mount/hash verification; no factory-reset/PhoenixSuit/FEL test.",
+    "Exact OrcaSlicer host type/address/port/action is not in server logs; no client logs were available.",
+    "No raw analysis of each opaque Cython module; static wiring coverage is mapped, not exhaustive behavioral proof."
+  ]
+}

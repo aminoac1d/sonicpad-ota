@@ -1,0 +1,103 @@
+{
+  "conclusion": "M25 pauses virtual_sdcard without setting pause_resume.is_paused; Moonraker/touchscreen resume sends RESUME and Klipper aborts with 'Print is not paused, resume aborted'. M24 resumes directly; standard PAUSE followed by RESUME works.",
+  "klippy_ready": true,
+  "network_isolation": "caller must provide loopback-only network namespace",
+  "ok": true,
+  "processes_alive": {
+    "host_mcu": true,
+    "klipper": true,
+    "moonraker": true
+  },
+  "schema": "sonicpad-phase3p-pause-resume-lab/1",
+  "steps": {
+    "after_m24": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc9-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "complete",
+        "total_duration": 2.7908740999992006
+      },
+      "virtual_sdcard": {
+        "file_position": 1684,
+        "file_size": 1684,
+        "is_active": false,
+        "progress": 1.0
+      }
+    },
+    "after_m25": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc9-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "paused",
+        "total_duration": 0.25606720001087524
+      },
+      "virtual_sdcard": {
+        "file_position": 484,
+        "file_size": 1684,
+        "is_active": false,
+        "progress": 0.28741092636579574
+      }
+    },
+    "after_standard_resume": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc9-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "paused",
+        "total_duration": 2.516692500008503
+      },
+      "virtual_sdcard": {
+        "file_position": 484,
+        "file_size": 1684,
+        "is_active": false,
+        "progress": 0.28741092636579574
+      }
+    },
+    "cancel": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.016,
+      "status": 200
+    },
+    "klipper_response_lines": [
+      "[pause_resume]",
+      "webhooks: registering remote method 'pause_job_queue' for connection id: 135872328663744",
+      "Print is not paused, resume aborted"
+    ],
+    "klipper_resume_abort_seen": true,
+    "m24_after_m25": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.013,
+      "status": 200
+    },
+    "resume_after_m25": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.018,
+      "status": 200
+    },
+    "start": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.037,
+      "status": 200
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "sonicpad-phase3p-sprite-extruder-finding/1",
+  "matrix_ids": ["UI-012", "CAL-006", "CAL-007", "PRINT-006"],
+  "priority": "P1",
+  "owner_report": "Selecting Sprite Extruder in the original UI does not register/save.",
+  "status": "confirmed static stock/RC9 contract gap plus stale UI value; no live UI save test",
+  "exact_screen": "Original Fluidd-Pad extrusion-config-page (extruder model select: DIY / Sprite Extruder / MK8)",
+  "stock_contract": {
+    "ui_save_post": "POST /settings/machine_info/ method=set_press_advance; UI sends stale rotationDistanceValue",
+    "post_save_ws_actions": ["printer.set_extruder_rotation_distance", "printer.set_extruder_gear_ratio"],
+    "then": "SAVE_CONFIG",
+    "stock_klipper_endpoints": ["extruder_rotation_distance", "extruder_gear_ratio", "set_extruder_rotation_distance", "set_extruder_gear_ratio"]
+  },
+  "rc9_contract": {
+    "klipper_pause_resume_endpoints": ["pause_resume/cancel", "pause_resume/pause", "pause_resume/resume"],
+    "missing_stock_endpoints": ["extruder_rotation_distance", "extruder_gear_ratio", "set_extruder_rotation_distance", "set_extruder_gear_ratio"],
+    "set_rotation_distance_or_gear_ratio_commands_found": false,
+    "compatibility_shim_found": false
+  },
+  "minimal_fix": "Restore stock endpoint compatibility or map UI methods to supported Klipper operations; fix stale UI POST value; persist/read back per-slot rotation_distance/gear_ratio; test DIY/Sprite/MK8, slot isolation and reboot readback.",
+  "evidence": [
+    "stock /usr/share/fluidd-pad/js/chunk-f2fa7d7e.5c8b7145.js",
+    "stock /usr/share/klipper/klippy/extras/pause_resume.py (custom endpoints)",
+    "RC9 pinned klipper/klippy/extras/pause_resume.py"
+  ],
+  "live_mutations": "none; no extruder/config/calibration/heating/motion/G-code action"
+}

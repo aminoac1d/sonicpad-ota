@@ -1239,6 +1239,149 @@
           "sha256": "90e96e5bcfc8d3d1c64c5b65ba9b610e0baec7d695bac325624561c5a3bf0c42"
         }
       ]
+    },
+    {
+      "id": "PHASE3P",
+      "kind": "phase3p-rc9-final-feature-audit",
+      "evidence_level": "READ_ONLY_LIVE_AND_OFFLINE_LAB",
+      "description": "Phase 3P RC9 final feature audit: read-only live evidence, 15-minute stability, three owner-regression investigations, isolated M25 pause/resume lab, 120-row parity matrix, 722-node wiring graph and prioritized gaps. NO-GO for RC9 stable runtime; effective runtime RC8 fallback.",
+      "files": [
+        {
+          "path": "revival/artifacts/phase3p/evidence-index.json",
+          "bytes": 3525,
+          "sha256": "3ceb9796960418bd6017259e6aa820ca6bd8439745e05aec198ec7062f7f865f"
+        },
+        {
+          "path": "revival/artifacts/phase3p/feature-parity-matrix.csv",
+          "bytes": 127720,
+          "sha256": "53d56c3cef76e92434f18ac9057a1c2ab588a065fad4cc73b16ff24a60f432db"
+        },
+        {
+          "path": "revival/artifacts/phase3p/live-audit.json",
+          "bytes": 14137,
+          "sha256": "eae27d2e143d6dd03a40daf8b8d25e9b71f0fa5104030947507238ab90ded451"
+        },
+        {
+          "path": "revival/artifacts/phase3p/live-stability-samples.jsonl",
+          "bytes": 131206,
+          "sha256": "f7a6c20dde836381ff80f34008326d8f1a2b1da294c11d1d0c1b6dad79dc1872"
+        },
+        {
+          "path": "revival/artifacts/phase3p/live-stability-summary.json",
+          "bytes": 7457,
+          "sha256": "9565e929176bc7bc15d5ee1ed413c953efe8cf3fa6bdbf10f6196536dda68ab1"
+        },
+        {
+          "path": "revival/artifacts/phase3p/parity-summary.json",
+          "bytes": 939,
+          "sha256": "8dd1c7e33ccdf3faff7996db303f09861003343b4213675b557fba42f3f92361"
+        },
+        {
+          "path": "revival/artifacts/phase3p/prioritized-gaps.csv",
+          "bytes": 7930,
+          "sha256": "147728aa72b1422f0ca492c27ee3e743b6eb8bf40920ea1c7071bdab5b421fb9"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-pause/findings.json",
+          "bytes": 2032,
+          "sha256": "a04bb71430989b80c19f1316ca25b64b05f96d974a8a4ffe7019407eb4e86c7b"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-pause/findings.md",
+          "bytes": 4853,
+          "sha256": "d1dc3e445ffb6e9cf3d726948a8e84fa103ffd9ce025130f818452a230ba5405"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-pause/pause-resume-lab.json",
+          "bytes": 2593,
+          "sha256": "bef665ba2accd434046ee4781eef7cbc46b1d2bd84857601e05e39b6c2e3e9a0"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-pause/pause-resume-lab.log",
+          "bytes": 264,
+          "sha256": "a66db250703f63e9da8f764cd9434b9def653f6dab522e31c820798d3b69df26"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-sprite/findings.json",
+          "bytes": 1810,
+          "sha256": "cab14f5e54902dcfdc9bf3bfd0938c370d8c323e10b983311907f6f8dd41e691"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-sprite/findings.md",
+          "bytes": 4089,
+          "sha256": "d50dbc8ab2e77f8f3c45837a32a0b38617f0ea2d276986bdbc8693642614ec9d"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-wifi/findings.json",
+          "bytes": 1915,
+          "sha256": "b9d1bfebfddd8e0ba1cab26f2df07881fcff5bd94f1392ca8a108d919cdfd716"
+        },
+        {
+          "path": "revival/artifacts/phase3p/regression-wifi/findings.md",
+          "bytes": 5428,
+          "sha256": "eedb7812f6dd9779799a5ff8176722a4f0e372e8cc67fe16b63a1abc41cc8e67"
+        },
+        {
+          "path": "revival/artifacts/phase3p/wiring/coverage-ledger.csv",
+          "bytes": 838154,
+          "sha256": "08122d73830afa614f4b2ad45d68ff7440114974d219b853d6c33cd8f77b853d"
+        },
+        {
+          "path": "revival/artifacts/phase3p/wiring/coverage-summary.json",
+          "bytes": 2479,
+          "sha256": "4c44ebf3553580c0b532fb159266f184a465362e5f688c5f3652f98ac11b6c31"
+        },
+        {
+          "path": "revival/artifacts/phase3p/wiring/wiring-findings.md",
+          "bytes": 4704,
+          "sha256": "bf48497a05e5c91132c2a12084622e26c641aebe47dd2d17cd63766c14ec06ed"
+        },
+        {
+          "path": "revival/artifacts/phase3p/wiring/wiring-graph.json",
+          "bytes": 1646415,
+          "sha256": "3f4a6945f25a7ae0da0826ea8f8c0d6f0fb26e16b2b4e56503fa15f58ca9f0f7"
+        },
+        {
+          "path": "revival/docs/PHASE3P_RC9_FINAL_FEATURE_AUDIT_REPORT.md",
+          "bytes": 32977,
+          "sha256": "491726e707cad70488c45f163d5d69b0dbf8b16b3ee637b4ec40ca0fcf6e437f"
+        },
+        {
+          "path": "revival/docs/PHASE3P_RC9_REMEDIATION_ROADMAP.md",
+          "bytes": 4947,
+          "sha256": "52abf554dc5ffe77b8d5251a6c4bad258ec8239a3d74bb5c093c9929620f979a"
+        },
+        {
+          "path": "revival/docs/PROJECT_STATE.md",
+          "bytes": 50515,
+          "sha256": "0087c23904450a0aceaaa3cd5ea1281c4c9aa7ece22a39c0b5ee77fe3a845e37"
+        },
+        {
+          "path": "revival/docs/RC9_ACCEPTANCE_CHECKLIST.md",
+          "bytes": 5789,
+          "sha256": "6aea9a9e507d62932bbce30f5140042484d64a30020b34344c5e82e83780bd3e"
+        },
+        {
+          "path": "revival/docs/REMEDIATION_ROADMAP.md",
+          "bytes": 16659,
+          "sha256": "c1b2b9bbf5da9ccce36684500e6fadc97cc441a1eacaef228a5a195d350378fe"
+        },
+        {
+          "path": "revival/tools/phase3p_matrix.py",
+          "bytes": 35391,
+          "sha256": "0a6e9e2e7052930edbd6966ed75d1a78cf5c21ab11549a64db2a13503b3ebc45"
+        },
+        {
+          "path": "revival/tools/phase3p_pause_resume_lab.py",
+          "bytes": 10990,
+          "sha256": "a9f61200db706302d9b67a6a3d5f4e6efc9bdd8d32ae2a56f50372da9efda176"
+        },
+        {
+          "path": "revival/tools/phase3p_wiring.py",
+          "bytes": 21164,
+          "sha256": "bbe05ae640193da8e2a2da4e59bed070b74eff3e66146276fdd14f228142251e"
+        }
+      ]
     }
   ],
   "evidence_level_legend": {
