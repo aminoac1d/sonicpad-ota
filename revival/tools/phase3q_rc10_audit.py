@@ -222,7 +222,6 @@ def audit_rootfs(root, work, rm):
     expected = {
         rc6_hotfixes.qt_hotfix.ADAPTER_REL: rc6_hotfixes.ADAPTER_SHA256,
         rc6_hotfixes.qt_hotfix.WRAPPER_REL: rc6_hotfixes.WRAPPER_SHA256,
-        rc6_hotfixes.qt_hotfix.INIT_REL: rc6_hotfixes.BUILDER_INIT_SHA256,
         rc6_hotfixes.qt_hotfix.FRONTEND_REL: rc6_hotfixes.FRONTEND_PATCHED_SHA256,
         rc6_hotfixes.vd_hotfix.FIX_REL: rc6_hotfixes.RECONCILER_SHA256,
         rc6_hotfixes.vd_fix.DEFAULT_CX_REL: rc6_hotfixes.DEFAULT_CX_SHA256,
@@ -232,6 +231,15 @@ def audit_rootfs(root, work, rm):
         got = sha(root / rel)
         require(got == digest, "validated hotfix payload changed: " + rel)
         hot_rows[rel] = {"sha256": got, "ok": True}
+    builder_init = (root / rc6_hotfixes.qt_hotfix.INIT_REL).read_text("utf-8")
+    require(rc6_hotfixes.qt_hotfix.NEW_INIT_CMD in builder_init and
+            ". /usr/lib/sonicpad/boot_gate.sh" in builder_init and
+            "sp_wait_runtime_ready 300 || return 1" in builder_init,
+            "RC10 builder init lost validated Qt command or boot gate")
+    hot_rows[rc6_hotfixes.qt_hotfix.INIT_REL] = {
+        "sha256": sha(root / rc6_hotfixes.qt_hotfix.INIT_REL),
+        "ok": True, "rc10_boot_gate": True,
+    }
     boot_hash = sha(root / boot_installer.BOOT_REL)
     require(boot_hash == rm["rc10_architecture"]["runtime_boot"]["sha256"] and
             boot_hash != boot_installer.OLD_RC6_BOOT_SHA256,

@@ -170,6 +170,8 @@ def main(argv=None):
         result["steps"] = {}
         def http(path, method="GET"):
             return http_json(args.port, path, method=method)
+        def rv(response):
+            return (response.get("json") or {}).get("result", {})
         # Read the stock initial values.
         rot0 = http("/printer/extruder_rotation_distance")
         gear0 = http("/printer/extruder_gear_ratio")
@@ -210,8 +212,8 @@ def main(argv=None):
         result["steps"]["readback_gear"] = http("/printer/extruder_gear_ratio")
         cfg_text = (udisk / "printer_config/printer.cfg").read_text("utf-8", "replace")
         result["steps"]["config_has_saved_rotation"] = (
-            "rotation_distance: 7.5" in cfg_text and
-            "gear_ratio: 1:1" in cfg_text)
+            "rotation_distance = 7.5" in cfg_text and
+            "gear_ratio = 1:1" in cfg_text)
         result["steps"]["config_backup_count"] = len(
             list((udisk / "printer_config").glob("printer.cfg-*")))
         # Busy guard: start a print, then a settings change must be rejected.
@@ -240,16 +242,16 @@ def main(argv=None):
             gear0.get("status") == 200 and
             set_rot.get("status") == 200 and set_gear.get("status") == 200 and
             result["steps"]["pending_rotation"].get("status") == 200 and
-            abs(float(result["steps"]["pending_rotation"]["json"]["rotation_distance"]) - 7.5) < 1e-6 and
+            abs(float(rv(result["steps"]["pending_rotation"])["rotation_distance"]) - 7.5) < 1e-6 and
             result["steps"]["pending_gear"].get("status") == 200 and
-            result["steps"]["pending_gear"]["json"]["gear_ratio"]["Molecule"] == 1 and
-            result["steps"]["pending_gear"]["json"]["gear_ratio"]["Denominator"] == 1 and
+            rv(result["steps"]["pending_gear"])["gear_ratio"]["Molecule"] == 1 and
+            rv(result["steps"]["pending_gear"])["gear_ratio"]["Denominator"] == 1 and
             result["steps"]["invalid_rotation_zero"].get("status") != 200 and
             result["steps"]["invalid_rotation_text"].get("status") != 200 and
             result["steps"]["invalid_gear_zero"].get("status") != 200 and
-            abs(float(result["steps"]["after_invalid_rotation"]["json"]["rotation_distance"]) - 7.5) < 1e-6 and
+            abs(float(rv(result["steps"]["after_invalid_rotation"])["rotation_distance"]) - 7.5) < 1e-6 and
             result["steps"]["reconnect_after_save"] is not None and
-            abs(float(result["steps"]["readback_rotation"]["json"]["rotation_distance"]) - 7.5) < 1e-6 and
+            abs(float(rv(result["steps"]["readback_rotation"])["rotation_distance"]) - 7.5) < 1e-6 and
             result["steps"]["config_has_saved_rotation"] and
             result["steps"]["busy_set_rotation"].get("status") != 200 and
             result["steps"]["busy_set_gear"].get("status") != 200 and
