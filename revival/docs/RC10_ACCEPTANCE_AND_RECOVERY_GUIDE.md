@@ -1,7 +1,9 @@
 # RC10 acceptance and recovery guide
 
-**Candidate:** `1.0.6.54.30` / `rc10` / `1.0.6.54.30-rc10`  
-**Private bundle:** `H:\Ai projects\SonicPad\artifacts\phase3c\private\rc10`  
+**Candidate:** `1.0.6.54.30` / `rc10` / `1.0.6.54.30-rc10`
+
+**Private bundle:** `H:\Ai projects\SonicPad\artifacts\phase3c\private\rc10`
+
 **Status:** verified offline private package; **not installed, not flashed and
 not physically accepted**. This guide is a physical-validation and recovery
 aid, not authorization to flash. RC9 live remains **NO-GO**.

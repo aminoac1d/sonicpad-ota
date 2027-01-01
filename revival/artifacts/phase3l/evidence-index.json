@@ -1393,7 +1393,7 @@
         {
           "path": "revival/artifacts/phase3q/evidence-index.json",
           "bytes": 13058,
-          "sha256": "c127ddf5b8fb7b6cebe20750267d648da8911b22572acc5467e151d7e6c2deb1"
+          "sha256": "7e0290b31d8058f5664dd34e562303ee908a18632015b55a98024cddd21dc95f"
         },
         {
           "path": "revival/artifacts/phase3q/build-inputs.json",
@@ -1402,8 +1402,8 @@
         },
         {
           "path": "revival/artifacts/phase3q/feature-parity-matrix.csv",
-          "bytes": 162060,
-          "sha256": "3ffaa0c41462ef938491f3a9be817c78b56ad74839eb9838d352e46002aca487"
+          "bytes": 161939,
+          "sha256": "d1be27e32231ab75eed64dc95efb2f0689c07779d365f54e79d67b4b8faea178"
         },
         {
           "path": "revival/artifacts/phase3q/full-suite-tools.log",
@@ -1498,7 +1498,7 @@
         {
           "path": "revival/artifacts/phase3q/rc10-private-SHA256SUMS.txt",
           "bytes": 4174,
-          "sha256": "8ccf3a145b9eb24fd014dd86816d72ea47e470072e99702cdc9a1e059b371a40"
+          "sha256": "35766889711b5d399ba685ddb05a68b7d4fbdbae2498b791c58754ccb15c2f08"
         },
         {
           "path": "revival/artifacts/phase3q/rc10-release-scan.json",
@@ -1557,8 +1557,8 @@
         },
         {
           "path": "revival/artifacts/phase3q/remediation-ledger.csv",
-          "bytes": 90644,
-          "sha256": "69afa7236e1da45bc6a038bcaa3a3216572d499ea78624c1c45005edb8f5a3df"
+          "bytes": 90523,
+          "sha256": "04231e654c998331409d419c6807a5dee55a5b5b0a8a74eba5375e2d6675c57d"
         },
         {
           "path": "revival/artifacts/phase3q/routing-proxy.log",
@@ -1568,7 +1568,7 @@
         {
           "path": "revival/artifacts/phase3q/source-hashes.json",
           "bytes": 3518,
-          "sha256": "1fbe55a9e1159dcb3b5a1abb2ffb686dce44294160065e0424d8588237b0903c"
+          "sha256": "86d21ecce94019b456dfbc849ce310664f36fb10801605be3c96b89daeb685c6"
         },
         {
           "path": "revival/docs/PHASE3Q_RC10_CONSOLIDATION_REPORT.md",
@@ -1577,8 +1577,8 @@
         },
         {
           "path": "revival/docs/RC10_ACCEPTANCE_AND_RECOVERY_GUIDE.md",
-          "bytes": 12325,
-          "sha256": "59f0f584484e1bd48fc1d5f7734e82ee8de2ae07e1aa37c9bd01125657f6021d"
+          "bytes": 12323,
+          "sha256": "4fd1b7e25318ab2e115466e7d1e0c428a1de5a13c19163d155c3b52fe66a5734"
         },
         {
           "path": "revival/docs/PROJECT_STATE.md",
@@ -1722,13 +1722,13 @@
         },
         {
           "path": "revival/tools/phase3q_matrix.py",
-          "bytes": 42383,
-          "sha256": "f5b38a6e9b17412b49669b5b13002a48ae7fb7ebb919d6858298a6c72907a70e"
+          "bytes": 42404,
+          "sha256": "3e7200b9271046cee6a9b136c3275c65e219a5b77b22b503cd1454d28dbeb154"
         },
         {
           "path": "revival/tools/phase3q_ledger.py",
-          "bytes": 3531,
-          "sha256": "9df836fd9991d3e3ca415babf523c4d12b660d09445fec26b2031473184e05de"
+          "bytes": 3552,
+          "sha256": "9335ca819e68740ba96206069871f1e60164a42b417c38dfca728910ec89ae5c"
         },
         {
           "path": "revival/tools/phase3q_collect_evidence.py",

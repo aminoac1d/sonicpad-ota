@@ -74,7 +74,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=[
             "row_id", "priority", "issue_contract", "dependencies",
             "selected_fix_or_test", "evidence", "status", "commit",
-            "physical_gate", "remaining_blocker"])
+            "physical_gate", "remaining_blocker"], lineterminator="\n")
         w.writeheader()
         w.writerows(out)
     print("ledger rows", len(out))

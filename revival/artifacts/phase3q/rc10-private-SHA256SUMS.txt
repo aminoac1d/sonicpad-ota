@@ -1,6 +1,6 @@
 bc72b4d09c754d8adc56d9c0e1adbee14fb5d642088e62c4af3e86e04a554353  ./README.txt
 c2bc3e03306ce31974b2794dc901ec933416183eff5bb608fd2fa234fca70469  ./evidence/build-inputs.json
-3ffaa0c41462ef938491f3a9be817c78b56ad74839eb9838d352e46002aca487  ./evidence/feature-parity-matrix.csv
+d1be27e32231ab75eed64dc95efb2f0689c07779d365f54e79d67b4b8faea178  ./evidence/feature-parity-matrix.csv
 bb616dd082683bd24b26f53d23d3e362ae8532a9631f82f9204bee4e6b5925e5  ./evidence/full-suite-tools.log
 274becb3eb39cf601d8bf1fc21ef1932ae5c4c44b84b6b1d4bbf59bc3f589361  ./evidence/output-file-notes.md
 cfc93bf68bee44bae4541cdf0f5c567ccfdaa3ff4d569067493a3f81db7cd27b  ./evidence/parity-summary.json
@@ -30,9 +30,9 @@ ea15f1c4109bb1b15a467e1f70c0337b17e5641aeaede2ee924b2278f9efc8c4  ./evidence/rc1
 2541f7387759c16954d4fb629679d6302ffa0bdf476d98c372cd773ddaf9daae  ./evidence/rc10-upload-lab-result.json
 bcc9073dacc7b78ae895de24e5bc11e888c7e6088519aa3b3f2bb66d56af9ff9  ./evidence/rc10-upload-lab.log
 73afadcb5f3c62c5f84e966df6166ef20d7c44a847eedd21ef73d40d5b05eb93  ./evidence/real-klipper-catalog.log
-69afa7236e1da45bc6a038bcaa3a3216572d499ea78624c1c45005edb8f5a3df  ./evidence/remediation-ledger.csv
+04231e654c998331409d419c6807a5dee55a5b5b0a8a74eba5375e2d6675c57d  ./evidence/remediation-ledger.csv
 de6c8806b0dc170002b3a08038ec6cfef67038b825c235b632d1bd8df3c231cc  ./evidence/routing-proxy.log
-1fbe55a9e1159dcb3b5a1abb2ffb686dce44294160065e0424d8588237b0903c  ./evidence/source-hashes.json
+86d21ecce94019b456dfbc849ce310664f36fb10801605be3c96b89daeb685c6  ./evidence/source-hashes.json
 6ce4f9f7414542fada284b56c4c0b31b528140f4b9e0dc4322e7ea65cab61c6a  ./full/config.ini
 371df3f7bbca21bcb334cc6e98fbb01a9ac3734e3c3c4037d161606a1aef1605  ./full/t800-sonic_lcd-ab_1.0.6.54.30.swu
 26ea7014c7305737538627b623be938f6ad2cb96f9d24cf1b2b7aebcb68f46ed  ./img/t800-sonic_lcd_uart0-1.0.6.54.30.img
