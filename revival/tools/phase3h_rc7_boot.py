@@ -29,7 +29,7 @@ OLD_RC6_BOOT_SHA256 = (
     "bd5bfd6929ddeadec22f4533c302ade5afc51098ccfd5ac95184fb726c48b35e")
 BOOT_START = "# rc7-transactional-activation:start"
 BOOT_END = "# rc7-transactional-activation:end"
-SUPPORTED_RELEASES = ("rc7", "rc8", "rc9")
+SUPPORTED_RELEASES = ("rc7", "rc8", "rc9", "rc10")
 
 INIT_TEXT = """#!/bin/sh /etc/rc.common
 # Stable release bootstrap. Runs before Klipper/Moonraker (START 54).
@@ -131,7 +131,12 @@ def patch_boot(text, release_version="rc7"):
                 text.count(block) == 1,
                 "partial %s runtime_boot activation block" % release_version)
         return text, False
-    anchor = "# Resolve modern Moonraker config warnings in existing user configs with\n"
+    # Activate after the seed/extraction and configuration migrations, just
+    # before the readiness marker is published.  Early activation let a slow
+    # first boot consume the entire 180 s trial window before any service could
+    # start.  The generation-aware readiness gate in the RC10 rootfs prevents
+    # consumers from using a stale marker from the previous boot.
+    anchor = 'CURRENT=$(readlink "$ROOT/current" 2>/dev/null || true)\n'
     require(text.count(anchor) == 1,
             "runtime_boot %s insertion anchor missing" % release_version)
     return text.replace(anchor, block + anchor, 1), True
@@ -243,12 +248,20 @@ def install(tree, release_version, rootfs_version):
     phase3m_info = phase3m_hotfix.install_rootfs(tree, runtime=release_version)
     require(phase3m_info.get("ok"),
             "%s Phase 3M Klipper compatibility verification failed" % release_version)
+    phase3q_info = None
+    if release_version == "rc10":
+        import phase3q_boot
+        phase3q_info = phase3q_boot.apply_tree(tree)
+        require(phase3q_info.get("ok"), "RC10 boot generation compatibility failed")
+        import phase3q_rc10_patches
+        phase3q_info["ui_patches"] = phase3q_rc10_patches.apply_tree(tree)
     overlay_info = overlay.write_manifest(tree, release_version, rootfs_version)
     check = verify(tree, release_version=release_version)
     require(check["ok"], "%s boot architecture verification failed" % release_version)
     schema = ("sonicpad-phase3i-rc7-boot/1" if release_version == "rc7"
               else ("sonicpad-phase3n-rc8-boot/1" if release_version == "rc8"
-                    else "sonicpad-phase3o-rc9-boot/1"))
+                    else ("sonicpad-phase3o-rc9-boot/1" if release_version == "rc9"
+                          else "sonicpad-phase3q-rc10-boot/1")))
     return {
         "schema": schema,
         "release_version": release_version,
@@ -262,4 +275,5 @@ def install(tree, release_version, rootfs_version):
         "multiprinter_compat": multiprinter_info,
         "phase3m_klipper_compat": phase3m_info,
         "verify": check,
+        "phase3q_boot": phase3q_info,
     }

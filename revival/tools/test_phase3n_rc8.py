@@ -65,8 +65,11 @@ class RC8BootArchitecture(unittest.TestCase):
         rc9_start, rc9_end = boot.boot_markers("rc9")
         self.assertEqual(rc9_start, "# rc9-transactional-activation:start")
         self.assertEqual(rc9_end, "# rc9-transactional-activation:end")
+        rc10_start, rc10_end = boot.boot_markers("rc10")
+        self.assertEqual(rc10_start, "# rc10-transactional-activation:start")
+        self.assertEqual(rc10_end, "# rc10-transactional-activation:end")
         with self.assertRaises(ValueError):
-            boot.boot_markers("rc10")
+            boot.boot_markers("rc11")
 
     def test_rc8_installer_writes_rc8_markers_and_schema(self):
         with tempfile.TemporaryDirectory() as tmp:

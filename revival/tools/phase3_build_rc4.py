@@ -39,6 +39,7 @@ def main(argv=None):
     ap.add_argument("--validated-hotfixes", action="store_true",
                     help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
     ap.add_argument("--rc7-architecture", "--rc8-architecture", "--rc9-architecture",
+                    "--rc10-architecture",
                     dest="rc7_architecture", action="store_true",
                     help="install transactional activation and version-aware overlay migration")
     ap.add_argument("--recovery-template", type=Path,
@@ -79,7 +80,8 @@ def main(argv=None):
     if args.rc7_architecture:
         rootfs_args.append("--rc8-architecture" if args.version == "rc8"
                            else ("--rc9-architecture" if args.version == "rc9"
-                                 else "--rc7-architecture"))
+                                 else ("--rc10-architecture" if args.version == "rc10"
+                                       else "--rc7-architecture")))
     phase3_rootfs.main(rootfs_args)
     swus = {}
     variants = [("full", False)]

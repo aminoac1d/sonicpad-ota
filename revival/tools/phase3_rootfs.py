@@ -724,7 +724,9 @@ KEY_FILES = (
     OTA_ISOLATION_MARKER,
     "usr/bin/sonicpad-release",
     "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js",
+    "usr/share/fluidd-pad/js/chunk-f2fa7d7e.5c8b7145.js",
     "usr/lib/sonicpad/runtime_boot.sh",
+    "usr/lib/sonicpad/boot_gate.sh",
     "usr/lib/sonicpad/phase3h_overlay_migration.py",
     "usr/lib/sonicpad/overlay-managed/current/manifest.json",
     "usr/lib/sonicpad/phase3f_qt_bridge_compat.py",
@@ -735,20 +737,25 @@ KEY_FILES = (
 
 
 def build_manifest(tree, args, seed_sha, release_sha, release_version):
+    rootfs_version = str(getattr(args, "rootfs_version", ""))
+    if rootfs_version.endswith("-rc10"):
+        schema = "sonicpad-phase3q-rc10-rootfs/1"
+    elif rootfs_version.endswith("-rc9"):
+        schema = "sonicpad-phase3o-rc9-rootfs/1"
+    elif rootfs_version.endswith("-rc8"):
+        schema = "sonicpad-phase3n-rc8-rootfs/1"
+    elif rootfs_version.endswith("-rc7"):
+        schema = "sonicpad-phase3i-rc7-rootfs/1"
+    elif rootfs_version.endswith("-rc6"):
+        schema = "sonicpad-phase3h-rc6-rootfs/1"
+    elif rootfs_version.endswith("-rc5"):
+        schema = "sonicpad-phase3f-rc5-rootfs/1"
+    elif rootfs_version.endswith("-rc3"):
+        schema = "sonicpad-phase3e-rc3-rootfs/1"
+    else:
+        schema = "sonicpad-phase3d-rc2-rootfs/1"
     manifest = {
-        "schema": ("sonicpad-phase3o-rc9-rootfs/1"
-                   if str(getattr(args, "rootfs_version", "")).endswith("-rc9")
-                   else ("sonicpad-phase3n-rc8-rootfs/1"
-                   if str(getattr(args, "rootfs_version", "")).endswith("-rc8")
-                   else ("sonicpad-phase3i-rc7-rootfs/1"
-                   if str(getattr(args, "rootfs_version", "")).endswith("-rc7")
-                   else ("sonicpad-phase3h-rc6-rootfs/1"
-                   if str(getattr(args, "rootfs_version", "")).endswith("-rc6")
-                   else ("sonicpad-phase3f-rc5-rootfs/1"
-                   if str(getattr(args, "rootfs_version", "")).endswith("-rc5")
-                   else ("sonicpad-phase3e-rc3-rootfs/1"
-                         if str(getattr(args, "rootfs_version", "")).endswith("-rc3")
-                         else "sonicpad-phase3d-rc2-rootfs/1")))))),
+        "schema": schema,
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
         "release_version": release_version,
@@ -812,6 +819,7 @@ def main(argv=None):
     ap.add_argument("--validated-hotfixes", action="store_true",
                     help="embed the validated RC4/RC5 Qt bridge and virtual_sdcard hotfixes")
     ap.add_argument("--rc7-architecture", "--rc8-architecture", "--rc9-architecture",
+                    "--rc10-architecture",
                     dest="rc7_architecture", action="store_true",
                     help="install transactional boot activation and versioned overlay migration")
     ap.add_argument("--force", action="store_true")
@@ -842,9 +850,9 @@ def main(argv=None):
     if args.rc7_architecture:
         require(args.validated_hotfixes,
                 "--rc7-architecture requires --validated-hotfixes")
-        require(args.release_version in ("rc7", "rc8", "rc9") and
+        require(args.release_version in ("rc7", "rc8", "rc9", "rc10") and
                 args.rootfs_version.endswith("-" + args.release_version),
-                "transactional architecture requires rc7/rc8/rc9 release + matching rootfs labels")
+                "transactional architecture requires rc7/rc8/rc9/rc10 release + matching rootfs labels")
         rc7_result = phase3h_rc7_boot.install(
             args.tree, args.release_version, args.rootfs_version)
         import phase3j_bootguide_hotfix

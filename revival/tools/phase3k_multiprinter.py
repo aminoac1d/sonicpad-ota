@@ -581,6 +581,40 @@ class SonicPadMultiPrinterSafetyMiddleware(object):
         return response
 
 
+def _boot_id():
+    value = os.environ.get("SONICPAD_BOOT_ID")
+    if value:
+        return value.strip()
+    try:
+        return Path("/proc/sys/kernel/random/boot_id").read_text(
+            encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+def _runtime_ready_valid(udisk=UDISK):
+    """Wait for the selected release + current boot generation.
+
+    An old upper-overlay init script from RC9 can still start this daemon
+    against a stale marker.  The daemon itself must not publish status for the
+    previous release before runtime_boot has activated and published RC10.
+    """
+    root = Path(udisk) / "sonicpad"
+    ready = root / "state/runtime-ready"
+    try:
+        current = os.readlink(str(root / "current"))
+        values = {}
+        for line in ready.read_text(encoding="utf-8").splitlines():
+            if "=" in line:
+                key, value = line.split("=", 1)
+                values[key] = value
+        boot = _boot_id()
+        return bool(current and boot and values.get("release") == current and
+                    values.get("boot_id") == boot)
+    except OSError:
+        return False
+
+
 def _daemon(udisk=UDISK, interval=0.8):
     state_dir = Path(udisk) / STATE_DIR
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -600,6 +634,14 @@ def _daemon(udisk=UDISK, interval=0.8):
         signal.signal(signal.SIGINT, _stop)
     except Exception:
         pass
+    # If an older overlay init script launched us before the new boot
+    # generation is active, wait for a valid marker instead of publishing
+    # stale previous-release status.  Bounded so a failed boot still exits.
+    wait_until = time.time() + 330.0
+    while running[0] and not _runtime_ready_valid(udisk):
+        if time.time() >= wait_until:
+            return 0
+        time.sleep(0.2)
     # Clear stale statuses immediately at service start (original Klipper wrote
     # 0 at startup); the next poll replaces them with live values.
     try:

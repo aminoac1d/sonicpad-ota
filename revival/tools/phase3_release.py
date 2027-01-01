@@ -431,6 +431,12 @@ def stage(root, version, runtime, builder, expected):
             write_version_metadata(rt)
             patch_moonraker_cors(rt / PATCHED_RUNTIME[0])
             patch_moonraker_file_manager(rt / PATCHED_RUNTIME[1])
+            if version == "rc10":
+                import phase3q_runtime_patch
+                phase3q_runtime_patch.patch_file_manager(
+                    rt / PATCHED_RUNTIME[1])
+                phase3q_runtime_patch.patch_klippy_apis(
+                    rt / "moonraker/moonraker/components/klippy_apis.py")
             for target, source in COMPAT_FILES.items():
                 out = rt / target
                 out.parent.mkdir(parents=True, exist_ok=True)
@@ -704,6 +710,118 @@ def uptime_seconds():
         return None
 
 
+def boot_id():
+    """Return a stable identity for the current boot.
+
+    SONICPAD_BOOT_ID is an explicit test hook for disposable chroot labs.
+    Production init scripts do not set it; they read the kernel boot_id.
+    """
+    override = os.environ.get("SONICPAD_BOOT_ID")
+    if override:
+        return override.strip()
+    try:
+        value = Path("/proc/sys/kernel/random/boot_id").read_text(
+            encoding="utf-8").strip()
+        if value:
+            return value
+    except Exception:
+        pass
+    try:
+        for line in Path("/proc/stat").read_text(encoding="utf-8").splitlines():
+            if line.startswith("btime "):
+                return "btime-" + line.split()[1]
+    except Exception:
+        pass
+    return "unknown-boot"
+
+
+def _rootfs_release(rootfs=None):
+    base = Path(rootfs if rootfs is not None else
+                os.environ.get("SONICPAD_ROOTFS", "/"))
+    result = {}
+    try:
+        text = (base / "etc/sonicpad-release").read_text(
+            encoding="utf-8", errors="replace")
+    except OSError:
+        return result
+    for line in text.splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            if key.strip() in ("rootfs", "runtime", "base"):
+                result[key.strip()] = value.strip()
+    return result
+
+
+def runtime_identity(root, rootfs=None):
+    """Truthful installed-rootfs versus effective-runtime identity.
+
+    The stock machine_version/OTA response is derived from the installed
+    rootfs.  It cannot be used alone to prove which runtime is executing.
+    """
+    root = Path(root)
+    installed = _rootfs_release(rootfs)
+    try:
+        current = raw_link_value(root, "current")
+    except Exception:
+        current = None
+    try:
+        previous = raw_link_value(root, "previous")
+    except Exception:
+        previous = None
+    trial_doc = None
+    trial_path = root / ".phase3-trial"
+    if trial_path.is_file() and not trial_path.is_symlink():
+        try:
+            trial_doc = json.loads(trial_path.read_text(encoding="utf-8"))
+        except Exception:
+            trial_doc = {"corrupt": True}
+    rejected = rejected_activation(root)
+    installed_runtime = installed.get("runtime")
+    if not installed_runtime and installed.get("rootfs"):
+        name = installed["rootfs"]
+        if "-" in name:
+            installed_runtime = name.rsplit("-", 1)[-1]
+    identity = {
+        "schema": "sonicpad-runtime-identity/1",
+        "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "boot_id": boot_id(),
+        "installed_rootfs": installed.get("rootfs"),
+        "installed_runtime": installed_runtime,
+        "installed_base": installed.get("base"),
+        "effective_runtime": current,
+        "previous_runtime": previous,
+        "fallback": bool(installed_runtime and current and
+                         installed_runtime != current),
+        "trial": trial_doc,
+        "rejected": rejected,
+    }
+    identity["mismatch"] = identity["fallback"]
+    return identity
+
+
+def write_runtime_identity(root, rootfs=None):
+    """Atomically publish the identity document for health/UI/audit tools."""
+    root = Path(root)
+    try:
+        state_dir = root / "state"
+        if not state_dir.is_dir():
+            # Preserve the pre-existing offline test/lab contract: do not
+            # create the state tree merely from a pointer operation.  On a
+            # booted device runtime_boot has already created it.
+            return None
+        doc = runtime_identity(root, rootfs=rootfs)
+        path = state_dir / "runtime-identity.json"
+        tmp = path.with_name(".runtime-identity.%d" % os.getpid())
+        tmp.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n",
+                       encoding="utf-8")
+        os.chmod(str(tmp), 0o644)
+        os.replace(str(tmp), str(path))
+        sync_dir(path.parent)
+        return doc
+    except Exception:
+        return None
+
+
 def activate_release(root, version, allow_device=False):
     """Point current at a verified release and leave a health-trial marker."""
     with locked(root, allow_device) as root:
@@ -729,6 +847,7 @@ def activate_release(root, version, allow_device=False):
             "old_previous": old["previous"],
             "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "started_uptime": uptime_seconds(),
+            "boot_id": boot_id(),
             "healthy_samples": 0,
             # Binds commit to the exact manifest bytes verified at activation.
             "manifest_sha256": anchor,
@@ -738,6 +857,14 @@ def activate_release(root, version, allow_device=False):
         if rejected.is_file() and not rejected.is_symlink():
             rejected.unlink()
         sync_dir(root)
+        # Publish the new generation immediately.  Long-running services are
+        # gated on release+boot_id, so a live activate/rollback cannot strand
+        # them waiting for a later health sample.  During a cold boot
+        # runtime_boot.sh removes the marker before this point and publishes it
+        # after activation; sync_runtime_ready is a no-op in that case.
+        if (root / "state/runtime-ready").is_file():
+            sync_runtime_ready(root)
+        write_runtime_identity(root)
         return version
 
 
@@ -764,6 +891,7 @@ def commit_trial(root, allow_device=False):
         # for the next reboot.
         sync_runtime_ready(root)
         sync_dir(root)
+        write_runtime_identity(root)
         return True
 
 
@@ -829,6 +957,7 @@ def _rollback_trial_locked(root):
     sync_runtime_ready(root)
     _mark_rejected(root, failed_release, failed_manifest, fallback,
                    data.get("last_error") or "runtime trial rolled back")
+    write_runtime_identity(root)
     return data.get("old_current")
 
 
@@ -846,24 +975,31 @@ def sync_runtime_ready(root):
     if not marker.is_file() or marker.is_symlink():
         return False
     try:
-        seed = ""
-        for line in marker.read_text(encoding="utf-8").splitlines():
-            if line.startswith("seed_version="):
-                seed = line + "\n"
-                break
         current = raw_link_value(root, "current")
         if not current:
             return False
-        body = "release=releases/%s\n%stime=%s\n" % (
-            current, seed, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        body = "release=releases/%s\nseed_version=%s\nboot_id=%s\ntime=%s\n" % (
+            current, _seed_from_marker(marker), boot_id(),
+            time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         tmp = marker.parent / (".runtime-ready.%d" % os.getpid())
         tmp.write_text(body, encoding="utf-8")
         os.chmod(str(tmp), 0o644)
         os.replace(str(tmp), str(marker))
         sync_dir(marker.parent)
+        write_runtime_identity(root)
         return True
     except Exception:
         return False
+
+
+def _seed_from_marker(marker):
+    try:
+        for line in Path(marker).read_text(encoding="utf-8").splitlines():
+            if line.startswith("seed_version="):
+                return line.split("=", 1)[1]
+    except Exception:
+        pass
+    return ""
 
 
 def rollback_trial(root, allow_device=False):

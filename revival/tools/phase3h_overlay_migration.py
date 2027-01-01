@@ -159,6 +159,52 @@ KNOWN_SHADOWS = {
     ],
 }
 
+# RC9 desired payload hashes observed after the owner's USB installation.
+# RC10 must be able to replace those generated upper files without treating
+# them as unknown user content.  Keep these additive so historical RC7/RC8
+# shadow acceptance remains unchanged.
+RC9_SHADOWS = {
+    "etc/init.d/klipper_service": [
+        "718c1abf28b56f8b7b8db77015371bed91c533d4c6d975512bfc55d7c66ab673"],
+    "etc/init.d/klipper_service.2": [
+        "4bce1b558a254975bd5fc9e0612814dd649ffa36cc463b73d5b4ef817c2ac0a7"],
+    "etc/init.d/klipper_service.3": [
+        "c1ad6097e5303456ca9dc7a21f471d8d72dc4c6b5148ccfb0cf2fee188134879"],
+    "etc/init.d/klipper_service.4": [
+        "ec962c33d89a54aa21bcac5da4cbd552f5da18a1e44611fd96d90fff556d0f78"],
+    "etc/init.d/moonraker_service": [
+        "88b7e8ff27607046cc3f975fcb7c62359484e209139d91b430abc74f1d8fdb9e"],
+    "etc/init.d/moonraker_service.2": [
+        "f036030ce4799ab07c8116cda28434fa09d0ab6e0f2768226927761f28d583f8"],
+    "etc/init.d/moonraker_service.3": [
+        "264ab47c459f1b93fb288d5cf1a8cba4bfa6568c9b59361a60f822fb681fb923"],
+    "etc/init.d/moonraker_service.4": [
+        "894a8623cef05ad1cf7973490eae47dad0e31b97f3dcc4e6be9a85efd8ac2279"],
+    "etc/init.d/sonicpad-builder": [
+        "480068e6e912dd2070e892632003cfe603ca5a6fcb085fdd76164e2082294823"],
+    "etc/init.d/sonicpad-health": [
+        "a4ae1ec61735d803e7a659e8f0d3c2a9a9383efb33a7deb7248510d7e4c0b2ac"],
+    "etc/init.d/sonicpad-routing-proxy": [
+        "1383dc4ce6f6cfed2d21bb8856059d6c4517203812eddbd84ab3426f6586765c"],
+    "usr/lib/sonicpad/health_supervisor.py": [
+        "5dbf156c34a4513e78edfa4d6051c559b62a29c416cb0abf56936e563e7ce31c"],
+    "usr/lib/sonicpad/mcu_builder.service_compat.py": [
+        "10acd466ed7cae0aef278f4374730a3b3ef1d1dae68474da775d147871bb704f"],
+    "usr/lib/sonicpad/phase3f_qt_bridge_compat.py": [
+        "01f2075b43eb99d6d37abd689e8ad55e92de87010cde5805ba93b16e35ffba70"],
+    "usr/lib/sonicpad/phase3g_virtual_sdcard_fix.py": [
+        "b73ca7c0d702f461b7c73cbd56a222c13de45053d4ff5ab80524cf260982e1d8"],
+    "usr/lib/sonicpad/runtime_boot.sh": [
+        "5639d49131283296df7e5fa986fb23ddc212f1a18cbbeeba7aa313dee98d5a86"],
+    "usr/share/fluidd-pad/js/chunk-26ea2ad3.1462fec7.js": [
+        "5ccfcdd5af3ce6555236df102ebd519879441319d5a98d018b198880b2208016"],
+    "usr/share/klipper-brain/printer_config/config/cx_printer.cfg": [
+        "7814e00eac6cd4e03993a0503cff79d5b3bb5073b0dc149877b6633f84440d1d"],
+}
+for _rel, _values in RC9_SHADOWS.items():
+    KNOWN_SHADOWS[_rel] = list(dict.fromkeys(
+        list(KNOWN_SHADOWS.get(_rel, [])) + _values))
+
 # Firmware-owned helper files that were copied into the shared upper layer by
 # earlier hotfixes but are not part of the 18-file managed activation set.
 # The RC8 lower rootfs contains the authoritative copies; the old upper copies
@@ -177,6 +223,15 @@ KNOWN_HELPER_SHADOWS = {
         "123304d83f1f2425ea9526119eb4137d8d28b56d4d1b0fa1391904a7ebef1c87",
     ],
 }
+RC9_HELPER_SHADOWS = {
+    "usr/lib/sonicpad/phase3k_multiprinter.py": [
+        "1ecb4424591cf43eb726e28478de649dd82ded0e1b53fb40418bb5fce08c61aa"],
+    "usr/lib/sonicpad/moonraker_compat/sitecustomize.py": [
+        "0ee6a320a19279333239a8debb26e6b4fd060fdc2ffe830923b3a6c758fe2239"],
+}
+for _rel, _values in RC9_HELPER_SHADOWS.items():
+    KNOWN_HELPER_SHADOWS[_rel] = list(dict.fromkeys(
+        list(KNOWN_HELPER_SHADOWS.get(_rel, [])) + _values))
 
 # Known old overlay-managed bootstrap manifests observed on physical devices.
 # A coherent previous manifest is also accepted when its own desired hashes

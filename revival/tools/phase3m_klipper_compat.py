@@ -1397,10 +1397,30 @@ def patch_pause_resume(module):
     orig_init = cls.__init__
     orig_send_resume = getattr(cls, "send_resume_command", None)
     orig_cmd_pause = getattr(cls, "cmd_PAUSE", None)
+    orig_cmd_resume = getattr(cls, "cmd_RESUME", None)
 
     def init(self, config):
         orig_init(self, config)
+        self._phase3q_config = config
+        self._phase3q_pending_rotation_distance = None
+        self._phase3q_pending_gear_ratio = None
         _mark_module(self.printer, "pause_resume")
+        # Restore the four stock Creality extruder-settings webhook methods.
+        # The stock UI's extrusion-config page calls these exact method names.
+        webhooks = self.printer.lookup_object("webhooks", None)
+        if webhooks is not None:
+            endpoints = getattr(webhooks, "_endpoints", {})
+            for path, callback in (
+                    ("extruder_rotation_distance",
+                     self._phase3q_extruder_rotation_get),
+                    ("extruder_gear_ratio",
+                     self._phase3q_extruder_gear_get),
+                    ("set_extruder_rotation_distance",
+                     self._phase3q_extruder_rotation_set),
+                    ("set_extruder_gear_ratio",
+                     self._phase3q_extruder_gear_set)):
+                if path not in endpoints:
+                    webhooks.register_endpoint(path, callback)
 
     def register_commands(self):
         _register_command_if_free(
@@ -1452,6 +1472,118 @@ def patch_pause_resume(module):
             logging.exception("phase3m pause checkpoint invalidation failed")
         if not was_paused and getattr(self, "is_paused", False):
             _notify_m2(self, "print_pause", source="pause")
+        return result
+
+    def cmd_resume(self, gcmd):
+        # Stock used respond_info here, so the HTTP resume endpoint returned a
+        # misleading success while the print stayed paused.  Raise a command
+        # error so Moonraker/UI expose the aborted resume visibly.
+        if not getattr(self, "is_paused", False):
+            raise gcmd.error("Print is not paused, resume aborted")
+        return orig_cmd_resume(self, gcmd) if orig_cmd_resume else None
+
+    def _phase3q_extruder_section(self):
+        try:
+            return self._phase3q_config.getsection("extruder")
+        except Exception:
+            return None
+
+    def _phase3q_require_idle(self):
+        try:
+            ps = self.printer.lookup_object("print_stats", None)
+            if ps is not None:
+                state = (ps.get_status(self.printer.get_reactor().monotonic()) or
+                         {}).get("state")
+                if state in ("printing", "paused"):
+                    raise self.printer.command_error(
+                        "Extruder settings cannot change while print is %s" % state)
+        except self.printer.command_error:
+            raise
+        except Exception:
+            pass
+
+    def _phase3q_extruder_rotation_get(self, web_request):
+        if self._phase3q_pending_rotation_distance is not None:
+            value = float(self._phase3q_pending_rotation_distance)
+        else:
+            value = 32.473
+            section = self._phase3q_extruder_section()
+            if section is not None:
+                try:
+                    value = section.getfloat(
+                        "rotation_distance", 32.473, above=0., note_valid=False)
+                except Exception:
+                    value = 32.473
+        result = {"code": 200, "rotation_distance": value}
+        web_request.send(result)
+        return result
+
+    def _phase3q_extruder_gear_get(self, web_request):
+        molecule, denominator = 1.0, 1.0
+        if self._phase3q_pending_gear_ratio is not None:
+            molecule, denominator = self._phase3q_pending_gear_ratio
+        else:
+            section = self._phase3q_extruder_section()
+            if section is not None:
+                try:
+                    raw = section.getlists(
+                        "gear_ratio", (1.0, 1.0), seps=(":", ","),
+                        count=2, parser=float, note_valid=False)
+                    if isinstance(raw[0], tuple):
+                        raw = raw[0]
+                    molecule, denominator = raw
+                except Exception:
+                    molecule, denominator = 1.0, 1.0
+        result = {"code": 200,
+                  "gear_ratio": {"Molecule": float(molecule),
+                                 "Denominator": float(denominator)}}
+        web_request.send(result)
+        return result
+
+    def _phase3q_extruder_rotation_set(self, web_request):
+        self._phase3q_require_idle()
+        try:
+            value = float(web_request.get("rotation_distance"))
+        except (TypeError, ValueError):
+            raise self.printer.command_error("rotation_distance must be numeric")
+        if not math.isfinite(value) or value <= 0.0 or value > 1000.0:
+            raise self.printer.command_error(
+                "rotation_distance must be finite and between 0 and 1000")
+        configfile = self.printer.lookup_object("configfile")
+        try:
+            configfile.set("extruder", "rotation_distance", "%.6g" % value)
+        except Exception as exc:
+            raise self.printer.command_error(
+                "Unable to stage rotation_distance: %s" % exc)
+        self._phase3q_pending_rotation_distance = value
+        result = {"code": 200, "rotation_distance": value,
+                  "persisted": "pending_save_config"}
+        web_request.send(result)
+        return result
+
+    def _phase3q_extruder_gear_set(self, web_request):
+        self._phase3q_require_idle()
+        try:
+            molecule = float(web_request.get("Molecule"))
+            denominator = float(web_request.get("Denominator"))
+        except (TypeError, ValueError):
+            raise self.printer.command_error("gear_ratio values must be numeric")
+        for value in (molecule, denominator):
+            if not math.isfinite(value) or value <= 0.0 or value > 10000.0:
+                raise self.printer.command_error(
+                    "gear_ratio values must be finite and between 0 and 10000")
+        configfile = self.printer.lookup_object("configfile")
+        try:
+            configfile.set("extruder", "gear_ratio",
+                           "%g:%g" % (molecule, denominator))
+        except Exception as exc:
+            raise self.printer.command_error(
+                "Unable to stage gear_ratio: %s" % exc)
+        self._phase3q_pending_gear_ratio = (molecule, denominator)
+        result = {"code": 200, "Molecule": molecule,
+                  "Denominator": denominator,
+                  "persisted": "pending_save_config"}
+        web_request.send(result)
         return result
 
     def cmd_M600(self, gcmd):
@@ -1506,6 +1638,13 @@ def patch_pause_resume(module):
     cls._phase3m_register_commands = register_commands
     cls.send_resume_command = send_resume_command
     cls.cmd_PAUSE = cmd_pause
+    cls.cmd_RESUME = cmd_resume
+    cls._phase3q_extruder_section = _phase3q_extruder_section
+    cls._phase3q_require_idle = _phase3q_require_idle
+    cls._phase3q_extruder_rotation_get = _phase3q_extruder_rotation_get
+    cls._phase3q_extruder_gear_get = _phase3q_extruder_gear_get
+    cls._phase3q_extruder_rotation_set = _phase3q_extruder_rotation_set
+    cls._phase3q_extruder_gear_set = _phase3q_extruder_gear_set
     cls.cmd_M600 = cmd_M600
     cls.cmd_M600_help = "Pauses the current print for filament swap"
     setattr(cls, _PATCH_MARK, True)
@@ -1657,6 +1796,7 @@ def patch_virtual_sdcard(module):
         return
     orig_init = cls.__init__
     orig_cancel = cls.do_cancel
+    orig_cmd_m25 = getattr(cls, "cmd_M25", None)
 
     def init(self, config):
         orig_init(self, config)
@@ -1683,9 +1823,24 @@ def patch_virtual_sdcard(module):
             self._phase3m_manual_resume = False
             self._phase3m_generation = 0
 
+    def cmd_M25(self, gcmd):
+        # OrcaSlicer emits M25 at an inserted pause.  Stock VirtualSD.do_pause
+        # stops the work timer without entering PauseResume state, so the
+        # standard touchscreen/Moonraker RESUME aborts.  Route an active
+        # M25 through the real PauseResume command (which captures PAUSE_STATE
+        # and emits the local pause event) while preserving stock behavior
+        # when no virtual-SD print or pause_resume module exists.
+        pause_resume = self.printer.lookup_object("pause_resume", None)
+        if (pause_resume is not None and self.work_timer is not None and
+                self.current_file is not None):
+            return pause_resume.cmd_PAUSE(gcmd)
+        if orig_cmd_m25 is not None:
+            return orig_cmd_m25(self, gcmd)
+
     cls.__init__ = init
     cls.work_handler = _phase3m_work_handler
     cls.do_cancel = do_cancel
+    cls.cmd_M25 = cmd_M25
     setattr(cls, _PATCH_MARK, True)
 
 

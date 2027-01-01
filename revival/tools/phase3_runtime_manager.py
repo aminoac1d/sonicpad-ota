@@ -109,6 +109,18 @@ def boot_activate(root, version, require_device_path=True):
     else:
         root = Path(root).resolve()
     rel.recover(root, allow_device=require_device_path)
+    # A trial left behind by a different boot means the candidate never
+    # completed its health window (power loss/abrupt reboot).  It must not
+    # block the selected seed forever, and it must not be silently committed.
+    stale_trial = root / ".phase3-trial"
+    if stale_trial.is_file() and not stale_trial.is_symlink():
+        try:
+            trial_doc = json.loads(stale_trial.read_text(encoding="utf-8"))
+        except Exception:
+            trial_doc = None
+        trial_boot = (trial_doc or {}).get("boot_id")
+        if trial_boot and trial_boot != rel.boot_id():
+            rel.rollback_trial(root, allow_device=require_device_path)
     path = rel.verify(root, version)
     anchor = rel.manifest_sha256(path)
     current = rel.raw_link_value(root, "current")

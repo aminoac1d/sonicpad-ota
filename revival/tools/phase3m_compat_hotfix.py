@@ -76,8 +76,10 @@ def _rootfs_runtime(tree):
                 return "rc8"
             if base.endswith("-rc9"):
                 return "rc9"
+            if base.endswith("-rc10"):
+                return "rc10"
     raise ValueError(
-        "etc/sonicpad-release must declare runtime=... or rootfs=...-rc7/-rc8/-rc9")
+        "etc/sonicpad-release must declare runtime=... or rootfs=...-rc7/-rc8/-rc9/-rc10")
 
 
 def install_rootfs(tree, runtime=None):

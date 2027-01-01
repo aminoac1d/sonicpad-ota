@@ -611,6 +611,11 @@ def main(argv=None):
         "trial_healthy_samples": 0,
         "trial_result": None,
         "last_error": None,
+        "installed_rootfs": None,
+        "installed_runtime": None,
+        "effective_runtime": None,
+        "runtime_mismatch": None,
+        "rejection": None,
         "sampling": {"configured_interval_s": args.interval,
                      "sample_count": 0, "min_interval_s": None,
                      "max_interval_s": None, "mean_interval_s": None},
@@ -628,6 +633,11 @@ def main(argv=None):
         trial, trial_error = load_trial(root)
         if trial_error:
             state["last_error"] = trial_error
+        if trial is not None and trial.get("boot_id") and \
+                trial.get("boot_id") != rel.boot_id():
+            quarantine_marker(root, "trial marker from different boot")
+            state["trial_result"] = "stale boot trial marker quarantined"
+            trial = None
         if trial is not None:
             state["trial"] = trial.get("current")
         while True:
@@ -648,11 +658,26 @@ def main(argv=None):
                 if load_error:
                     state["last_error"] = load_error
                 if loaded is not None:
+                    if loaded.get("boot_id") and \
+                            loaded.get("boot_id") != rel.boot_id():
+                        quarantine_marker(root, "trial marker from different boot")
+                        state["trial_result"] = "stale boot trial marker quarantined"
+                        loaded = None
+                if loaded is not None:
                     trial = loaded
                     trial_verified = False
                     state["trial"] = trial.get("current")
             marker = root / ".phase3-trial"
             start_uptime = trial_start_uptime(trial, marker) if trial is not None else None
+            try:
+                identity = rel.write_runtime_identity(root) or rel.runtime_identity(root)
+                state["installed_rootfs"] = identity.get("installed_rootfs")
+                state["installed_runtime"] = identity.get("installed_runtime")
+                state["effective_runtime"] = identity.get("effective_runtime")
+                state["runtime_mismatch"] = identity.get("mismatch")
+                state["rejection"] = identity.get("rejected")
+            except Exception:
+                pass
             healthy, details = check_services(root, start_uptime)
             state["healthy"] = healthy
             state["details"] = details
@@ -697,7 +722,8 @@ def main(argv=None):
                         # Trial eligibility is separate from user-facing
                         # health: expected-offline printers keep healthy=false
                         # but must not roll back a good release.
-                        eligible = trial_eligible(details, trial)
+                        eligible = (trial_eligible(details, trial) and
+                                    start_uptime is not None)
                         if eligible:
                             trial["healthy_samples"] = int(trial.get("healthy_samples", 0)) + 1
                         else:

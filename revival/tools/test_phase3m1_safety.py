@@ -956,13 +956,34 @@ class PauseResumeWorkflowTests(unittest.TestCase):
         self.assertTrue(self.rec._phase3m_manual_resume)
         self.assertAlmostEqual(self.h.gm.last_position[0], before[0], places=2)
         self.assertAlmostEqual(self.h.gm.last_position[2], before[2], places=2)
-        # Exactly-once: a second RESUME is refused and does not restart SD.
+        # Exactly-once: a second RESUME is refused with a visible error and
+        # does not restart SD.  The old implementation only responded with
+        # informational text, which Moonraker surfaced as HTTP success.
         before_calls = self.h.gcode.execute_count
-        self.h.pr.cmd_RESUME(FakeGcmd({}))
+        with self.assertRaises(FakeError):
+            self.h.pr.cmd_RESUME(FakeGcmd({}))
         self.assertEqual(self.h.gcode.execute_count, before_calls)
         # Pause invalidation removes any active checkpoint and marks manual
         # pause; a later work_handler must not treat it as power-loss recovery.
         self.assertFalse(compat.save_paths(self.h.printer)["manifest"].exists())
+
+    def test_m25_enters_pause_resume_state_and_standard_resume_continues(self):
+        self.h.pr.v_sd = self.rec
+        self.h.vsd.cmd_from_sd = True
+        self.h.vsd.work_timer = object()
+        self.h.vsd.cmd_M25(FakeGcmd({}))
+        self.assertTrue(self.h.pr.is_paused)
+        self.assertTrue(self.h.pr.sd_paused)
+        self.assertTrue(self.rec.paused)
+        self.assertIn("PAUSE_STATE", self.h.gm.saved_states)
+        # The real work_handler exits its loop after M25 returns; simulate
+        # that complete state before the touchscreen/Moonraker RESUME.
+        self.h.vsd.work_timer = None
+        self.h.vsd.cmd_from_sd = False
+        self.h.pr.cmd_RESUME(FakeGcmd({}))
+        self.assertFalse(self.h.pr.is_paused)
+        self.assertFalse(self.rec.paused)
+        self.assertTrue(self.rec._phase3m_manual_resume)
 
     def test_m600_guards_no_print_cold_and_unhomed(self):
         # No active print.
