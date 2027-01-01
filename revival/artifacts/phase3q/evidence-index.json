@@ -1,0 +1,364 @@
+{
+  "schema": "sonicpad-phase3q-rc10-evidence-index/1",
+  "created_utc": "2027-01-01T22:05:55Z",
+  "candidate": "1.0.6.54.30 / rc10 / 1.0.6.54.30-rc10",
+  "evidence_level": "OFFLINE",
+  "files": [
+    {
+      "path": "revival/artifacts/phase3q/build-inputs.json",
+      "bytes": 2438,
+      "sha256": "c2bc3e03306ce31974b2794dc901ec933416183eff5bb608fd2fa234fca70469"
+    },
+    {
+      "path": "revival/artifacts/phase3q/feature-parity-matrix.csv",
+      "bytes": 162060,
+      "sha256": "3ffaa0c41462ef938491f3a9be817c78b56ad74839eb9838d352e46002aca487"
+    },
+    {
+      "path": "revival/artifacts/phase3q/full-suite-tools.log",
+      "bytes": 13220,
+      "sha256": "bb616dd082683bd24b26f53d23d3e362ae8532a9631f82f9204bee4e6b5925e5"
+    },
+    {
+      "path": "revival/artifacts/phase3q/output-file-notes.md",
+      "bytes": 4019,
+      "sha256": "274becb3eb39cf601d8bf1fc21ef1932ae5c4c44b84b6b1d4bbf59bc3f589361"
+    },
+    {
+      "path": "revival/artifacts/phase3q/parity-summary.json",
+      "bytes": 2250,
+      "sha256": "cfc93bf68bee44bae4541cdf0f5c567ccfdaa3ff4d569067493a3f81db7cd27b"
+    },
+    {
+      "path": "revival/artifacts/phase3q/phase3q-new-tests.log",
+      "bytes": 107,
+      "sha256": "1cf6954bcd47ab4ec03e2a558515b6da09e1bda27ddc249d00e17a0bd6b7630e"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-artifact-checksums.sha256",
+      "bytes": 497,
+      "sha256": "2359fd4b0cf7e16aa61efe6af9c1d55989585d426ea68ae33798d456bc6615d3"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-build.log",
+      "bytes": 10557,
+      "sha256": "93eb272fbcc8f895c2024e2f91fbd959a8859c1dba7b0272b53d6246f925d073"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-extruder-lab-result.json",
+      "bytes": 11146,
+      "sha256": "0f350c82a518e5b758516571da485347402e0b2ab9001a0f7951230dcaf384a6"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-extruder-lab.log",
+      "bytes": 207,
+      "sha256": "ba53f743297c6c60358d3dfd330c120cae9eeafae5fb7ebf716be06e44027143"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-final-audit.json",
+      "bytes": 28228,
+      "sha256": "b5816ce4b54e78d25db7ae0256673f062632118d05c68d2e6d97532ce012c78e"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-final-audit.log",
+      "bytes": 677,
+      "sha256": "b9d8103fd0c6e29c75b4648fbdd4850376b2d2d95cc8b4bcb85c1040e65533f5"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-img-manifest.json",
+      "bytes": 2834,
+      "sha256": "8edac0b58096338c5514b91c8dfef1185e8dd855b78656fd81d9754e9c16bf87"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-m25-lab-result.json",
+      "bytes": 8000,
+      "sha256": "fa204a8122b352f102cadd17b5e8aebd2d02effeb241fbb7e1038f85f47f370d"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-m25-lab.log",
+      "bytes": 225,
+      "sha256": "0bd2ee862730845704c865f02fcae7d2b7929035f95c550bb75545186703e221"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-nginx-lab-result.json",
+      "bytes": 18012,
+      "sha256": "3e07c7dc4b3bb5c072294a15600e6e16206582d323d1ad1cd6ddb9ceba012c12"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-nginx-lab.log",
+      "bytes": 215,
+      "sha256": "a410af97fc035d98521bebac908cd802544731af9de7b941469815ed88f70032"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-overlay-manifest.json",
+      "bytes": 13034,
+      "sha256": "a9af93fd7390836694ff019c11b06380a8b13a673f9c9c8efcf5d857ed49c2d9"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-overlay-rehearsal.log",
+      "bytes": 621,
+      "sha256": "d2d89369e417088514d4810a4289755fddbd8f61dbe1bfa9cc5d78196ebd2bf5"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-overlay-rehearsals.json",
+      "bytes": 344436,
+      "sha256": "7218c8fe0a3e71943494939a29da1fed5775f550cd97a1c270ba05ee4e613337"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-private-SHA256SUMS.txt",
+      "bytes": 4174,
+      "sha256": "8ccf3a145b9eb24fd014dd86816d72ea47e470072e99702cdc9a1e059b371a40"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-release-scan.json",
+      "bytes": 2669,
+      "sha256": "e26eaacf9a2ac9b219d519cc80c79607785944f07f07bc77db944d1bb81f4a84"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-release-scan.log",
+      "bytes": 2669,
+      "sha256": "e26eaacf9a2ac9b219d519cc80c79607785944f07f07bc77db944d1bb81f4a84"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-rootfs-manifest.json",
+      "bytes": 29164,
+      "sha256": "78e5e881c95baebafef3feb37f87db8cd3e858c117f338a79215ede9606003e4"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-runtime-rehearsal.log",
+      "bytes": 260,
+      "sha256": "ec9b988ca0faf0b4fd2f4a7e0657f1afbbdd39d8be135253d26edd155cd12fa6"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-runtime-rehearsals.json",
+      "bytes": 89197,
+      "sha256": "50662cf7b2a6b05734f7011dd6338bec73cfc1955456168bcb8844cde994e84a"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-slot-effects.json",
+      "bytes": 4279,
+      "sha256": "ea15f1c4109bb1b15a467e1f70c0337b17e5641aeaede2ee924b2278f9efc8c4"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-swu-manifest.json",
+      "bytes": 4560,
+      "sha256": "6dd0fb040d06f24a0903afbeffa1f75fe216a9bad9b9eb18d9c1962fbd5c5e87"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-swu-minimal-manifest.json",
+      "bytes": 4569,
+      "sha256": "51cdcfd01a8b4685dc06cfe241c3d9c4e7a5bf0250e52727be604d8bd7b99732"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-upload-lab-result.json",
+      "bytes": 7030,
+      "sha256": "2541f7387759c16954d4fb629679d6302ffa0bdf476d98c372cd773ddaf9daae"
+    },
+    {
+      "path": "revival/artifacts/phase3q/rc10-upload-lab.log",
+      "bytes": 208,
+      "sha256": "bcc9073dacc7b78ae895de24e5bc11e888c7e6088519aa3b3f2bb66d56af9ff9"
+    },
+    {
+      "path": "revival/artifacts/phase3q/real-klipper-catalog.log",
+      "bytes": 301,
+      "sha256": "73afadcb5f3c62c5f84e966df6166ef20d7c44a847eedd21ef73d40d5b05eb93"
+    },
+    {
+      "path": "revival/artifacts/phase3q/remediation-ledger.csv",
+      "bytes": 90644,
+      "sha256": "69afa7236e1da45bc6a038bcaa3a3216572d499ea78624c1c45005edb8f5a3df"
+    },
+    {
+      "path": "revival/artifacts/phase3q/routing-proxy.log",
+      "bytes": 123,
+      "sha256": "de6c8806b0dc170002b3a08038ec6cfef67038b825c235b632d1bd8df3c231cc"
+    },
+    {
+      "path": "revival/artifacts/phase3q/source-hashes.json",
+      "bytes": 3518,
+      "sha256": "1fbe55a9e1159dcb3b5a1abb2ffb686dce44294160065e0424d8588237b0903c"
+    },
+    {
+      "path": "revival/docs/PHASE3Q_RC10_CONSOLIDATION_REPORT.md",
+      "bytes": 21230,
+      "sha256": "fb68878218df5b42eeb7a6e11af41149d22eb752276c608aab09f0a6126696b3"
+    },
+    {
+      "path": "revival/docs/RC10_ACCEPTANCE_AND_RECOVERY_GUIDE.md",
+      "bytes": 12325,
+      "sha256": "59f0f584484e1bd48fc1d5f7734e82ee8de2ae07e1aa37c9bd01125657f6021d"
+    },
+    {
+      "path": "revival/docs/PROJECT_STATE.md",
+      "bytes": 53552,
+      "sha256": "fbd75e8ed541042676ba6c4037f665fccffa6d73828e847f45312aae238ea69d"
+    },
+    {
+      "path": "revival/docs/REMEDIATION_ROADMAP.md",
+      "bytes": 18594,
+      "sha256": "e8014c6ff78fe0adb9b397d5cf3ed509c5d098e377f141c6113ef210b8af2223"
+    },
+    {
+      "path": "revival/docs/RC8_ACCEPTANCE_CHECKLIST.md",
+      "bytes": 16922,
+      "sha256": "58206710291d88d8caa29a7c446f5478b05992b65f6c8c29bae4f914fb3a88b4"
+    },
+    {
+      "path": "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py",
+      "bytes": 34922,
+      "sha256": "bedb999655295e993fd83ab56d181c47dd0dd38c5eba327acb114b0334cb1fee"
+    },
+    {
+      "path": "revival/tools/phase3_build_rc10.py",
+      "bytes": 1569,
+      "sha256": "147c5e2f846c91e2b618e17dfd73a25cc733555d5c2c0a93fd6e334fba469ee2"
+    },
+    {
+      "path": "revival/tools/phase3_build_rc4.py",
+      "bytes": 6242,
+      "sha256": "986751004039c6f05a6381b376ae343241e158c37b948c0cb16146c3e24032a5"
+    },
+    {
+      "path": "revival/tools/phase3_rootfs.py",
+      "bytes": 41691,
+      "sha256": "7c71051b57f5ab37beb3809d4e2aa3727f8535de7b703d58d759a773b8e775e5"
+    },
+    {
+      "path": "revival/tools/phase3_release.py",
+      "bytes": 44602,
+      "sha256": "82f6ddf78a12efbb4ae724f0d9cb214db8aae3af7a7dc1160c3c6f4176ab3de8"
+    },
+    {
+      "path": "revival/tools/phase3_runtime_manager.py",
+      "bytes": 13540,
+      "sha256": "2ee9c64cbb732da411d90e27c24a0430b002408897192071d66499c8c0d331ed"
+    },
+    {
+      "path": "revival/tools/phase3_swu.py",
+      "bytes": 13848,
+      "sha256": "8786e89155c185209fd62c029269a253a3f18b3c1599befc5db958cc6ba002f4"
+    },
+    {
+      "path": "revival/tools/phase3h_phoenix_img.py",
+      "bytes": 27683,
+      "sha256": "7ee533d1f5f0fb0e1073f8279d0adb600c8b26478aacf6c9a35a169452a022e1"
+    },
+    {
+      "path": "revival/tools/phase3h_rc7_boot.py",
+      "bytes": 12716,
+      "sha256": "3ab53fa6821cc801a6012422dad7a88c49ea4f648d5e1e1616bcfda20918b7e2"
+    },
+    {
+      "path": "revival/tools/phase3h_overlay_migration.py",
+      "bytes": 63956,
+      "sha256": "718d0278be42fea0ce8695aaf2d7b0419c07826f15e428221949a5af0cac445a"
+    },
+    {
+      "path": "revival/tools/phase3j_bootguide_hotfix.py",
+      "bytes": 17657,
+      "sha256": "644da67d01384f015272cf7b195d8ef115e9e6e233d3226af99104e3da6dc92f"
+    },
+    {
+      "path": "revival/tools/phase3k_multiprinter.py",
+      "bytes": 27089,
+      "sha256": "7ba4c30983d19b5671b40021304e28d00b1d9af2803fef6bf4f8a3308392bef6"
+    },
+    {
+      "path": "revival/tools/phase3m_compat_hotfix.py",
+      "bytes": 7459,
+      "sha256": "a1338355de31dc41b51465f32f241e415bffe7bfd66b9823ef57b1c5944b650e"
+    },
+    {
+      "path": "revival/tools/phase3m_klipper_compat.py",
+      "bytes": 83017,
+      "sha256": "af5fc2c5d71c23d16d023f5a324f22c25111ea11b691b9ec56315deba4c29730"
+    },
+    {
+      "path": "revival/tools/phase3o_rc9_rehearsals.py",
+      "bytes": 30101,
+      "sha256": "c9a565acf5f6d9c3f8506b9d5a4847ab73a913293ec3392daa5d19f3ccea6282"
+    },
+    {
+      "path": "revival/tools/phase3o_rc9_service_lab.py",
+      "bytes": 17361,
+      "sha256": "f1dd1c51409e1ce01220138f9c78a46aaa00f076497b942694c1d8a86de90057"
+    },
+    {
+      "path": "revival/tools/phase3q_boot.py",
+      "bytes": 9531,
+      "sha256": "dc4538a0e0258a522f59f5ade14053c9059356c5f5699f12cbfd2ce206c88375"
+    },
+    {
+      "path": "revival/tools/phase3q_rc10_patches.py",
+      "bytes": 2916,
+      "sha256": "ec7ab1115fd5d3c92676ca007dc37bcb3c8bbb72b66813cb066d6512caf87f92"
+    },
+    {
+      "path": "revival/tools/phase3q_runtime_patch.py",
+      "bytes": 8727,
+      "sha256": "874de5622b85cdb42ddc8860699ae674fdad6d92e4c185ff4fe12aee84bfbc13"
+    },
+    {
+      "path": "revival/tools/phase3q_rc10_audit.py",
+      "bytes": 35018,
+      "sha256": "fc1192e4ccefeee9a56c30ca6774e7747637be51b639127dc81573dd846feb94"
+    },
+    {
+      "path": "revival/tools/phase3q_rc10_rehearsals.py",
+      "bytes": 31281,
+      "sha256": "4abf5d2dc26aa1566963cc1144f4a77927d5bfea7d196767ed8e2b3165f9ab83"
+    },
+    {
+      "path": "revival/tools/phase3q_m25_lab.py",
+      "bytes": 13068,
+      "sha256": "0500b6c7b5d7fac49b04a9f23b9e82e8723413b579dffcd1aaee3c2193d15e55"
+    },
+    {
+      "path": "revival/tools/phase3q_extruder_lab.py",
+      "bytes": 14344,
+      "sha256": "cc335b0c4bc0676e8915a8598e02f9ad4e85079252aa2a2cc4443d34ac6a303a"
+    },
+    {
+      "path": "revival/tools/phase3q_upload_lab.py",
+      "bytes": 15474,
+      "sha256": "18bf7868c4516850fc69b4c62f9fe659e899d250427a4eb6c2ae71c9b7a74113"
+    },
+    {
+      "path": "revival/tools/phase3q_nginx_lab.py",
+      "bytes": 7879,
+      "sha256": "0528eebf207ccf7017cc6d514613a2fd64aae28a8f6f4048cb7923682781fcf3"
+    },
+    {
+      "path": "revival/tools/phase3q_matrix.py",
+      "bytes": 42383,
+      "sha256": "f5b38a6e9b17412b49669b5b13002a48ae7fb7ebb919d6858298a6c72907a70e"
+    },
+    {
+      "path": "revival/tools/phase3q_ledger.py",
+      "bytes": 3531,
+      "sha256": "9df836fd9991d3e3ca415babf523c4d12b660d09445fec26b2031473184e05de"
+    },
+    {
+      "path": "revival/tools/phase3q_collect_evidence.py",
+      "bytes": 12651,
+      "sha256": "8df019d6fb89aaaac12659d366aeb9f2a805c9c63244acc5104f201aa1ed2402"
+    },
+    {
+      "path": "revival/tools/test_phase3q_rc10.py",
+      "bytes": 9196,
+      "sha256": "5b96b10899602547829b7d549edcffc98bfc2e5ad0ce08ee717cb05446a7bae0"
+    },
+    {
+      "path": "revival/tools/test_phase3m1_safety.py",
+      "bytes": 65801,
+      "sha256": "47627720edb02eebbaf67b5a2fd0ea1a09987daa92290641512e2a37313331ab"
+    },
+    {
+      "path": "revival/tools/test_phase3n_rc8.py",
+      "bytes": 9157,
+      "sha256": "4738bec3291962e529ea4323ce91271d950bcacbf19d8c23ab508d4744242cb7"
+    }
+  ],
+  "note": "All RC10 evidence is sanitized offline evidence. Private binaries and config.ini stay in the private bundle outside Git; this index covers repository evidence only. No RC10 live contact occurred."
+}

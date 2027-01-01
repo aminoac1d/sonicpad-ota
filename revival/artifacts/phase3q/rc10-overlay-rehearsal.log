@@ -1,0 +1,14 @@
+== clean_empty_upper
+{"changed": 0, "error": null, "ok": true, "status": "verified-no-changes"}
+== rc9_packaged_overlay
+{"changed": 13, "error": null, "ok": true, "status": "applied"}
+== rc7_packaged_overlay
+{"changed": 14, "error": null, "ok": true, "status": "applied"}
+== phase3k_live_overlay
+{"changed": 14, "error": null, "ok": true, "status": "applied"}
+== rc6_packaged_overlay
+{"changed": 6, "error": null, "ok": true, "status": "applied"}
+== rc4_live_routing_proxy
+{"changed": 1, "error": null, "ok": true, "status": "applied"}
+== unknown_custom_upper
+{"changed": null, "error": null, "ok": true, "status": null}

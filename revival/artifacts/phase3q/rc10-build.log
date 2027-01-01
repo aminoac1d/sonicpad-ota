@@ -1,0 +1,204 @@
+{
+  "base": "Creality SonicPad 1.0.6.54.20 official rootfs extraction",
+  "release_archive_sha256": "4657003dc2e41a724418abd62beb50ea068ab8edf9c261ed148e5369dd66aa7f",
+  "release_version": "rc10",
+  "schema": "sonicpad-phase3q-rc10-rootfs/1",
+  "seed_archive_sha256": "4657003dc2e41a724418abd62beb50ea068ab8edf9c261ed148e5369dd66aa7f",
+  "squashfs": {
+    "bytes": 490536960,
+    "fits": true,
+    "headroom_bytes": 46333952,
+    "partition_limit_bytes": 536870912,
+    "path": "<RC10_BUILD>/rootfs-rc10.sqsh",
+    "sha256": "32d517f141c17bac1a1109aad19318c81c3f057e4e0fd1254546cd698e97c8ab"
+  }
+}
+{
+  "base": "official Creality 1.0.6.54.20 sw-description + kernel/uboot + Revival rootfs",
+  "bootloader_write": true,
+  "config_ini": {
+    "bytes": 195,
+    "metadata": {
+      "file": "t800-sonic_lcd-ab_1.0.6.54.30.swu",
+      "hash": "640afa8ef0d35f379b3e21e7838aa36b",
+      "type": "whole_machine",
+      "version": 20270101203834
+    },
+    "path": "<RC10_BUILD>/swu-rc10/config.ini",
+    "sha256": "6ce4f9f7414542fada284b56c4c0b31b528140f4b9e0dc4322e7ea65cab61c6a"
+  },
+  "created_utc": "2027-01-01T20:38:45Z",
+  "kernel": {
+    "bytes": 10969088,
+    "sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
+  },
+  "rootfs": {
+    "bytes": 490536960,
+    "path": "<RC10_BUILD>/rootfs-rc10.sqsh",
+    "sha256": "32d517f141c17bac1a1109aad19318c81c3f057e4e0fd1254546cd698e97c8ab"
+  },
+  "schema": "sonicpad-phase3q-swu/1",
+  "slot_effects": {
+    "automatic_boot_fallback": false,
+    "from_boot": {
+      "A": {
+        "active_root_after": "mmcblk0p8",
+        "boot_partition_after": "bootB",
+        "branch": "now_A_next_B",
+        "note": "overwrites slot B with the new release; slot A retains the prior release",
+        "previous_project_release_slot": "A",
+        "root_partition_after": "rootfsB",
+        "systemAB_next_after": "B",
+        "target_slot": "B",
+        "untouched_slot": "A",
+        "writes_boot": "/dev/by-name/bootB",
+        "writes_rootfs": "/dev/by-name/rootfsB",
+        "writes_uboot": true
+      },
+      "B": {
+        "active_root_after": "mmcblk0p7",
+        "boot_partition_after": "bootA",
+        "branch": "now_B_next_A",
+        "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+        "previous_project_release_slot": "B",
+        "root_partition_after": "rootfsA",
+        "systemAB_next_after": "A",
+        "target_slot": "A",
+        "untouched_slot": "B",
+        "writes_boot": "/dev/by-name/bootA",
+        "writes_rootfs": "/dev/by-name/rootfsA",
+        "writes_uboot": true
+      }
+    },
+    "legacy_slot_a_preserved_from_bootB": false,
+    "schema": "sonicpad-swu-slot-effects/1",
+    "source": "generated sw-description branches and bootenv values"
+  },
+  "stock_swupdate_check": {
+    "rc": 0,
+    "tail": "Swupdate v2019.11.0\n\nLicensed under GPLv2. See source distribution for detailed copyright notices.\n\nRegistered handlers:\n\tdummy\n\tawuboot\n\tawboot0\n\tuboot\n\tbootloader\n\traw\n\trawfile\n\trawcopy\n\trdiff_image\n\trdiff_file\n\tshellscript\n\tpreinstall\n\tpostinstall\n[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:\n\tfilename sw-description\n\tsize 3673\n\tchecksum 0x30698 VERIFIED\n[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.30\n[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC10 firmware update (base 1.0.6.54.20)\n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_version = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_mode = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_software = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_param = \n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename uboot\n\tsize 1015808\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename kernel\n\tsize 10969088\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename rootfs\n\tsize 490536960\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 171\n\tnot required\nsuccessfully checked '/tmp/phase3c-swu-check/t800-sonic_lcd-ab_1.0.6.54.30.swu'\n"
+  },
+  "sw_description": {
+    "sha256": "059519fe6653d17cf2d4a0c6f483a68f19d0e660a18ccaca9878cdabfe671e38"
+  },
+  "swu": {
+    "bytes": 502526464,
+    "md5": "640afa8ef0d35f379b3e21e7838aa36b",
+    "path": "<RC10_BUILD>/swu-rc10/t800-sonic_lcd-ab_1.0.6.54.30.swu",
+    "sha256": "371df3f7bbca21bcb334cc6e98fbb01a9ac3734e3c3c4037d161606a1aef1605"
+  },
+  "uboot": {
+    "bytes": 1015808,
+    "included": true,
+    "sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "version": "1.0.6.54.30"
+}
+{
+  "base": "official Creality 1.0.6.54.20 sw-description + Revival rootfs",
+  "bootloader_write": false,
+  "config_ini": {
+    "bytes": 195,
+    "metadata": {
+      "file": "t800-sonic_lcd-ab_1.0.6.54.30.swu",
+      "hash": "1ddbc9b24871d1e592b3d5571012c5b2",
+      "type": "whole_machine",
+      "version": 20270101203854
+    },
+    "path": "<RC10_BUILD>/swu-rc10-minimal/config.ini",
+    "sha256": "53e638ef75a1cbf11e95d6dbe2bb08a15db988b65d04cf1459bc9b0045bc2b9f"
+  },
+  "created_utc": "2027-01-01T20:39:05Z",
+  "kernel": {
+    "bytes": 10969088,
+    "sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9"
+  },
+  "rootfs": {
+    "bytes": 490536960,
+    "path": "<RC10_BUILD>/rootfs-rc10.sqsh",
+    "sha256": "32d517f141c17bac1a1109aad19318c81c3f057e4e0fd1254546cd698e97c8ab"
+  },
+  "schema": "sonicpad-phase3q-swu-minimal/1",
+  "slot_effects": {
+    "automatic_boot_fallback": false,
+    "from_boot": {
+      "A": {
+        "active_root_after": "mmcblk0p8",
+        "boot_partition_after": "bootB",
+        "branch": "now_A_next_B",
+        "note": "overwrites slot B with the new release; slot A retains the prior release",
+        "previous_project_release_slot": "A",
+        "root_partition_after": "rootfsB",
+        "systemAB_next_after": "B",
+        "target_slot": "B",
+        "untouched_slot": "A",
+        "writes_boot": "/dev/by-name/bootB",
+        "writes_rootfs": "/dev/by-name/rootfsB",
+        "writes_uboot": false
+      },
+      "B": {
+        "active_root_after": "mmcblk0p7",
+        "boot_partition_after": "bootA",
+        "branch": "now_B_next_A",
+        "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+        "previous_project_release_slot": "B",
+        "root_partition_after": "rootfsA",
+        "systemAB_next_after": "A",
+        "target_slot": "A",
+        "untouched_slot": "B",
+        "writes_boot": "/dev/by-name/bootA",
+        "writes_rootfs": "/dev/by-name/rootfsA",
+        "writes_uboot": false
+      }
+    },
+    "legacy_slot_a_preserved_from_bootB": false,
+    "schema": "sonicpad-swu-slot-effects/1",
+    "source": "generated sw-description branches and bootenv values"
+  },
+  "stock_swupdate_check": {
+    "rc": 0,
+    "tail": "Swupdate v2019.11.0\n\nLicensed under GPLv2. See source distribution for detailed copyright notices.\n\nRegistered handlers:\n\tdummy\n\tawuboot\n\tawboot0\n\tuboot\n\tbootloader\n\traw\n\trawfile\n\trawcopy\n\trdiff_image\n\trdiff_file\n\tshellscript\n\tpreinstall\n\tpostinstall\n[TRACE] : SWUPDATE running :  [extract_sw_description] : Found file:\n\tfilename sw-description\n\tsize 3227\n\tchecksum 0x2b41f VERIFIED\n[TRACE] : SWUPDATE running :  [get_common_fields] : Version 1.0.6.54.30\n[TRACE] : SWUPDATE running :  [get_common_fields] : Description SonicPad Revival RC10 minimal-write update; no U-Boot write (base 1.0.6.54.20)\n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_version = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_mode = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_software = \n[WARN ] : SWUPDATE running :  [check_field_string] : Configuration Key is empty!\n[TRACE] : SWUPDATE running :  [parse_bootloader] : Bootloader var: swu_param = \n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename kernel\n\tsize 10969088\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename rootfs\n\tsize 490536960\n\tnot required\n[TRACE] : SWUPDATE running :  [cpio_scan] : Found file:\n\tfilename cpio_item_md5\n\tsize 131\n\tnot required\nsuccessfully checked '/tmp/phase3c-swu-check/t800-sonic_lcd-ab_1.0.6.54.30.swu'\n"
+  },
+  "sw_description": {
+    "sha256": "8942d0b0b824cf28624788872a14702ab552c4aa3f071c6cd228a091bdef4740"
+  },
+  "swu": {
+    "bytes": 501510144,
+    "md5": "1ddbc9b24871d1e592b3d5571012c5b2",
+    "path": "<RC10_BUILD>/swu-rc10-minimal/t800-sonic_lcd-ab_1.0.6.54.30.swu",
+    "sha256": "396693b7d981dd4d0e406f775eb4f221ed6e4483561d3c40cd90b2fd25a87d73"
+  },
+  "uboot": {
+    "included": false,
+    "note": "omitted from SWU; existing U-Boot is not written",
+    "preserved_existing": true,
+    "source_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "version": "1.0.6.54.30"
+}
+{
+  "img": {
+    "bytes": 1010483200,
+    "dir": "<RC10_BUILD>/img-rc10",
+    "manifest": "<RC10_BUILD>/img-rc10-manifest.json",
+    "path": "<RC10_BUILD>/img-rc10/t800-sonic_lcd_uart0-1.0.6.54.30.img",
+    "sha256": "26ea7014c7305737538627b623be938f6ad2cb96f9d24cf1b2b7aebcb68f46ed"
+  },
+  "ota_isolation": true,
+  "released": {
+    "bytes": 103286831,
+    "path": "<RC10_BUILD>/release-rc10/release-rc10.tar.gz",
+    "sha256": "4657003dc2e41a724418abd62beb50ea068ab8edf9c261ed148e5369dd66aa7f"
+  },
+  "rootfs_manifest": "<RC10_BUILD>/rootfs-rc10-manifest.json",
+  "swus": {
+    "full": {
+      "dir": "<RC10_BUILD>/swu-rc10",
+      "manifest": "<RC10_BUILD>/swu-rc10-manifest.json"
+    },
+    "minimal": {
+      "dir": "<RC10_BUILD>/swu-rc10-minimal",
+      "manifest": "<RC10_BUILD>/swu-rc10-minimal-manifest.json"
+    }
+  }
+}

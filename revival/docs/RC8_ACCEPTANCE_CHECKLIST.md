@@ -1,5 +1,13 @@
 # RC8 acceptance checklist — draft gates (not approval)
 
+> **RC10 / Phase 3Q update (2027-01-01):** this RC8 checklist is retained for
+> history only. The current private RC10 candidate and its owner gates are in
+> [RC10_ACCEPTANCE_AND_RECOVERY_GUIDE.md](RC10_ACCEPTANCE_AND_RECOVERY_GUIDE.md)
+> and [PHASE3Q_RC10_CONSOLIDATION_REPORT.md](PHASE3Q_RC10_CONSOLIDATION_REPORT.md).
+> RC10 is an offline GO for owner review and separately approved physical
+> validation only; it is not installed/flashed and does not authorize physical
+> use. RC9 live remains NO-GO.
+
 Checked boxes below are limited to the offline evidence linked in Phase 3N
 (or named historical phase). Physical gates and final release remain unchecked
 and require separate owner approval.

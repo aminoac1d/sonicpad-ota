@@ -1,0 +1,262 @@
+{
+  "conclusion": "Stock extruder get/set endpoints are restored; Sprite values 7.5 and 1:1 are validated, saved through SAVE_CONFIG, read back after Klipper restart, and rejected while printing.",
+  "klippy_ready": true,
+  "network_isolation": "caller must provide loopback-only network namespace",
+  "ok": true,
+  "processes_alive": {
+    "host_mcu": true,
+    "klipper": true,
+    "moonraker": true
+  },
+  "schema": "sonicpad-phase3q-rc10-m25-lab/1",
+  "steps": {
+    "after_cancel": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc10-extruder-lab.gcode",
+        "print_duration": 0.0,
+        "state": "cancelled",
+        "total_duration": 9.632215999998152
+      },
+      "virtual_sdcard": {
+        "file_position": 0,
+        "file_size": 0,
+        "is_active": false,
+        "progress": 0.0
+      }
+    },
+    "after_invalid_rotation": {
+      "json": {
+        "result": {
+          "code": 200,
+          "rotation_distance": 7.5
+        }
+      },
+      "ok": true,
+      "seconds": 0.014,
+      "status": 200
+    },
+    "busy_set_gear": {
+      "error": "{\"error\":{\"code\":400,\"message\":\"Extruder settings cannot change while print is printing\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/application.py\\\", line 714, in _process_http_request\\n    result = await self.api_defintion.request(\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 138, in _set_extruder_gear_ratio\\n    return await self._send_klippy_request(\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 150, in _send_klippy_request\\n    result = await self.klippy.request(req)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_connection.py\\\", line 617, in request\\n    return await self._request_standard(web_request)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/",
+      "ok": false,
+      "status": 400
+    },
+    "busy_set_rotation": {
+      "error": "{\"error\":{\"code\":400,\"message\":\"Extruder settings cannot change while print is printing\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/application.py\\\", line 714, in _process_http_request\\n    result = await self.api_defintion.request(\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 130, in _set_extruder_rotation_distance\\n    return await self._send_klippy_request(\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 150, in _send_klippy_request\\n    result = await self.klippy.request(req)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_connection.py\\\", line 617, in request\\n    return await self._request_standard(web_request)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File ",
+      "ok": false,
+      "status": 400
+    },
+    "busy_value_readback": {
+      "json": {
+        "result": {
+          "code": 200,
+          "rotation_distance": 7.5
+        }
+      },
+      "ok": true,
+      "seconds": 1.366,
+      "status": 200
+    },
+    "cancel": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 2.727,
+      "status": 200
+    },
+    "config_backup_count": 0,
+    "config_has_saved_rotation": true,
+    "initial_gear": {
+      "json": {
+        "result": {
+          "code": 200,
+          "gear_ratio": {
+            "Denominator": 1.0,
+            "Molecule": 1.0
+          }
+        }
+      },
+      "ok": true,
+      "seconds": 0.012,
+      "status": 200
+    },
+    "initial_rotation": {
+      "json": {
+        "result": {
+          "code": 200,
+          "rotation_distance": 33.5
+        }
+      },
+      "ok": true,
+      "seconds": 0.018,
+      "status": 200
+    },
+    "invalid_gear_zero": {
+      "error": "{\"error\":{\"code\":400,\"message\":\"gear_ratio values must be finite and between 0 and 10000\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/application.py\\\", line 714, in _process_http_request\\n    result = await self.api_defintion.request(\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 138, in _set_extruder_gear_ratio\\n    return await self._send_klippy_request(\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 150, in _send_klippy_request\\n    result = await self.klippy.request(req)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_connection.py\\\", line 617, in request\\n    return await self._request_standard(web_request)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt",
+      "ok": false,
+      "status": 400
+    },
+    "invalid_rotation_text": {
+      "error": "{\"error\":{\"code\":400,\"message\":\"rotation_distance must be numeric\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/application.py\\\", line 714, in _process_http_request\\n    result = await self.api_defintion.request(\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 130, in _set_extruder_rotation_distance\\n    return await self._send_klippy_request(\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 150, in _send_klippy_request\\n    result = await self.klippy.request(req)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_connection.py\\\", line 617, in request\\n    return await self._request_standard(web_request)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release",
+      "ok": false,
+      "status": 400
+    },
+    "invalid_rotation_zero": {
+      "error": "{\"error\":{\"code\":400,\"message\":\"rotation_distance must be finite and between 0 and 1000\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/application.py\\\", line 714, in _process_http_request\\n    result = await self.api_defintion.request(\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 130, in _set_extruder_rotation_distance\\n    return await self._send_klippy_request(\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 150, in _send_klippy_request\\n    result = await self.klippy.request(req)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_connection.py\\\", line 617, in request\\n    return await self._request_standard(web_request)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File ",
+      "ok": false,
+      "status": 400
+    },
+    "pending_gear": {
+      "json": {
+        "result": {
+          "code": 200,
+          "gear_ratio": {
+            "Denominator": 1.0,
+            "Molecule": 1.0
+          }
+        }
+      },
+      "ok": true,
+      "seconds": 0.012,
+      "status": 200
+    },
+    "pending_rotation": {
+      "json": {
+        "result": {
+          "code": 200,
+          "rotation_distance": 7.5
+        }
+      },
+      "ok": true,
+      "seconds": 0.013,
+      "status": 200
+    },
+    "readback_gear": {
+      "json": {
+        "result": {
+          "code": 200,
+          "gear_ratio": {
+            "Denominator": 1.0,
+            "Molecule": 1.0
+          }
+        }
+      },
+      "ok": true,
+      "seconds": 0.013,
+      "status": 200
+    },
+    "readback_rotation": {
+      "json": {
+        "result": {
+          "code": 200,
+          "rotation_distance": 7.5
+        }
+      },
+      "ok": true,
+      "seconds": 0.012,
+      "status": 200
+    },
+    "reconnect_after_save": {
+      "json": {
+        "result": {
+          "api_version": [
+            1,
+            5,
+            0
+          ],
+          "api_version_string": "1.5.0",
+          "components": [
+            "secrets",
+            "template",
+            "klippy_connection",
+            "jsonrpc",
+            "internal_transport",
+            "application",
+            "websockets",
+            "database",
+            "dbus_manager",
+            "file_manager",
+            "authorization",
+            "klippy_apis",
+            "shell_command",
+            "machine",
+            "data_store",
+            "proc_stats",
+            "job_state",
+            "job_queue",
+            "history",
+            "http_client",
+            "announcements",
+            "webcam",
+            "extensions",
+            "octoprint_compat"
+          ],
+          "failed_components": [],
+          "klippy_connected": true,
+          "klippy_state": "ready",
+          "missing_klippy_requirements": [],
+          "moonraker_version": "v0.11.0+985c1d0",
+          "registered_directories": [
+            "config",
+            "logs",
+            "gcodes",
+            "config_examples",
+            "docs"
+          ],
+          "warnings": [
+            "[file_manager]: Option 'config_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/",
+            "[file_manager]: Option 'log_path' is deprecated, see the configuration documentation at https://moonraker.readthedocs.io/en/latest/configuration/"
+          ],
+          "websocket_count": 0
+        }
+      },
+      "ok": true,
+      "seconds": 0.01,
+      "status": 200
+    },
+    "save_config": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.06,
+      "status": 200
+    },
+    "set_sprite_gear": {
+      "json": {
+        "result": {
+          "Denominator": 1.0,
+          "Molecule": 1.0,
+          "code": 200,
+          "persisted": "pending_save_config"
+        }
+      },
+      "ok": true,
+      "seconds": 0.014,
+      "status": 200
+    },
+    "set_sprite_rotation": {
+      "json": {
+        "result": {
+          "code": 200,
+          "persisted": "pending_save_config",
+          "rotation_distance": 7.5
+        }
+      },
+      "ok": true,
+      "seconds": 0.014,
+      "status": 200
+    },
+    "start": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.036,
+      "status": 200
+    }
+  }
+}

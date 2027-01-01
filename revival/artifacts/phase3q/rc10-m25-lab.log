@@ -1,0 +1,1 @@
+{"conclusion": "M25 now enters pause_resume state; Moonraker/touchscreen resume continues at the correct position, invalid resume returns an error and does not restart SD, standard pause/resume and cancel work.", "ok": true}

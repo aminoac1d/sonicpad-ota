@@ -1,0 +1,1 @@
+{"conclusion": "Packaged ARM64 nginx config passes; all six UI server blocks expose the read-only runtime-identity JSON alias and serve packaged HTML. No vendor Qt UI or physical browser was launched.", "ok": true}

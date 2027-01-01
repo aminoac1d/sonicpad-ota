@@ -1,0 +1,123 @@
+{
+  "conclusion": "Packaged ARM64 nginx config passes; all six UI server blocks expose the read-only runtime-identity JSON alias and serve packaged HTML. No vendor Qt UI or physical browser was launched.",
+  "network_isolation": "caller must provide loopback-only network namespace",
+  "ok": true,
+  "processes_alive": {
+    "nginx": true
+  },
+  "rootfs_manifest_sha256": "a9af93fd7390836694ff019c11b06380a8b13a673f9c9c8efcf5d857ed49c2d9",
+  "schema": "sonicpad-phase3q-rc10-nginx-lab/1",
+  "steps": {
+    "nginx_t": {
+      "returncode": 0,
+      "stderr": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n",
+      "stdout": ""
+    },
+    "runtime_status": {
+      "80": {
+        "body": "{\n  \"boot_id\": \"nginx-lab-fixture\",\n  \"effective_runtime\": \"rc10\",\n  \"fallback\": false,\n  \"installed_rootfs\": \"1.0.6.54.30-rc10\",\n  \"installed_runtime\": \"rc10\",\n  \"mismatch\": false,\n  \"rejected\": null,\n  \"schema\": \"sonicpad-runtime-identity/1\",\n  \"trial\": null,\n  \"updated_utc\": \"2027-01-01T00:00:00Z\"\n}\n",
+        "cache_control": "no-store",
+        "content_type": "application/json",
+        "path": "/sonicpad/runtime-status",
+        "port": 80,
+        "status": 200
+      },
+      "8000": {
+        "body": "{\n  \"boot_id\": \"nginx-lab-fixture\",\n  \"effective_runtime\": \"rc10\",\n  \"fallback\": false,\n  \"installed_rootfs\": \"1.0.6.54.30-rc10\",\n  \"installed_runtime\": \"rc10\",\n  \"mismatch\": false,\n  \"rejected\": null,\n  \"schema\": \"sonicpad-runtime-identity/1\",\n  \"trial\": null,\n  \"updated_utc\": \"2027-01-01T00:00:00Z\"\n}\n",
+        "cache_control": "no-store",
+        "content_type": "application/json",
+        "path": "/sonicpad/runtime-status",
+        "port": 8000,
+        "status": 200
+      },
+      "8012": {
+        "body": "{\n  \"boot_id\": \"nginx-lab-fixture\",\n  \"effective_runtime\": \"rc10\",\n  \"fallback\": false,\n  \"installed_rootfs\": \"1.0.6.54.30-rc10\",\n  \"installed_runtime\": \"rc10\",\n  \"mismatch\": false,\n  \"rejected\": null,\n  \"schema\": \"sonicpad-runtime-identity/1\",\n  \"trial\": null,\n  \"updated_utc\": \"2027-01-01T00:00:00Z\"\n}\n",
+        "cache_control": "no-store",
+        "content_type": "application/json",
+        "path": "/sonicpad/runtime-status",
+        "port": 8012,
+        "status": 200
+      },
+      "8013": {
+        "body": "{\n  \"boot_id\": \"nginx-lab-fixture\",\n  \"effective_runtime\": \"rc10\",\n  \"fallback\": false,\n  \"installed_rootfs\": \"1.0.6.54.30-rc10\",\n  \"installed_runtime\": \"rc10\",\n  \"mismatch\": false,\n  \"rejected\": null,\n  \"schema\": \"sonicpad-runtime-identity/1\",\n  \"trial\": null,\n  \"updated_utc\": \"2027-01-01T00:00:00Z\"\n}\n",
+        "cache_control": "no-store",
+        "content_type": "application/json",
+        "path": "/sonicpad/runtime-status",
+        "port": 8013,
+        "status": 200
+      },
+      "8014": {
+        "body": "{\n  \"boot_id\": \"nginx-lab-fixture\",\n  \"effective_runtime\": \"rc10\",\n  \"fallback\": false,\n  \"installed_rootfs\": \"1.0.6.54.30-rc10\",\n  \"installed_runtime\": \"rc10\",\n  \"mismatch\": false,\n  \"rejected\": null,\n  \"schema\": \"sonicpad-runtime-identity/1\",\n  \"trial\": null,\n  \"updated_utc\": \"2027-01-01T00:00:00Z\"\n}\n",
+        "cache_control": "no-store",
+        "content_type": "application/json",
+        "path": "/sonicpad/runtime-status",
+        "port": 8014,
+        "status": 200
+      },
+      "8819": {
+        "body": "{\n  \"boot_id\": \"nginx-lab-fixture\",\n  \"effective_runtime\": \"rc10\",\n  \"fallback\": false,\n  \"installed_rootfs\": \"1.0.6.54.30-rc10\",\n  \"installed_runtime\": \"rc10\",\n  \"mismatch\": false,\n  \"rejected\": null,\n  \"schema\": \"sonicpad-runtime-identity/1\",\n  \"trial\": null,\n  \"updated_utc\": \"2027-01-01T00:00:00Z\"\n}\n",
+        "cache_control": "no-store",
+        "content_type": "application/json",
+        "path": "/sonicpad/runtime-status",
+        "port": 8819,
+        "status": 200
+      }
+    },
+    "ui_assets": {
+      "fluidd_exists": true,
+      "fluidd_pad_exists": true,
+      "mainsail_exists": true,
+      "vendor_web_root_exists": true
+    },
+    "ui_root": {
+      "80": {
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <script>self[\"MonacoEnvironment\"] = (function (paths) {\n          return {\n            globalAPI: false,\n            getWorkerUrl : function (moduleId, label) {\n              var result =  paths[label];\n              if (/^((http:)|(https:)|(file:)|(\\/\\/))/.test(result)) {\n                var currentUrl = String(window.location);\n                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);\n                if (result.substring(0, currentOrigin.length) !== currentOrigin) {\n                  var js = '/*' + label + '*/importScripts(\"' + result + '\");';\n                  var blob = new Blob([js], { type: 'application/javascript' });\n                  return URL.createObjectURL(blob);\n                }\n              }\n              return result;\n            }\n          };\n        })({\n  \"editorWorkerService\": \"/monacoeditorwork/editor.worker.bundle.js\",\n  \"json\": \"/monacoeditorwork/json.worker.bundle.js\",\n  \"css\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"less\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"scss\": \"/monacoeditorwork/css.worker.bundle.js\"\n});</script>\n\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">\n    <title>fluidd</title>\n    <meta name=\"description\" content=\"The Klipper web interface for managing your 3d printer\" />\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/img/icons/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/img/icons/favicon-16x16.png\" />\n    <meta name=\"theme-color\" content=\"#2196F3\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" conten",
+        "cache_control": "no-store, no-cache, must-revalidate",
+        "content_type": "text/html",
+        "path": "/",
+        "port": 80,
+        "status": 200
+      },
+      "8000": {
+        "body": "<!DOCTYPE html><html lang=\"\"><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"no-referrer\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0\"><title>fluidd-pad-new</title><link href=\"css/chunk-002b0736.ca2e5097.css\" rel=\"prefetch\"><link href=\"css/chunk-00320e6c.c37834d3.css\" rel=\"prefetch\"><link href=\"css/chunk-0079ed41.02e073b0.css\" rel=\"prefetch\"><link href=\"css/chunk-007d023a.4b8d80e6.css\" rel=\"prefetch\"><link href=\"css/chunk-017b32e7.0e8fce3f.css\" rel=\"prefetch\"><link href=\"css/chunk-0268e3ea.333fc5ca.css\" rel=\"prefetch\"><link href=\"css/chunk-0389bb1d.1cf04dfb.css\" rel=\"prefetch\"><link href=\"css/chunk-0440cb61.bb926290.css\" rel=\"prefetch\"><link href=\"css/chunk-055a9cca.ca88be09.css\" rel=\"prefetch\"><link href=\"css/chunk-057f496b.ec0893d7.css\" rel=\"prefetch\"><link href=\"css/chunk-0834b48a.bcce4451.css\" rel=\"prefetch\"><link href=\"css/chunk-09ab078f.fd6d3c93.css\" rel=\"prefetch\"><link href=\"css/chunk-09c166a2.09227749.css\" rel=\"prefetch\"><link href=\"css/chunk-0a51c694.7a64ca00.css\" rel=\"prefetch\"><link href=\"css/chunk-0b89b00a.aef99915.css\" rel=\"prefetch\"><link href=\"css/chunk-0c8d8498.16773ad8.css\" rel=\"prefetch\"><link href=\"css/chunk-0df7837f.f5b8e153.css\" rel=\"prefetch\"><link href=\"css/chunk-0fb4fe38.f8774756.css\" rel=\"prefetch\"><link href=\"css/chunk-1054722a.137245f2.css\" rel=\"prefetch\"><link href=\"css/chunk-11185eb0.64a1acf3.css\" rel=\"prefetch\"><link href=\"css/chunk-1560cf54.65fbdf29.css\" rel=\"prefetch\"><link href=\"css/chunk-169aa90b.7f148775.css\" rel=\"prefetch\"><link href=\"css/chunk-17671401.34e5a759.css\" rel=\"prefetch\"><link href=\"css/chunk-18be2e74.db62975b.css\" rel=\"prefetch\"><link href=\"css/chunk-1b1764f9.8dfbfeb2.css\" rel=\"prefetch\"><link href=\"css/chunk-1b823e68.4b0fb911.css\" rel=\"prefetch\"><link href=\"css/chunk-1bd24238.89e460af.css\" rel=\"prefetch\"><link href=\"css/chunk-1de0fc32.770cfa83.css\" rel=\"prefetch\"><link href=\"css/chunk-1df9040a.ead0671",
+        "cache_control": "no-store, no-cache, must-revalidate",
+        "content_type": "text/html",
+        "path": "/",
+        "port": 8000,
+        "status": 200
+      },
+      "8012": {
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <script>self[\"MonacoEnvironment\"] = (function (paths) {\n          return {\n            globalAPI: false,\n            getWorkerUrl : function (moduleId, label) {\n              var result =  paths[label];\n              if (/^((http:)|(https:)|(file:)|(\\/\\/))/.test(result)) {\n                var currentUrl = String(window.location);\n                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);\n                if (result.substring(0, currentOrigin.length) !== currentOrigin) {\n                  var js = '/*' + label + '*/importScripts(\"' + result + '\");';\n                  var blob = new Blob([js], { type: 'application/javascript' });\n                  return URL.createObjectURL(blob);\n                }\n              }\n              return result;\n            }\n          };\n        })({\n  \"editorWorkerService\": \"/monacoeditorwork/editor.worker.bundle.js\",\n  \"json\": \"/monacoeditorwork/json.worker.bundle.js\",\n  \"css\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"less\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"scss\": \"/monacoeditorwork/css.worker.bundle.js\"\n});</script>\n\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">\n    <title>fluidd</title>\n    <meta name=\"description\" content=\"The Klipper web interface for managing your 3d printer\" />\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/img/icons/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/img/icons/favicon-16x16.png\" />\n    <meta name=\"theme-color\" content=\"#2196F3\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" conten",
+        "cache_control": "no-store, no-cache, must-revalidate",
+        "content_type": "text/html",
+        "path": "/",
+        "port": 8012,
+        "status": 200
+      },
+      "8013": {
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <script>self[\"MonacoEnvironment\"] = (function (paths) {\n          return {\n            globalAPI: false,\n            getWorkerUrl : function (moduleId, label) {\n              var result =  paths[label];\n              if (/^((http:)|(https:)|(file:)|(\\/\\/))/.test(result)) {\n                var currentUrl = String(window.location);\n                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);\n                if (result.substring(0, currentOrigin.length) !== currentOrigin) {\n                  var js = '/*' + label + '*/importScripts(\"' + result + '\");';\n                  var blob = new Blob([js], { type: 'application/javascript' });\n                  return URL.createObjectURL(blob);\n                }\n              }\n              return result;\n            }\n          };\n        })({\n  \"editorWorkerService\": \"/monacoeditorwork/editor.worker.bundle.js\",\n  \"json\": \"/monacoeditorwork/json.worker.bundle.js\",\n  \"css\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"less\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"scss\": \"/monacoeditorwork/css.worker.bundle.js\"\n});</script>\n\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">\n    <title>fluidd</title>\n    <meta name=\"description\" content=\"The Klipper web interface for managing your 3d printer\" />\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/img/icons/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/img/icons/favicon-16x16.png\" />\n    <meta name=\"theme-color\" content=\"#2196F3\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" conten",
+        "cache_control": "no-store, no-cache, must-revalidate",
+        "content_type": "text/html",
+        "path": "/",
+        "port": 8013,
+        "status": 200
+      },
+      "8014": {
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <script>self[\"MonacoEnvironment\"] = (function (paths) {\n          return {\n            globalAPI: false,\n            getWorkerUrl : function (moduleId, label) {\n              var result =  paths[label];\n              if (/^((http:)|(https:)|(file:)|(\\/\\/))/.test(result)) {\n                var currentUrl = String(window.location);\n                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);\n                if (result.substring(0, currentOrigin.length) !== currentOrigin) {\n                  var js = '/*' + label + '*/importScripts(\"' + result + '\");';\n                  var blob = new Blob([js], { type: 'application/javascript' });\n                  return URL.createObjectURL(blob);\n                }\n              }\n              return result;\n            }\n          };\n        })({\n  \"editorWorkerService\": \"/monacoeditorwork/editor.worker.bundle.js\",\n  \"json\": \"/monacoeditorwork/json.worker.bundle.js\",\n  \"css\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"less\": \"/monacoeditorwork/css.worker.bundle.js\",\n  \"scss\": \"/monacoeditorwork/css.worker.bundle.js\"\n});</script>\n\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">\n    <title>fluidd</title>\n    <meta name=\"description\" content=\"The Klipper web interface for managing your 3d printer\" />\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/img/icons/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/img/icons/favicon-16x16.png\" />\n    <meta name=\"theme-color\" content=\"#2196F3\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" conten",
+        "cache_control": "no-store, no-cache, must-revalidate",
+        "content_type": "text/html",
+        "path": "/",
+        "port": 8014,
+        "status": 200
+      },
+      "8819": {
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\" />\n        <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n        <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\" />\n        <title>Mainsail</title>\n        <meta name=\"description\" content=\"Mainsail is the popular web interface for Klipper.\" />\n\n        <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/img/icons/favicon-32x32.png\" />\n        <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/img/icons/favicon-16x16.png\" />\n        <meta name=\"theme-color\" content=\"#121212\" />\n        <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n        <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n        <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n        <meta name=\"apple-mobile-web-app-title\" content=\"Mainsail\" />\n        <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/img/icons/apple-touch-icon-180x180.png\" />\n        <link rel=\"mask-icon\" href=\"img/icons/safari-pinned-tab.svg\" color=\"#d51f26\" />\n        <meta name=\"msapplication-TileImage\" content=\"/img/icons/mstile-150x150.png\" />\n        <meta name=\"msapplication-TileColor\" content=\"#d51f26\" />\n\n        \n      <script type=\"module\" crossorigin src=\"/assets/index.f8db1d65.js\"></script>\n      <link rel=\"stylesheet\" href=\"/assets/index.dbcd5676.css\">\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\"></head>\n    <body style=\"background-color: #121212\">\n        <noscript>\n            <strong>\n                We're sorry but Mainsail doesn't work properly without JavaScript enabled. Please enable it to continue.\n            </strong>\n        </noscript>\n        <div id=\"app\"></div>\n    </body>\n</html>\n",
+        "cache_control": "no-store, no-cache, must-revalidate",
+        "content_type": "text/html",
+        "path": "/",
+        "port": 8819,
+        "status": 200
+      }
+    }
+  }
+}

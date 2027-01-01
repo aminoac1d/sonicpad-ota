@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "ce7e359b622f93f94ea40e9054b8299858b25237",
+  "files": {
+    "revival/tools/phase3_assets/usr/lib/sonicpad/health_supervisor.py": "bedb999655295e993fd83ab56d181c47dd0dd38c5eba327acb114b0334cb1fee",
+    "revival/tools/phase3_build_rc10.py": "147c5e2f846c91e2b618e17dfd73a25cc733555d5c2c0a93fd6e334fba469ee2",
+    "revival/tools/phase3_build_rc4.py": "986751004039c6f05a6381b376ae343241e158c37b948c0cb16146c3e24032a5",
+    "revival/tools/phase3_release.py": "82f6ddf78a12efbb4ae724f0d9cb214db8aae3af7a7dc1160c3c6f4176ab3de8",
+    "revival/tools/phase3_rootfs.py": "7c71051b57f5ab37beb3809d4e2aa3727f8535de7b703d58d759a773b8e775e5",
+    "revival/tools/phase3_runtime_manager.py": "2ee9c64cbb732da411d90e27c24a0430b002408897192071d66499c8c0d331ed",
+    "revival/tools/phase3_swu.py": "8786e89155c185209fd62c029269a253a3f18b3c1599befc5db958cc6ba002f4",
+    "revival/tools/phase3h_overlay_migration.py": "718d0278be42fea0ce8695aaf2d7b0419c07826f15e428221949a5af0cac445a",
+    "revival/tools/phase3h_phoenix_img.py": "7ee533d1f5f0fb0e1073f8279d0adb600c8b26478aacf6c9a35a169452a022e1",
+    "revival/tools/phase3h_rc7_boot.py": "3ab53fa6821cc801a6012422dad7a88c49ea4f648d5e1e1616bcfda20918b7e2",
+    "revival/tools/phase3j_bootguide_hotfix.py": "644da67d01384f015272cf7b195d8ef115e9e6e233d3226af99104e3da6dc92f",
+    "revival/tools/phase3k_multiprinter.py": "7ba4c30983d19b5671b40021304e28d00b1d9af2803fef6bf4f8a3308392bef6",
+    "revival/tools/phase3m_compat_hotfix.py": "a1338355de31dc41b51465f32f241e415bffe7bfd66b9823ef57b1c5944b650e",
+    "revival/tools/phase3m_klipper_compat.py": "af5fc2c5d71c23d16d023f5a324f22c25111ea11b691b9ec56315deba4c29730",
+    "revival/tools/phase3q_boot.py": "dc4538a0e0258a522f59f5ade14053c9059356c5f5699f12cbfd2ce206c88375",
+    "revival/tools/phase3q_collect_evidence.py": "8df019d6fb89aaaac12659d366aeb9f2a805c9c63244acc5104f201aa1ed2402",
+    "revival/tools/phase3q_extruder_lab.py": "cc335b0c4bc0676e8915a8598e02f9ad4e85079252aa2a2cc4443d34ac6a303a",
+    "revival/tools/phase3q_ledger.py": "9df836fd9991d3e3ca415babf523c4d12b660d09445fec26b2031473184e05de",
+    "revival/tools/phase3q_m25_lab.py": "0500b6c7b5d7fac49b04a9f23b9e82e8723413b579dffcd1aaee3c2193d15e55",
+    "revival/tools/phase3q_matrix.py": "f5b38a6e9b17412b49669b5b13002a48ae7fb7ebb919d6858298a6c72907a70e",
+    "revival/tools/phase3q_nginx_lab.py": "0528eebf207ccf7017cc6d514613a2fd64aae28a8f6f4048cb7923682781fcf3",
+    "revival/tools/phase3q_rc10_audit.py": "fc1192e4ccefeee9a56c30ca6774e7747637be51b639127dc81573dd846feb94",
+    "revival/tools/phase3q_rc10_patches.py": "ec7ab1115fd5d3c92676ca007dc37bcb3c8bbb72b66813cb066d6512caf87f92",
+    "revival/tools/phase3q_rc10_rehearsals.py": "4abf5d2dc26aa1566963cc1144f4a77927d5bfea7d196767ed8e2b3165f9ab83",
+    "revival/tools/phase3q_runtime_patch.py": "874de5622b85cdb42ddc8860699ae674fdad6d92e4c185ff4fe12aee84bfbc13",
+    "revival/tools/phase3q_upload_lab.py": "18bf7868c4516850fc69b4c62f9fe659e899d250427a4eb6c2ae71c9b7a74113",
+    "revival/tools/test_phase3m1_safety.py": "47627720edb02eebbaf67b5a2fd0ea1a09987daa92290641512e2a37313331ab",
+    "revival/tools/test_phase3n_rc8.py": "4738bec3291962e529ea4323ce91271d950bcacbf19d8c23ab508d4744242cb7",
+    "revival/tools/test_phase3q_rc10.py": "5b96b10899602547829b7d549edcffc98bfc2e5ad0ce08ee717cb05446a7bae0"
+  },
+  "remediation_commits": [
+    "7cf6265c2c23db647b7335888aa6b57ca66a3555",
+    "5100d2c2b4306f7a6094342521a90b82be7e32f6"
+  ],
+  "schema": "sonicpad-phase3q-rc10-source-hashes/1"
+}

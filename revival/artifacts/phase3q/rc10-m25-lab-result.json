@@ -1,0 +1,167 @@
+{
+  "conclusion": "M25 now enters pause_resume state; Moonraker/touchscreen resume continues at the correct position, invalid resume returns an error and does not restart SD, standard pause/resume and cancel work.",
+  "klippy_ready": true,
+  "network_isolation": "caller must provide loopback-only network namespace",
+  "ok": true,
+  "processes_alive": {
+    "host_mcu": true,
+    "klipper": true,
+    "moonraker": true
+  },
+  "schema": "sonicpad-phase3q-rc10-m25-lab/1",
+  "steps": {
+    "after_cancel": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc10-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "cancelled",
+        "total_duration": 18.635998099984135
+      },
+      "virtual_sdcard": {
+        "file_position": 0,
+        "file_size": 0,
+        "is_active": false,
+        "progress": 0.0
+      }
+    },
+    "after_invalid_resume": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc10-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "printing",
+        "total_duration": 9.834950799995568
+      },
+      "virtual_sdcard": {
+        "file_position": 57826,
+        "file_size": 1200484,
+        "is_active": true,
+        "progress": 0.04816890520823268
+      }
+    },
+    "after_m25": {
+      "pause_resume": {
+        "is_paused": true
+      },
+      "print_stats": {
+        "filename": "rc10-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "paused",
+        "total_duration": 0.17354200000409037
+      },
+      "virtual_sdcard": {
+        "file_position": 484,
+        "file_size": 1200484,
+        "is_active": false,
+        "progress": 0.0004031707211424725
+      }
+    },
+    "after_standard_pause": {
+      "pause_resume": {
+        "is_paused": true
+      },
+      "print_stats": {
+        "filename": "rc10-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "paused",
+        "total_duration": 11.688271799997892
+      },
+      "virtual_sdcard": {
+        "file_position": 66016,
+        "file_size": 1200484,
+        "is_active": false,
+        "progress": 0.054991153568060884
+      }
+    },
+    "after_standard_pause_resume": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc10-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "printing",
+        "total_duration": 17.19721800001571
+      },
+      "virtual_sdcard": {
+        "file_position": 98782,
+        "file_size": 1200484,
+        "is_active": true,
+        "progress": 0.08228514499152009
+      }
+    },
+    "after_standard_resume": {
+      "pause_resume": {
+        "is_paused": false
+      },
+      "print_stats": {
+        "filename": "rc10-m25-pause.gcode",
+        "print_duration": 0.0,
+        "state": "printing",
+        "total_duration": 5.714220500027295
+      },
+      "virtual_sdcard": {
+        "file_position": 33250,
+        "file_size": 1200484,
+        "is_active": true,
+        "progress": 0.02769716214460168
+      }
+    },
+    "cancel": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 1.442,
+      "status": 200
+    },
+    "klipper_response_lines": [
+      "[pause_resume]",
+      "webhooks: registering remote method 'pause_job_queue' for connection id: 127205082871232"
+    ],
+    "klipper_resume_abort_seen": false,
+    "local_events": "{\"code\": null, \"created_utc\": \"2027-01-01T20:57:01Z\", \"data\": {}, \"event_id\": \"47e3a8a090da4af79bf979cf3332ec7d\", \"kind\": \"local_log\", \"message\": \"reconnect\", \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": null, \"created_utc\": \"2027-01-01T20:57:02Z\", \"data\": {}, \"event_id\": \"e92dc3d1293947b7a4816071a51294ab\", \"kind\": \"local_log\", \"message\": \"printer_ready\", \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": null, \"created_utc\": \"2027-01-01T20:57:22Z\", \"data\": {\"file_size\": 1200484, \"filename\": \"rc10-m25-pause.gcode\"}, \"event_id\": \"d6c886ba38704c41aa4b17f9abecb470\", \"kind\": \"print_start\", \"message\": null, \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": \"key601\", \"created_utc\": \"2027-01-01T20:57:23Z\", \"data\": {\"filename\": \"rc10-m25-pause.gcode\", \"source\": \"pause\"}, \"event_id\": \"c340066ac941403386c152e4896ca624\", \"kind\": \"print_pause\", \"message\": null, \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": \"key602\", \"created_utc\": \"2027-01-01T20:57:23Z\", \"data\": {\"filename\": \"rc10-m25-pause.gcode\", \"source\": \"resume\"}, \"event_id\": \"6e5f6c47d88243fe8c84ba9bdab11735\", \"kind\": \"print_resume\", \"message\": null, \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": \"key601\", \"created_utc\": \"2027-01-01T20:57:34Z\", \"data\": {\"filename\": \"rc10-m25-pause.gcode\", \"source\": \"pause\"}, \"event_id\": \"c372f29f6505411da7383c1161ea49d6\", \"kind\": \"print_pause\", \"message\": null, \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": \"key602\", \"created_utc\": \"2027-01-01T20:57:34Z\", \"data\": {\"filename\": \"rc10-m25-pause.gcode\", \"source\": \"resume\"}, \"event_id\": \"db052cbf04304a54b696a67d7ee834b9\", \"kind\": \"print_resume\", \"message\": null, \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n{\"code\": \"key701\", \"created_utc\": \"2027-01-01T20:57:41Z\", \"data\": {\"compressed_key701\": \"1798837061.5518925|0.0|rc10-m25-pause.gcode|0.0|1798837042.9169466|cancelled||18.635998099984135|0|0|0|0|0|0|0|0|0|0|0|0|0|||||0|0|0|0|0|0\", \"filename\": \"rc10-m25-pause.gcode\", \"print\": {\"count\": 1, \"jobs\": [{\"end_time\": 1798837061.5518925, \"error_msg\": \"\", \"filament_used\": 0.0, \"filename\": \"rc10-m25-pause.gcode\", \"metadata\": {}, \"print_duration\": 0.0, \"start_time\": 1798837042.9169466, \"status\": \"cancelled\", \"total_duration\": 18.635998099984135}]}, \"slot\": 1, \"status\": \"cancelled\"}, \"event_id\": \"b0ce30ada12b468d88006e4880a88d2c\", \"kind\": \"print_cancel\", \"message\": null, \"pid\": 31964, \"schema\": \"sonicpad-print-event/1\", \"slot\": 1}\n",
+    "resume_after_m25": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.025,
+      "status": 200
+    },
+    "resume_while_printing": {
+      "error": "{\"error\":{\"code\":400,\"message\":\"Print is not paused, resume aborted\",\"traceback\":\"Traceback (most recent call last):\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/application.py\\\", line 714, in _process_http_request\\n    result = await self.api_defintion.request(\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 106, in _gcode_resume\\n    return await self.resume_print()\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 203, in resume_print\\n    return await self._send_klippy_request(\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_apis.py\\\", line 150, in _send_klippy_request\\n    result = await self.klippy.request(req)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\n  File \\\"/opt/phase3n-release/moonraker/moonraker/components/klippy_connection",
+      "ok": false,
+      "status": 400
+    },
+    "standard_pause": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 1.356,
+      "status": 200
+    },
+    "standard_resume": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.019,
+      "status": 200
+    },
+    "start": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 0.037,
+      "status": 200
+    }
+  }
+}

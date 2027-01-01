@@ -1,0 +1,6 @@
+== factory_reset_stale_ready
+{"changed": null, "error": null, "ok": true, "status": null}
+== rc8_fallback_to_rc10
+{"changed": null, "error": null, "ok": true, "status": null}
+== rc9_fallback_to_rc10
+{"changed": null, "error": null, "ok": true, "status": null}

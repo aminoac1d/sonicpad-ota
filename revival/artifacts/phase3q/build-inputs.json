@@ -1,0 +1,52 @@
+{
+  "bootguide_assets": {
+    "asset_files": 20,
+    "directory_assets": 2,
+    "manifest_path": "/usr/share/klipper-brain/bootguide-manifest.json",
+    "manifest_sha256": "66642e11d445610f48ba67d6b531ec44dab0e84bb1d5b2751ec973d5d61a8fc3",
+    "models": 50,
+    "status": "installed"
+  },
+  "candidate_version": "1.0.6.54.30",
+  "host": "WSL Ubuntu Linux x86_64; Python 3.14 orchestration; target ARM64 rootfs/chroot with vendor Python 3.7 and staged Python 3.12 runtime",
+  "official_rootfs": "Creality SonicPad 1.0.6.54.20 official extraction (tmp empty)",
+  "official_swu": {
+    "kernel_sha256": "f2c44754c5ebe646f490d2084596ad8ce757bedaa8e83b33735e809fd91f54f9",
+    "sw_description_sha256": "fc0d1a75b772dcb45abc92b8812085502a9f48d230f9233c2e32b55df3d76f86",
+    "uboot_sha256": "75cafea0a6ad175bbda7cf9521634460adc5a3dee107f91dfba4e780f6fa4b8e"
+  },
+  "owner_acceptance_context": "No RC10 physical acceptance, install, flash, reboot or live contact occurred in Phase 3Q. RC9 live state/evidence remains historical; RC10 candidate is private and not approved for physical use.",
+  "recovery_template_sha256": "d9247da6653d2f2e5af3082d65d5a88d24b6ef8e07ce63f5a11f0d0de924cef7",
+  "release": "rc10",
+  "remediation_commits": [
+    "7cf6265c2c23db647b7335888aa6b57ca66a3555",
+    "5100d2c2b4306f7a6094342521a90b82be7e32f6"
+  ],
+  "rootfs_version": "1.0.6.54.30-rc10",
+  "runtime_bundle": {
+    "path": "<private-input>/runtime-bundle-c3.tar.gz",
+    "sha256": "b2798837d0854763015609b447a5ea449d5569f7aed3981ede9ba92ae7adbe11"
+  },
+  "schema": "sonicpad-phase3q-rc10-build-inputs/1",
+  "source_baseline_commit": "ce7e359b622f93f94ea40e9054b8299858b25237",
+  "tools": [
+    "revival/tools/phase3_build_rc10.py",
+    "revival/tools/phase3_build_rc4.py",
+    "revival/tools/phase3_rootfs.py",
+    "revival/tools/phase3_release.py",
+    "revival/tools/phase3_swu.py",
+    "revival/tools/phase3h_phoenix_img.py",
+    "revival/tools/phase3h_rc7_boot.py",
+    "revival/tools/phase3h_overlay_migration.py",
+    "revival/tools/phase3q_boot.py",
+    "revival/tools/phase3q_rc10_patches.py",
+    "revival/tools/phase3q_runtime_patch.py",
+    "revival/tools/phase3q_rc10_audit.py",
+    "revival/tools/phase3q_rc10_rehearsals.py",
+    "revival/tools/phase3q_m25_lab.py",
+    "revival/tools/phase3q_extruder_lab.py",
+    "revival/tools/phase3q_upload_lab.py",
+    "revival/tools/phase3q_nginx_lab.py",
+    "revival/tools/test_phase3q_rc10.py"
+  ]
+}

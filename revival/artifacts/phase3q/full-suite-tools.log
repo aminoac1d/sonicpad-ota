@@ -1,0 +1,229 @@
+....................................................................127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 403 -
+.127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+.127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+.127.0.0.1 - "POST /settings/printer/bin/?method=line_write_printer HTTP/1.1" 200 -
+............................................................................................s..............................ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+.ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+.<REPO>/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0jpudcku/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..........{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "counts": {
+        "authorized_users": 1,
+        "namespace_store": 2
+      },
+      "integrity_ok": true,
+      "namespaces": [
+        "fluidd",
+        "moonraker"
+      ],
+      "slot": 1,
+      "source": "/tmp/tmpqiboy656/udisk/printer_data/database/moonraker-sql.db",
+      "source_bytes": 16384,
+      "source_kind": "sqlite",
+      "source_sha256": "27f449c5a7d92119e953d5fa5b62057a6798ab86a3e37b2ec3b641b60d00d41a",
+      "source_sidecars": [],
+      "status": "migrated",
+      "tables": [
+        "authorized_users",
+        "namespace_store"
+      ],
+      "target": "/tmp/tmpqiboy656/udisk/.sonicpad_moonraker/slot1/database/moonraker-sql.db",
+      "target_bytes": 16384,
+      "target_sha256": "eeed1810fc70fe5620ed22372bc0e511702fa4eb30d54a899dd166d7750085e7",
+      "user_version": 4
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{
+  "errors": [],
+  "ok": true,
+  "results": [
+    {
+      "reason": "legacy source absent",
+      "slot": 1,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 2,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 3,
+      "status": "skipped"
+    },
+    {
+      "reason": "legacy source absent",
+      "slot": 4,
+      "status": "skipped"
+    }
+  ]
+}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": "rc7", "trial_result": "deferred_expected_offline", "unknown_slots": []}
+{"busy_slots": [], "current": "rc7", "failure_streak": 1, "healthy": false, "sample": 1, "trial": null, "trial_result": "committed", "unknown_slots": []}
+.......ERROR:root:phase3m M600 maneuver failed; leaving print paused
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1624, in cmd_M600
+    self.gcode.run_script_from_command(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "G91\n"
+        ^^^^^^^
+    ...<5 lines>...
+        "G0 E%s F6000\n"
+        ^^^^^^^^^^^^^^^^
+        "G92 E0" % (z, x, y, e))
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 346, in run_script_from_command
+    return self.run_script(script)
+           ~~~~~~~~~~~~~~~^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G1
+..WARNING:root:phase3m: SWAP_RESUME already registered; preserving existing command
+WARNING:root:phase3m: M600 already registered; preserving existing command
+....<REPO>/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpblquuuhi/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [manifest]: checkpoint manifest missing (legacy or torn checkpoint rejected). Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+.<REPO>/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpg5fil15t/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1697, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1040, in _run_recovery
+    gcode.run_script("M190 S%s" % _format_temp(bed))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: M190
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: M190. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1697, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1042, in _run_recovery
+    gcode.run_script("M109 S%s" % _format_temp(nozzle))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: M109
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: M109. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1697, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1045, in _run_recovery
+    gcode.run_script("G28")
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G28
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G28. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1697, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1055, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 909, in execute
+    raise FakeError("injected failure: " + token)
+test_phase3m1_safety.FakeError: injected failure: Z50
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: Z50. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1697, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1055, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 910, in execute
+    return orig(line)
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G0
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+ERROR:root:phase3m recovery transaction failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1697, in _phase3m_work_handler
+    _run_recovery(self, eventtime, decision)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/phase3m_klipper_compat.py", line 1055, in _run_recovery
+    gcode.run_script("G0 Z%.3f F600" % safe_z)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 343, in run_script
+    self._execute_line(line)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 910, in execute
+    return orig(line)
+  File "<REPO>/revival/tools/test_phase3m1_safety.py", line 359, in _execute_line
+    raise FakeError("injected failure: " + cmd)
+test_phase3m1_safety.FakeError: injected failure: G0
+ERROR:root:phase3m POWER_LOSS_RECOVERY_ABORTED [recovery]: FakeError: injected failure: G0. Print stopped before executing file G-code; heaters commanded off; no automatic restart. Inspect the preserved checkpoint evidence, then start a new print explicitly.
+.<REPO>/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdgbva32b/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........<REPO>/revival/tools/test_phase3m1_safety.py:532: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpo848oe0h/UDISK/.crealityprint/upload/part.gcode' mode='r' encoding='utf-8'>
+  self.vsd.current_file = io.open(str(self.gcode_path), "r",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....ERROR:root:phase3m2 saveframes failed
+Traceback (most recent call last):
+  File "<REPO>/revival/tools/phase3m2_moonraker_compat.py", line 219, in save_frames_zip
+    os.makedirs(self.out_dir, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 236, in makedirs
+FileExistsError: [Errno 17] File exists: '/tmp/tmpuno56yzd/not_a_dir'
+....................phase3_build_rc8.py: --recovery-template is required for the RC8 IMG
+........phase3_build_rc9.py: --recovery-template is required for the RC9 IMG
+...........
+----------------------------------------------------------------------
+Ran 273 tests in 51.394s
+
+OK (skipped=1)

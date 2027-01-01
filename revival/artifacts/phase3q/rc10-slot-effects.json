@@ -1,0 +1,104 @@
+{
+  "audit_slot_policy": {
+    "from_bootA": "overwrites slot B and boots rootfsB/mmcblk0p8; slot A retains previous release",
+    "from_bootB": "overwrites slot A and boots rootfsA/mmcblk0p7; slot B retains previous release",
+    "full_vs_minimal": "full writes official U-Boot; minimal omits U-Boot only, not the slot switch",
+    "legacy_slot_a_from_bootB": "not preserved by stock USB SWU",
+    "phoenix_img": "overwrites both slots and boots A; factory/recovery only, no slot rollback",
+    "rollback_contract": "one previous project runtime release via current/previous on shared UDISK plus the untouched alternate slot; not legacy V1.11.04",
+    "stock_updater": "writes inactive slot and switches; no automatic boot fallback"
+  },
+  "audit_verdict": "OFFLINE GO for owner review and separately-approved physical validation only. This is a private acceptance candidate and does not declare full original feature parity or authorize flashing.",
+  "full_swu": {
+    "automatic_boot_fallback": false,
+    "from_boot": {
+      "A": {
+        "active_root_after": "mmcblk0p8",
+        "boot_partition_after": "bootB",
+        "branch": "now_A_next_B",
+        "note": "overwrites slot B with the new release; slot A retains the prior release",
+        "previous_project_release_slot": "A",
+        "root_partition_after": "rootfsB",
+        "systemAB_next_after": "B",
+        "target_slot": "B",
+        "untouched_slot": "A",
+        "writes_boot": "/dev/by-name/bootB",
+        "writes_rootfs": "/dev/by-name/rootfsB",
+        "writes_uboot": true
+      },
+      "B": {
+        "active_root_after": "mmcblk0p7",
+        "boot_partition_after": "bootA",
+        "branch": "now_B_next_A",
+        "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+        "previous_project_release_slot": "B",
+        "root_partition_after": "rootfsA",
+        "systemAB_next_after": "A",
+        "target_slot": "A",
+        "untouched_slot": "B",
+        "writes_boot": "/dev/by-name/bootA",
+        "writes_rootfs": "/dev/by-name/rootfsA",
+        "writes_uboot": true
+      }
+    },
+    "legacy_slot_a_preserved_from_bootB": false,
+    "schema": "sonicpad-swu-slot-effects/1",
+    "source": "generated sw-description branches and bootenv values"
+  },
+  "minimal_swu": {
+    "automatic_boot_fallback": false,
+    "from_boot": {
+      "A": {
+        "active_root_after": "mmcblk0p8",
+        "boot_partition_after": "bootB",
+        "branch": "now_A_next_B",
+        "note": "overwrites slot B with the new release; slot A retains the prior release",
+        "previous_project_release_slot": "A",
+        "root_partition_after": "rootfsB",
+        "systemAB_next_after": "B",
+        "target_slot": "B",
+        "untouched_slot": "A",
+        "writes_boot": "/dev/by-name/bootB",
+        "writes_rootfs": "/dev/by-name/rootfsB",
+        "writes_uboot": false
+      },
+      "B": {
+        "active_root_after": "mmcblk0p7",
+        "boot_partition_after": "bootA",
+        "branch": "now_B_next_A",
+        "note": "overwrites slot A; prior slot-A contents are not recoverable by an automatic fallback",
+        "previous_project_release_slot": "B",
+        "root_partition_after": "rootfsA",
+        "systemAB_next_after": "A",
+        "target_slot": "A",
+        "untouched_slot": "B",
+        "writes_boot": "/dev/by-name/bootA",
+        "writes_rootfs": "/dev/by-name/rootfsA",
+        "writes_uboot": false
+      }
+    },
+    "legacy_slot_a_preserved_from_bootB": false,
+    "schema": "sonicpad-swu-slot-effects/1",
+    "source": "generated sw-description branches and bootenv values"
+  },
+  "phoenix_img": {
+    "active_root_after": "mmcblk0p7",
+    "automatic_boot_fallback": false,
+    "boots_slot": "A",
+    "note": "standalone factory/recovery image; overwrites both slots and boots slot A. It is not a rollback-preserving update and does not retain legacy V1.11.04.",
+    "overwrites": [
+      "both boot.fex",
+      "both rootfs.fex",
+      "boot_package.fex",
+      "both env.fex"
+    ],
+    "overwrites_slots": [
+      "A",
+      "B"
+    ],
+    "preserves_previous_project_release_slot": false,
+    "rollback_slot": null,
+    "schema": "sonicpad-phoenix-img-slot-effects/1"
+  },
+  "schema": "sonicpad-phase3q-rc10-slot-effects/1"
+}

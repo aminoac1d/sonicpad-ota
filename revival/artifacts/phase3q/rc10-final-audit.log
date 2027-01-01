@@ -1,0 +1,11 @@
+{
+  "artifacts": {
+    "full_swu": "371df3f7bbca21bcb334cc6e98fbb01a9ac3734e3c3c4037d161606a1aef1605",
+    "minimal_swu": "396693b7d981dd4d0e406f775eb4f221ed6e4483561d3c40cd90b2fd25a87d73",
+    "phoenix_img": "26ea7014c7305737538627b623be938f6ad2cb96f9d24cf1b2b7aebcb68f46ed",
+    "release_archive": "4657003dc2e41a724418abd62beb50ea068ab8edf9c261ed148e5369dd66aa7f",
+    "squashfs": "32d517f141c17bac1a1109aad19318c81c3f057e4e0fd1254546cd698e97c8ab"
+  },
+  "ok": true,
+  "verdict": "OFFLINE GO for owner review and separately-approved physical validation only. This is a private acceptance candidate and does not declare full original feature parity or authorize flashing."
+}

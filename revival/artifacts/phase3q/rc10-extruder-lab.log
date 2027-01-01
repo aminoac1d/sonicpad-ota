@@ -1,0 +1,1 @@
+{"conclusion": "Stock extruder get/set endpoints are restored; Sprite values 7.5 and 1:1 are validated, saved through SAVE_CONFIG, read back after Klipper restart, and rejected while printing.", "ok": true}

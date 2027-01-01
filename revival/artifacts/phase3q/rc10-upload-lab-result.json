@@ -1,0 +1,160 @@
+{
+  "conclusion": "Upload-only did not start; wrong-slot slot-1 upload+print returned 409 with effective slot/port and file visibility; slot-2 upload+print started on slot 2; busy slot-2 rejected.",
+  "klippy_ready": true,
+  "network_isolation": "caller must provide loopback-only network namespace",
+  "ok": true,
+  "port1": 7125,
+  "port2": 7126,
+  "processes_alive": {
+    "host_mcu": true,
+    "klipper": true,
+    "moonraker": true,
+    "moonraker2": true
+  },
+  "schema": "sonicpad-phase3q-rc10-upload-lab/1",
+  "steps": {
+    "cancel": {
+      "json": {
+        "result": "ok"
+      },
+      "ok": true,
+      "seconds": 1.418,
+      "status": 200
+    },
+    "job_after_busy": {
+      "filament_used": 0.0,
+      "filename": "upload-and-print.gcode",
+      "info": {
+        "current_layer": null,
+        "total_layer": null
+      },
+      "message": "",
+      "print_duration": 0.0,
+      "state": "printing",
+      "total_duration": 11.046479699958581
+    },
+    "job_after_cancel": {
+      "filament_used": 0.0,
+      "filename": "upload-and-print.gcode",
+      "info": {
+        "current_layer": null,
+        "total_layer": null
+      },
+      "message": "",
+      "print_duration": 0.0,
+      "state": "cancelled",
+      "total_duration": 12.459508600004483
+    },
+    "job_after_slot2_upload": {
+      "filament_used": 0.0,
+      "filename": "upload-and-print.gcode",
+      "info": {
+        "current_layer": null,
+        "total_layer": null
+      },
+      "message": "",
+      "print_duration": 0.0,
+      "state": "printing",
+      "total_duration": 5.503902399970684
+    },
+    "job_after_upload_only": {
+      "filament_used": 0.0,
+      "filename": "",
+      "info": {
+        "current_layer": null,
+        "total_layer": null
+      },
+      "message": "",
+      "print_duration": 0.0,
+      "state": "standby",
+      "total_duration": 0.0
+    },
+    "job_after_wrong_slot": {
+      "filament_used": 0.0,
+      "filename": "",
+      "info": {
+        "current_layer": null,
+        "total_layer": null
+      },
+      "message": "",
+      "print_duration": 0.0,
+      "state": "standby",
+      "total_duration": 0.0
+    },
+    "slot2_files": {
+      "json": {
+        "result": [
+          {
+            "modified": 1798836981.270693,
+            "path": "upload-and-print.gcode",
+            "permissions": "rw",
+            "size": 1200000
+          },
+          {
+            "modified": 1798836978.8625367,
+            "path": "upload-only.gcode",
+            "permissions": "rw",
+            "size": 6
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 0.04,
+      "status": 200
+    },
+    "upload_only_slot1": {
+      "json": {
+        "action": "create_file",
+        "effective_slot": 1,
+        "item": {
+          "modified": 1798836978.8625367,
+          "path": "upload-only.gcode",
+          "permissions": "rw",
+          "root": "gcodes",
+          "size": 6
+        },
+        "print_queued": false,
+        "print_slot": 1,
+        "print_started": false
+      },
+      "status": 201
+    },
+    "upload_print_slot1": {
+      "json": {
+        "error": {
+          "code": 409,
+          "message": "Conflict",
+          "traceback": "Traceback (most recent call last):\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/application.py\", line 1031, in post\n    result = await self.file_manager.finalize_upload(form_args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/file_manager/file_manager.py\", line 877, in finalize_upload\n    result = await self._finish_gcode_upload(upload_info)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/file_manager/file_manager.py\", line 1011, in _finish_gcode_upload\n    raise self.server.error(\n\nmoonraker.utils.exceptions.ServerError: Uploaded gcode to printer slot 1, but print was not started: Klippy Host not connected. Use the explicit Moonraker port for the selected slot (slot 1 = 7125) and verify that printer is configured and idle.\n\n\nDuring handling of the above exception, another exception occurred:\n\n\nTraceback (most recent call last):\n\n  File \"/opt/phase3n-release/site/moonraker/tornado/web.py\", line 1886, in _execute\n    result = await result\n             ^^^^^^^^^^^^\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/application.py\", line 1033, in post\n    raise tornado.web.HTTPError(\n\ntornado.web.HTTPError: HTTP 409: Conflict (Uploaded gcode to printer slot 1, but print was not started: Klippy Host not connected. Use the explicit Moonraker port for the selected slot (slot 1 = 7125) and verify that printer is configured and idle.)\n"
+        }
+      },
+      "status": 409
+    },
+    "upload_print_slot2": {
+      "json": {
+        "action": "create_file",
+        "effective_slot": 2,
+        "item": {
+          "modified": 1798836986.0497406,
+          "path": "upload-and-print.gcode",
+          "permissions": "rw",
+          "root": "gcodes",
+          "size": 1200000
+        },
+        "print_queued": false,
+        "print_slot": 2,
+        "print_started": true
+      },
+      "status": 201
+    },
+    "upload_print_slot2_busy": {
+      "json": {
+        "error": {
+          "code": 409,
+          "message": "Conflict",
+          "traceback": "Traceback (most recent call last):\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/application.py\", line 1031, in post\n    result = await self.file_manager.finalize_upload(form_args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/file_manager/file_manager.py\", line 877, in finalize_upload\n    result = await self._finish_gcode_upload(upload_info)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/file_manager/file_manager.py\", line 1011, in _finish_gcode_upload\n    raise self.server.error(\n\nmoonraker.utils.exceptions.ServerError: Uploaded gcode to printer slot 2, but print was not started: printer slot 2 is busy, paused, or not ready. Use the explicit Moonraker port for the selected slot (slot 2 = 7126) and verify that printer is configured and idle.\n\n\nDuring handling of the above exception, another exception occurred:\n\n\nTraceback (most recent call last):\n\n  File \"/opt/phase3n-release/site/moonraker/tornado/web.py\", line 1886, in _execute\n    result = await result\n             ^^^^^^^^^^^^\n\n  File \"/opt/phase3n-release/moonraker/moonraker/components/application.py\", line 1033, in post\n    raise tornado.web.HTTPError(\n\ntornado.web.HTTPError: HTTP 409: Conflict (Uploaded gcode to printer slot 2, but print was not started: printer slot 2 is busy, paused, or not ready. Use the explicit Moonraker port for the selected slot (slot 2 = 7126) and verify that printer is configured and idle.)\n"
+        }
+      },
+      "status": 409
+    }
+  }
+}
